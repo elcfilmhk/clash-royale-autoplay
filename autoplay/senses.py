@@ -9,7 +9,8 @@ from scipy import ndimage
 
 from .cards_hist import build as build_tpl, match
 
-Y0, Y1 = 260, 1080     # excludes the enemy tower bars (~y180) and the HUD (>1080)
+Y0, Y1 = 120, 1080     # includes the enemy tower bars (~y150-200); HUD (>1080) excluded
+UNIT_Y0 = 260          # a *unit* bar must be below this (above it are enemy tower bars)
 OUR_HALF_Y = 770          # below this = our side of the river (tower bars sit at y~838)
 BAR_ROW = 1312
 SLOTS = [(272, 1190), (414, 1190), (556, 1190), (698, 1190)]
@@ -94,7 +95,11 @@ class Senses:
                 units.append(b)
         self.prev = raw
 
+        units = [u for u in units if u["y"] >= UNIT_Y0]
         enemies = [u for u in units if u["side"] == "enemy"]
         threats = [u for u in enemies if u["y"] > OUR_HALF_Y]
+        enemy_towers = [b for b in raw if b["side"] == "enemy" and b["y"] < 300 and b["w"] >= 40]
+        our_towers = [b for b in raw if b["side"] == "ours" and 780 < b["y"] < 900]
         return {"elixir": elix, "hand": hand, "enemy_units": enemies,
-                "threats": threats, "towers": towers, "all_units": units}
+                "threats": threats, "towers": towers, "all_units": units,
+                "enemy_towers": enemy_towers, "our_towers": our_towers}

@@ -24,5 +24,11 @@
   ],
   "counterpush": false,
   "counterpush_min_elixir": 4.0,
-  "counterpush_unit_y": 620
+  "counterpush_unit_y": 620,
+  "lane_targeting": false,
+  "tower_bar_full": 83,
+  "layered_defence": false,
+  "defend_y_min": 700,
+  "defend_y_max": 800,
+  "layer_min_elixir": 7.0
 }

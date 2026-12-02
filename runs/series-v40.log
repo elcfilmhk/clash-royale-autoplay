@@ -1,0 +1,36 @@
+strategy v4.0.0 (tower-aware)
+
+=== match 1 (strategy v4.0.0) ===
+t=  5.9s PUSH Giant (elixir 8.42, their units 0) -> Giant (5) @(400, 900) spent=0.0
+t= 13.7s PUSH Giant (elixir 8.42, their units 0) -> Giant (5) @(400, 900) spent=0.0
+t= 21.5s PUSH Giant (elixir 8.42, their units 0) -> Giant (5) @(400, 900) spent=0.0
+t= 29.3s CYCLE at 10.0 elixir -> Valkyrie (4) @(250, 900) spent=3.12
+t= 42.4s DEFEND 1 threat(s) x=325 w=23 -> Minions (3) @(325, 819) spent=1.56
+t= 55.3s DEFEND 1 threat(s) x=576 w=25 -> Knight (3) @(525, 826) spent=2.34
+t= 68.1s DEFEND 1 threat(s) x=252 w=32 tank -> Mini P.E.K.K.A (4) @(300, 837) spent=3.1
+  match over after 71s
+  RESULT: loss  (banner_y=145, trophy None)  deploys=7 defends=3  streak=0
+
+=== match 2 (strategy v4.0.0) ===
+t=  8.6s DEFEND 1 threat(s) x=191 w=19 -> Knight (3) @(130, 834) spent=2.34
+t= 20.0s DEFEND 1 threat(s) x=192 w=20 -> Firecracker (3) @(130, 834) spent=1.56
+t= 28.4s DEFEND 1 threat(s) x=192 w=18 -> Minions (3) @(130, 835) spent=1.57
+t= 35.9s DEFEND 1 threat(s) x=192 w=20 -> Valkyrie (4) @(130, 834) spent=2.36
+t= 46.1s PUSH Giant (elixir 7.64, their units 0) -> Giant (5) @(400, 900) spent=2.4
+t= 56.4s DEFEND 1 threat(s) x=576 w=20 -> Knight (3) @(525, 837) spent=1.56
+t= 77.0s CYCLE at 10.0 elixir -> Firecracker (3) @(250, 900) spent=2.34
+t= 87.0s DEFEND 1 threat(s) x=396 w=18 -> Minions (3) @(396, 927) spent=1.56
+t= 94.5s DEFEND 1 threat(s) x=316 w=30 tank -> Mini P.E.K.K.A (4) @(316, 908) spent=2.36
+t=101.9s DEFEND 1 threat(s) x=576 w=20 -> Valkyrie (4) @(525, 837) spent=1.59
+t=109.4s DEFEND 1 threat(s) x=576 w=20 -> Knight (3) @(525, 837) spent=1.55
+t=117.0s DEFEND 1 threat(s) x=576 w=20 -> Knight (3) @(525, 837) spent=1.55
+t=124.5s DEFEND 1 threat(s) x=576 w=20 -> Firecracker (3) @(525, 837) spent=0.78
+  match over after 127s
+  RESULT: loss  (banner_y=144, trophy None)  deploys=13 defends=11  streak=0
+
+=== match 3 (strategy v4.0.0) ===
+t=  8.4s CYCLE at 10.0 elixir -> Knight (3) @(250, 900) spent=2.34
+t= 24.3s CYCLE at 10.0 elixir -> Valkyrie (4) @(250, 900) spent=3.12
+t= 42.1s CYCLE at 10.0 elixir -> Firecracker (3) @(250, 900) spent=2.34
+t= 49.6s PUSH Giant (elixir 7.64, their units 0) -> Giant (5) @(330, 900) spent=3.15
+t= 57.1s DEFEND 1 threat(s) x=586 w=18 -> Minions (3) @(525, 834) spent=0.75

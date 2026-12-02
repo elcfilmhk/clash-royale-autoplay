@@ -34,6 +34,13 @@ class Strategy:
     counterpush: bool = False
     counterpush_min_elixir: float = 4.0
     counterpush_unit_y: int = 620        # our unit above this y = it is attacking
+    # v4: tower-aware play
+    lane_targeting: bool = False         # push the lane whose enemy princess tower is weakest
+    tower_bar_full: int = 83             # bar width of an undamaged princess tower
+    layered_defence: bool = False        # allow a second defender when the threat is big
+    defend_y_min: int = 700              # intercept band on our side (river ~700, towers ~838)
+    defend_y_max: int = 800
+    layer_min_elixir: float = 7.0
 
     def to_dict(self):
         return asdict(self)
@@ -126,7 +133,35 @@ V32 = Strategy(
 
 REGISTRY = {s.version.split(".")[0]: s for s in (V1, V2, V3)}
 REGISTRY["3.1"] = V31
+V40 = Strategy(
+    version="4.0.0",
+    name="tower-aware",
+    notes="v3.0.0 (best record) + lane targeting from enemy princess-tower HP bars (push the weaker lane) "
+          "and layered defence when a high-HP threat arrives. Still no card-level identity for enemy troops.",
+    giant_min_elixir=7.0,
+    giant_max_enemy_units=0,
+    giant_target=(400, 900),          # overwritten per-tick by lane targeting
+    threat_y=770,
+    defend_intercept_dy=40,
+    tank_bar_width=28,
+    arrows_min_targets=3,
+    fireball_min_targets=2,
+    fireball_min_elixir=7.5,
+    cluster_px=130,
+    elixir_reserve=2.0,
+    cycle_at=9.5,
+    cycle_target=(250, 900),
+    counterpush=True,
+    counterpush_min_elixir=4.0,
+    counterpush_unit_y=620,
+    lane_targeting=True,
+    tower_bar_full=83,
+    layered_defence=True,
+    layer_min_elixir=7.0,
+)
+
 REGISTRY["3.2"] = V32
+REGISTRY["4.0"] = V40
 
 
 def get(version: str) -> Strategy:
@@ -136,4 +171,7 @@ def get(version: str) -> Strategy:
     for s in REGISTRY.values():
         if s.version == key or s.name == key:
             return s
+    minor = [s for s in REGISTRY.values() if s.version.startswith(key + ".")]
+    if minor:
+        return max(minor, key=lambda s: tuple(int(x) for x in s.version.split(".")))
     raise KeyError(f"unknown strategy version: {version}")

@@ -83,10 +83,16 @@ def decide(state, s) -> Optional[dict]:
                        _pick(hand, "Minions", e)]
         if e > s.elixir_reserve:
             candidates.append(cheapest)
-        pick = next((c for c in candidates if c and c["cost"] <= e), None)
+        # layered defence: a high-HP threat gets two answers, not one
+        if getattr(s, "layered_defence", False) and t["w"] >= 40 and e >= s.layer_min_elixir:
+            pick = next((c for c in [_pick(hand, "Mini", e), _pick(hand, "Valkyrie", e)] if c), None)
+        else:
+            pick = next((c for c in candidates if c and c["cost"] <= e), None)
         if pick:
             tx = clear_of_towers(int(t["x"]))
-            ty = max(800, min(1010, t["y"] + s.defend_intercept_dy))
+            lo = getattr(s, "defend_y_min", 800)
+            hi = getattr(s, "defend_y_max", 1010)
+            ty = max(lo, min(hi, t["y"] + s.defend_intercept_dy))
             return {"card": pick, "target": (tx, ty),
                     "reason": f"DEFEND {len(threats)} threat(s) x={t['x']} w={t['w']}"
                               f"{' tank' if tanky else ''}"}
@@ -103,10 +109,19 @@ def decide(state, s) -> Optional[dict]:
                 return {"card": support, "target": (x, y),
                         "reason": f"COUNTERPUSH support {len(lead)} advancing unit(s)"}
 
-    # --- 4. Giant push ---------------------------------------------------------
+    # --- 4. Giant push (lane chosen from the enemy towers' HP bars) ------------
     giant = _pick(hand, "Giant", e)
     if giant and e >= s.giant_min_elixir and len(enemy_units) <= s.giant_max_enemy_units:
-        return {"card": giant, "target": s.giant_target,
+        target = s.giant_target
+        if getattr(s, "lane_targeting", False):
+            tw = state.get("enemy_towers") or []
+            left = [b for b in tw if b["x"] < 400]
+            right = [b for b in tw if b["x"] >= 400]
+            lw = left[0]["w"] if left else 0
+            rw = right[0]["w"] if right else 0
+            if lw and rw and lw != rw:
+                target = (330, 900) if lw < rw else (470, 900)   # push the weaker tower
+        return {"card": giant, "target": target,
                 "reason": f"PUSH Giant (elixir {e}, their units {len(enemy_units)})"}
 
     # --- 5. never leak ---------------------------------------------------------
