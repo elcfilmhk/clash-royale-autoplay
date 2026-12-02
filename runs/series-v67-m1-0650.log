@@ -161,3 +161,38 @@ t=161.7s CYCLE at 5.39 elixir -> Minions (3) @(250, 900) elixir_before=5.39
   RESULT: loss  (banner_y=145, trophy -15)  deploys=23 defends=0  streak=0
 
 === match 6 (strategy v6.7.0) ===
+    [not-battle] elixir=None hand_conf=[0.04, 0.02, 0.02, 0.02]
+t=  4.2s CYCLE at 10.0 elixir -> Knight (3) @(250, 900) elixir_before=10.0
+t=  8.3s CYCLE at 7.66 elixir -> Minions (3) @(250, 900) elixir_before=7.66
+t= 12.3s CYCLE at 6.08 elixir -> Minions (3) @(250, 900) elixir_before=6.08
+t= 21.2s CYCLE at 5.29 elixir -> Knight (3) @(250, 900) elixir_before=5.29
+t= 36.7s CYCLE at 5.27 elixir -> Firecracker (3) @(250, 900) elixir_before=5.27
+t= 42.7s CYCLE at 5.3 elixir -> Knight (3) @(250, 900) elixir_before=5.3
+t= 53.7s CYCLE at 5.27 elixir -> Minions (3) @(250, 900) elixir_before=5.27
+t= 59.8s CYCLE at 5.3 elixir -> Mini P.E.K.K.A (4) @(250, 900) elixir_before=5.3
+t= 73.0s CYCLE at 5.27 elixir -> Knight (3) @(250, 900) elixir_before=5.27
+t= 86.2s CYCLE at 5.27 elixir -> Firecracker (3) @(250, 900) elixir_before=5.27
+t= 95.2s CYCLE at 5.27 elixir -> Knight (3) @(250, 900) elixir_before=5.27
+t=104.0s CYCLE at 5.27 elixir -> Minions (3) @(250, 900) elixir_before=5.27
+t=110.1s CYCLE at 5.3 elixir -> Mini P.E.K.K.A (4) @(250, 900) elixir_before=5.3
+t=116.2s CYCLE at 5.27 elixir -> Knight (3) @(250, 900) elixir_before=5.27
+t=125.1s CYCLE at 6.08 elixir -> Firecracker (3) @(250, 900) elixir_before=6.08
+t=129.2s CYCLE at 6.08 elixir -> Minions (3) @(250, 900) elixir_before=6.08
+t=133.0s CYCLE at 6.08 elixir -> Minions (3) @(250, 900) elixir_before=6.08
+t=136.9s CYCLE at 6.08 elixir -> Minions (3) @(250, 900) elixir_before=6.08
+t=140.8s CYCLE at 5.24 elixir -> Minions (3) @(250, 900) elixir_before=5.24
+t=149.8s CYCLE at 5.56 elixir -> Firecracker (3) @(250, 900) elixir_before=5.56
+t=153.7s CYCLE at 6.08 elixir -> Minions (3) @(250, 900) elixir_before=6.08
+t=157.6s CYCLE at 6.04 elixir -> Minions (3) @(250, 900) elixir_before=6.04
+t=161.4s CYCLE at 5.29 elixir -> Minions (3) @(250, 900) elixir_before=5.29
+t=167.7s CYCLE at 6.08 elixir -> Valkyrie (4) @(250, 900) elixir_before=6.08
+  match over after 176s (4 unreadable frames)
+    screen at exit: runs/miss-071336.jpg tokens=['獲勝者！', '2p1750ー', 'Natsu3P+', '無部落', 'VS', '123456', '12-14', '無部落', 'E', '獎勵、', 'E）', '23']
+  deploys/min: 8.1
+  RESULT: loss  (banner_y=144, trophy -14)  deploys=24 defends=0  streak=0
+
+=== match 7 (strategy v6.7.0) ===
+    [not-battle] elixir=None hand_conf=[0.17, 0.29, 0.15, 0.18]
+t=  4.0s CYCLE at 10.0 elixir -> Firecracker (3) @(250, 900) elixir_before=10.0
+t=  7.7s CYCLE at 7.66 elixir -> Minions (3) @(250, 900) elixir_before=7.66
+t= 11.5s CYCLE at 5.3 elixir -> Minions (3) @(250, 900) elixir_before=5.3

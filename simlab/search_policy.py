@@ -53,7 +53,12 @@ class Roller:
         lost = sum(before[mine]) - sum(after[mine])
         hp_us, hp_them = self._troop_hp(b, mine)
         presence = hp_us - hp_them
-        return 3.0 * (dealt - lost) + 0.15 * presence
+        # Survivability: a unit that is still alive at the horizon is worth more than a unit that traded
+        # itself for nothing. Without this term the planner prefers the most forward cell every time (live
+        # v6.4.0: every card to (286,630), 0 damage dealt, 0W/1L). Weighted below tower damage so a real
+        # hit still wins, but high enough that "walks in and dies" stops being free.
+        survived = hp_us if hp_us > 0 else 0.0
+        return 3.0 * (dealt - lost) + 0.15 * presence + 0.5 * survived
 
     @staticmethod
     def _troop_hp(b, mine):

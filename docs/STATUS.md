@@ -72,6 +72,8 @@ set — which the simulator had predicted before it was tried live.
 
 ## 5. Known weaknesses / open issues
 
+- **v6.7.0 fast-cycle (5.0 elixir) — rejected: 2W/5L.** Faster cycling did not lift the result above v6.3's 40%,
+  so the rule family is treated as exhausted (see `docs/NEXT-STEPS.md`).
 - **v6.5.0 (cycle + one-card emergency defence) — clean series 4W/10L, best streak 1.** The defence gate does
   not hold: `defends` ran at 70-80% of all deploys and the damage table shows why it matters — **every loss
   dealt 0 tower damage** (0 vs 4,746-14,698) while every win dealt 4,628-14,126. A policy that spends its
