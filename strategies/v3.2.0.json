@@ -30,5 +30,8 @@
   "layered_defence": false,
   "defend_y_min": 700,
   "defend_y_max": 800,
+  "air_aware": false,
+  "spell_finish_below": 35,
+  "spell_finish_min_elixir": 4.0,
   "layer_min_elixir": 7.0
 }

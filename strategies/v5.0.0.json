@@ -1,0 +1,37 @@
+{
+  "version": "5.0.0",
+  "name": "air-aware-finisher",
+  "notes": "v4.1.0 + air detection (a unit that crosses the river away from a bridge is flying) so air threats get Minions/Firecracker instead of ground-only Knight/Mini P.E.K.K.A, plus a tower finisher: spell an enemy princess tower whose HP bar has shrunk below 35 px.",
+  "giant_min_elixir": 7.0,
+  "giant_max_enemy_units": 0,
+  "giant_target": [
+    400,
+    900
+  ],
+  "support_min_elixir": 3.0,
+  "threat_y": 770,
+  "defend_intercept_dy": -35,
+  "tank_bar_width": 28,
+  "arrows_min_targets": 3,
+  "fireball_min_targets": 2,
+  "fireball_min_elixir": 7.5,
+  "cluster_px": 130,
+  "elixir_reserve": 2.0,
+  "cycle_at": 9.5,
+  "cycle_target": [
+    250,
+    900
+  ],
+  "counterpush": true,
+  "counterpush_min_elixir": 4.0,
+  "counterpush_unit_y": 620,
+  "lane_targeting": true,
+  "tower_bar_full": 83,
+  "layered_defence": true,
+  "defend_y_min": 700,
+  "defend_y_max": 800,
+  "air_aware": true,
+  "spell_finish_below": 35,
+  "spell_finish_min_elixir": 4.0,
+  "layer_min_elixir": 7.0
+}

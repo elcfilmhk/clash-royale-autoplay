@@ -77,6 +77,16 @@ def decide(state, s) -> Optional[dict]:
         t = threats[0]
         tanky = t["w"] >= s.tank_bar_width
         candidates = []
+        if getattr(s, "air_aware", False) and t.get("air") is True:
+            # air threat: ground-only defenders are wasted
+            air_c = [_pick(hand, "Minions", e), _pick(hand, "Firecracker", e)]
+            pick = next((c for c in air_c if c), None)
+            if pick:
+                tx = clear_of_towers(int(t["x"]))
+                ty = max(getattr(s, "defend_y_min", 700), min(getattr(s, "defend_y_max", 800),
+                                                              t["y"] + s.defend_intercept_dy))
+                return {"card": pick, "target": (tx, ty),
+                        "reason": f"DEFEND-AIR x={t['x']} -> anti-air {pick['name']}"}
         if tanky:
             candidates += [_pick(hand, "Mini", e), _pick(hand, "Valkyrie", e)]
         candidates += [_pick(hand, "Knight", e), _pick(hand, "Firecracker", e),
@@ -108,6 +118,17 @@ def decide(state, s) -> Optional[dict]:
                 y = min(930, int(sum(u["y"] for u in lead) / len(lead)) + 60)   # behind the lead unit
                 return {"card": support, "target": (x, y),
                         "reason": f"COUNTERPUSH support {len(lead)} advancing unit(s)"}
+
+    # --- 3b. finish a wounded tower with a spell ---------------------------------
+    if getattr(s, "spell_finish_below", 0):
+        wounded = [b for b in (state.get("enemy_towers") or []) if b["w"] <= s.spell_finish_below]
+        if wounded and e >= s.spell_finish_min_elixir:
+            target = sorted(wounded, key=lambda b: b["w"])[0]
+            for name in ("Fireball", "Arrows"):
+                c = _pick(hand, name, e)
+                if c:
+                    return {"card": c, "target": (int(target["x"]), 210),
+                            "reason": f"FINISH {name} on tower w={target['w']}"}
 
     # --- 4. Giant push (lane chosen from the enemy towers' HP bars) ------------
     giant = _pick(hand, "Giant", e)

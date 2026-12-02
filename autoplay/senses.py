@@ -26,6 +26,8 @@ class Senses:
         deck_png = deck_png or os.path.join(os.path.dirname(__file__), "deck1.png")
         self.tpl = build_tpl(deck_png)
         self.prev = []          # bars from the previous frame (static suppression)
+        self.tracks = []        # [{x,y,side,air,crossed}] survival across frames
+        self._next_id = 0
         self.frames = 0
 
     # ---- raw bars -------------------------------------------------------
@@ -96,6 +98,31 @@ class Senses:
         self.prev = raw
 
         units = [u for u in units if u["y"] >= UNIT_Y0]
+        # --- track units across frames; a river crossing away from a bridge means AIR ---
+        BRIDGES = (215, 610)
+        for u in units:
+            best = None
+            for t in self.tracks:
+                if t["side"] != u["side"]:
+                    continue
+                d = ((t["x"] - u["x"]) ** 2 + (t["y"] - u["y"]) ** 2) ** 0.5
+                if d <= 80 and (best is None or d < best[0]):
+                    best = (d, t)
+            if best:
+                t = best[1]
+                if t["y"] < 705 <= u["y"] and not t["crossed"]:
+                    t["crossed"] = True
+                    t["air"] = min(abs(u["x"] - b) for b in BRIDGES) > 95
+                t["x"], t["y"] = u["x"], u["y"]
+                t["seen"] += 1
+                u["air"] = t.get("air")
+            else:
+                self.tracks.append({"id": self._next_id, "x": u["x"], "y": u["y"], "side": u["side"],
+                                    "air": None, "crossed": False, "seen": 1})
+                self._next_id += 1
+                u["air"] = None
+        self.tracks = [t for t in self.tracks if abs(t["y"] - 800) < 400][-40:]
+
         enemies = [u for u in units if u["side"] == "enemy"]
         threats = [u for u in enemies if u["y"] > OUR_HALF_Y]
         enemy_towers = [b for b in raw if b["side"] == "enemy" and b["y"] < 300 and b["w"] >= 40]

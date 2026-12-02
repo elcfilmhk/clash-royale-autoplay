@@ -40,6 +40,10 @@ class Strategy:
     layered_defence: bool = False        # allow a second defender when the threat is big
     defend_y_min: int = 700              # intercept band on our side (river ~700, towers ~838)
     defend_y_max: int = 800
+    # v5: air handling + tower finisher
+    air_aware: bool = False              # choose anti-air defenders for air threats
+    spell_finish_below: int = 35         # fire a spell at an enemy tower whose bar is this narrow
+    spell_finish_min_elixir: float = 4.0
     layer_min_elixir: float = 7.0
 
     def to_dict(self):
@@ -192,7 +196,41 @@ V41 = Strategy(
 )
 
 REGISTRY["4.0"] = V40
+V50 = Strategy(
+    version="5.0.0",
+    name="air-aware-finisher",
+    notes="v4.1.0 + air detection (a unit that crosses the river away from a bridge is flying) so air "
+          "threats get Minions/Firecracker instead of ground-only Knight/Mini P.E.K.K.A, plus a tower "
+          "finisher: spell an enemy princess tower whose HP bar has shrunk below 35 px.",
+    giant_min_elixir=7.0,
+    giant_max_enemy_units=0,
+    giant_target=(400, 900),
+    threat_y=770,
+    defend_intercept_dy=-35,
+    tank_bar_width=28,
+    arrows_min_targets=3,
+    fireball_min_targets=2,
+    fireball_min_elixir=7.5,
+    cluster_px=130,
+    elixir_reserve=2.0,
+    cycle_at=9.5,
+    cycle_target=(250, 900),
+    counterpush=True,
+    counterpush_min_elixir=4.0,
+    counterpush_unit_y=620,
+    lane_targeting=True,
+    tower_bar_full=83,
+    layered_defence=True,
+    layer_min_elixir=7.0,
+    defend_y_min=700,
+    defend_y_max=800,
+    air_aware=True,
+    spell_finish_below=35,
+    spell_finish_min_elixir=4.0,
+)
+
 REGISTRY["4.1"] = V41
+REGISTRY["5.0"] = V50
 
 
 def get(version: str) -> Strategy:
