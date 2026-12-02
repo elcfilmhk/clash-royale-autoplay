@@ -13,13 +13,13 @@ Every strategy is a **versioned data object** (`autoplay/strategy.py` → `strat
 |---|---|---|---|
 | v1.0.0 | timer-push | 0W (all losses) | no sensing; Giant on threshold, cycle at cap |
 | v2.0.0 | defend-first | reached overtime | **+ unit sensing** (moving HP bars, static suppression) + threat-routed defence |
-| **v3.0.0** | **counterpush-and-spells** | **3W / 3L — best** | counterpush off a surviving unit, Arrows/Fireball on clusters, spell-free cycle, result reader |
+| **v3.0.0** | **counterpush-and-spells** | **3W / 6L — best** | counterpush off a surviving unit, Arrows/Fireball on clusters, spell-free cycle, result reader |
 | v3.1.0 | lane-pressure | 0W / 3L (worse) | looser push gate, fixed left-lane Giant, forward cycling |
 | v3.2.0 | patient-counter | 0W / 2L (worse) | push only at near-full elixir, cycle at the back |
 
-**Goal was 3 consecutive wins. Not achieved.** Longest streak: **1**. Across 11 recorded matches the bot
-went 3W–8L; v3.0.0 is the only version with a non-losing record, and both "improvements" (v3.1, v3.2)
-measurably regressed. Raw rows: `runs/results.jsonl`.
+**Goal was 3 consecutive wins. Not achieved.** Longest streak: **1**. Across **14 recorded matches the bot
+went 3W–11L** (v3.0.0: 3W–6L, v3.1.0: 0W–3L, v3.2.0: 0W–2L); both "improvements" measurably regressed, and
+v3.0.0's early 3W–3L did not repeat. Raw rows: `runs/results.jsonl`.
 
 Why it loses: it defends with a single card and no layering, pushes Giant without knowing whether the
 opponent can afford to defend, has no card-level identity for enemy troops (air vs ground), no opponent
