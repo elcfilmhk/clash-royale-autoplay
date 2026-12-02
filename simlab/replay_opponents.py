@@ -130,65 +130,30 @@ def replay_policy(plays, defend=True):
     return p
 
 
-def play(policy, replay, seed=0, ticks=6000):
-    g = S.Sim(ST.ALL, replay["deck"], seed=seed, command_delay_ticks=0)
-    pols = {0: policy, 1: replay_policy(replay["plays"])}
-    rngs = {0: random.Random(seed), 1: random.Random(seed + 1)}
-    next_decide = 100
-    while g.state()["tick"] < ticks:
-        st = g.state()
-        if st["game_over"]:
-            break
-        if st["tick"] >= next_decide:
-            next_decide += 20
-            cmds = []
-            for team in (0, 1):
-                v = __import__("runner").View(g, team)
-                try:
-                    act = pols[team](team, st, v, rngs[team])
-                except Exception:
-                    act = None
-                if not act:
-                    continue
-                names = [h["name"] for h in v.me["hand"]]
-                if act[0] not in names:
-                    continue
-                slot = names.index(act[0])
-                if v.me["elixir"] + 1e-9 < S.card_info(act[0])["elixir"]:
-                    continue
-                x, y = int(act[1] * TILE), int(act[2] * TILE)
-                if not g.legal(team, slot, x, y):
-                    continue
-                cmds.append((team, slot, x, y))
-            if cmds:
-                g.step(cmds, 1)
-            else:
-                g.step([], 1)
-        else:
-            g.step([], 1)
-    st = g.state()
-    return dict(winner=st["winner"], crowns=[p["crowns"] for p in st["players"]],
-                dealt=sum(st["players"][1]["tower_max_hp"][i] - st["players"][1]["tower_hp"][i]
-                          for i in range(3)),
-                lost=sum(st["players"][0]["tower_max_hp"][i] - st["players"][0]["tower_hp"][i]
-                         for i in range(3)))
+def play(policy, replay, seed=0, delay=30):
+    """Run one match through the same loop the leaderboard uses (proven), with the replay's deck."""
+    import runner as R
+    rep = replay_policy(replay["plays"])
+    m = R.play_match(policy, rep, seed=seed, deck_a=ST.ALL, deck_b=replay["deck"],
+                     command_delay_ticks=delay)
+    return m
 
 
-def evaluate(policy, replays, verbose=True):
+def evaluate(policy, replays, delay=30, verbose=True):
     W = D = L = 0
     dealt = lost = 0
     t0 = time.time()
     for i, rep in enumerate(replays):
-        r = play(policy, rep, seed=i)
-        w = r["winner"]
+        m = play(policy, rep, seed=i, delay=delay)
+        w = m["winner"]
         if w == 0:
             W += 1
         elif w in (-1, None):
             D += 1
         else:
             L += 1
-        dealt += r["dealt"]
-        lost += r["lost"]
+        dealt += sum(m["tower_dealt"])
+        lost += sum(m["tower_lost"])
     n = len(replays)
     return dict(n=n, wins=W, draws=D, losses=L, win_rate=W / n,
                 dealt=dealt / n, lost=lost / n, secs=time.time() - t0)
@@ -202,6 +167,8 @@ def main():
         ("v5.0.0 rules", ST.reference()),
         ("v6 cycle-control", __import__("leaderboard").v6_cycle_control()),
         ("cycle only", ST.make_policy(allowed=ST.ALL, use_push=False, name="cycle")),
+        ("v6.1 gate-half-clear", __import__("leaderboard").v61_gate_half_clear()),
+        ("v6.2 pressure", __import__("leaderboard").v62_pressure()),
     ]
     print(f"\n{'arm':22} {'win%':>6} {'W/D/L':>10} {'dmg+':>7} {'dmg-':>7} {'matches/s':>10}")
     print("-" * 70)

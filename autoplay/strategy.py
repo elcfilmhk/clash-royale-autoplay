@@ -51,6 +51,8 @@ class Strategy:
     ahead_tower_bar_delta: int = 20       # ...or their weakest tower bar is this much narrower than full
     spell_allow_enemy_side: bool = False  # cast on THEIR side of the river (measured: forward spells win more)
     push_clears: str = "field"            # "field" = no enemy unit anywhere; "our_half" = none threatening us
+    defence_enabled: bool = True          # v6.3: the replay-opponent ladder says defending 1-for-1 costs more than it saves
+    spells_enabled: bool = True           # v6.3: same for spells when cast on clusters we cannot follow up
     bridge_push_at: float = 0.0           # with the bar this full and nothing threatening, spend into a push
     bridge_x: tuple = (330, 470)          # the two bridge columns
     bridge_y: int = 690                   # just below the river on our side
@@ -362,6 +364,31 @@ V62 = Strategy(
 )
 
 REGISTRY["6.2"] = V62
+
+V63 = Strategy(
+    version="6.3.0",
+    name="cycle-only",
+    notes=("Evidence-driven simplification: on 60 real human attack sequences (replay-driven opponents in "
+           "RoyaleSim) a plain cheapest-card cycle won 66.7% while v5/v6/v6.1/v6.2 scored 40-45%. Cycling "
+           "keeps elixir moving and never spends on a defence it cannot follow up. v6.3 disables the defence "
+           "and spell rules entirely and cycles the cheapest troop at the back."),
+    win_condition="cycle",
+    defence_enabled=False,
+    spells_enabled=False,
+    giant_min_elixir=98.0,
+    giant_max_enemy_units=0,
+    push_clears="field",
+    cycle_at=6.0,
+    cycle_target=(250, 900),
+    counterpush=False,
+    lane_targeting=False,
+    layered_defence=False,
+    air_aware=False,
+    spell_finish_below=0,
+    bridge_push_at=0.0,
+)
+REGISTRY["6.3"] = V63
+
 
 
 

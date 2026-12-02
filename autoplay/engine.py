@@ -56,8 +56,8 @@ def decide(state, s) -> Optional[dict]:
     troops = [h for h in hand if h["name"] not in SPELLS] or hand
     cheapest = min(troops, key=lambda h: h["cost"])
 
-    # --- 1. spells on a cluster (only worth it on >= N targets) -----------------
-    if enemy_units:
+    # --- 1. spells on a cluster (v6.3 can disable both spell and defence rules) (only worth it on >= N targets) -----------------
+    if enemy_units and getattr(s, "spells_enabled", True):
         for cx, cy, n in sorted(_cluster(enemy_units, s.cluster_px), key=lambda g: -g[2]):
             if cy < 480 and not getattr(s, "spell_allow_enemy_side", False):
                 continue            # their side: not worth a spell, save the elixir
@@ -75,7 +75,7 @@ def decide(state, s) -> Optional[dict]:
                             "reason": f"SPELL Fireball on {n} clustered units"}
 
     # --- 2. defence ------------------------------------------------------------
-    if threats:
+    if threats and getattr(s, "defence_enabled", True):
         t = threats[0]
         tanky = t["w"] >= s.tank_bar_width
         candidates = []
