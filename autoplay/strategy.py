@@ -46,7 +46,14 @@ V1 = Strategy(
     giant_max_enemy_units=99,
 )
 
-REGISTRY = {s.version.split(".")[0]: s for s in (V1,)}
+V2 = Strategy(
+    version="2.0.0",
+    name="defend-first",
+    notes="Adds moving-HP-bar unit sensing (static suppression) and threat-routed defence. Reached overtime.",
+    giant_max_enemy_units=0,
+)
+
+REGISTRY = {s.version.split(".")[0]: s for s in (V1, V2)}
 
 
 def get(version: str) -> Strategy:

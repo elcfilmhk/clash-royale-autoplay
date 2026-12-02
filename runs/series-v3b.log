@@ -4,3 +4,8 @@ strategy v3.0.0 (counterpush-and-spells)
 t=  5.9s SPELL Arrows on 3 clustered units -> Arrows (3) @(447, 1124) spent=0.0
 t= 14.1s CYCLE at 10.0 elixir -> Arrows (3) @(250, 900) spent=2.34
 t= 22.2s SPELL Fireball on 2 clustered units -> Fireball (4) @(400, 192) spent=2.36
+t= 30.2s DEFEND 2 threat(s) x=489 w=30 tank -> Minions (3) @(489, 907) spent=None
+  match over after 33s
+  RESULT: loss  (gold ours=0 theirs=8974)  deploys=4 defends=1  streak=0
+
+=== match 2 (strategy v3.0.0) ===

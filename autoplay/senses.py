@@ -1,0 +1,98 @@
+"""Battle sensing: elixir, hand identity, and *moving* HP bars (units) vs static UI.
+
+Static suppression: a bar that keeps reappearing at the same quantised position is tower/UI trim, not a
+unit. Units move, so their quantised position changes every frame.
+"""
+import numpy as np
+from PIL import Image
+from scipy import ndimage
+
+from .cards_hist import build as build_tpl, match
+
+Y0, Y1 = 120, 1130
+OUR_HALF_Y = 770          # below this = our side of the river (tower bars sit at y~838)
+BAR_ROW = 1312
+SLOTS = [(272, 1190), (414, 1190), (556, 1190), (698, 1190)]
+
+
+def quant(x, y):
+    return (int(x) // 12, int(y) // 8)
+
+
+class Senses:
+    def __init__(self, deck_png=None):
+        import os
+        deck_png = deck_png or os.path.join(os.path.dirname(__file__), "deck1.png")
+        self.tpl = build_tpl(deck_png)
+        self.seen = {}          # quantised position -> frame count
+        self.frames = 0
+
+    # ---- raw bars -------------------------------------------------------
+    @staticmethod
+    def _bars(img):
+        a = img.astype(np.int32)
+        R, G, B = a[:, :, 0], a[:, :, 1], a[:, :, 2]
+        red = (R > 130) & (R - G > 60) & (R - B > 55)
+        blue = (B > 120) & (B - R > 55) & (B - G > 20)
+        out = []
+        for name, mask in (("enemy", red), ("ours", blue)):
+            m = np.zeros_like(mask)
+            m[Y0:Y1] = mask[Y0:Y1]
+            lab, n = ndimage.label(m)
+            for sl in ndimage.find_objects(lab):
+                if sl is None:
+                    continue
+                h = sl[0].stop - sl[0].start
+                w = sl[1].stop - sl[1].start
+                if 3 <= h <= 18 and 18 <= w <= 300 and w / max(h, 1) >= 2.5:
+                    out.append({"side": name, "x": (sl[1].start + sl[1].stop) // 2,
+                                "y": (sl[0].start + sl[0].stop) // 2, "w": w, "h": h})
+        return out
+
+    # ---- public ---------------------------------------------------------
+    def read(self, img):
+        a = img.astype(np.int32)
+        R, G, B = a[:, :, 0], a[:, :, 1], a[:, :, 2]
+
+        # elixir
+        pink = (R > 160) & (B > 120) & (G < 150) & (R - G > 55) & (B - G > 20)
+        elix = None
+        for y in range(BAR_ROW - 5, BAR_ROW + 6):
+            cols = np.where(pink[y])[0]
+            if len(cols) > 100:
+                elix = round(float((cols.max() - 85) / 666 * 10), 2)
+                break
+
+        # hand
+        pil = Image.fromarray(img)
+        hand = []
+        for i, (cx, cy) in enumerate(SLOTS):
+            b, s = match(pil, self.tpl, cx, cy, 68, 78)
+            hand.append({"slot": i + 1, "name": b[1], "cost": int(b[2]),
+                         "conf": round(b[0], 2), "margin": round(b[0] - s[0], 2)})
+
+        # bars
+        raw = self._bars(img)
+        self.frames += 1
+        for b in raw:
+            k = quant(b["x"], b["y"])
+            self.seen[k] = self.seen.get(k, 0) + 1
+
+        static_thresh = 4          # a unit's bar moves every frame; 4 hits at the same cell = scenery
+        units, towers = [], []
+        for b in raw:
+            k = quant(b["x"], b["y"])
+            is_static = self.seen.get(k, 0) >= static_thresh
+            if b["w"] >= 110:                 # king tower bars are wide
+                towers.append(b)
+            elif b["h"] <= 3:                 # 3px slivers are UI trim, never a unit bar
+                towers.append(b)
+            elif is_static:
+                towers.append(b)              # princess bars / fixed trim
+            else:
+                units.append(b)
+
+        enemies = [u for u in units if u["side"] == "enemy"]
+        threats = [u for u in enemies if u["y"] > OUR_HALF_Y]
+        return {"elixir": elix, "hand": hand, "enemy_units": enemies,
+                "threats": threats, "towers": towers, "all_units": units}

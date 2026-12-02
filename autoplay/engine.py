@@ -1,7 +1,15 @@
-"""Decision engine v1: push on elixir threshold, cycle at cap. No sensing."""
+"""Decision engine: interprets a Strategy against a Senses state."""
 from typing import Optional
 
+TOWER_X = (215, 610)      # our princess towers: never deploy inside these footprints
 SAFE = (250, 900)
+
+
+def clear_of_towers(x: int) -> int:
+    for tx in TOWER_X:
+        if abs(x - tx) < 85:
+            return tx + 85 if x >= tx else tx - 85
+    return max(60, min(740, x))
 
 
 def _pick(hand, name_part, max_cost=None):
@@ -12,16 +20,75 @@ def _pick(hand, name_part, max_cost=None):
     return None
 
 
+def _cluster(points, radius):
+    """Greedy clustering; returns list of (centroid, members)."""
+    pts = list(points)
+    groups = []
+    while pts:
+        seed = pts.pop()
+        members = [seed]
+        changed = True
+        while changed:
+            changed = False
+            for p in list(pts):
+                cx = sum(m["x"] for m in members) / len(members)
+                cy = sum(m["y"] for m in members) / len(members)
+                if ((p["x"] - cx) ** 2 + (p["y"] - cy) ** 2) ** 0.5 <= radius:
+                    members.append(p)
+                    pts.remove(p)
+                    changed = True
+        groups.append((sum(m["x"] for m in members) / len(members),
+                       sum(m["y"] for m in members) / len(members), len(members)))
+    return groups
+
+
 def decide(state, s) -> Optional[dict]:
+    """Return {card, target, reason} or None."""
     e = state["elixir"]
     hand = state["hand"]
     if e is None or not hand:
         return None
+
+    threats = sorted(state["threats"], key=lambda b: -b["y"])
+    enemy_units = state["enemy_units"]
+    our_units = [u for u in state["all_units"] if u["side"] == "ours"]
     cheapest = min(hand, key=lambda h: h["cost"])
-    giant = _pick(hand, "Giant", e)
-    if giant and e >= s.giant_min_elixir:
-        return {"card": giant, "target": s.giant_target,
-                "reason": f"PUSH Giant (elixir {e})"}
+
+    # --- 1. spells on a cluster (only worth it on >= N targets) -----------------
+    if enemy_units:
+        for cx, cy, n in sorted(_cluster(enemy_units, s.cluster_px), key=lambda g: -g[2]):
+            if n >= s.arrows_min_targets:
+                arrows = _pick(hand, "Arrows", e)
+                if arrows:
+                    return {"card": arrows, "target": (int(cx), int(cy)),
+                            "reason": f"SPELL Arrows on {n} clustered units"}
+            if n >= s.fireball_min_targets and e >= s.fireball_min_elixir:
+                fb = _pick(hand, "Fireball", e)
+                if fb:
+                    return {"card": fb, "target": (int(cx), int(cy)),
+                            "reason": f"SPELL Fireball on {n} clustered units"}
+
+    # --- 2. defence ------------------------------------------------------------
+    if threats:
+        t = threats[0]
+        tanky = t["w"] >= s.tank_bar_width
+        candidates = []
+        if tanky:
+            candidates += [_pick(hand, "Mini", e), _pick(hand, "Valkyrie", e)]
+        candidates += [_pick(hand, "Knight", e), _pick(hand, "Firecracker", e),
+                       _pick(hand, "Minions", e)]
+        if e > s.elixir_reserve:
+            candidates.append(cheapest)
+        pick = next((c for c in candidates if c and c["cost"] <= e), None)
+        if pick:
+            tx = clear_of_towers(int(t["x"]))
+            ty = max(800, min(1010, t["y"] + s.defend_intercept_dy))
+            return {"card": pick, "target": (tx, ty),
+                    "reason": f"DEFEND {len(threats)} threat(s) x={t['x']} w={t['w']}"
+                              f"{' tank' if tanky else ''}"}
+
+    # --- 5. never leak ---------------------------------------------------------
     if e >= s.cycle_at:
         return {"card": cheapest, "target": SAFE, "reason": f"CYCLE at {e} elixir"}
+
     return None
