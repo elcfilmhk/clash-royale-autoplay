@@ -1,0 +1,103 @@
+# STATUS — 2026-12-03
+
+One page of where this project is, what has been measured, and what is known to be unreliable.
+Supersedes nothing — `docs/PLAN-v2.md` is the plan, `docs/experiments/2026-12-02-sim-lab.md` the raw log.
+
+## 1. Headline
+
+**3 consecutive wins on the ladder, achieved 2026-12-03** with `v6.3.0 cycle-only` + ONNX enemy-unit sensing:
+
+| match | result | deploys | defends | damage (us / them) |
+|---|---|---|---|---|
+| 1 | win | 32 | 0 | 14,231 / 4,752 |
+| 2 | win (+31 trophies) | 31 | 0 | 14,254 / 1,674 |
+| 3 | win (+32 trophies) | 34 | 0 | 13,930 / 4,746 |
+
+Log: `runs/series-v63-three-wins.log`. Cumulative live record: **12W–29L** (`runs/results.jsonl`), up from
+3W–18L at the start of the work.
+
+The three wins came **without a single defensive play**. Cheap churn at 6 elixir beat every elaborate rule
+set — which the simulator had predicted before it was tried live.
+
+## 2. What is in the repo now
+
+| path | what it is |
+|---|---|
+| `autoplay/` | the pixel bot: `senses.py` (elixir/hand/HP bars), `onnx_units.py` (unit detection + side), `engine.py` (decision cascade), `strategy.py` (v1.0.0 → v6.3.0), `runner.py` (match loop), `__main__.py` (requires `--attended`) |
+| `strategies/` | one JSON per version, v1.0.0 … v6.3.0 |
+| `simlab/` | offline lab: `sim.py` (RoyaleSim wrapper), `runner.py`, `strategies.py`, `leaderboard.py` (+ history), `replay_opponents.py`, `search_policy.py`, `distill.py`, `exp1`–`exp5`, `review.sh` |
+| `tools/` | `collection_plan.py`, `export_strategies.py`, `replay_check.py`, `tower_probe.py` |
+| `data/` | `collection.json` (owned cards), `meta_decks.json` (358 Nov-2026 decks), plan outputs |
+| `docs/` | `PLAN-v2.md`, `CARD-PLAN.md`, `LANDSCAPE.md`, `experiments/2026-12-02-sim-lab.md`, this file |
+| `runs/` | every result row and series log, including the losses |
+
+## 3. Findings that changed the approach (with the number that proves it)
+
+1. **The live bot was blind.** On 35 frames recorded from a real match, `Senses.read` reported **0–1 enemy
+   units** while the frame contained a P.E.K.K.A, a Musketeer and Goblins. Swapping in BuildABot's
+   `unit.onnx` + `side.onnx` (16 classes, 416×416, onnxruntime) gives 5–13 troops/frame with a side each;
+   the opponent's tower row is masked because it is reliably misread as a Knight/Giant.
+2. **Speed mattered more than cleverness.** Three screencaps per action (decide + before + after) at ~1.0 s
+   each, plus 1.4–1.6 s sleeps, capped the bot at **4.0 deploys/min** with elixir pinned at the cap. One frame
+   per decision and 0.25 s pauses → **7–12 deploys/min**.
+3. **The elaborate strategies lost to plain cycling.** Against 60 real human attack sequences in RoyaleSim:
+   cycle-only **66.7%**, v5.0.0 **45.0%**, v6/v6.1/v6.2 **40.0%**. The live ladder agreed: v6.2 reached streak 2
+   three times, v6.3 (cycle-only) reached 3.
+4. **1-ply search is the strongest policy measured offline.** `simlab/search_policy.py` snapshots the battle
+   (`Battle.save()`, 41 KB), reloads it into a worker `Battle`, rolls each candidate play 3 s forward, and
+   scores tower damage + board presence. vs replay opponents: **86.7% at N=60** (5,519 damage dealt /
+   2,320 conceded) against cycle 66.7% and v5 45.0%. **Never run on the tablet.**
+5. **Distillation works for card choice, not placement.** 98.9% card agreement, 0.25 → 25% win rate, because
+   regressing continuous x/y averages between lanes (4.6-tile error, lands on tower footprints).
+   Fix direction: classify over legal tiles instead.
+6. **Language models lose as players.** Local A3B 35B (0.58 s/decision) 0W–4L; 9B (2.3 s) 0W–3L; both with
+   100% valid JSON. They are usable as offline critics/labellers, not as the live brain.
+
+## 4. Retractions — numbers that must not be quoted
+
+- **Every simulator result measured before `fd8e078` is invalid.** `Sim.state()` was putting the engine's
+  entity enum in `kind` where policies expect the card kind, so troops were invisible to every policy. That
+  manufactured "the cascade collapses to cycling", "defence never fires" and "v6 beats v5 by 15 pp". After the
+  fix, v5 ≈ v6 (69.2% vs 67.5%) and cycle-only scores 98.3% against the hand-written reference — which says
+  more about the reference than about the policies.
+- The "win rate" column in `replay_opponents.py` was meaningless until the `kind` fix; the damage-conceded
+  column was always usable.
+
+## 5. Known weaknesses / open issues
+
+- **Search planner on the device is unproven**: it needs a simulator snapshot of a *pixel-sensed* state, and
+  it only finds ~0.4 legal candidates per decision, so much of its edge is "concedes little".
+- **Opponents in the replay harness cannot react** — they replay a human's sequence; the defence fallback is
+  crude. Win rates there are a proxy, not a forecast.
+- **Card levels are unknown** (`data/collection.json` has `null` levels), so the gold plan is a floor.
+- **The account owns 8 cards**; the closest meta deck is 4 unlocks away
+  (Giant/MiniPekka/Minions/Arrows + Witch/Bowler/Snowball/Graveyard) — see `docs/CARD-PLAN.md`.
+- **ToS**: ranked automation is against Supercell's terms; `python -m autoplay` refuses to run without
+  `--attended`, and there is deliberately no unattended/cron entry point.
+
+## 6. How to reproduce / continue
+
+```bash
+# strategy review (paired, Wilson CI, appends history) — also the Monday 09:00 cron job
+cd simlab && N_MATCHES=200 DELAY=30 python leaderboard.py
+
+# real human opponents from the HuggingFace corpus
+cd simlab && N_MATCHES=60 python replay_opponents.py
+
+# the strongest offline policy
+cd simlab && N_MATCHES=60 python search_policy.py
+
+# the card plan
+python tools/collection_plan.py            # --refresh to re-pull the 358-deck meta list
+
+# live series (attended only)
+CRA_ONNX_UNITS=1 python -m autoplay --version v6.3 --matches 3 --max-matches 8 --attended
+```
+
+## 7. Suggested next three moves
+
+1. **Confirm the search planner at N=150** and inspect what it actually plays; if it holds, wire it behind a
+   strategy flag with the rule policy as fallback.
+2. **Bridge live state → simulator snapshot** so search can run on the device (the missing half).
+3. **Start the card path**: unlock Witch/Bowler/Snowball/Graveyard (chests, not requests), then request
+   BarbLog/Zap/Bowler every 7 h; upgrade win condition → spells → shared supports.
