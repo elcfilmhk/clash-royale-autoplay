@@ -212,9 +212,10 @@ class Runner:
                 # rules pick the card; the simulator picks the cell (see autoplay/cell_planner.py)
                 try:
                     from . import cell_planner
-                    tx, ty = cell_planner.refine(st, 0, act["card"]["name"],
-                                                 (act["target"][0] / 44.0, act["target"][1] / 42.0))
-                    act["target"] = (int(tx * 44), int(ty * 42))
+                    # refine() already returns SCREEN pixels; scaling them again sent the touch to
+                    # (8800, 35154) and every deploy landed in the clamped corner (v6.8: 1W/9L before this).
+                    px, py = cell_planner.refine(st, 0, act["card"]["name"], act["target"])
+                    act["target"] = (int(px), int(py))
                     act["reason"] += " [cell:search]"
                 except Exception:
                     pass
