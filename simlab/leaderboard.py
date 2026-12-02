@@ -172,9 +172,13 @@ def main():
     out = dict(timestamp=stamp, git=sha, n=N, delay_ticks=DELAY, arms=rows)
     with open(os.path.join(HERE, "leaderboard.json"), "w") as f:
         json.dump(out, f, indent=1)
-    with open(os.path.join(HERE, "leaderboard-history.jsonl"), "a") as f:
-        f.write(json.dumps(dict(timestamp=stamp, git=sha, n=N, delay=DELAY,
-                                arms={r["arm"]: round(r["win_rate"], 4) for r in rows})) + "\n")
+    if N >= 100:
+        with open(os.path.join(HERE, "leaderboard-history.jsonl"), "a") as f:
+            f.write(json.dumps(dict(timestamp=stamp, git=sha, n=N, delay=DELAY,
+                                    arms={r["arm"]: round(r["win_rate"], 4) for r in rows})) + "\n")
+    else:
+        print(f"note: N={N} < 100, so this run is NOT recorded in leaderboard-history.jsonl "
+              f"(small-N runs are for smoke tests, not for trend review)")
     print(f"\nwrote leaderboard.json and appended leaderboard-history.jsonl (git {sha})")
 
 

@@ -1,2 +1,2 @@
-{"timestamp": "2026-12-02T22:26:05", "git": "58034b4", "n": 60, "delay": 30, "arms": {"repo v5.0.0 (shipped rules)": 0.5667, "v6.0.0 cycle-control": 0.6667, "cycle only (control)": 0.6833}}
 {"timestamp": "2026-12-02T22:29:28", "git": "58034b4", "n": 200, "delay": 30, "arms": {"repo v5.0.0 (shipped rules)": 0.51, "v6.0.0 cycle-control": 0.65, "cycle only (control)": 0.65}}
+{"timestamp": "2026-12-02T22:35:09", "git": "b01375b", "n": 200, "delay": 30, "arms": {"repo v5.0.0 (shipped rules)": 0.52, "v6.0.0 cycle-control": 0.695, "cycle only (control)": 0.64}}
