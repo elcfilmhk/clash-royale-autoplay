@@ -51,6 +51,9 @@ class Strategy:
     ahead_tower_bar_delta: int = 20       # ...or their weakest tower bar is this much narrower than full
     spell_allow_enemy_side: bool = False  # cast on THEIR side of the river (measured: forward spells win more)
     push_clears: str = "field"            # "field" = no enemy unit anywhere; "our_half" = none threatening us
+    bridge_push_at: float = 0.0           # with the bar this full and nothing threatening, spend into a push
+    bridge_x: tuple = (330, 470)          # the two bridge columns
+    bridge_y: int = 690                   # just below the river on our side
 
     def to_dict(self):
         return asdict(self)
@@ -318,6 +321,48 @@ V61 = Strategy(
 )
 
 REGISTRY["6.1"] = V61
+
+V62 = Strategy(
+    version="6.2.0",
+    name="surplus-pressure",
+    notes=("v6.1 + pressure from surplus elixir. Live logs showed the bot sitting at the 10-elixir cap and "
+           "cycling into its own back row: ~40% of generated elixir was leaking, and every win came from the "
+           "opponent over-committing first. Now, when the bar is full (>=9.0) and nothing is threatening, the "
+           "surplus goes to a bridge push in the weaker lane instead of another back-row cycle."),
+    win_condition="cycle",
+    giant_min_elixir=8.0,
+    giant_max_enemy_units=1,
+    push_clears="our_half",
+    giant_only_when_ahead=False,
+    giant_target=(400, 900),
+    threat_y=770,
+    defend_intercept_dy=45,
+    tank_bar_width=28,
+    arrows_min_targets=3,
+    fireball_min_targets=2,
+    fireball_min_elixir=7.5,
+    cluster_px=130,
+    elixir_reserve=2.0,
+    cycle_at=9.5,
+    cycle_target=(250, 900),
+    counterpush=True,
+    counterpush_min_elixir=4.0,
+    counterpush_unit_y=620,
+    lane_targeting=True,
+    tower_bar_full=83,
+    layered_defence=True,
+    layer_min_elixir=7.0,
+    defend_y_min=700,
+    defend_y_max=800,
+    air_aware=True,
+    spell_finish_below=35,
+    spell_finish_min_elixir=4.0,
+    spell_allow_enemy_side=True,
+    bridge_push_at=9.0,
+)
+
+REGISTRY["6.2"] = V62
+
 
 
 
