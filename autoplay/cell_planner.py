@@ -1,13 +1,17 @@
 """Cell planner: the rules choose the card, the simulator chooses where to put it.
 
-Why: the live policy's placements are fixed constants (cycle at (6,4.2), defend at the threat's x + 1.1).
-The rollout search measured 86.7% against real replay opponents while the fixed-cell cycle policy measured
-66.7%, and the only difference is that search scores each placement by what happens next.
+Geometry warning (this cost one live match, 0-14667): **the simulator's y axis is inverted relative to the
+screen.** In RoyaleSim team 0 sits at low y — `tower_positions()` puts our king at y≈3 tiles and our princess
+towers at y≈6.5 — while on screen our side is the *bottom* (y≈900 px). Feeding screen tiles straight into the
+sim put cards in the wrong half, `check_deploy` rejected them, and the fallback cell was used for every
+deploy. `to_sim()`/`to_screen()` are the only places that convert.
 
-Cost, measured: `live_state.build()` 38 ms, 60 simulated ticks 0.5 ms. Eight candidate cells per decision
-are ~50-90 ms, inside a 1 s decision budget on this Mac.
+Legality: `check_deploy(team, slot, x, y)` returns **0 when legal**, non-zero otherwise (6 = river band,
+8 = opponent's half). It is not a boolean.
 
-    CRA_SEARCH_CELLS=1 python -m autoplay --version v6.3 ...   # opt-in, falls back to the rule cell
+Measured: `live_state.build()` 38 ms, 60 simulated ticks 0.5 ms, eight candidates ≈ 50-90 ms.
+
+    CRA_SEARCH_CELLS=1 python -m autoplay --version v6.4 ...   # or strategy.search_cells
 """
 import os
 import sys
@@ -20,7 +24,18 @@ import sim as S
 from . import live_state
 
 HORIZON = int(os.environ.get("CRA_SEARCH_HORIZON", "60"))
+SCREEN_W, SCREEN_H = 800.0, 1340.0
+TILES_X, TILES_Y = 18.0, 32.0
 _worker = None
+
+
+def to_sim(px, py):
+    """Screen pixels -> sim tiles (y flipped: screen bottom is our side, sim low y is our side)."""
+    return (px / (SCREEN_W / TILES_X), TILES_Y - py / (SCREEN_H / TILES_Y))
+
+
+def to_screen(tx, ty):
+    return (int(tx * (SCREEN_W / TILES_X)), int((TILES_Y - ty) * (SCREEN_H / TILES_Y)))
 
 
 def _score(blob, team, slot, x, y, horizon=HORIZON):
@@ -65,59 +80,66 @@ def _presence(b, mine):
 
 
 def candidate_cells(state, team, card_name):
-    """Where this card could go, from the live state."""
+    """Candidate cells in SIM tiles, all inside our legal half."""
+    out = [(4.5, 12.0), (13.5, 12.0), (6.5, 3.0), (11.5, 3.0)]
+    for f in sorted(state.get("enemy_units", []), key=lambda u: -u.get("w", 0))[:3]:
+        tx, ty = to_sim(f["x"], f["y"])
+        out.append((tx, max(1.0, ty - 1.6)))      # stand between the threat and our king
     mine = [u for u in state.get("all_units", []) if u.get("side") == "ours"]
-    foes = [u for u in state.get("enemy_units", [])]
-    back_y = 4.5 if team == 0 else 27.5
-    bridge_y = 15.0 if team == 0 else 17.0
-    out = [(6.0, back_y), (12.0, back_y), (6.5, bridge_y), (11.5, bridge_y)]
-    for f in sorted(foes, key=lambda u: -u.get("hp", 0))[:3]:
-        tx, ty = f["x"] / 44.0, f["y"] / 42.0          # px -> tiles (800/18, 1340/32)
-        out.append((tx, ty + (1.2 if team == 0 else -1.2)))
-    lead = [u for u in mine if (u["y"] < 670 if team == 0 else u["y"] > 670)]
-    if lead:
-        u = lead[0]
-        out.append((u["x"] / 44.0, u["y"] / 42.0 + (-1.2 if team == 0 else 1.2)))
+    if mine:
+        u = max(mine, key=lambda u: u["y"])       # our deepest unit, closest to our king
+        tx, ty = to_sim(u["x"], u["y"])
+        out.append((tx, max(1.0, ty - 1.2)))
     return out
 
 
 def refine(state, team, card_name, fallback_target):
-    """Return the best cell for `card_name`, or the rule's cell if anything fails."""
+    """Best cell for `card_name` as SCREEN pixels, or the rule's target if anything fails."""
     try:
-        mine = [dict(card=u.get("name"), tx=u["x"] / 44.0, ty=u["y"] / 42.0, hp=None)
-                for u in state.get("all_units", []) if u.get("side") == "ours" and u.get("name")]
-        foes = [dict(card=u.get("name"), tx=u["x"] / 44.0, ty=u["y"] / 42.0, hp=None)
-                for u in state.get("enemy_units", []) if u.get("name")]
-        towers = state.get("our_towers"), state.get("enemy_towers")
+        mine = []
+        for u in state.get("all_units", []):
+            if u.get("side") != "ours" or not u.get("name"):
+                continue
+            tx, ty = to_sim(u["x"], u["y"])
+            mine.append(dict(card=u["name"], tx=tx, ty=ty, hp=None))
+        foes = []
+        for u in state.get("enemy_units", []):
+            if not u.get("name"):
+                continue
+            tx, ty = to_sim(u["x"], u["y"])
+            foes.append(dict(card=u["name"], tx=tx, ty=ty, hp=None))
+
         tower_hp = None
-        if towers[0] is not None and towers[1] is not None:
-            def row(bars, king):
-                w = {1: 3052, 2: 3052, 0: 4824}
-                hp = [king, 3052, 3052]
+        ours, theirs = state.get("our_towers"), state.get("enemy_towers")
+        if ours and theirs:
+            def row(bars):
+                hp = [4824, 3052, 3052]
                 for b in bars:
                     slot = 1 if b["x"] < 400 else 2
-                    hp[slot] = max(0, int(w.get(slot, 3052) * min(1.0, b["w"] / 83.0)))
+                    hp[slot] = max(0, int(3052 * min(1.0, b["w"] / 83.0)))
                 return hp
-            tower_hp = [row(towers[0], 4824), row(towers[1], 4824)]
+            tower_hp = [row(ours), row(theirs)]
+
         battle = live_state.build(mine, foes, state.get("elixir") or 0, tower_hp)
         if battle is None:
             return fallback_target
-        slot = [h["name"] for h in state.get("hand", [])].index(card_name)
+        slot = next((h["slot"] for h in state.get("hand", []) if h["name"] == card_name), None)
+        if slot is None:
+            return fallback_target
         blob = battle.save()
         best, best_sc = fallback_target, None
         for tx, ty in candidate_cells(state, team, card_name):
             x, y = int(tx * S.TILE), int(ty * S.TILE)
             try:
-                ok = battle.check_deploy(team, slot, x, y)
+                if battle.check_deploy(team, slot, x, y) != 0:
+                    continue
             except Exception:
-                ok = False
-            if not ok:
                 continue
             sc = _score(blob, team, slot, x, y)
             if sc is None:
                 continue
             if best_sc is None or sc > best_sc:
-                best_sc, best = sc, (tx, ty)
+                best_sc, best = sc, to_screen(tx, ty)
         return best
     except Exception:
         return fallback_target

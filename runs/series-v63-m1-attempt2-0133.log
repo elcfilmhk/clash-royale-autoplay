@@ -1,0 +1,12 @@
+strategy v6.3.0 (cycle-only)
+
+=== match 1 (strategy v6.3.0) ===
+    [not-battle] elixir=None hand_conf=[0.24, 0.18, 0.26, 0.28]
+    [not-battle] elixir=None hand_conf=[0.24, 0.18, 0.26, 0.28]
+    [not-battle] elixir=None hand_conf=[0.04, 0.03, 0.02, 0.02]
+t=  4.3s CYCLE at 10.0 elixir -> Firecracker (3) @(250, 900) elixir_before=10.0
+t=  8.1s CYCLE at 7.66 elixir -> Minions (3) @(250, 900) elixir_before=7.66
+t= 12.2s CYCLE at 6.08 elixir -> Minions (3) @(250, 900) elixir_before=6.08
+t= 25.5s CYCLE at 6.05 elixir -> Knight (3) @(250, 900) elixir_before=6.05
+  match over after 30s
+  deploys/min: 8.0
