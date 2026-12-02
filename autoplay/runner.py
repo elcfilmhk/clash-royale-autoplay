@@ -68,7 +68,10 @@ class Runner:
         lines = ocr(path)
         toks = [t["text"] for t in lines]
         joined = " ".join(toks)
-        if "確定" not in joined and "獲勝者" not in joined:
+        # The end screen differs by locale and by win/loss: accept any of the markers a result screen can
+        # carry, otherwise a win can be missed and the series silently restarts.
+        RESULT_MARKERS = ("確定", "獲勝者", "勝利", "失敗", "再來一局", "平局", "繼續")
+        if not any(m in joined for m in RESULT_MARKERS):
             return None, img
 
         # Primary: where the 獲勝者 banner sits. Bottom half = our side, top half = theirs.
@@ -86,7 +89,10 @@ class Runner:
             verdict = "win" if gold_bottom > gold_top else "loss"
             basis = "gold-fallback"
 
-        plus = next((t["text"] for t in lines if t["text"].startswith("+") and t["text"][1:].isdigit()), None)
+        # Trophy delta: only an exact signed integer token (a bare "+3" elsewhere on screen — gold, gems —
+        # was being read as a trophy change).
+        plus = next((t["text"].strip() for t in lines
+                     if t["text"].strip()[:1] in "+-" and t["text"].strip()[1:].isdigit()), None)
         return {"verdict": verdict, "basis": basis, "gold_top": gold_top,
                 "gold_bottom": gold_bottom, "trophy_delta": plus, "tokens": toks[:10]}, img
 
@@ -208,8 +214,8 @@ class Runner:
             print("  could not start a battle")
             return None
         log = self.play_match(max_s, verbose)
-        for _ in range(6):
-            time.sleep(2.0)
+        for _ in range(12):
+            time.sleep(2.5)
             res, img = self.read_result()
             if res:
                 res["strategy"] = self.strategy.version
