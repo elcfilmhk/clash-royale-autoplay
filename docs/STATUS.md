@@ -72,7 +72,11 @@ set — which the simulator had predicted before it was tried live.
 
 ## 5. Known weaknesses / open issues
 
-- **v6.5.0 (cycle + one-card emergency defence) — first series 2W/4L, but three of the six "matches" ended
+- **v6.5.0 (cycle + one-card emergency defence) — clean series 4W/10L, best streak 1.** The defence gate does
+  not hold: `defends` ran at 70-80% of all deploys and the damage table shows why it matters — **every loss
+  dealt 0 tower damage** (0 vs 4,746-14,698) while every win dealt 4,628-14,126. A policy that spends its
+  elixir defending never builds the push that wins. v6.3 (no defence) remains the best live policy.
+- **v6.5.0 first series, pre-fix: 2W/4L, but three of the six "matches" ended
   after 14-20 s with 4-5 deploys because the runner declared the match over on the FIRST frame with an
   unreadable elixir bar.** A deploy animation or a troop over the bar is enough to blank it, so `play_match`
   now needs four consecutive unreadable frames before it ends the match. That bug was silently shortening
