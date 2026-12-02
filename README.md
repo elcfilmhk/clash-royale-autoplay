@@ -19,6 +19,7 @@ Every strategy is a **versioned data object** (`autoplay/strategy.py` → `strat
 | v4.0.0 | tower-aware | 0W / 2L | reads enemy princess-tower HP bars, pushes the weaker lane, layered defence |
 | v4.1.0 | intercept-ahead | 0W / 2L | defenders placed **ahead** of the threat (700-800 band) instead of on our own tower |
 | v5.0.0 | air-aware-finisher | 0W / 3L | unit tracking → air detected when a unit crosses the river **away from a bridge**; anti-air defenders; spell a tower whose bar < 35 px |
+| **v6.0.0** | **cycle-control** | **not yet played on the ladder** | **Giant is no longer the plan** (it only fires when already ahead); cycle cheap at the back, layered defence, spells cast **forward**. Simulator: **65.0% [58.2–71.3]** vs the shipped v5 rules' **51.0% [44.1–57.8]**, 200 paired matches each at a 1.5 s command delay |
 
 **Goal was 3 consecutive wins. Not achieved.** Longest streak: **1**. Across **21 recorded matches the bot
 went 3W–18L** — v3.0.0 (3W–6L) is the only version that ever won; v3.1.0 0W–3L, v3.2.0 0W–2L, v4.0.0 0W–2L,
@@ -46,6 +47,10 @@ against the tablet's 15–25 matches/hour. That makes strategy questions answera
   JSON. The problem is not the model, it is that they play the same losing plan.
 - **A harness bug worth knowing**: `set_command_delay_ticks()` after `reset()` is silently ignored, so the first
   runs measured a zero-latency game. With the real 1.5 s delay the ordering holds and the gaps widen.
+
+Win rates are tracked by [`simlab/leaderboard.py`](simlab/leaderboard.py) (paired matches, Wilson 95% CI,
+appended to `simlab/leaderboard-history.jsonl`). A weekly cron job runs it every Monday 09:00 and reports the
+movement, so a strategy change has to earn its place against the previous week's interval.
 
 Read: [`docs/PLAN-v2.md`](docs/PLAN-v2.md) (what we do next), [`docs/experiments/2026-12-02-sim-lab.md`](docs/experiments/2026-12-02-sim-lab.md)
 (all numbers), [`docs/LANDSCAPE.md`](docs/LANDSCAPE.md) (what RoyaleFish, RoyaleSim, ClashRoyaleAi, BuildABot and 12

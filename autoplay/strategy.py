@@ -45,6 +45,11 @@ class Strategy:
     spell_finish_below: int = 35         # fire a spell at an enemy tower whose bar is this narrow
     spell_finish_min_elixir: float = 4.0
     layer_min_elixir: float = 7.0
+    # v6: cycle-control — the Giant is no longer the plan
+    win_condition: str = "giant"          # "giant" (push to win) | "cycle" (chip + defend, push only when ahead)
+    giant_only_when_ahead: bool = False   # Giant only when we are already ahead on crowns
+    ahead_tower_bar_delta: int = 20       # ...or their weakest tower bar is this much narrower than full
+    spell_allow_enemy_side: bool = False  # cast on THEIR side of the river (measured: forward spells win more)
 
     def to_dict(self):
         return asdict(self)
@@ -231,6 +236,48 @@ V50 = Strategy(
 
 REGISTRY["4.1"] = V41
 REGISTRY["5.0"] = V50
+
+V60 = Strategy(
+    version="6.0.0",
+    name="cycle-control",
+    notes=("The simulator said the Giant is the liability: giving it a working elixir reserve made it "
+           "fire 3.3x/match and cost 20-28pp of win rate in 200 paired matches. v6 demotes the win "
+           "condition to hypothetical: cycle cheap cards at the back, defend in layers, cast spells "
+           "FORWARD (5,000-battle corpus: forward Fireball 53.7-56.0% vs own-half 42.7%), and only "
+           "send Giant when already ahead."),
+    win_condition="cycle",
+    giant_min_elixir=9.5,
+    giant_only_when_ahead=True,
+    ahead_tower_bar_delta=20,
+    giant_max_enemy_units=0,
+    giant_target=(330, 900),
+    threat_y=770,
+    defend_intercept_dy=45,
+    tank_bar_width=28,
+    arrows_min_targets=3,
+    fireball_min_targets=2,
+    fireball_min_elixir=7.5,
+    cluster_px=130,
+    elixir_reserve=2.0,
+    cycle_at=9.5,
+    cycle_target=(250, 900),
+    counterpush=True,
+    counterpush_min_elixir=4.0,
+    counterpush_unit_y=620,
+    lane_targeting=True,
+    tower_bar_full=83,
+    layered_defence=True,
+    layer_min_elixir=7.0,
+    defend_y_min=700,
+    defend_y_max=800,
+    air_aware=True,
+    spell_finish_below=35,
+    spell_finish_min_elixir=4.0,
+    spell_allow_enemy_side=True,
+)
+
+REGISTRY["6.0"] = V60
+
 
 
 def get(version: str) -> Strategy:
