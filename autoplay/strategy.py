@@ -468,6 +468,30 @@ V66 = Strategy(
 )
 REGISTRY["6.6"] = V66
 
+V67 = Strategy(
+    version="6.7.0",
+    name="fast-cycle",
+    notes=("v6.6 (cycle gated at 8.5 elixir) lost 1W-12L and deploys fell to 5.4/min: waiting for a pair starves the "
+           "board. Deploy rate is the variable that tracks winning in every series so far (wins 8-12/min, losses "
+           "below 6). v6.7 keeps v6.3's plan and back cell but cycles at 5.0 elixir, so the cheap 3-4 cost cards "
+           "are never blocked and pressure is continuous."),
+    win_condition="cycle",
+    defence_enabled=False,
+    spells_enabled=False,
+    giant_min_elixir=98.0,
+    giant_max_enemy_units=0,
+    push_clears="field",
+    cycle_at=5.0,
+    cycle_target=(250, 900),
+    counterpush=False,
+    lane_targeting=False,
+    layered_defence=False,
+    air_aware=False,
+    spell_finish_below=0,
+    bridge_push_at=0.0,
+)
+REGISTRY["6.7"] = V67
+
 
 def get(version: str) -> Strategy:
     key = version.lstrip("v")
