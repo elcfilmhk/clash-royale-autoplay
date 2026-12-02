@@ -130,3 +130,20 @@ t=164.1s CYCLE at 6.85 elixir -> Minions (3) @(250, 900) elixir_before=6.85
 t=168.1s CYCLE at 6.88 elixir -> Minions (3) @(250, 900) elixir_before=6.88
 t=172.0s CYCLE at 6.08 elixir -> Minions (3) @(250, 900) elixir_before=6.08
 t=176.0s CYCLE at 6.05 elixir -> Minions (3) @(250, 900) elixir_before=6.05
+t=182.2s CYCLE at 6.08 elixir -> Knight (3) @(250, 900) elixir_before=6.08
+t=186.1s CYCLE at 6.08 elixir -> Minions (3) @(250, 900) elixir_before=6.08
+t=190.0s CYCLE at 6.08 elixir -> Minions (3) @(250, 900) elixir_before=6.08
+t=196.0s CYCLE at 6.08 elixir -> Firecracker (3) @(250, 900) elixir_before=6.08
+t=199.7s CYCLE at 6.08 elixir -> Minions (3) @(250, 900) elixir_before=6.08
+t=205.9s CYCLE at 6.08 elixir -> Knight (3) @(250, 900) elixir_before=6.08
+t=209.9s CYCLE at 6.08 elixir -> Minions (3) @(250, 900) elixir_before=6.08
+  match over after 212s
+  deploys/min: 9.6
+  RESULT: win  (banner_y=539, trophy +32)  deploys=34 defends=0  streak=3
+
+*** 3 consecutive wins ***
+
+summary:
+  win   deploys=32  defends=0   gold ours=14231 theirs=4752
+  win   deploys=31  defends=0   gold ours=14254 theirs=1674
+  win   deploys=34  defends=0   gold ours=13930 theirs=4746
