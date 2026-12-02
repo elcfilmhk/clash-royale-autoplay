@@ -1,0 +1,102 @@
+{
+ "timestamp": "2026-12-02T22:29:28",
+ "git": "58034b4",
+ "n": 200,
+ "delay_ticks": 30,
+ "arms": [
+  {
+   "n": 200,
+   "wins": 102,
+   "draws": 0,
+   "losses": 98,
+   "win_rate": 0.51,
+   "ci_lo": 0.4411846327091609,
+   "ci_hi": 0.5784384471724726,
+   "crowns_for": 1.995,
+   "crowns_against": 1.94,
+   "tower_dealt": 6733.39,
+   "tower_lost": 6832.795,
+   "giant_per_match": 0.0,
+   "cards": {
+    "Firecracker": 866,
+    "Knight": 882,
+    "Minions": 880,
+    "Valkyrie": 819,
+    "MiniPekka": 821
+   },
+   "secs": 51.76552104949951,
+   "arm": "repo v5.0.0 (shipped rules)",
+   "stats": {
+    "cycle:Firecracker": 1700,
+    "push:giant": 105,
+    "cycle:Knight": 1723,
+    "idle": 21026,
+    "cycle:Minions": 1718,
+    "cycle:Valkyrie": 1626,
+    "cycle:MiniPekka": 1627
+   }
+  },
+  {
+   "n": 200,
+   "wins": 130,
+   "draws": 4,
+   "losses": 66,
+   "win_rate": 0.65,
+   "ci_lo": 0.5816333576186576,
+   "ci_hi": 0.7127128406058462,
+   "crowns_for": 1.64,
+   "crowns_against": 1.195,
+   "tower_dealt": 7260.145,
+   "tower_lost": 5742.745,
+   "giant_per_match": 0.0,
+   "cards": {
+    "Firecracker": 1207,
+    "Knight": 1226,
+    "Minions": 1214,
+    "Valkyrie": 1155,
+    "MiniPekka": 1150
+   },
+   "secs": 70.282386302948,
+   "arm": "v6.0.0 cycle-control",
+   "stats": {
+    "cycle:Firecracker": 2408,
+    "cycle:Knight": 2445,
+    "idle": 26097,
+    "cycle:Minions": 2427,
+    "cycle:Valkyrie": 2309,
+    "cycle:MiniPekka": 2292
+   }
+  },
+  {
+   "n": 200,
+   "wins": 130,
+   "draws": 9,
+   "losses": 61,
+   "win_rate": 0.65,
+   "ci_lo": 0.5816333576186576,
+   "ci_hi": 0.7127128406058462,
+   "crowns_for": 1.76,
+   "crowns_against": 1.3,
+   "tower_dealt": 7576.135,
+   "tower_lost": 5913.905,
+   "giant_per_match": 0.0,
+   "cards": {
+    "Firecracker": 1264,
+    "Knight": 1287,
+    "Minions": 1276,
+    "Valkyrie": 1212,
+    "MiniPekka": 1212
+   },
+   "secs": 73.00994896888733,
+   "arm": "cycle only (control)",
+   "stats": {
+    "cycle:Firecracker": 2525,
+    "cycle:Knight": 2567,
+    "idle:reserve": 26768,
+    "cycle:Minions": 2549,
+    "cycle:Valkyrie": 2419,
+    "cycle:MiniPekka": 2418
+   }
+  }
+ ]
+}

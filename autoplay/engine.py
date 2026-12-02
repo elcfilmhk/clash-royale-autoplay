@@ -59,8 +59,10 @@ def decide(state, s) -> Optional[dict]:
     # --- 1. spells on a cluster (only worth it on >= N targets) -----------------
     if enemy_units:
         for cx, cy, n in sorted(_cluster(enemy_units, s.cluster_px), key=lambda g: -g[2]):
-            if cy < 480:            # their side: not worth a spell, save the elixir
-                continue
+            if cy < 480 and not getattr(s, "spell_allow_enemy_side", False):
+                continue            # their side: not worth a spell, save the elixir
+            # v6: the 5,000-battle corpus says forward spells win more than defensive ones
+            # (Fireball 53.7-56.0% on their side vs 42.7% on our back), so v6 casts forward.
             if n >= s.arrows_min_targets:
                 arrows = _pick(hand, "Arrows", e)
                 if arrows:
@@ -132,7 +134,16 @@ def decide(state, s) -> Optional[dict]:
 
     # --- 4. Giant push (lane chosen from the enemy towers' HP bars) ------------
     giant = _pick(hand, "Giant", e)
-    if giant and e >= s.giant_min_elixir and len(enemy_units) <= s.giant_max_enemy_units:
+    ahead = False
+    if getattr(s, "giant_only_when_ahead", False):
+        towers = [b for b in (state.get("enemy_towers") or []) if b.get("w")]
+        if towers:
+            weakest = min(b["w"] for b in towers)
+            ahead = weakest <= s.tower_bar_full - s.ahead_tower_bar_delta
+        # no tower bars visible = no evidence we are ahead = do not push
+    push_ok = (not getattr(s, "giant_only_when_ahead", False)) or ahead
+    if (giant and push_ok and e >= s.giant_min_elixir
+            and len(enemy_units) <= s.giant_max_enemy_units):
         target = s.giant_target
         if getattr(s, "lane_targeting", False):
             tw = state.get("enemy_towers") or []
