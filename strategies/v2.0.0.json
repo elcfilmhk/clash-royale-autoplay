@@ -18,6 +18,10 @@
   "cluster_px": 120,
   "elixir_reserve": 2.0,
   "cycle_at": 9.5,
+  "cycle_target": [
+    250,
+    900
+  ],
   "counterpush": false,
   "counterpush_min_elixir": 4.0,
   "counterpush_unit_y": 620

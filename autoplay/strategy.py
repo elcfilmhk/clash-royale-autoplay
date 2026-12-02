@@ -29,6 +29,7 @@ class Strategy:
     # economy
     elixir_reserve: float = 2.0          # never go below this when defending
     cycle_at: float = 9.5                # dump a cheap card at this elixir
+    cycle_target: tuple = (250, 900)     # where a cycle card goes
     # counterpush
     counterpush: bool = False
     counterpush_min_elixir: float = 4.0
@@ -53,7 +54,29 @@ V2 = Strategy(
     giant_max_enemy_units=0,
 )
 
-REGISTRY = {s.version.split(".")[0]: s for s in (V1, V2)}
+V3 = Strategy(
+    version="3.0.0",
+    name="counterpush-and-spells",
+    notes="v2 + counterpush off a surviving defender, Arrows/Fireball on clustered units, "
+          "elixir reserve while a threat exists, and a lower push threshold when their side is empty.",
+    giant_min_elixir=7.0,
+    giant_max_enemy_units=0,
+    giant_target=(400, 900),
+    threat_y=770,
+    defend_intercept_dy=40,
+    tank_bar_width=28,
+    arrows_min_targets=3,
+    fireball_min_targets=2,
+    fireball_min_elixir=7.5,
+    cluster_px=130,
+    elixir_reserve=2.0,
+    cycle_at=9.5,
+    counterpush=True,
+    counterpush_min_elixir=4.0,
+    counterpush_unit_y=620,
+)
+
+REGISTRY = {s.version.split(".")[0]: s for s in (V1, V2, V3)}
 
 
 def get(version: str) -> Strategy:

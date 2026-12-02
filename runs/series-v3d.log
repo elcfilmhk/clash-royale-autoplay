@@ -1,0 +1,52 @@
+strategy v3.0.0 (counterpush-and-spells)
+
+=== match 1 (strategy v3.0.0) ===
+t=  8.5s CYCLE at 10.0 elixir -> Firecracker (3) @(250, 900) spent=2.34
+t= 16.1s PUSH Giant (elixir 7.64, their units 0) -> Giant (5) @(400, 900) spent=3.15
+t= 36.7s CYCLE at 10.0 elixir -> Knight (3) @(250, 900) spent=2.34
+t= 52.1s CYCLE at 10.0 elixir -> Mini P.E.K.K.A (4) @(250, 900) spent=3.12
+t= 70.3s DEFEND 1 threat(s) x=393 w=18 -> Minions (3) @(393, 914) spent=2.34
+t= 78.0s SPELL Fireball on 2 clustered units -> Fireball (4) @(337, 811) spent=2.36
+t= 85.5s DEFEND 1 threat(s) x=572 w=18 -> Firecracker (3) @(525, 831) spent=0.77
+t= 93.1s DEFEND 1 threat(s) x=252 w=32 tank -> Valkyrie (4) @(300, 836) spent=2.35
+t=109.8s DEFEND 1 threat(s) x=576 w=20 -> Knight (3) @(525, 837) spent=1.56
+t=118.1s SPELL Arrows on 4 clustered units -> Arrows (3) @(303, 608) spent=1.56
+t=126.0s PUSH Giant (elixir 8.42, their units 0) -> Giant (5) @(400, 900) spent=None
+  match over after 129s
+  RESULT: loss  (banner_y=144, trophy None)  deploys=11 defends=4  streak=0
+
+=== match 2 (strategy v3.0.0) ===
+t=  6.4s DEFEND 1 threat(s) x=191 w=19 -> Knight (3) @(130, 834) spent=1.56
+t= 14.3s PUSH Giant (elixir 7.64, their units 0) -> Giant (5) @(400, 900) spent=3.13
+t= 33.3s COUNTERPUSH support 1 advancing unit(s) -> Firecracker (3) @(130, 800) spent=1.56
+t= 49.0s COUNTERPUSH support 1 advancing unit(s) -> Minions (3) @(300, 800) spent=2.34
+t= 65.2s CYCLE at 10.0 elixir -> Valkyrie (4) @(250, 900) spent=3.12
+t= 83.9s CYCLE at 10.0 elixir -> Knight (3) @(250, 900) spent=2.34
+t= 91.8s DEFEND 1 threat(s) x=192 w=20 -> Mini P.E.K.K.A (4) @(130, 834) spent=2.36
+t= 99.8s DEFEND 1 threat(s) x=192 w=20 -> Firecracker (3) @(130, 834) spent=1.73
+t=110.7s PUSH Giant (elixir 7.64, their units 0) -> Giant (5) @(400, 900) spent=2.35
+t=120.8s COUNTERPUSH support 2 advancing unit(s) -> Minions (3) @(410, 800) spent=0.76
+t=130.9s CYCLE at 10.0 elixir -> Knight (3) @(250, 900) spent=2.34
+t=141.1s CYCLE at 10.0 elixir -> Valkyrie (4) @(250, 900) spent=3.12
+t=148.6s SPELL Arrows on 4 clustered units -> Arrows (3) @(480, 590) spent=0.78
+t=158.8s CYCLE at 10.0 elixir -> Firecracker (3) @(250, 900) spent=2.34
+t=166.4s PUSH Giant (elixir 8.44, their units 0) -> Giant (5) @(400, 900) spent=3.14
+t=174.0s DEFEND 1 threat(s) x=586 w=18 -> Knight (3) @(525, 833) spent=None
+  match over after 177s
+  RESULT: win  (banner_y=537, trophy +30)  deploys=16 defends=4  streak=1
+
+=== match 3 (strategy v3.0.0) ===
+t=  8.6s CYCLE at 10.0 elixir -> Knight (3) @(250, 900) spent=2.34
+t= 24.0s CYCLE at 10.0 elixir -> Firecracker (3) @(250, 900) spent=2.34
+t= 39.6s CYCLE at 10.0 elixir -> Minions (3) @(250, 900) spent=2.34
+t= 47.3s DEFEND 1 threat(s) x=302 w=22 -> Mini P.E.K.K.A (4) @(302, 870) spent=None
+  match over after 50s
+  RESULT: loss  (gold-fallback, trophy None)  deploys=4 defends=1  streak=0
+
+=== match 4 (strategy v3.0.0) ===
+t=  5.9s PUSH Giant (elixir 9.22, their units 0) -> Giant (5) @(400, 900) spent=3.14
+t= 26.6s CYCLE at 10.0 elixir -> Knight (3) @(250, 900) spent=2.34
+t= 39.4s COUNTERPUSH support 1 advancing unit(s) -> Firecracker (3) @(300, 800) spent=2.43
+t= 46.7s DEFEND 1 threat(s) x=586 w=18 -> Valkyrie (4) @(525, 834) spent=2.36
+t= 65.0s CYCLE at 10.0 elixir -> Minions (3) @(250, 900) spent=2.34
+t= 72.5s PUSH Giant (elixir 7.64, their units 0) -> Giant (5) @(400, 900) spent=3.14

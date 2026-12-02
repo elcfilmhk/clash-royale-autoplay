@@ -52,11 +52,15 @@ def decide(state, s) -> Optional[dict]:
     threats = sorted(state["threats"], key=lambda b: -b["y"])
     enemy_units = state["enemy_units"]
     our_units = [u for u in state["all_units"] if u["side"] == "ours"]
-    cheapest = min(hand, key=lambda h: h["cost"])
+    SPELLS = ("Arrows", "Fireball")
+    troops = [h for h in hand if h["name"] not in SPELLS] or hand
+    cheapest = min(troops, key=lambda h: h["cost"])
 
     # --- 1. spells on a cluster (only worth it on >= N targets) -----------------
     if enemy_units:
         for cx, cy, n in sorted(_cluster(enemy_units, s.cluster_px), key=lambda g: -g[2]):
+            if cy < 480:            # their side: not worth a spell, save the elixir
+                continue
             if n >= s.arrows_min_targets:
                 arrows = _pick(hand, "Arrows", e)
                 if arrows:
@@ -87,8 +91,27 @@ def decide(state, s) -> Optional[dict]:
                     "reason": f"DEFEND {len(threats)} threat(s) x={t['x']} w={t['w']}"
                               f"{' tank' if tanky else ''}"}
 
+    # --- 3. counterpush: our unit is already attacking --------------------------
+    if s.counterpush:
+        lead = [u for u in our_units if u["y"] < s.counterpush_unit_y]
+        if lead and e >= s.counterpush_min_elixir:
+            support = (_pick(hand, "Firecracker", e) or _pick(hand, "Minions", e)
+                       or _pick(hand, "Archers", e))
+            if support:
+                x = clear_of_towers(int(sum(u["x"] for u in lead) / len(lead)))
+                y = min(930, int(sum(u["y"] for u in lead) / len(lead)) + 60)   # behind the lead unit
+                return {"card": support, "target": (x, y),
+                        "reason": f"COUNTERPUSH support {len(lead)} advancing unit(s)"}
+
+    # --- 4. Giant push ---------------------------------------------------------
+    giant = _pick(hand, "Giant", e)
+    if giant and e >= s.giant_min_elixir and len(enemy_units) <= s.giant_max_enemy_units:
+        return {"card": giant, "target": s.giant_target,
+                "reason": f"PUSH Giant (elixir {e}, their units {len(enemy_units)})"}
+
     # --- 5. never leak ---------------------------------------------------------
     if e >= s.cycle_at:
-        return {"card": cheapest, "target": SAFE, "reason": f"CYCLE at {e} elixir"}
+        return {"card": cheapest, "target": getattr(s, "cycle_target", SAFE),
+                "reason": f"CYCLE at {e} elixir"}
 
     return None

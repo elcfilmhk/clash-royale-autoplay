@@ -9,7 +9,7 @@ from scipy import ndimage
 
 from .cards_hist import build as build_tpl, match
 
-Y0, Y1 = 120, 1130
+Y0, Y1 = 260, 1080     # excludes the enemy tower bars (~y180) and the HUD (>1080)
 OUR_HALF_Y = 770          # below this = our side of the river (tower bars sit at y~838)
 BAR_ROW = 1312
 SLOTS = [(272, 1190), (414, 1190), (556, 1190), (698, 1190)]
@@ -24,7 +24,7 @@ class Senses:
         import os
         deck_png = deck_png or os.path.join(os.path.dirname(__file__), "deck1.png")
         self.tpl = build_tpl(deck_png)
-        self.seen = {}          # quantised position -> frame count
+        self.prev = []          # bars from the previous frame (static suppression)
         self.frames = 0
 
     # ---- raw bars -------------------------------------------------------
@@ -74,23 +74,25 @@ class Senses:
         # bars
         raw = self._bars(img)
         self.frames += 1
-        for b in raw:
-            k = quant(b["x"], b["y"])
-            self.seen[k] = self.seen.get(k, 0) + 1
 
-        static_thresh = 4          # a unit's bar moves every frame; 4 hits at the same cell = scenery
+        # A bar that had a near-identical twin in the PREVIOUS frame is scenery; units move.
+        def still_there(b):
+            for p in self.prev:
+                if p["side"] == b["side"] and abs(p["x"] - b["x"]) <= 10 and abs(p["y"] - b["y"]) <= 10:
+                    return True
+            return False
+
         units, towers = [], []
         for b in raw:
-            k = quant(b["x"], b["y"])
-            is_static = self.seen.get(k, 0) >= static_thresh
             if b["w"] >= 110:                 # king tower bars are wide
                 towers.append(b)
             elif b["h"] <= 3:                 # 3px slivers are UI trim, never a unit bar
                 towers.append(b)
-            elif is_static:
-                towers.append(b)              # princess bars / fixed trim
+            elif still_there(b):
+                towers.append(b)              # princess bars / fixed trim / vfx
             else:
                 units.append(b)
+        self.prev = raw
 
         enemies = [u for u in units if u["side"] == "enemy"]
         threats = [u for u in enemies if u["y"] > OUR_HALF_Y]
