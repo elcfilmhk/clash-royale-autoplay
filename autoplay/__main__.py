@@ -13,7 +13,17 @@ def main(argv=None):
     ap.add_argument("--max-seconds", type=int, default=200, help="per-match cap")
     ap.add_argument("--max-matches", type=int, default=5)
     ap.add_argument("--quiet", action="store_true")
+    # Decision-panel guard: this bot plays RANKED matches, which Supercell's ToS forbids, and the
+    # project is deliberately not runnable unattended. There is no cron/scheduled entry point; a human
+    # has to pass this flag for every session.
+    ap.add_argument("--attended", action="store_true",
+                    help="required: confirm a human is present and supervising this session")
     a = ap.parse_args(argv)
+    if not a.attended:
+        print("refusing to play: pass --attended to confirm a supervised session.\n"
+              "This project is research-only; automated ranked play breaks Supercell's Terms of Service,\n"
+              "and there is intentionally no unattended/cron entry point.", file=sys.stderr)
+        return 2
 
     r = Runner(version=a.version)
     print(f"strategy v{r.strategy.version} ({r.strategy.name})")
