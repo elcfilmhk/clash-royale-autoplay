@@ -184,6 +184,9 @@ class Runner:
         log = []
         spends = []
         miss = 0
+        search_off = False          # set when a searched cell has twice failed to actually deploy
+        _no_spend = 0
+        _last_elixir = None
         while time.time() - t0 < max_s:
             st = self.sen.read(self.snap())
             if st["elixir"] is None:
@@ -208,7 +211,9 @@ class Runner:
                 break
             miss = 0
             act = engine.decide(st, self.strategy)
-            if act and (getattr(self.strategy, "search_cells", False) or os.environ.get("CRA_SEARCH_CELLS") == "1"):
+            if act and search_off:
+                act["reason"] += " [cell:rules]"
+            if act and not search_off and (getattr(self.strategy, "search_cells", False) or os.environ.get("CRA_SEARCH_CELLS") == "1"):
                 # rules pick the card; the simulator picks the cell (see autoplay/cell_planner.py)
                 try:
                     from . import cell_planner
@@ -221,6 +226,18 @@ class Runner:
                     pass
             if act:
                 before = st["elixir"]
+                # A deploy whose touch misses still logs a decision, and elixir then never drops — the
+                # (8800,35154) run redeployed Valkyrie 17 times at 10.0 elixir. Two no-spend deploys in a row
+                # mean the searched cell is not reaching the game: drop back to the rule's cells.
+                if _last_elixir is not None and not search_off:
+                    if before >= _last_elixir - 0.3:
+                        _no_spend += 1
+                        if _no_spend >= 2:
+                            search_off = True
+                            print("    [cell:search disabled] two deploys in a row spent no elixir")
+                    else:
+                        _no_spend = 0
+                _last_elixir = before
                 self.deploy(act["card"], act["target"])
                 self.deploys += 1
                 if act["reason"].startswith("DEFEND"):

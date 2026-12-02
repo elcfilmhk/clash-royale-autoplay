@@ -1,0 +1,5 @@
+strategy v6.8.0 (cycle-only+cell-search-v2)
+
+=== match 1 (strategy v6.8.0) ===
+    [not-battle] elixir=None hand_conf=[0.27, 0.27, 0.28, 0.28]
+    [not-battle] elixir=None hand_conf=[0.27, 0.27, 0.28, 0.28]
