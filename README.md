@@ -29,6 +29,28 @@ defenders were being dropped on top of our own princess tower (y≈838) instead 
 fixes are correct and both are in the code; neither was enough to win, because the bot still cannot evaluate
 a trade.
 
+## Offline lab — why the losses are structural (2026-12-02)
+
+The strategy now has an offline counterpart: [`simlab/`](simlab/) runs the deck in
+[RoyaleSim](https://github.com/RoyaleGym/RoyaleSim) (deterministic, MIT) at **~5.9 matches/s single-core**,
+against the tablet's 15–25 matches/hour. That makes strategy questions answerable in minutes. What it found:
+
+- **The five-rule cascade collapses to "cycle the cheapest troop".** Ported faithfully (`simlab/exp4_repo_rules.py`),
+  it logged **zero** defence, spell, counterpush and push decisions across 200 matches — the enemy never
+  reaches our half before our cycling units meet them, spells need 7.5 elixir that the 9.5 cycle threshold
+  prevents, and `giant_max_enemy_units: 0` requires an empty enemy board.
+- **The Giant is a net negative with this deck.** Giving the push a working elixir reserve takes it from
+  0.0 to 3.3–5.6 Giants/match and *lowers* the win rate by 20–28 pp. Cycle-only scores 60–73% against the
+  same reference; the repo's rules sit at ~50%.
+- **Both local LLMs lose to the rule bot**: 35B-A3B (0.58 s/decision) 0W–4L, 9B (2.3 s) 0W–3L, with 100% valid
+  JSON. The problem is not the model, it is that they play the same losing plan.
+- **A harness bug worth knowing**: `set_command_delay_ticks()` after `reset()` is silently ignored, so the first
+  runs measured a zero-latency game. With the real 1.5 s delay the ordering holds and the gaps widen.
+
+Read: [`docs/PLAN-v2.md`](docs/PLAN-v2.md) (what we do next), [`docs/experiments/2026-12-02-sim-lab.md`](docs/experiments/2026-12-02-sim-lab.md)
+(all numbers), [`docs/LANDSCAPE.md`](docs/LANDSCAPE.md) (what RoyaleFish, RoyaleSim, ClashRoyaleAi, BuildABot and 12
+others already solved — and what we should adopt instead of rebuilding).
+
 Why it loses: it defends with a single card and no layering, pushes Giant without knowing whether the
 opponent can afford to defend, has no card-level identity for enemy troops (air vs ground), no opponent
 elixir estimate, and its elixir read carries ±0.5 error. It wins the matches where the opponent
