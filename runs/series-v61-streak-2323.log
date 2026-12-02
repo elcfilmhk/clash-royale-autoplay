@@ -1,3 +1,88 @@
 strategy v6.1.0 (onnx-cycle-pressure)
 
 === match 1 (strategy v6.1.0) ===
+    [not-battle] elixir=None hand_conf=[0.24, 0.29, 0.13, 0.11]
+    [not-battle] elixir=None hand_conf=[0.03, 0.02, 0.02, 0.03]
+t=  4.2s CYCLE at 10.0 elixir -> Knight (3) @(250, 900) elixir_before=10.0
+t=  8.2s DEFEND 1 threat(s) x=253 w=23 -> Minions (3) @(300, 800) elixir_before=7.66
+t= 21.8s SPELL Fireball on 2 clustered units -> Fireball (4) @(547, 761) elixir_before=7.64
+t= 25.9s DEFEND 2 threat(s) x=508 w=35 tank -> Minions (3) @(508, 800) elixir_before=5.29
+t= 31.9s DEFEND 1 threat(s) x=476 w=54 tank -> Knight (3) @(476, 800) elixir_before=3.71
+t= 35.7s DEFEND 1 threat(s) x=495 w=37 tank -> Minions (3) @(495, 800) elixir_before=4.47
+  match over after 38s
+  deploys/min: 9.5
+  RESULT: loss  (banner_y=148, trophy None)  deploys=6 defends=4  streak=0
+
+=== match 2 (strategy v6.1.0) ===
+    [not-battle] elixir=None hand_conf=[0.26, 0.26, 0.26, 0.26]
+    [not-battle] elixir=None hand_conf=[0.26, 0.26, 0.26, 0.26]
+    [not-battle] elixir=None hand_conf=[0.03, 0.02, 0.02, 0.03]
+t=  4.0s PUSH Giant (elixir 10.0, their units 0) -> Giant (5) @(330, 900) elixir_before=10.0
+t=  8.1s DEFEND 2 threat(s) x=313 w=37 tank -> Minions (3) @(313, 800) elixir_before=6.08
+t= 13.9s DEFEND 1 threat(s) x=256 w=50 tank -> Knight (3) @(300, 800) elixir_before=3.69
+t= 22.7s DEFEND 1 threat(s) x=522 w=23 -> Knight (3) @(522, 800) elixir_before=3.69
+  match over after 25s
+  deploys/min: 9.7
+  no result detected; retrying
+
+=== match 2 (strategy v6.1.0) ===
+t=  4.3s CYCLE at 10.0 elixir -> Minions (3) @(250, 900) elixir_before=10.0
+t=  8.2s DEFEND 1 threat(s) x=471 w=42 tank -> Minions (3) @(471, 800) elixir_before=7.66
+t= 12.2s DEFEND 1 threat(s) x=473 w=41 tank -> Minions (3) @(473, 800) elixir_before=4.5
+  match over after 14s
+  deploys/min: 12.6
+  no result detected; retrying
+
+=== match 2 (strategy v6.1.0) ===
+t=  4.3s DEFEND 1 threat(s) x=228 w=18 -> Knight (3) @(300, 800) elixir_before=10.0
+t= 10.4s SPELL Fireball on 2 clustered units -> Fireball (4) @(542, 657) elixir_before=7.64
+  match over after 15s
+  deploys/min: 8.1
+  RESULT: loss  (banner_y=145, trophy None)  deploys=9 defends=6  streak=0
+
+=== match 3 (strategy v6.1.0) ===
+    [not-battle] elixir=None hand_conf=[0.26, 0.26, 0.26, 0.26]
+    [not-battle] elixir=None hand_conf=[0.04, 0.03, 0.02, 0.03]
+t=  4.2s PUSH Giant (elixir 10.0, their units 0) -> Giant (5) @(400, 900) elixir_before=10.0
+t= 10.4s DEFEND 1 threat(s) x=375 w=64 tank -> Mini P.E.K.K.A (4) @(375, 800) elixir_before=6.05
+t= 36.7s CYCLE at 10.0 elixir -> Knight (3) @(250, 900) elixir_before=10.0
+t= 40.6s DEFEND 1 threat(s) x=253 w=24 -> Minions (3) @(300, 800) elixir_before=7.66
+t= 58.2s COUNTERPUSH support 1 advancing unit(s) -> Firecracker (3) @(300, 548) elixir_before=9.22
+t= 67.1s PUSH Giant (elixir 8.42, their units 0) -> Giant (5) @(470, 900) elixir_before=8.42
+t= 71.2s DEFEND 2 threat(s) x=393 w=18 -> Minions (3) @(393, 800) elixir_before=5.29
+t= 77.1s DEFEND 1 threat(s) x=498 w=39 tank -> Knight (3) @(498, 800) elixir_before=3.69
+t=105.5s DEFEND-AIR x=373 -> anti-air Minions -> Minions (3) @(373, 800) elixir_before=9.22
+t=109.6s SPELL Fireball on 2 clustered units -> Fireball (4) @(375, 748) elixir_before=7.66
+t=113.5s COUNTERPUSH support 3 advancing unit(s) -> Firecracker (3) @(429, 620) elixir_before=6.08
+t=122.5s PUSH Giant (elixir 8.44, their units 0) -> Giant (5) @(400, 900) elixir_before=8.44
+t=126.5s DEFEND 1 threat(s) x=392 w=29 tank -> Mini P.E.K.K.A (4) @(392, 800) elixir_before=6.08
+t=130.5s DEFEND 1 threat(s) x=334 w=61 tank -> Minions (3) @(334, 800) elixir_before=4.5
+t=134.6s DEFEND 1 threat(s) x=364 w=62 tank -> Minions (3) @(364, 800) elixir_before=4.5
+t=152.3s CYCLE at 10.0 elixir -> Firecracker (3) @(250, 900) elixir_before=10.0
+  match over after 155s
+  deploys/min: 6.2
+  RESULT: loss  (banner_y=144, trophy +3)  deploys=16 defends=8  streak=0
+
+=== match 4 (strategy v6.1.0) ===
+    [not-battle] elixir=None hand_conf=[0.26, 0.26, 0.26, 0.26]
+    [not-battle] elixir=None hand_conf=[0.26, 0.26, 0.26, 0.26]
+    [not-battle] elixir=None hand_conf=[0.26, 0.26, 0.26, 0.26]
+    [not-battle] elixir=None hand_conf=[0.03, 0.02, 0.02, 0.03]
+t=  4.3s CYCLE at 10.0 elixir -> Knight (3) @(250, 900) elixir_before=10.0
+t=  8.3s SPELL Arrows on 3 clustered units -> Arrows (3) @(227, 775) elixir_before=7.66
+t= 21.6s PUSH Giant (elixir 8.42, their units 0) -> Giant (5) @(400, 900) elixir_before=8.42
+t= 27.6s DEFEND 1 threat(s) x=378 w=63 tank -> Mini P.E.K.K.A (4) @(378, 800) elixir_before=6.05
+t= 33.7s DEFEND 1 threat(s) x=209 w=20 -> Knight (3) @(130, 800) elixir_before=4.47
+t= 58.0s SPELL Fireball on 2 clustered units -> Fireball (4) @(195, 327) elixir_before=8.41
+t= 62.0s COUNTERPUSH support 2 advancing unit(s) -> Firecracker (3) @(300, 505) elixir_before=6.08
+t= 77.6s DEFEND 1 threat(s) x=396 w=18 -> Knight (3) @(396, 800) elixir_before=8.47
+t= 86.5s PUSH Giant (elixir 8.44, their units 0) -> Giant (5) @(400, 900) elixir_before=8.44
+t= 92.7s DEFEND 1 threat(s) x=377 w=65 tank -> Mini P.E.K.K.A (4) @(377, 800) elixir_before=6.05
+t= 96.7s DEFEND 1 threat(s) x=296 w=74 tank -> Minions (3) @(300, 800) elixir_before=3.71
+  match over after 99s
+  deploys/min: 6.7
+  no result detected; retrying
+
+=== match 4 (strategy v6.1.0) ===
+    [not-battle] elixir=None hand_conf=[0.09, 0.1, 0.09, 0.15]
+    [not-battle] elixir=None hand_conf=[0.02, 0.02, 0.03, 0.04]

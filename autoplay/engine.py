@@ -157,6 +157,21 @@ def decide(state, s) -> Optional[dict]:
         return {"card": giant, "target": target,
                 "reason": f"PUSH Giant (elixir {e}, their units {len(gate_units)})"}
 
+    # --- 4b. surplus pressure: a full bar with nothing to answer is spent at the bridge ---
+    bpa = getattr(s, "bridge_push_at", 0.0)
+    if bpa and e >= bpa and not threats:
+        troop = next((c for c in (giant, _pick(hand, "Mini", e), _pick(hand, "Valkyrie", e),
+                                  _pick(hand, "Knight", e), _pick(hand, "Firecracker", e),
+                                  _pick(hand, "Minions", e)) if c), None)
+        if troop:
+            lanes = getattr(s, "bridge_x", (330, 470))
+            tw = [b for b in (state.get("enemy_towers") or []) if b.get("w")]
+            lane = 0
+            if len(tw) >= 2:
+                lane = 0 if min(tw, key=lambda b: b["w"])["x"] < 400 else 1
+            return {"card": troop, "target": (lanes[lane], getattr(s, "bridge_y", 690)),
+                    "reason": f"PRESSURE {troop['name']} at bridge lane {lane} (elixir {e}, no threats)"}
+
     # --- 5. never leak ---------------------------------------------------------
     if e >= s.cycle_at:
         return {"card": cheapest, "target": getattr(s, "cycle_target", SAFE),
