@@ -4,7 +4,7 @@
 set -uo pipefail
 
 REPO="${CRA_REPO:-$HOME/projects/clash-royale-autoplay}"
-PY="${CRA_PY:-$HOME/projects/clash-royale-autoplay/.venv/bin/python}"   # or any venv with royalesim
+PY="${CRA_PY:-$HOME/projects/clash-royale-autoplay/.venv/bin/python}"
 N="${CRA_N:-200}"
 DELAY="${CRA_DELAY:-30}"        # ticks; 30 = 1.5 s, the real command delay
 
@@ -35,6 +35,10 @@ echo
 cd "$REPO/simlab" || exit 1
 N_MATCHES="$N" DELAY="$DELAY" "$PY" leaderboard.py
 rc=$?
+
+echo
+echo "--- real-human opponents (replay corpus) ---"
+N_MATCHES="${CRA_REPLAY_N:-60}" DELAY="$DELAY" "$PY" replay_opponents.py 2>&1 | tail -8
 
 echo
 if [ -n "$PREV_WIN" ]; then
