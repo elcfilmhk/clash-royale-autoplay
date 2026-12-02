@@ -196,6 +196,15 @@ class Runner:
                     continue
                 if verbose:
                     print(f"  match over after {time.time()-t0:.0f}s ({miss} unreadable frames)")
+                    # Diagnostic: what was actually on screen when the loop gave up?
+                    try:
+                        import datetime
+                        p = f"runs/miss-{datetime.datetime.now():%H%M%S}.jpg"
+                        self.snap(p)
+                        toks = [t["text"] for t in ocr(p)][:12]
+                        print(f"    screen at exit: {p} tokens={toks}")
+                    except Exception as e:
+                        print(f"    screen capture failed: {e}")
                 break
             miss = 0
             act = engine.decide(st, self.strategy)

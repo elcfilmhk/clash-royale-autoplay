@@ -444,6 +444,30 @@ REGISTRY["6.5"] = V65
 
 
 
+V66 = Strategy(
+    version="6.6.0",
+    name="paired-cycle",
+    notes=("Losses with v6.3 deal exactly 0 tower damage even at 25 deploys: a lone troop cycles into a princess "
+           "tower plus whatever defends it and dies before connecting. v6.6 keeps the no-defence cycle but waits "
+           "for 8.5 elixir, so each decision sends a pair (two cards ~5 s apart) into the same lane instead of a "
+           "single card every 6 elixir. Same plan, more bodies per push."),
+    win_condition="cycle",
+    defence_enabled=False,
+    spells_enabled=False,
+    giant_min_elixir=98.0,
+    giant_max_enemy_units=0,
+    push_clears="field",
+    cycle_at=8.5,
+    cycle_target=(250, 900),
+    counterpush=False,
+    lane_targeting=False,
+    layered_defence=False,
+    air_aware=False,
+    spell_finish_below=0,
+    bridge_push_at=0.0,
+)
+REGISTRY["6.6"] = V66
+
 
 def get(version: str) -> Strategy:
     key = version.lstrip("v")
