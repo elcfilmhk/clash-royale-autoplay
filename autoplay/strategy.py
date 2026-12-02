@@ -492,6 +492,32 @@ V67 = Strategy(
 )
 REGISTRY["6.7"] = V67
 
+V68 = Strategy(
+    version="6.8.0",
+    name="cycle-only+cell-search-v2",
+    notes=("v6.3 plan, with placement from the fixed search score: 3*(dealt-lost) + 0.15*presence + 0.5*surviving "
+           "HP. Offline (60 replay opponents) that score gives 91.7% (55/1/4), 5,495 damage dealt and 2,224 "
+           "conceded, against 86.7% / 5,519 / 2,320 without the survivability term. v6.4 failed live because the "
+           "score had no survivability and an inverted y axis; both are fixed, so this is the promotion test: "
+           "40 live matches against v6.3's 40%."),
+    win_condition="cycle",
+    defence_enabled=False,
+    spells_enabled=False,
+    giant_min_elixir=98.0,
+    giant_max_enemy_units=0,
+    push_clears="field",
+    cycle_at=6.0,
+    cycle_target=(250, 900),
+    counterpush=False,
+    lane_targeting=False,
+    layered_defence=False,
+    air_aware=False,
+    spell_finish_below=0,
+    bridge_push_at=0.0,
+    search_cells=True,
+)
+REGISTRY["6.8"] = V68
+
 
 def get(version: str) -> Strategy:
     key = version.lstrip("v")
