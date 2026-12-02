@@ -72,6 +72,9 @@ set — which the simulator had predicted before it was tried live.
 
 ## 5. Known weaknesses / open issues
 
+- **H1 (search survivability) passed offline**: score now includes HP still alive at the horizon;
+  N=60 replay opponents gives 91.7% (55/1/4) with 5,495 dealt / 2,224 conceded, against 86.7% / 5,519 / 2,320
+  before. Promoted as **v6.8.0** for a 40-match live test (see `docs/NEXT-STEPS.md`).
 - **v6.7.0 fast-cycle (5.0 elixir) — rejected: 2W/5L.** Faster cycling did not lift the result above v6.3's 40%,
   so the rule family is treated as exhausted (see `docs/NEXT-STEPS.md`).
 - **v6.5.0 (cycle + one-card emergency defence) — clean series 4W/10L, best streak 1.** The defence gate does
