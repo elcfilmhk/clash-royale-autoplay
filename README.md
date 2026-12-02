@@ -33,6 +33,10 @@ The decisive change was not a new rule — it was **removing** rules. Against 60
 RoyaleSim, cycle-only scored 66.7% while v5/v6/v6.1/v6.2 scored 40–45%; on the ladder the same simplification
 turned a 3W–18L bot into a 10W–4L one.
 
+**Conclusion after 142 live matches (45W-97L): M1 is not reached — best streak 4. Read
+[`docs/CONCLUSION-2026-12-03.md`](docs/CONCLUSION-2026-12-03.md) before running more series: the rule family
+tops out around 40% and the next levers are card levels and a search score that survives live play.**
+
 **Current state of the project, all measured findings and the retractions:
 [`docs/STATUS.md`](docs/STATUS.md).**
 
