@@ -1,0 +1,64 @@
+{
+ "source": "screen.jpg",
+ "cards": [
+  {
+   "x": 308,
+   "y": 497,
+   "level": 1,
+   "copies": [
+    6,
+    2
+   ]
+  },
+  {
+   "x": 489,
+   "y": 499,
+   "level": 1,
+   "copies": [
+    3,
+    2
+   ]
+  },
+  {
+   "x": 672,
+   "y": 499,
+   "level": 1,
+   "copies": [
+    3,
+    2
+   ]
+  },
+  {
+   "x": 306,
+   "y": 793,
+   "level": 3,
+   "copies": null
+  },
+  {
+   "x": 489,
+   "y": 793,
+   "level": 3,
+   "copies": [
+    3,
+    2
+   ]
+  },
+  {
+   "x": 672,
+   "y": 793,
+   "level": 3,
+   "copies": [
+    3,
+    2
+   ]
+  }
+ ],
+ "tiles": [
+  "coll_00_lv1.jpg",
+  "coll_01_lv1.jpg",
+  "coll_02_lv1.jpg",
+  "coll_03_lv3.jpg",
+  "coll_04_lv3.jpg",
+  "coll_05_lv3.jpg"
+ ]
+}

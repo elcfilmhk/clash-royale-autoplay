@@ -269,3 +269,35 @@ t=119.8s CYCLE at 6.05 elixir -> Minions (3) @(250, 900) elixir_before=6.05
 t=123.6s CYCLE at 6.08 elixir -> Minions (3) @(250, 900) elixir_before=6.08
 t=127.6s CYCLE at 6.08 elixir -> Minions (3) @(250, 900) elixir_before=6.08
 t=133.7s CYCLE at 6.05 elixir -> Knight (3) @(250, 900) elixir_before=6.05
+t=137.7s CYCLE at 6.08 elixir -> Minions (3) @(250, 900) elixir_before=6.08
+t=143.8s CYCLE at 6.05 elixir -> Minions (3) @(250, 900) elixir_before=6.05
+t=147.7s CYCLE at 6.08 elixir -> Minions (3) @(250, 900) elixir_before=6.08
+t=151.6s CYCLE at 6.08 elixir -> Minions (3) @(250, 900) elixir_before=6.08
+t=157.8s CYCLE at 6.05 elixir -> Knight (3) @(250, 900) elixir_before=6.05
+t=161.8s CYCLE at 6.08 elixir -> Minions (3) @(250, 900) elixir_before=6.08
+t=167.9s CYCLE at 6.64 elixir -> Minions (3) @(250, 900) elixir_before=6.64
+  match over after 170s
+  deploys/min: 8.8
+  RESULT: loss  (banner_y=145, trophy -14)  deploys=25 defends=0  streak=0
+
+=== match 10 (strategy v6.3.0) ===
+    [not-battle] elixir=None hand_conf=[0.16, 0.27, 0.15, 0.06]
+t=  4.1s CYCLE at 10.0 elixir -> Firecracker (3) @(250, 900) elixir_before=10.0
+t=  8.1s CYCLE at 7.66 elixir -> Minions (3) @(250, 900) elixir_before=7.66
+t= 12.1s CYCLE at 6.08 elixir -> Minions (3) @(250, 900) elixir_before=6.08
+t= 21.2s CYCLE at 6.08 elixir -> Knight (3) @(250, 900) elixir_before=6.08
+t= 30.1s CYCLE at 6.05 elixir -> Valkyrie (4) @(250, 900) elixir_before=6.05
+t= 41.4s CYCLE at 6.05 elixir -> Firecracker (3) @(250, 900) elixir_before=6.05
+t= 50.3s CYCLE at 6.05 elixir -> Minions (3) @(250, 900) elixir_before=6.05
+t= 59.5s CYCLE at 6.05 elixir -> Mini P.E.K.K.A (4) @(250, 900) elixir_before=6.05
+t= 68.5s CYCLE at 6.04 elixir -> Knight (3) @(250, 900) elixir_before=6.04
+t= 77.7s CYCLE at 6.05 elixir -> Valkyrie (4) @(250, 900) elixir_before=6.05
+t= 88.7s CYCLE at 6.05 elixir -> Firecracker (3) @(250, 900) elixir_before=6.05
+t= 97.6s CYCLE at 6.05 elixir -> Minions (3) @(250, 900) elixir_before=6.05
+  match over after 102s
+  deploys/min: 7.1
+  RESULT: loss  (banner_y=144, trophy -15)  deploys=12 defends=0  streak=0
+
+=== match 11 (strategy v6.3.0) ===
+    [not-battle] elixir=None hand_conf=[0.16, 0.15, 0.2, 0.26]
+    [not-battle] elixir=None hand_conf=[0.16, 0.15, 0.2, 0.26]

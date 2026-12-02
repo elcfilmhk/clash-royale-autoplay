@@ -53,6 +53,7 @@ class Strategy:
     push_clears: str = "field"            # "field" = no enemy unit anywhere; "our_half" = none threatening us
     defence_enabled: bool = True          # v6.3: the replay-opponent ladder says defending 1-for-1 costs more than it saves
     spells_enabled: bool = True           # v6.3: same for spells when cast on clusters we cannot follow up
+    search_cells: bool = False            # v6.4: rules pick the card, the simulator picks the cell
     bridge_push_at: float = 0.0           # with the bar this full and nothing threatening, spend into a push
     bridge_x: tuple = (330, 470)          # the two bridge columns
     bridge_y: int = 690                   # just below the river on our side
@@ -388,6 +389,31 @@ V63 = Strategy(
     bridge_push_at=0.0,
 )
 REGISTRY["6.3"] = V63
+
+V64 = Strategy(
+    version="6.4.0",
+    name="cycle-only+cell-search",
+    notes=("v6.3 plus simulator-chosen placement: the rules still pick which card to play, but the target cell "
+           "is chosen by rolling each candidate 3 s forward in RoyaleSim (autoplay/cell_planner.py, 38 ms "
+           "snapshot build + ~0.5 ms per 60 simulated ticks). 1-ply search with the same scoring beat cycle-only "
+           "86.7% vs 66.7% against real replay opponents, so the only change here is *where* the card lands."),
+    win_condition="cycle",
+    defence_enabled=False,
+    spells_enabled=False,
+    giant_min_elixir=98.0,
+    giant_max_enemy_units=0,
+    push_clears="field",
+    cycle_at=6.0,
+    cycle_target=(250, 900),
+    counterpush=False,
+    lane_targeting=False,
+    layered_defence=False,
+    air_aware=False,
+    spell_finish_below=0,
+    bridge_push_at=0.0,
+    search_cells=True,
+)
+REGISTRY["6.4"] = V64
 
 
 

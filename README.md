@@ -9,27 +9,29 @@ Every strategy is a **versioned data object** (`autoplay/strategy.py` → `strat
 
 ## Results (real matches, measured — including the losses)
 
-| version | name | record | what changed |
+| version | name | live record | what changed |
 |---|---|---|---|
-| v1.0.0 | timer-push | 0W (all losses) | no sensing; Giant on threshold, cycle at cap |
-| v2.0.0 | defend-first | reached overtime | **+ unit sensing** (moving HP bars, static suppression) + threat-routed defence |
-| **v3.0.0** | **counterpush-and-spells** | **3W / 6L — best** | counterpush off a surviving unit, Arrows/Fireball on clusters, spell-free cycle, result reader |
-| v3.1.0 | lane-pressure | 0W / 3L (worse) | looser push gate, fixed left-lane Giant, forward cycling |
-| v3.2.0 | patient-counter | 0W / 2L (worse) | push only at near-full elixir, cycle at the back |
-| v4.0.0 | tower-aware | 0W / 2L | reads enemy princess-tower HP bars, pushes the weaker lane, layered defence |
-| v4.1.0 | intercept-ahead | 0W / 2L | defenders placed **ahead** of the threat (700-800 band) instead of on our own tower |
-| v5.0.0 | air-aware-finisher | 0W / 3L | unit tracking → air detected when a unit crosses the river **away from a bridge**; anti-air defenders; spell a tower whose bar < 35 px |
-| **v6.0.0** | **cycle-control** | **not yet played on the ladder** | **Giant is no longer the plan** (it only fires when already ahead); cycle cheap at the back, layered defence, spells cast **forward**. Simulator: **65.0% [58.2–71.3]** vs the shipped v5 rules' **51.0% [44.1–57.8]**, 200 paired matches each at a 1.5 s command delay |
+| v1.0.0 | timer-push | 0W | no sensing; Giant on threshold, cycle at cap |
+| v2.0.0 | defend-first | reached overtime | + unit sensing (moving HP bars) + threat-routed defence |
+| v3.0.0 | counterpush-and-spells | 3W / 6L | counterpush, spells on clusters, result reader |
+| v3.1.0 | lane-pressure | 0W / 3L | looser push gate |
+| v3.2.0 | patient-counter | 0W / 2L | push at near-full elixir |
+| v4.0.0 | tower-aware | 0W / 2L | reads enemy tower bars, pushes the weaker lane |
+| v4.1.0 | intercept-ahead | 0W / 2L | defenders ahead of the threat, not on our tower |
+| v5.0.0 | air-aware-finisher | 1W / 7L | unit tracking, anti-air, spell a low tower |
+| v6.0.0 | cycle-control | 0W / 3L | Giant stops being the plan; cycle cheap at the back |
+| v6.1.0 | gate-half-clear | 1W / 3L | push only when the field is half clear |
+| v6.2.0 | pressure | 4W / 1L | bridge pressure when no threats |
+| **v6.3.0** | **cycle-only** | **10W / 4L** | **defence and spells disabled** — a plain cheapest-card cycle at 6 elixir, plus ONNX enemy sensing |
+| v6.4.0 | cycle-only+cell-search | *new* | v6.3, but the simulator chooses **where** the card lands |
 
-**Goal was 3 consecutive wins. Not achieved.** Longest streak: **1**. Across **21 recorded matches the bot
-went 3W–18L** — v3.0.0 (3W–6L) is the only version that ever won; v3.1.0 0W–3L, v3.2.0 0W–2L, v4.0.0 0W–2L,
-v4.1.0 0W–2L, v5.0.0 0W–3L. Raw rows: `runs/results.jsonl`.
+**Milestone 1 — 5 consecutive wins: not yet. Best so far: 3.** Achieved 2026-12-03 with v6.3.0: three straight
+wins, 32/31/34 deploys, **0 defends in all three**, damage ~14,200 vs 1,700–4,800 (`runs/series-v63-three-wins.log`).
+Cumulative live record across 52 matches: **19W–33L**, with v6.3.0 accounting for 10 of the 19 wins.
 
-Two real bugs were found and fixed on the way — the lobby could not dismiss a post-win reward screen, and
-defenders were being dropped on top of our own princess tower (y≈838) instead of ahead of the threat. Both
-fixes are correct and both are in the code; neither was enough to win, because the bot still cannot evaluate
-a trade.
-
+The decisive change was not a new rule — it was **removing** rules. Against 60 real human attack sequences in
+RoyaleSim, cycle-only scored 66.7% while v5/v6/v6.1/v6.2 scored 40–45%; on the ladder the same simplification
+turned a 3W–18L bot into a 10W–4L one.
 
 **Current state of the project, all measured findings and the retractions:
 [`docs/STATUS.md`](docs/STATUS.md).**
@@ -86,55 +88,83 @@ So the failure is not placement or thresholds: the bot cannot break through (it 
 the elixir to spare) and cannot hold (it answers one detected bar at a time, and detection is sparse). That
 is a perception/decision-fidelity wall, not a parameter one, and it is where the tuning stopped.
 
+## Milestones and the review rule
+
+| milestone | target | status |
+|---|---|---|
+| M1 | **5 consecutive ladder wins** | best so far **3** (v6.3.0, 2026-12-03) |
+| M2 | **7 consecutive wins** | not started — gated on M1 |
+| ongoing | card collection + upgrade plan | `docs/CARD-PLAN.md`, 4 unlocks from a Giant+Graveyard meta deck |
+| weekly | strategy review | Mondays 09:00: paired leaderboard **and** 60 real-replay opponents |
+
+A candidate only counts if its 95% interval sits entirely above the previous version's point estimate; anything
+inside the interval is noise. Runs with N<100 are smoke tests and never enter `leaderboard-history.jsonl`.
+
 ## How it sees
 
 | signal | method | accuracy |
 |---|---|---|
 | elixir | pink pixels on row **y=1312**, x 85..751, 666 px = 10 | ±0.5 |
 | hand cards | 8-bit **RGB histogram** per slot vs 8 deck templates | self-check 1.000; live margin +0.15…+0.41 |
-| enemy / our units | team-colour masks → long-thin HP bars → **static suppression** | 0 false positives over 33 frames |
-| result | position of the 獲勝者 banner (y>500 = our side) + trophy delta | cross-checked against crown pixels |
-| navigation | local Vision OCR (對戰 / 確定 / 領取) | no network |
+| enemy troops | **`unit.onnx` + `side.onnx`** (BuildABot, 416×416, onnxruntime) — 16 classes | 5–13 troops/frame vs **0–1** from HP bars on the same frames |
+| our units | moving HP bars + static suppression | 0 false positives over 33 frames |
+| towers | HP-bar widths, left/right slot split at x=400 | ±1 bar |
+| result | 獲勝者 banner position + trophy delta | cross-checked against crown pixels |
+| navigation | local Apple **Vision OCR** (`vision_ocr`) | no network |
+| card levels | Vision OCR on the collection grid (`tools/read_collection.py`) | 6/6 cards on the first screen |
 
-Static suppression is what makes unit sensing work: a bar quantised to `(x//12, y//8)` that repeats in the
-previous frame is scenery (tower bars, HUD trim); units move. `h ≤ 3` slivers are always UI trim, and the
-band `y<260` (enemy tower bars) / `y>1080` (HUD) is excluded.
-
-## The deck it plays (account-owned, read from the game)
-
-Knight 3 · Firecracker 3 · Minions 3 · Arrows 3 · Fireball 4 · **Giant 5** · Mini P.E.K.K.A 4 · Valkyrie 4
-(avg 3.6). Giant is the only win condition and the only 5-cost card, which makes card identity
-behaviourally checkable.
+The HP-bar detector alone was the bug behind the 3W–18L record: on 35 frames from a real match it reported
+**0–1 enemy units** while the frame contained a P.E.K.K.A, a Musketeer and Goblins. Position cannot tell a
+Goblin that crossed the river from our own Knight either, hence the separate `side.onnx` head.
 
 ## Run
 
 ```bash
-python -m autoplay --version v3 --matches 3 --max-matches 6 --max-seconds 200
+# live series (attended only — the runner refuses without --attended)
+CRA_ONNX_UNITS=1 python -m autoplay --version v6.3 --matches 5 --max-matches 14 --attended
+CRA_ONNX_UNITS=1 python -m autoplay --version v6.4 --matches 5 --attended   # + search-chosen cell
+
+# offline lab
+cd simlab && N_MATCHES=200 DELAY=30 python leaderboard.py     # paired vs the reference, Wilson CI
+cd simlab && N_MATCHES=60 python replay_opponents.py          # 60 real human attack sequences
+cd simlab && N_MATCHES=60 python search_policy.py             # 1-ply search, 86.7% offline
+cd simlab && N_MATCHES=120 POLICY=cycle python archetypes.py  # win rate per opponent deck type
+
+# collection / card plan
+python tools/read_collection.py          # Apple Vision OCR -> levels + copies, crops tiles
+python tools/collection_plan.py          # unlock + request + upgrade order
 ```
 
-Requires `adb` (device authorised), `uiautomator2`, `scipy`, `numpy`, `pillow`, and a local Vision-OCR
-binary (`OCR_BIN`, defaults to the macOS `vision_ocr` helper) used for navigation and result reading.
+Requires `adb`, `uiautomator2`, `scipy`, `numpy`, `pillow`, `onnxruntime`, `royalesim`, and the macOS Vision
+helper (`OCR_BIN`, default `/Users/jerryho/zh-dictation-app/spikes/scope_ocr/vision_ocr`).
 
 ## Layout
 
 ```
 autoplay/
-  strategy.py     versioned strategies v1/v2/v3/v3.1/v3.2 (single source of truth)
-  engine.py       decide(state, strategy) -> {card, target, reason}
-  senses.py       elixir + card identity + moving HP bars
-  cards.py        deck ground truth (names, costs, template grid)
-  cards_hist.py   colour-histogram card matching
-  fasttouch.py    persistent jsonrpc channel (sticky downTime drags)
-  nav.py          OCR-driven menu navigation
-  runner.py       match loop, lobby handling, win/loss detection
-strategies/       exported JSON per version
-tools/            replay check + strategy export
-runs/             results.jsonl + per-series logs
+  strategy.py      versioned strategies v1 … v6.4.0 (single source of truth)
+  engine.py        decide(state, strategy) -> {card, target, reason}
+  senses.py        elixir + hand + HP bars (+ optional ONNX second opinion)
+  onnx_units.py    unit.onnx/side.onnx enemy detection
+  live_state.py    pixel state -> RoyaleSim snapshot (reset spawns/tower_hp/elixir)
+  cell_planner.py  rules pick the card, the simulator picks the cell
+  runner.py        match loop, lobby handling, streak, result detection
+simlab/            RoyaleSim lab: leaderboard, replay opponents, search, distill, archetypes
+strategies/        exported JSON per version
+tools/             collection OCR, card plan, replay check, strategy export, tower probe
+docs/              STATUS.md (state), PLAN-v2.md, CARD-PLAN.md, LANDSCAPE.md, experiments/
+runs/              results.jsonl + every series log
 ```
 
 ## Honest limits
 
-- Unit sensing sees **HP bars only** — air vs ground, troop identity and spell radius are unknown.
+- **Search-chosen placement is new and unmeasured live.** Offline it is the strongest policy (86.7% vs real
+  replay opponents), but the snapshot is approximate: unit HP is assumed full, the opponent's hand and elixir
+  are unknown, and missed detections are missed.
+- **Card levels are still unknown** (`data/collection.json`), so the upgrade plan is a floor, not a budget.
+- Replay opponents **do not react** — their win rates are a proxy, not a forecast; the archetype screen
+  (74–82% across deck types) shows the harness cannot test adaptation.
 - No opponent-elixir estimate, so "safe to push" is a proxy.
 - King Tower footprint silently rejects drags; all targets are clamped away from it.
-- The bot never edits the deck: it plays the 8 cards the account owns.
+- **ToS**: ranked automation is against Supercell's terms. The runner requires `--attended`, and there is
+  deliberately no unattended/cron entry point.
