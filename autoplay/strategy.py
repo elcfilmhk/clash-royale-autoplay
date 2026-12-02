@@ -1,0 +1,247 @@
+"""Versioned Clash Royale auto-play strategies.
+
+Each strategy is data, so behaviour can be diffed and version-tagged instead of
+being buried in if-statements. `Engine` interprets whichever version is loaded.
+"""
+from dataclasses import dataclass, field, asdict
+from typing import Optional
+
+
+@dataclass
+class Strategy:
+    version: str
+    name: str
+    notes: str
+    # push
+    giant_min_elixir: float = 8.0        # elixir needed to start a Giant push
+    giant_max_enemy_units: int = 0       # only push when their side has <= N units
+    giant_target: tuple = (400, 940)
+    support_min_elixir: float = 3.0      # elixir to support a push
+    # defence
+    threat_y: int = 770                  # enemy bar below this line = our half
+    defend_intercept_dy: int = 45        # place this far *behind* the threat
+    tank_bar_width: int = 30             # bar width that counts as a tank
+    # spells
+    arrows_min_targets: int = 3
+    fireball_min_targets: int = 2
+    fireball_min_elixir: float = 8.0
+    cluster_px: int = 120
+    # economy
+    elixir_reserve: float = 2.0          # never go below this when defending
+    cycle_at: float = 9.5                # dump a cheap card at this elixir
+    cycle_target: tuple = (250, 900)     # where a cycle card goes
+    # counterpush
+    counterpush: bool = False
+    counterpush_min_elixir: float = 4.0
+    counterpush_unit_y: int = 620        # our unit above this y = it is attacking
+    # v4: tower-aware play
+    lane_targeting: bool = False         # push the lane whose enemy princess tower is weakest
+    tower_bar_full: int = 83             # bar width of an undamaged princess tower
+    layered_defence: bool = False        # allow a second defender when the threat is big
+    defend_y_min: int = 700              # intercept band on our side (river ~700, towers ~838)
+    defend_y_max: int = 800
+    # v5: air handling + tower finisher
+    air_aware: bool = False              # choose anti-air defenders for air threats
+    spell_finish_below: int = 35         # fire a spell at an enemy tower whose bar is this narrow
+    spell_finish_min_elixir: float = 4.0
+    layer_min_elixir: float = 7.0
+
+    def to_dict(self):
+        return asdict(self)
+
+
+V1 = Strategy(
+    version="1.0.0",
+    name="timer-push",
+    notes="No sensing. Cycles when elixir caps and sends Giant on a timer. Lost every regulation match.",
+    giant_min_elixir=8.0,
+    giant_max_enemy_units=99,
+)
+
+V2 = Strategy(
+    version="2.0.0",
+    name="defend-first",
+    notes="Adds moving-HP-bar unit sensing (static suppression) and threat-routed defence. Reached overtime.",
+    giant_max_enemy_units=0,
+)
+
+V3 = Strategy(
+    version="3.0.0",
+    name="counterpush-and-spells",
+    notes="v2 + counterpush off a surviving defender, Arrows/Fireball on clustered units, "
+          "elixir reserve while a threat exists, and a lower push threshold when their side is empty.",
+    giant_min_elixir=7.0,
+    giant_max_enemy_units=0,
+    giant_target=(400, 900),
+    threat_y=770,
+    defend_intercept_dy=40,
+    tank_bar_width=28,
+    arrows_min_targets=3,
+    fireball_min_targets=2,
+    fireball_min_elixir=7.5,
+    cluster_px=130,
+    elixir_reserve=2.0,
+    cycle_at=9.5,
+    counterpush=True,
+    counterpush_min_elixir=4.0,
+    counterpush_unit_y=620,
+)
+
+V31 = Strategy(
+    version="3.1.0",
+    name="lane-pressure",
+    notes="v3 + looser push gate (push past up to 2 enemy units instead of 0), a fixed left-lane "
+          "Giant target, earlier counterpush support, and cycle cards placed forward at the bridge so "
+          "elixir at the cap becomes pressure instead of a wasted dump.",
+    giant_min_elixir=7.0,
+    giant_max_enemy_units=2,
+    giant_target=(330, 900),
+    threat_y=770,
+    defend_intercept_dy=40,
+    tank_bar_width=28,
+    arrows_min_targets=3,
+    fireball_min_targets=2,
+    fireball_min_elixir=7.5,
+    cluster_px=130,
+    elixir_reserve=2.0,
+    cycle_at=9.0,
+    cycle_target=(330, 820),
+    counterpush=True,
+    counterpush_min_elixir=3.0,
+    counterpush_unit_y=700,
+)
+
+V32 = Strategy(
+    version="3.2.0",
+    name="patient-counter",
+    notes="v3.1 + discipline: pushes only at near-full elixir, cycles at the BACK so capped elixir is "
+          "never spent feeding the opponent, and counterpushes behind a surviving defender instead of "
+          "starting fresh pushes.",
+    giant_min_elixir=9.5,
+    giant_max_enemy_units=0,
+    giant_target=(330, 900),
+    threat_y=770,
+    defend_intercept_dy=45,
+    tank_bar_width=28,
+    arrows_min_targets=3,
+    fireball_min_targets=2,
+    fireball_min_elixir=9.0,
+    cluster_px=130,
+    elixir_reserve=3.0,
+    cycle_at=10.0,
+    cycle_target=(400, 1010),
+    counterpush=True,
+    counterpush_min_elixir=3.5,
+    counterpush_unit_y=780,
+)
+
+REGISTRY = {s.version.split(".")[0]: s for s in (V1, V2, V3)}
+REGISTRY["3.1"] = V31
+V40 = Strategy(
+    version="4.0.0",
+    name="tower-aware",
+    notes="v3.0.0 (best record) + lane targeting from enemy princess-tower HP bars (push the weaker lane) "
+          "and layered defence when a high-HP threat arrives. Still no card-level identity for enemy troops.",
+    giant_min_elixir=7.0,
+    giant_max_enemy_units=0,
+    giant_target=(400, 900),          # overwritten per-tick by lane targeting
+    threat_y=770,
+    defend_intercept_dy=40,
+    tank_bar_width=28,
+    arrows_min_targets=3,
+    fireball_min_targets=2,
+    fireball_min_elixir=7.5,
+    cluster_px=130,
+    elixir_reserve=2.0,
+    cycle_at=9.5,
+    cycle_target=(250, 900),
+    counterpush=True,
+    counterpush_min_elixir=4.0,
+    counterpush_unit_y=620,
+    lane_targeting=True,
+    tower_bar_full=83,
+    layered_defence=True,
+    layer_min_elixir=7.0,
+)
+
+REGISTRY["3.2"] = V32
+V41 = Strategy(
+    version="4.1.0",
+    name="intercept-ahead",
+    notes="v4.0.0 + the fix that mattered: defenders are placed AHEAD of the threat (smaller y, clamped "
+          "into the 700-800 intercept band) instead of at threat_y+40, which was dropping them onto our own "
+          "princess tower (y~838) too late to block anything.",
+    giant_min_elixir=7.0,
+    giant_max_enemy_units=0,
+    giant_target=(400, 900),
+    threat_y=770,
+    defend_intercept_dy=-35,
+    tank_bar_width=28,
+    arrows_min_targets=3,
+    fireball_min_targets=2,
+    fireball_min_elixir=7.5,
+    cluster_px=130,
+    elixir_reserve=2.0,
+    cycle_at=9.5,
+    cycle_target=(250, 900),
+    counterpush=True,
+    counterpush_min_elixir=4.0,
+    counterpush_unit_y=620,
+    lane_targeting=True,
+    tower_bar_full=83,
+    layered_defence=True,
+    layer_min_elixir=7.0,
+    defend_y_min=700,
+    defend_y_max=800,
+)
+
+REGISTRY["4.0"] = V40
+V50 = Strategy(
+    version="5.0.0",
+    name="air-aware-finisher",
+    notes="v4.1.0 + air detection (a unit that crosses the river away from a bridge is flying) so air "
+          "threats get Minions/Firecracker instead of ground-only Knight/Mini P.E.K.K.A, plus a tower "
+          "finisher: spell an enemy princess tower whose HP bar has shrunk below 35 px.",
+    giant_min_elixir=7.0,
+    giant_max_enemy_units=0,
+    giant_target=(400, 900),
+    threat_y=770,
+    defend_intercept_dy=-35,
+    tank_bar_width=28,
+    arrows_min_targets=3,
+    fireball_min_targets=2,
+    fireball_min_elixir=7.5,
+    cluster_px=130,
+    elixir_reserve=2.0,
+    cycle_at=9.5,
+    cycle_target=(250, 900),
+    counterpush=True,
+    counterpush_min_elixir=4.0,
+    counterpush_unit_y=620,
+    lane_targeting=True,
+    tower_bar_full=83,
+    layered_defence=True,
+    layer_min_elixir=7.0,
+    defend_y_min=700,
+    defend_y_max=800,
+    air_aware=True,
+    spell_finish_below=35,
+    spell_finish_min_elixir=4.0,
+)
+
+REGISTRY["4.1"] = V41
+REGISTRY["5.0"] = V50
+
+
+def get(version: str) -> Strategy:
+    key = version.lstrip("v")
+    if key in REGISTRY:
+        return REGISTRY[key]
+    for s in REGISTRY.values():
+        if s.version == key or s.name == key:
+            return s
+    # "v4" should resolve to the newest 4.x
+    minor = [s for s in REGISTRY.values() if s.version.startswith(key + ".")]
+    if minor:
+        return max(minor, key=lambda s: tuple(int(x) for x in s.version.split(".")))
+    raise KeyError(f"unknown strategy version: {version}")

@@ -1,0 +1,213 @@
+"""Match runner: lobby -> battle -> play -> result -> repeat, with win/loss detection."""
+import io
+import json
+import os
+import subprocess
+import time
+
+import numpy as np
+from PIL import Image
+import uiautomator2 as u2
+
+from . import engine, strategy as strat_mod
+from .senses import Senses, SLOTS
+from .fasttouch import FastChannel, line
+from .nav import ocr, find
+
+SERIAL = "R83W90N98RB"
+RESULT_LOG = "runs/results.jsonl"
+
+
+class Runner:
+    DISMISS = ("確定", "繼續", "領取", "收集", "下一步", "關閉", "稍後", "OK")
+
+    def __init__(self, version="v3", serial=SERIAL):
+        self.strategy = strat_mod.get(version)
+        self.d = u2.connect(serial)
+        self.ch = FastChannel(serial)
+        self.ch.connect()
+        self.sen = Senses(deck_png=os.path.join(os.path.dirname(__file__), "deck1.png"))
+        self.deploys = 0
+        self.defends = 0
+
+    # --- io -----------------------------------------------------------------
+    def snap(self, path=None):
+        png = subprocess.run(["adb", "-s", SERIAL, "exec-out", "screencap", "-p"],
+                             capture_output=True, timeout=90).stdout
+        img = np.array(Image.open(io.BytesIO(png)).convert("RGB"))
+        if path:
+            Image.fromarray(img).save(path)
+        return img
+
+    def tap_label(self, *needles):
+        self.snap("/tmp/nav.png")
+        pos = find(ocr("/tmp/nav.png"), *needles)
+        if pos:
+            self.d.click(*pos)
+            return True
+        return False
+
+    # --- result detection ---------------------------------------------------
+    def crowns(self, img):
+        a = img.astype(int)
+        R, G, B = a[:, :, 0], a[:, :, 1], a[:, :, 2]
+        gold = (R > 195) & (G > 140) & (B < 110) & (R - B > 90)
+        return int(gold[170:360].sum()), int(gold[540:730].sum())   # (top=them, bottom=us)
+
+    def read_result(self):
+        img = self.snap()
+        path = "/tmp/nav.png"
+        Image.fromarray(img).save(path)
+        lines = ocr(path)
+        toks = [t["text"] for t in lines]
+        joined = " ".join(toks)
+        if "確定" not in joined and "獲勝者" not in joined:
+            return None, img
+
+        # Primary: where the 獲勝者 banner sits. Bottom half = our side, top half = theirs.
+        banner_y = None
+        for t in lines:
+            if "獲勝者" in t["text"]:
+                banner_y = int((t["y0"] + t["y1"]) / 2)
+                break
+        gold_top, gold_bottom = self.crowns(img)
+
+        if banner_y is not None:
+            verdict = "win" if banner_y > 500 else "loss"
+            basis = f"banner_y={banner_y}"
+        else:
+            verdict = "win" if gold_bottom > gold_top else "loss"
+            basis = "gold-fallback"
+
+        plus = next((t["text"] for t in lines if t["text"].startswith("+") and t["text"][1:].isdigit()), None)
+        return {"verdict": verdict, "basis": basis, "gold_top": gold_top,
+                "gold_bottom": gold_bottom, "trophy_delta": plus, "tokens": toks[:10]}, img
+
+    # --- navigation ---------------------------------------------------------
+    def dismiss(self):
+        """Tap whatever confirm/collect button the current screen has."""
+        self.snap("/tmp/nav.png")
+        lines = ocr("/tmp/nav.png")
+        best = None
+        for t in lines:
+            txt = t["text"].replace(" ", "")
+            for d in self.DISMISS:
+                if d in txt:
+                    y = int((t["y0"] + t["y1"]) / 2)
+                    x = int((t["x0"] + t["x1"]) / 2)
+                    if best is None or y > best[1]:
+                        best = (x, y)
+                    break
+        if best:
+            self.d.click(best[0], best[1])
+            time.sleep(2.0)
+            return True
+        self.d.click(400, 1290)
+        time.sleep(1.6)
+        return False
+
+    def ensure_lobby(self, tries=14):
+        for _ in range(tries):
+            img = self.snap()
+            if self.sen.read(img)["elixir"] is not None:
+                return "battle"
+            res, _ = self.read_result()
+            if res:
+                self.dismiss()
+                continue
+            if self.tap_label("對戰", "戰鬥"):
+                time.sleep(3.0)
+                continue
+            if self.tap_label(*self.DISMISS):
+                time.sleep(1.8)
+                continue
+            self.d.click(400, 1290)
+            time.sleep(1.6)
+        return "unknown"
+
+    # --- play ---------------------------------------------------------------
+    def deploy(self, card, target):
+        sx, sy = SLOTS[card["slot"] - 1]
+        pts = line(sx, sy, target[0], target[1], 18)
+        for _ in range(2):
+            try:
+                self.ch.touch(0, *pts[0]); time.sleep(0.12)
+                for p in pts[1:]:
+                    self.ch.touch(2, *p); time.sleep(0.008)
+                time.sleep(0.12)
+                self.ch.touch(1, *pts[-1])
+                return True
+            except Exception:
+                self.ch.close(); time.sleep(0.4); self.ch.connect()
+        return False
+
+    def play_match(self, max_s=200, verbose=True):
+        t0 = time.time()
+        log = []
+        while time.time() - t0 < max_s:
+            st = self.sen.read(self.snap())
+            if st["elixir"] is None:
+                if verbose:
+                    print(f"  match over after {time.time()-t0:.0f}s")
+                break
+            act = engine.decide(st, self.strategy)
+            if act:
+                before = self.sen.read(self.snap())["elixir"]
+                self.deploy(act["card"], act["target"])
+                time.sleep(0.3)
+                after = self.sen.read(self.snap())["elixir"]
+                spent = None if (before is None or after is None) else round(before - after, 2)
+                self.deploys += 1
+                if act["reason"].startswith("DEFEND"):
+                    self.defends += 1
+                msg = (f"t={time.time()-t0:5.1f}s {act['reason']} -> {act['card']['name']} "
+                       f"({act['card']['cost']}) @{act['target']} spent={spent}")
+                if verbose:
+                    print(msg)
+                log.append(msg)
+                time.sleep(1.6)
+            else:
+                time.sleep(1.4)
+        return log
+
+    def run_once(self, max_s=200, verbose=True):
+        if self.ensure_lobby() != "battle":
+            print("  could not start a battle")
+            return None
+        log = self.play_match(max_s, verbose)
+        for _ in range(6):
+            time.sleep(2.0)
+            res, img = self.read_result()
+            if res:
+                res["strategy"] = self.strategy.version
+                res["deploys"] = self.deploys
+                res["defends"] = self.defends
+                res["log"] = log
+                return res
+        return None
+
+    def run_series(self, n=3, max_s=200, max_matches=None):
+        results = []
+        streak = 0
+        for _ in range(max_matches or n * 2):
+            print(f"\n=== match {len(results)+1} (strategy v{self.strategy.version}) ===")
+            res = self.run_once(max_s)
+            if not res:
+                print("  no result detected; retrying")
+                continue
+            results.append(res)
+            streak = streak + 1 if res["verdict"] == "win" else 0
+            print(f"  RESULT: {res['verdict']}  ({res.get('basis')}, trophy {res.get('trophy_delta')})"
+                  f"  deploys={res['deploys']} defends={res['defends']}  streak={streak}")
+            _append_jsonl(RESULT_LOG, {k: v for k, v in res.items() if k != "log"})
+            self.deploys = self.defends = 0
+            if streak >= n:
+                print(f"\n*** {n} consecutive wins ***")
+                break
+        return results
+
+
+def _append_jsonl(path, obj):
+    os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
+    with open(path, "a") as f:
+        f.write(json.dumps(obj, ensure_ascii=False) + "\n")

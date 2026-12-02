@@ -1,0 +1,153 @@
+"""Decision engine: interprets a Strategy against a Senses state."""
+from typing import Optional
+
+TOWER_X = (215, 610)      # our princess towers: never deploy inside these footprints
+SAFE = (250, 900)
+
+
+def clear_of_towers(x: int) -> int:
+    for tx in TOWER_X:
+        if abs(x - tx) < 85:
+            return tx + 85 if x >= tx else tx - 85
+    return max(60, min(740, x))
+
+
+def _pick(hand, name_part, max_cost=None):
+    for h in hand:
+        if name_part.lower() in h["name"].lower():
+            if max_cost is None or h["cost"] <= max_cost:
+                return h
+    return None
+
+
+def _cluster(points, radius):
+    """Greedy clustering; returns list of (centroid, members)."""
+    pts = list(points)
+    groups = []
+    while pts:
+        seed = pts.pop()
+        members = [seed]
+        changed = True
+        while changed:
+            changed = False
+            for p in list(pts):
+                cx = sum(m["x"] for m in members) / len(members)
+                cy = sum(m["y"] for m in members) / len(members)
+                if ((p["x"] - cx) ** 2 + (p["y"] - cy) ** 2) ** 0.5 <= radius:
+                    members.append(p)
+                    pts.remove(p)
+                    changed = True
+        groups.append((sum(m["x"] for m in members) / len(members),
+                       sum(m["y"] for m in members) / len(members), len(members)))
+    return groups
+
+
+def decide(state, s) -> Optional[dict]:
+    """Return {card, target, reason} or None."""
+    e = state["elixir"]
+    hand = state["hand"]
+    if e is None or not hand:
+        return None
+
+    threats = sorted(state["threats"], key=lambda b: -b["y"])
+    enemy_units = state["enemy_units"]
+    our_units = [u for u in state["all_units"] if u["side"] == "ours"]
+    SPELLS = ("Arrows", "Fireball")
+    troops = [h for h in hand if h["name"] not in SPELLS] or hand
+    cheapest = min(troops, key=lambda h: h["cost"])
+
+    # --- 1. spells on a cluster (only worth it on >= N targets) -----------------
+    if enemy_units:
+        for cx, cy, n in sorted(_cluster(enemy_units, s.cluster_px), key=lambda g: -g[2]):
+            if cy < 480:            # their side: not worth a spell, save the elixir
+                continue
+            if n >= s.arrows_min_targets:
+                arrows = _pick(hand, "Arrows", e)
+                if arrows:
+                    return {"card": arrows, "target": (int(cx), int(cy)),
+                            "reason": f"SPELL Arrows on {n} clustered units"}
+            if n >= s.fireball_min_targets and e >= s.fireball_min_elixir:
+                fb = _pick(hand, "Fireball", e)
+                if fb:
+                    return {"card": fb, "target": (int(cx), int(cy)),
+                            "reason": f"SPELL Fireball on {n} clustered units"}
+
+    # --- 2. defence ------------------------------------------------------------
+    if threats:
+        t = threats[0]
+        tanky = t["w"] >= s.tank_bar_width
+        candidates = []
+        if getattr(s, "air_aware", False) and t.get("air") is True:
+            # air threat: ground-only defenders are wasted
+            air_c = [_pick(hand, "Minions", e), _pick(hand, "Firecracker", e)]
+            pick = next((c for c in air_c if c), None)
+            if pick:
+                tx = clear_of_towers(int(t["x"]))
+                ty = max(getattr(s, "defend_y_min", 700), min(getattr(s, "defend_y_max", 800),
+                                                              t["y"] + s.defend_intercept_dy))
+                return {"card": pick, "target": (tx, ty),
+                        "reason": f"DEFEND-AIR x={t['x']} -> anti-air {pick['name']}"}
+        if tanky:
+            candidates += [_pick(hand, "Mini", e), _pick(hand, "Valkyrie", e)]
+        candidates += [_pick(hand, "Knight", e), _pick(hand, "Firecracker", e),
+                       _pick(hand, "Minions", e)]
+        if e > s.elixir_reserve:
+            candidates.append(cheapest)
+        # layered defence: a high-HP threat gets two answers, not one
+        if getattr(s, "layered_defence", False) and t["w"] >= 40 and e >= s.layer_min_elixir:
+            pick = next((c for c in [_pick(hand, "Mini", e), _pick(hand, "Valkyrie", e)] if c), None)
+        else:
+            pick = next((c for c in candidates if c and c["cost"] <= e), None)
+        if pick:
+            tx = clear_of_towers(int(t["x"]))
+            lo = getattr(s, "defend_y_min", 800)
+            hi = getattr(s, "defend_y_max", 1010)
+            ty = max(lo, min(hi, t["y"] + s.defend_intercept_dy))
+            return {"card": pick, "target": (tx, ty),
+                    "reason": f"DEFEND {len(threats)} threat(s) x={t['x']} w={t['w']}"
+                              f"{' tank' if tanky else ''}"}
+
+    # --- 3. counterpush: our unit is already attacking --------------------------
+    if s.counterpush:
+        lead = [u for u in our_units if u["y"] < s.counterpush_unit_y]
+        if lead and e >= s.counterpush_min_elixir:
+            support = (_pick(hand, "Firecracker", e) or _pick(hand, "Minions", e)
+                       or _pick(hand, "Archers", e))
+            if support:
+                x = clear_of_towers(int(sum(u["x"] for u in lead) / len(lead)))
+                y = min(930, int(sum(u["y"] for u in lead) / len(lead)) + 60)   # behind the lead unit
+                return {"card": support, "target": (x, y),
+                        "reason": f"COUNTERPUSH support {len(lead)} advancing unit(s)"}
+
+    # --- 3b. finish a wounded tower with a spell ---------------------------------
+    if getattr(s, "spell_finish_below", 0):
+        wounded = [b for b in (state.get("enemy_towers") or []) if b["w"] <= s.spell_finish_below]
+        if wounded and e >= s.spell_finish_min_elixir:
+            target = sorted(wounded, key=lambda b: b["w"])[0]
+            for name in ("Fireball", "Arrows"):
+                c = _pick(hand, name, e)
+                if c:
+                    return {"card": c, "target": (int(target["x"]), 210),
+                            "reason": f"FINISH {name} on tower w={target['w']}"}
+
+    # --- 4. Giant push (lane chosen from the enemy towers' HP bars) ------------
+    giant = _pick(hand, "Giant", e)
+    if giant and e >= s.giant_min_elixir and len(enemy_units) <= s.giant_max_enemy_units:
+        target = s.giant_target
+        if getattr(s, "lane_targeting", False):
+            tw = state.get("enemy_towers") or []
+            left = [b for b in tw if b["x"] < 400]
+            right = [b for b in tw if b["x"] >= 400]
+            lw = left[0]["w"] if left else 0
+            rw = right[0]["w"] if right else 0
+            if lw and rw and lw != rw:
+                target = (330, 900) if lw < rw else (470, 900)   # push the weaker tower
+        return {"card": giant, "target": target,
+                "reason": f"PUSH Giant (elixir {e}, their units {len(enemy_units)})"}
+
+    # --- 5. never leak ---------------------------------------------------------
+    if e >= s.cycle_at:
+        return {"card": cheapest, "target": getattr(s, "cycle_target", SAFE),
+                "reason": f"CYCLE at {e} elixir"}
+
+    return None
