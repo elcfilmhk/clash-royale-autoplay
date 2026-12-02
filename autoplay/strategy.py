@@ -76,7 +76,32 @@ V3 = Strategy(
     counterpush_unit_y=620,
 )
 
+V31 = Strategy(
+    version="3.1.0",
+    name="lane-pressure",
+    notes="v3 + looser push gate (push past up to 2 enemy units instead of 0), a fixed left-lane "
+          "Giant target, earlier counterpush support, and cycle cards placed forward at the bridge so "
+          "elixir at the cap becomes pressure instead of a wasted dump.",
+    giant_min_elixir=7.0,
+    giant_max_enemy_units=2,
+    giant_target=(330, 900),
+    threat_y=770,
+    defend_intercept_dy=40,
+    tank_bar_width=28,
+    arrows_min_targets=3,
+    fireball_min_targets=2,
+    fireball_min_elixir=7.5,
+    cluster_px=130,
+    elixir_reserve=2.0,
+    cycle_at=9.0,
+    cycle_target=(330, 820),
+    counterpush=True,
+    counterpush_min_elixir=3.0,
+    counterpush_unit_y=700,
+)
+
 REGISTRY = {s.version.split(".")[0]: s for s in (V1, V2, V3)}
+REGISTRY["3.1"] = V31
 
 
 def get(version: str) -> Strategy:
