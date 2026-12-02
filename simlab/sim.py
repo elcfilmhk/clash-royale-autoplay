@@ -87,8 +87,11 @@ class Sim:
         units = []
         for e in st["entities"]:
             d = dict(zip(F + EF, e + [0] * (len(F + EF) - len(e))))
+            # NOTE: entity `kind` is an engine enum (0/1/2/3 = troop/projectile/tower...), NOT the card
+            # kind. Policies filter on card kind ("TROOP"/"BUILDING"/"SPELL"), so derive it from the card.
+            ckind = _cards_kind(d["card_id"]) if d["card_id"] >= 0 else "TOWER"
             units.append(dict(
-                uid=d["uid"], team=d["team"], kind=d["kind"],
+                uid=d["uid"], team=d["team"], kind=ckind, entity_kind=d["kind"],
                 card=_cards_name(d["card_id"]) if d["card_id"] >= 0 else None,
                 card_id=d["card_id"], tower_slot=d["tower_slot"],
                 x=d["x"], y=d["y"], hp=d["hp"], max_hp=d["max_hp"],

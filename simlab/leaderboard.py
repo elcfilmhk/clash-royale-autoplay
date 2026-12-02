@@ -100,6 +100,90 @@ def v6_cycle_control():
     return p
 
 
+def cycle_control(push_gate="ahead", bridge_pressure=False, name="cycle-control"):
+    """The v6.x family in one place.
+
+    push_gate: "ahead" (v6: only when a tower is damaged) | "half_clear" (v6.1: when nothing threatens us)
+               | "never"
+    bridge_pressure: v6.2 — with elixir >= 9 and nothing threatening, spend the surplus at a bridge
+               instead of cycling into the back row.
+    """
+    stats = {}
+
+    def log(k):
+        stats[k] = stats.get(k, 0) + 1
+
+    def p(team, st, v, rng):
+        e = v.me["elixir"]
+        hand = [h["name"] for h in v.me["hand"]]
+        mine = [u for u in v.units if u["team"] == team and u["kind"] == "TROOP"]
+        foes = [u for u in v.units if u["team"] != team and u["kind"] == "TROOP"]
+        threats = [f for f in foes if (f["ty"] < 16 if team == 0 else f["ty"] > 16)]
+        their_towers = [u for u in v.foe_towers if u["tower_slot"] in (1, 2)]
+        ahead = bool(their_towers) and min(u["hp"] / max(u["max_hp"], 1) for u in their_towers) <= 0.75
+
+        for s_, need in (("Fireball", 2), ("Arrows", 3)):
+            if s_ in hand and e + 1e-9 >= S.card_info(s_)["elixir"] and len(foes) >= need:
+                cx = sum(f["tx"] for f in foes) / len(foes)
+                cy = sum(f["ty"] for f in foes) / len(foes)
+                log(f"spell:{s_}")
+                return (s_, cx, cy)
+
+        if threats:
+            t = max(threats, key=lambda u: u["hp"])
+            order = ["MiniPekka", "Valkyrie", "Knight", "Firecracker", "Minions"]
+            pick = next((c for c in order if c in hand
+                         and e + 1e-9 >= S.card_info(c)["elixir"]), None)
+            if pick:
+                ty = t["ty"] + (1.1 if team == 0 else -1.1)
+                ty = max(4.2, min(15.0, ty)) if team == 0 else max(17.0, min(27.8, ty))
+                log(f"defend:{pick}")
+                return (pick, t["tx"], ty)
+
+        lead = [u for u in mine if (u["ty"] > 16 if team == 0 else u["ty"] < 16)]
+        if lead and e >= 4.0:
+            for c in ("Firecracker", "Minions"):
+                if c in hand and e + 1e-9 >= S.card_info(c)["elixir"]:
+                    u = max(lead, key=lambda x: x["ty"] if team == 0 else -x["ty"])
+                    log(f"counter:{c}")
+                    return (c, u["tx"], u["ty"] + (-1.2 if team == 0 else 1.2))
+
+        gate = (ahead if push_gate == "ahead"
+                else (not threats) if push_gate == "half_clear"
+                else False)
+        if "Giant" in hand and e >= (8.6 if push_gate == "half_clear" else 8.6) and gate:
+            lane = ST.weakest_lane(v)
+            log("push:giant")
+            return ("Giant", 6.5 if lane == 0 else 11.5, 4.5 if team == 0 else 27.5)
+
+        if bridge_pressure and e >= 9.0 and not threats:
+            cheap = sorted([h for h in v.me["hand"] if h["kind"] == "TROOP"], key=lambda h: h["cost"])
+            if cheap and e + 1e-9 >= cheap[0]["cost"]:
+                lane = ST.weakest_lane(v)
+                log(f"pressure:{cheap[0]['name']}")
+                return (cheap[0]["name"], 6.5 if lane == 0 else 11.5, 15.0 if team == 0 else 17.0)
+
+        cheap = sorted([h for h in v.me["hand"] if h["kind"] == "TROOP"], key=lambda h: h["cost"])
+        if cheap and e + 1e-9 >= cheap[0]["cost"]:
+            c = cheap[0]
+            log(f"cycle:{c['name']}")
+            return (c["name"], 6.0 if rng.random() < 0.5 else 12.0, 5.0 if team == 0 else 27.0)
+        log("idle")
+        return None
+
+    p.stats = stats
+    p.name = name
+    return p
+
+
+def v61_gate_half_clear():
+    return cycle_control(push_gate="half_clear", name="v6.1 gate-half-clear")
+
+
+def v62_pressure():
+    return cycle_control(push_gate="half_clear", bridge_pressure=True, name="v6.2 pressure")
+
+
 def wilson(w, n, z=1.96):
     if n == 0:
         return (0.0, 0.0)

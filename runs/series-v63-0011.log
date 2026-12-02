@@ -1,0 +1,8 @@
+strategy v6.3.0 (cycle-only)
+
+=== match 1 (strategy v6.3.0) ===
+    [not-battle] elixir=None hand_conf=[0.2, 0.26, 0.18, 0.21]
+    [not-battle] elixir=None hand_conf=[0.05, 0.11, 0.1, 0.02]
+    [not-battle] elixir=None hand_conf=[0.04, 0.11, 0.1, 0.02]
+    [not-battle] elixir=None hand_conf=[0.04, 0.06, 0.12, 0.02]
+    [not-battle] elixir=None hand_conf=[0.03, 0.15, 0.01, 0.02]
