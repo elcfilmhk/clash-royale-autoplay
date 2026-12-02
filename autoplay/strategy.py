@@ -415,6 +415,31 @@ V64 = Strategy(
 )
 REGISTRY["6.4"] = V64
 
+V65 = Strategy(
+    version="6.5.0",
+    name="cycle+emergency-defence",
+    notes=("v6.3 lost 3 of 12 live matches inside 50 s: with defence disabled, any committed push takes a tower "
+           "before the cycle can answer (deploys/min was fine at 6.6 — the match simply ended). v6.5 keeps the "
+           "cycle as the plan and re-enables ONE card of defence, gated at elixir_reserve=4.0 so the cycle is "
+           "never broken to defend a threat we cannot follow up. Spells stay off."),
+    win_condition="cycle",
+    defence_enabled=True,
+    spells_enabled=False,
+    elixir_reserve=4.0,
+    air_aware=True,
+    giant_min_elixir=98.0,
+    giant_max_enemy_units=0,
+    push_clears="field",
+    cycle_at=6.0,
+    cycle_target=(250, 900),
+    counterpush=False,
+    lane_targeting=False,
+    layered_defence=False,
+    spell_finish_below=0,
+    bridge_push_at=0.0,
+)
+REGISTRY["6.5"] = V65
+
 
 
 
