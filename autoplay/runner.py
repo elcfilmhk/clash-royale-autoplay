@@ -190,6 +190,16 @@ class Runner:
                     print(f"  match over after {time.time()-t0:.0f}s")
                 break
             act = engine.decide(st, self.strategy)
+            if act and os.environ.get("CRA_SEARCH_CELLS") == "1":
+                # rules pick the card; the simulator picks the cell (see autoplay/cell_planner.py)
+                try:
+                    from . import cell_planner
+                    tx, ty = cell_planner.refine(st, 0, act["card"]["name"],
+                                                 (act["target"][0] / 44.0, act["target"][1] / 42.0))
+                    act["target"] = (int(tx * 44), int(ty * 42))
+                    act["reason"] += " [cell:search]"
+                except Exception:
+                    pass
             if act:
                 before = st["elixir"]
                 self.deploy(act["card"], act["target"])
