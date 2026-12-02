@@ -106,11 +106,26 @@ class Runner:
         time.sleep(1.6)
         return False
 
+    def _in_battle(self, st):
+        """A real battle frame: elixir readable AND most hand slots identified.
+
+        The result screen also shows pink near the elixir row and a card-like footer, so `elixir is not
+        None` alone returned "battle" on the post-match screen; play_match then exited after one frame
+        ("match over after 1s") and the series never re-queued.
+        """
+        if st.get("elixir") is None:
+            return False
+        conf = [h.get("conf", 0) for h in (st.get("hand") or [])]
+        return sum(1 for c in conf if c and c >= 0.5) >= 3
+
     def ensure_lobby(self, tries=14):
         for _ in range(tries):
             img = self.snap()
-            if self.sen.read(img)["elixir"] is not None:
-                return "battle"
+            st = self.sen.read(img)
+            if self._in_battle(st):
+                if self._in_battle(self.sen.read(self.snap())):
+                    return "battle"
+                continue
             res, _ = self.read_result()
             if res:
                 self.dismiss()
@@ -142,8 +157,17 @@ class Runner:
         return False
 
     def play_match(self, max_s=200, verbose=True):
+        """One screencap per decision.
+
+        The old loop took a frame to decide, then two more (before/after) to measure the elixir the
+        deploy spent, and slept 1.4-1.6 s per iteration. `adb exec-out screencap` costs ~1.0 s, so a
+        decision cost 5-6 s: measured 12 deploys in a 175 s match, with elixir sitting at the cap and
+        leaking. Speed matters more than the spent= telemetry: decide from one frame, deploy, short
+        pause, and infer spend from the next frame.
+        """
         t0 = time.time()
         log = []
+        spends = []
         while time.time() - t0 < max_s:
             st = self.sen.read(self.snap())
             if st["elixir"] is None:
@@ -152,22 +176,22 @@ class Runner:
                 break
             act = engine.decide(st, self.strategy)
             if act:
-                before = self.sen.read(self.snap())["elixir"]
+                before = st["elixir"]
                 self.deploy(act["card"], act["target"])
-                time.sleep(0.3)
-                after = self.sen.read(self.snap())["elixir"]
-                spent = None if (before is None or after is None) else round(before - after, 2)
                 self.deploys += 1
                 if act["reason"].startswith("DEFEND"):
                     self.defends += 1
                 msg = (f"t={time.time()-t0:5.1f}s {act['reason']} -> {act['card']['name']} "
-                       f"({act['card']['cost']}) @{act['target']} spent={spent}")
+                       f"({act['card']['cost']}) @{act['target']} elixir_before={before}")
                 if verbose:
                     print(msg)
                 log.append(msg)
-                time.sleep(1.6)
+                spends.append(before)
+                time.sleep(0.25)
             else:
-                time.sleep(1.4)
+                time.sleep(0.25)
+        if spends and verbose:
+            print(f"  deploys/min: {len(spends) / ((time.time()-t0)/60):.1f}")
         return log
 
     def run_once(self, max_s=200, verbose=True):
