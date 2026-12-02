@@ -1,0 +1,36 @@
+strategy v3.0.0 (counterpush-and-spells)
+
+=== match 1 (strategy v3.0.0) ===
+  could not start a battle
+  no result detected; retrying
+
+=== match 1 (strategy v3.0.0) ===
+t=  5.9s DEFEND 1 threat(s) x=408 w=82 tank -> Valkyrie (4) @(408, 1010) spent=2.34
+t= 13.5s COUNTERPUSH support 1 advancing unit(s) -> Minions (3) @(525, 800) spent=1.58
+t= 26.5s COUNTERPUSH support 1 advancing unit(s) -> Firecracker (3) @(441, 800) spent=0.76
+t= 34.2s DEFEND 1 threat(s) x=303 w=35 tank -> Mini P.E.K.K.A (4) @(303, 963) spent=2.36
+t= 41.9s DEFEND 2 threat(s) x=648 w=36 tank -> Knight (3) @(695, 1010) spent=0.77
+t= 49.5s DEFEND 1 threat(s) x=576 w=20 -> Arrows (3) @(525, 837) spent=1.56
+t= 67.9s COUNTERPUSH support 1 advancing unit(s) -> Minions (3) @(440, 800) spent=2.34
+t= 75.5s PUSH Giant (elixir 7.64, their units 0) -> Giant (5) @(400, 900) spent=3.15
+t= 96.4s DEFEND 1 threat(s) x=647 w=37 tank -> Mini P.E.K.K.A (4) @(695, 1010) spent=3.12
+t=106.6s COUNTERPUSH support 1 advancing unit(s) -> Firecracker (3) @(130, 800) spent=1.56
+t=119.4s SPELL Arrows on 3 clustered units -> Arrows (3) @(321, 582) spent=2.34
+t=129.9s DEFEND 1 threat(s) x=571 w=19 -> Knight (3) @(525, 831) spent=None
+  match over after 133s
+  RESULT: win  (gold ours=14188 theirs=471)  deploys=12 defends=6  streak=1
+
+=== match 2 (strategy v3.0.0) ===
+  could not start a battle
+  no result detected; retrying
+
+=== match 2 (strategy v3.0.0) ===
+  could not start a battle
+  no result detected; retrying
+
+=== match 2 (strategy v3.0.0) ===
+  could not start a battle
+  no result detected; retrying
+
+summary:
+  win   deploys=12  defends=6   gold ours=14188 theirs=471

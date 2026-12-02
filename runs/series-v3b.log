@@ -1,0 +1,6 @@
+strategy v3.0.0 (counterpush-and-spells)
+
+=== match 1 (strategy v3.0.0) ===
+t=  5.9s SPELL Arrows on 3 clustered units -> Arrows (3) @(447, 1124) spent=0.0
+t= 14.1s CYCLE at 10.0 elixir -> Arrows (3) @(250, 900) spent=2.34
+t= 22.2s SPELL Fireball on 2 clustered units -> Fireball (4) @(400, 192) spent=2.36

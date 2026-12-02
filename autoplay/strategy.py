@@ -1,0 +1,59 @@
+"""Versioned Clash Royale auto-play strategies.
+
+Each strategy is data, so behaviour can be diffed and version-tagged instead of
+being buried in if-statements. `Engine` interprets whichever version is loaded.
+"""
+from dataclasses import dataclass, field, asdict
+from typing import Optional
+
+
+@dataclass
+class Strategy:
+    version: str
+    name: str
+    notes: str
+    # push
+    giant_min_elixir: float = 8.0        # elixir needed to start a Giant push
+    giant_max_enemy_units: int = 0       # only push when their side has <= N units
+    giant_target: tuple = (400, 940)
+    support_min_elixir: float = 3.0      # elixir to support a push
+    # defence
+    threat_y: int = 770                  # enemy bar below this line = our half
+    defend_intercept_dy: int = 45        # place this far *behind* the threat
+    tank_bar_width: int = 30             # bar width that counts as a tank
+    # spells
+    arrows_min_targets: int = 3
+    fireball_min_targets: int = 2
+    fireball_min_elixir: float = 8.0
+    cluster_px: int = 120
+    # economy
+    elixir_reserve: float = 2.0          # never go below this when defending
+    cycle_at: float = 9.5                # dump a cheap card at this elixir
+    # counterpush
+    counterpush: bool = False
+    counterpush_min_elixir: float = 4.0
+    counterpush_unit_y: int = 620        # our unit above this y = it is attacking
+
+    def to_dict(self):
+        return asdict(self)
+
+
+V1 = Strategy(
+    version="1.0.0",
+    name="timer-push",
+    notes="No sensing. Cycles when elixir caps and sends Giant on a timer. Lost every regulation match.",
+    giant_min_elixir=8.0,
+    giant_max_enemy_units=99,
+)
+
+REGISTRY = {s.version.split(".")[0]: s for s in (V1,)}
+
+
+def get(version: str) -> Strategy:
+    key = version.lstrip("v")
+    if key in REGISTRY:
+        return REGISTRY[key]
+    for s in REGISTRY.values():
+        if s.version == key or s.name == key:
+            return s
+    raise KeyError(f"unknown strategy version: {version}")
