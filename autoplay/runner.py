@@ -18,6 +18,13 @@ SERIAL = "R83W90N98RB"
 RESULT_LOG = "runs/results.jsonl"
 
 
+def verbose_unknown(st):
+    """Print why a frame was not treated as a battle (debugging aid; kept cheap)."""
+    print(f"    [not-battle] elixir={st.get('elixir')} hand_conf="
+          f"{[round(h.get('conf', 0), 2) for h in (st.get('hand') or [])]}")
+    return False
+
+
 class Runner:
     DISMISS = ("確定", "繼續", "領取", "收集", "下一步", "關閉", "稍後", "OK")
 
@@ -116,7 +123,7 @@ class Runner:
         if st.get("elixir") is None:
             return False
         conf = [h.get("conf", 0) for h in (st.get("hand") or [])]
-        return sum(1 for c in conf if c and c >= 0.5) >= 3
+        return sum(1 for c in conf if c and c >= 0.5) >= 1      # one recognisable card is enough
 
     def ensure_lobby(self, tries=14):
         for _ in range(tries):
@@ -133,6 +140,8 @@ class Runner:
             if self.tap_label("對戰", "戰鬥"):
                 time.sleep(3.0)
                 continue
+            if verbose_unknown(st):
+                pass
             if self.tap_label(*self.DISMISS):
                 time.sleep(1.8)
                 continue
