@@ -72,6 +72,10 @@ set — which the simulator had predicted before it was tried live.
 
 ## 5. Known weaknesses / open issues
 
+- **v6.4.0 cell search FAILED its first live match (0W/1L, 12 deploys, 0 damage dealt vs 14,667).** The
+  planner collapsed onto a single forward cell (286,630) for every card, and the troops died before reaching a
+  tower. Offline the same scoring scored 86.7% — against opponents that never punish — so the missing term is
+  **survivability/time-to-tower**, not the search itself. M1 attempts continue on **v6.3.0** until that is fixed.
 - **Search planner on the device is unproven**: it needs a simulator snapshot of a *pixel-sensed* state, and
   it only finds ~0.4 legal candidates per decision, so much of its edge is "concedes little".
 - **Opponents in the replay harness cannot react** — they replay a human's sequence; the defence fallback is
@@ -105,8 +109,8 @@ CRA_ONNX_UNITS=1 python -m autoplay --version v6.3 --matches 3 --max-matches 8 -
 
 ## 7. Suggested next three moves
 
-1. **Measure v6.4.0 live** (cell search is wired and takes effect; the snapshot is approximate) and compare
-   against v6.3.0's 10W/4L — same opponents, same deck, only the placement differs.
+1. **Fix the cell score** before trying v6.4.0 again: add survivability (does the placed unit live past the
+   horizon?) and forbid a single cell winning every card; then re-measure against v6.3.0's 10W/4L.
 2. **Confirm the search planner at N=150** and inspect what it actually plays; keep it behind the flag until
    it earns its place on the paired interval.
 3. **Label the collection crops once**, then levels flow into `data/collection.json` automatically.

@@ -23,7 +23,7 @@ Every strategy is a **versioned data object** (`autoplay/strategy.py` → `strat
 | v6.1.0 | gate-half-clear | 1W / 3L | push only when the field is half clear |
 | v6.2.0 | pressure | 4W / 1L | bridge pressure when no threats |
 | **v6.3.0** | **cycle-only** | **10W / 4L** | **defence and spells disabled** — a plain cheapest-card cycle at 6 elixir, plus ONNX enemy sensing |
-| v6.4.0 | cycle-only+cell-search | *new* | v6.3, but the simulator chooses **where** the card lands |
+| v6.4.0 | cycle-only+cell-search | **0W / 1L** | v6.3, but the simulator chooses **where** the card lands — it collapsed onto one forward cell and every troop died there; score needs a survivability term |
 
 **Milestone 1 — 5 consecutive wins: not yet. Best so far: 3.** Achieved 2026-12-03 with v6.3.0: three straight
 wins, 32/31/34 deploys, **0 defends in all three**, damage ~14,200 vs 1,700–4,800 (`runs/series-v63-three-wins.log`).
