@@ -18,10 +18,11 @@ Every strategy is a **versioned data object** (`autoplay/strategy.py` → `strat
 | v3.2.0 | patient-counter | 0W / 2L (worse) | push only at near-full elixir, cycle at the back |
 | v4.0.0 | tower-aware | 0W / 2L | reads enemy princess-tower HP bars, pushes the weaker lane, layered defence |
 | v4.1.0 | intercept-ahead | 0W / 2L | defenders placed **ahead** of the threat (700-800 band) instead of on our own tower |
+| v5.0.0 | air-aware-finisher | 0W / 3L | unit tracking → air detected when a unit crosses the river **away from a bridge**; anti-air defenders; spell a tower whose bar < 35 px |
 
-**Goal was 3 consecutive wins. Not achieved.** Longest streak: **1**. Across **18 recorded matches the bot
-went 3W–15L** — v3.0.0 (3W–6L) is the only version that ever won; v3.1.0 0W–3L, v3.2.0 0W–2L, v4.0.0 0W–2L,
-v4.1.0 0W–2L. Raw rows: `runs/results.jsonl`.
+**Goal was 3 consecutive wins. Not achieved.** Longest streak: **1**. Across **21 recorded matches the bot
+went 3W–18L** — v3.0.0 (3W–6L) is the only version that ever won; v3.1.0 0W–3L, v3.2.0 0W–2L, v4.0.0 0W–2L,
+v4.1.0 0W–2L, v5.0.0 0W–3L. Raw rows: `runs/results.jsonl`.
 
 Two real bugs were found and fixed on the way — the lobby could not dismiss a post-win reward screen, and
 defenders were being dropped on top of our own princess tower (y≈838) instead of ahead of the threat. Both
