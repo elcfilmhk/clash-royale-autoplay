@@ -34,6 +34,27 @@ opponent can afford to defend, has no card-level identity for enemy troops (air 
 elixir estimate, and its elixir read carries ±0.5 error. It wins the matches where the opponent
 over-commits and it happens to have the right card in hand.
 
+## Diagnostic that ended the tuning loop
+
+A per-tick probe (`tools/tower_probe.py` pattern) logging both princess-tower bar widths during a live
+match produced the decisive evidence:
+
+```
+t    elix   enemy towers w   our towers w   action
+1.2  10.00        (83, 83)          (83,)    PUSH Giant
+21.0  6.85        (83, 83)          (83,)    DEFEND x=228 w=20
+39.0 10.00        (83, 83)       (70, 30)   DEFEND x=192 w=19
+46.7  8.44        (83, 83)             ()   hold
+```
+
+- **The enemy towers never leave `(83, 83)` — the bot never damages an enemy tower in an entire match.**
+  Every Giant push dies to the defence it walks into.
+- **Ours go from `(83,)` to `()` inside 46 s** — two princess towers lost before the match is a third done.
+
+So the failure is not placement or thresholds: the bot cannot break through (it never supports a push with
+the elixir to spare) and cannot hold (it answers one detected bar at a time, and detection is sparse). That
+is a perception/decision-fidelity wall, not a parameter one, and it is where the tuning stopped.
+
 ## How it sees
 
 | signal | method | accuracy |
