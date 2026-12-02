@@ -1,4 +1,4 @@
-# STATUS — 2026-12-03
+# STATUS — 2026-12-03 (evening)
 
 One page of where this project is, what has been measured, and what is known to be unreliable.
 Supersedes nothing — `docs/PLAN-v2.md` is the plan, `docs/experiments/2026-12-02-sim-lab.md` the raw log.
@@ -16,6 +16,10 @@ Supersedes nothing — `docs/PLAN-v2.md` is the plan, `docs/experiments/2026-12-
 Log: `runs/series-v63-three-wins.log`. Cumulative live record: **12W–29L** (`runs/results.jsonl`), up from
 3W–18L at the start of the work.
 
+**Milestones (set 2026-12-03):** M1 = **5 consecutive wins** (best so far **3**), M2 = **7 consecutive wins**
+after M1, with a weekly review between attempts. Live record per version now: v3.0.0 3W/6L, v5.0.0 1W/7L,
+v6.1.0 1W/3L, v6.2.0 4W/1L, **v6.3.0 10W/4L** — 19W–33L overall.
+
 The three wins came **without a single defensive play**. Cheap churn at 6 elixir beat every elaborate rule
 set — which the simulator had predicted before it was tried live.
 
@@ -26,7 +30,10 @@ set — which the simulator had predicted before it was tried live.
 | `autoplay/` | the pixel bot: `senses.py` (elixir/hand/HP bars), `onnx_units.py` (unit detection + side), `engine.py` (decision cascade), `strategy.py` (v1.0.0 → v6.3.0), `runner.py` (match loop), `__main__.py` (requires `--attended`) |
 | `strategies/` | one JSON per version, v1.0.0 … v6.3.0 |
 | `simlab/` | offline lab: `sim.py` (RoyaleSim wrapper), `runner.py`, `strategies.py`, `leaderboard.py` (+ history), `replay_opponents.py`, `search_policy.py`, `distill.py`, `exp1`–`exp5`, `review.sh` |
-| `tools/` | `collection_plan.py`, `export_strategies.py`, `replay_check.py`, `tower_probe.py` |
+| `tools/` | `read_collection.py` (Vision OCR → card levels + copy counts), `collection_plan.py`, `export_strategies.py`, `replay_check.py`, `tower_probe.py` |
+| `autoplay/live_state.py` | pixel state → RoyaleSim snapshot (`reset(spawns=, tower_hp=, elixir_milli=)`); 38 ms build, 0.5 ms/60 ticks |
+| `autoplay/cell_planner.py` | rules pick the card, the simulator picks the cell — on by default in **v6.4.0** |
+| `simlab/archetypes.py` | win rate per opponent deck type (air/swarm/building/beatdown/cycle/spellbait) |
 | `data/` | `collection.json` (owned cards), `meta_decks.json` (358 Nov-2026 decks), plan outputs |
 | `docs/` | `PLAN-v2.md`, `CARD-PLAN.md`, `LANDSCAPE.md`, `experiments/2026-12-02-sim-lab.md`, this file |
 | `runs/` | every result row and series log, including the losses |
@@ -69,7 +76,9 @@ set — which the simulator had predicted before it was tried live.
   it only finds ~0.4 legal candidates per decision, so much of its edge is "concedes little".
 - **Opponents in the replay harness cannot react** — they replay a human's sequence; the defence fallback is
   crude. Win rates there are a proxy, not a forecast.
-- **Card levels are unknown** (`data/collection.json` has `null` levels), so the gold plan is a floor.
+- **Card levels**: Vision OCR reads the *numbers* (`tools/read_collection.py` — 6/6 cards on screen), but the
+  grid renders card *names* as art only, so identity needs a one-time labelling of the crops in `shots/cards/`.
+  Levels stay `null` in `data/collection.json` until that pass is done.
 - **The account owns 8 cards**; the closest meta deck is 4 unlocks away
   (Giant/MiniPekka/Minions/Arrows + Witch/Bowler/Snowball/Graveyard) — see `docs/CARD-PLAN.md`.
 - **ToS**: ranked automation is against Supercell's terms; `python -m autoplay` refuses to run without
@@ -96,8 +105,10 @@ CRA_ONNX_UNITS=1 python -m autoplay --version v6.3 --matches 3 --max-matches 8 -
 
 ## 7. Suggested next three moves
 
-1. **Confirm the search planner at N=150** and inspect what it actually plays; if it holds, wire it behind a
-   strategy flag with the rule policy as fallback.
-2. **Bridge live state → simulator snapshot** so search can run on the device (the missing half).
-3. **Start the card path**: unlock Witch/Bowler/Snowball/Graveyard (chests, not requests), then request
+1. **Measure v6.4.0 live** (cell search is wired and takes effect; the snapshot is approximate) and compare
+   against v6.3.0's 10W/4L — same opponents, same deck, only the placement differs.
+2. **Confirm the search planner at N=150** and inspect what it actually plays; keep it behind the flag until
+   it earns its place on the paired interval.
+3. **Label the collection crops once**, then levels flow into `data/collection.json` automatically.
+4. **Start the card path**: unlock Witch/Bowler/Snowball/Graveyard (chests, not requests), then request
    BarbLog/Zap/Bowler every 7 h; upgrade win condition → spells → shared supports.

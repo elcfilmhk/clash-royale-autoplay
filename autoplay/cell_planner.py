@@ -107,7 +107,11 @@ def refine(state, team, card_name, fallback_target):
         best, best_sc = fallback_target, None
         for tx, ty in candidate_cells(state, team, card_name):
             x, y = int(tx * S.TILE), int(ty * S.TILE)
-            if not battle.legal(team, slot, x, y):
+            try:
+                ok = battle.check_deploy(team, slot, x, y)
+            except Exception:
+                ok = False
+            if not ok:
                 continue
             sc = _score(blob, team, slot, x, y)
             if sc is None:

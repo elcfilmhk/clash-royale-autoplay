@@ -190,7 +190,7 @@ class Runner:
                     print(f"  match over after {time.time()-t0:.0f}s")
                 break
             act = engine.decide(st, self.strategy)
-            if act and os.environ.get("CRA_SEARCH_CELLS") == "1":
+            if act and (getattr(self.strategy, "search_cells", False) or os.environ.get("CRA_SEARCH_CELLS") == "1"):
                 # rules pick the card; the simulator picks the cell (see autoplay/cell_planner.py)
                 try:
                     from . import cell_planner
