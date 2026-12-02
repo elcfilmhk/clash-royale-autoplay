@@ -161,7 +161,38 @@ V40 = Strategy(
 )
 
 REGISTRY["3.2"] = V32
+V41 = Strategy(
+    version="4.1.0",
+    name="intercept-ahead",
+    notes="v4.0.0 + the fix that mattered: defenders are placed AHEAD of the threat (smaller y, clamped "
+          "into the 700-800 intercept band) instead of at threat_y+40, which was dropping them onto our own "
+          "princess tower (y~838) too late to block anything.",
+    giant_min_elixir=7.0,
+    giant_max_enemy_units=0,
+    giant_target=(400, 900),
+    threat_y=770,
+    defend_intercept_dy=-35,
+    tank_bar_width=28,
+    arrows_min_targets=3,
+    fireball_min_targets=2,
+    fireball_min_elixir=7.5,
+    cluster_px=130,
+    elixir_reserve=2.0,
+    cycle_at=9.5,
+    cycle_target=(250, 900),
+    counterpush=True,
+    counterpush_min_elixir=4.0,
+    counterpush_unit_y=620,
+    lane_targeting=True,
+    tower_bar_full=83,
+    layered_defence=True,
+    layer_min_elixir=7.0,
+    defend_y_min=700,
+    defend_y_max=800,
+)
+
 REGISTRY["4.0"] = V40
+REGISTRY["4.1"] = V41
 
 
 def get(version: str) -> Strategy:
@@ -171,6 +202,7 @@ def get(version: str) -> Strategy:
     for s in REGISTRY.values():
         if s.version == key or s.name == key:
             return s
+    # "v4" should resolve to the newest 4.x
     minor = [s for s in REGISTRY.values() if s.version.startswith(key + ".")]
     if minor:
         return max(minor, key=lambda s: tuple(int(x) for x in s.version.split(".")))
