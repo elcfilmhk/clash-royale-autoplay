@@ -142,8 +142,9 @@ def decide(state, s) -> Optional[dict]:
             ahead = weakest <= s.tower_bar_full - s.ahead_tower_bar_delta
         # no tower bars visible = no evidence we are ahead = do not push
     push_ok = (not getattr(s, "giant_only_when_ahead", False)) or ahead
+    gate_units = (threats if getattr(s, "push_clears", "field") == "our_half" else enemy_units)
     if (giant and push_ok and e >= s.giant_min_elixir
-            and len(enemy_units) <= s.giant_max_enemy_units):
+            and len(gate_units) <= s.giant_max_enemy_units):
         target = s.giant_target
         if getattr(s, "lane_targeting", False):
             tw = state.get("enemy_towers") or []
@@ -154,7 +155,7 @@ def decide(state, s) -> Optional[dict]:
             if lw and rw and lw != rw:
                 target = (330, 900) if lw < rw else (470, 900)   # push the weaker tower
         return {"card": giant, "target": target,
-                "reason": f"PUSH Giant (elixir {e}, their units {len(enemy_units)})"}
+                "reason": f"PUSH Giant (elixir {e}, their units {len(gate_units)})"}
 
     # --- 5. never leak ---------------------------------------------------------
     if e >= s.cycle_at:

@@ -3,6 +3,7 @@
 Static suppression: a bar that keeps reappearing at the same quantised position is tower/UI trim, not a
 unit. Units move, so their quantised position changes every frame.
 """
+import os
 import numpy as np
 from PIL import Image
 from scipy import ndimage
@@ -124,6 +125,21 @@ class Senses:
         self.tracks = [t for t in self.tracks if abs(t["y"] - 800) < 400][-40:]
 
         enemies = [u for u in units if u["side"] == "enemy"]
+
+        # Second opinion on enemy troops: the HP-bar detector is blind during real pushes (measured
+        # 0-1 enemy units on frames containing a P.E.K.K.A), so an ONNX unit detector can add the ones
+        # it missed. Opt-in: CRA_ONNX_UNITS=1.
+        if os.environ.get("CRA_ONNX_UNITS") == "1":
+            try:
+                from . import onnx_units
+                for e in onnx_units.enemy_units(img):
+                    if any(abs(u["x"] - e["x"]) < 60 and abs(u["y"] - e["y"]) < 60 for u in enemies):
+                        continue
+                    enemies.append(e)
+                    units.append(e)
+            except Exception:
+                pass
+
         threats = [u for u in enemies if u["y"] > OUR_HALF_Y]
         enemy_towers = [b for b in raw if b["side"] == "enemy" and b["y"] < 300 and b["w"] >= 40]
         our_towers = [b for b in raw if b["side"] == "ours" and 780 < b["y"] < 900]
