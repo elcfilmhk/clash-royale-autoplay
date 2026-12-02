@@ -183,12 +183,21 @@ class Runner:
         t0 = time.time()
         log = []
         spends = []
+        miss = 0
         while time.time() - t0 < max_s:
             st = self.sen.read(self.snap())
             if st["elixir"] is None:
+                # A single unreadable frame is not the end of a match: a deploy animation, a troop covering
+                # the bar or a transient overlay all hide the elixir row. Declaring the match over on the
+                # first miss ended three v6.5 matches after 14-20 s with 4-5 deploys.
+                miss += 1
+                if miss < 4:
+                    time.sleep(0.4)
+                    continue
                 if verbose:
-                    print(f"  match over after {time.time()-t0:.0f}s")
+                    print(f"  match over after {time.time()-t0:.0f}s ({miss} unreadable frames)")
                 break
+            miss = 0
             act = engine.decide(st, self.strategy)
             if act and (getattr(self.strategy, "search_cells", False) or os.environ.get("CRA_SEARCH_CELLS") == "1"):
                 # rules pick the card; the simulator picks the cell (see autoplay/cell_planner.py)
