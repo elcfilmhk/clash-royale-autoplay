@@ -30,6 +30,10 @@ defenders were being dropped on top of our own princess tower (y≈838) instead 
 fixes are correct and both are in the code; neither was enough to win, because the bot still cannot evaluate
 a trade.
 
+
+**Current state of the project, all measured findings and the retractions:
+[`docs/STATUS.md`](docs/STATUS.md).**
+
 ## Offline lab — why the losses are structural (2026-12-02)
 
 The strategy now has an offline counterpart: [`simlab/`](simlab/) runs the deck in
