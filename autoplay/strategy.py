@@ -100,8 +100,33 @@ V31 = Strategy(
     counterpush_unit_y=700,
 )
 
+V32 = Strategy(
+    version="3.2.0",
+    name="patient-counter",
+    notes="v3.1 + discipline: pushes only at near-full elixir, cycles at the BACK so capped elixir is "
+          "never spent feeding the opponent, and counterpushes behind a surviving defender instead of "
+          "starting fresh pushes.",
+    giant_min_elixir=9.5,
+    giant_max_enemy_units=0,
+    giant_target=(330, 900),
+    threat_y=770,
+    defend_intercept_dy=45,
+    tank_bar_width=28,
+    arrows_min_targets=3,
+    fireball_min_targets=2,
+    fireball_min_elixir=9.0,
+    cluster_px=130,
+    elixir_reserve=3.0,
+    cycle_at=10.0,
+    cycle_target=(400, 1010),
+    counterpush=True,
+    counterpush_min_elixir=3.5,
+    counterpush_unit_y=780,
+)
+
 REGISTRY = {s.version.split(".")[0]: s for s in (V1, V2, V3)}
 REGISTRY["3.1"] = V31
+REGISTRY["3.2"] = V32
 
 
 def get(version: str) -> Strategy:
