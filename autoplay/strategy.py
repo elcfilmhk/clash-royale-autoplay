@@ -50,6 +50,7 @@ class Strategy:
     giant_only_when_ahead: bool = False   # Giant only when we are already ahead on crowns
     ahead_tower_bar_delta: int = 20       # ...or their weakest tower bar is this much narrower than full
     spell_allow_enemy_side: bool = False  # cast on THEIR side of the river (measured: forward spells win more)
+    push_clears: str = "field"            # "field" = no enemy unit anywhere; "our_half" = none threatening us
 
     def to_dict(self):
         return asdict(self)
@@ -277,6 +278,47 @@ V60 = Strategy(
 )
 
 REGISTRY["6.0"] = V60
+
+V61 = Strategy(
+    version="6.1.0",
+    name="onnx-cycle-pressure",
+    notes=("v6 + the ONNX unit detector (enemy identity/side, opt-in via CRA_ONNX_UNITS=1) + a push gate that "
+           "only waits for OUR half to be clear. v6's gate needed an empty enemy field, which the new "
+           "detector almost never reports, so the Giant never came out; measured live, the bot cycled at 10 "
+           "elixir and lost 0 crowns."),
+    win_condition="cycle",
+    giant_min_elixir=8.0,
+    giant_max_enemy_units=0,
+    push_clears="our_half",
+    giant_only_when_ahead=False,
+    giant_target=(400, 900),
+    threat_y=770,
+    defend_intercept_dy=45,
+    tank_bar_width=28,
+    arrows_min_targets=3,
+    fireball_min_targets=2,
+    fireball_min_elixir=7.5,
+    cluster_px=130,
+    elixir_reserve=2.0,
+    cycle_at=9.5,
+    cycle_target=(250, 900),
+    counterpush=True,
+    counterpush_min_elixir=4.0,
+    counterpush_unit_y=620,
+    lane_targeting=True,
+    tower_bar_full=83,
+    layered_defence=True,
+    layer_min_elixir=7.0,
+    defend_y_min=700,
+    defend_y_max=800,
+    air_aware=True,
+    spell_finish_below=35,
+    spell_finish_min_elixir=4.0,
+    spell_allow_enemy_side=True,
+)
+
+REGISTRY["6.1"] = V61
+
 
 
 
