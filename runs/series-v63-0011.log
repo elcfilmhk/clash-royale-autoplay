@@ -6,3 +6,48 @@ strategy v6.3.0 (cycle-only)
     [not-battle] elixir=None hand_conf=[0.04, 0.11, 0.1, 0.02]
     [not-battle] elixir=None hand_conf=[0.04, 0.06, 0.12, 0.02]
     [not-battle] elixir=None hand_conf=[0.03, 0.15, 0.01, 0.02]
+    [not-battle] elixir=None hand_conf=[0.06, 0.05, 0.16, 0.14]
+    [not-battle] elixir=None hand_conf=[0.03, 0.02, 0.02, 0.03]
+t=  4.3s CYCLE at 10.0 elixir -> Minions (3) @(250, 900) elixir_before=10.0
+t=  8.3s CYCLE at 7.66 elixir -> Minions (3) @(250, 900) elixir_before=7.66
+t= 17.3s CYCLE at 6.05 elixir -> Firecracker (3) @(250, 900) elixir_before=6.05
+t= 23.3s CYCLE at 6.08 elixir -> Knight (3) @(250, 900) elixir_before=6.08
+t= 32.3s CYCLE at 6.04 elixir -> Valkyrie (4) @(250, 900) elixir_before=6.04
+t= 43.5s CYCLE at 6.01 elixir -> Minions (3) @(250, 900) elixir_before=6.01
+t= 52.5s CYCLE at 6.07 elixir -> Mini P.E.K.K.A (4) @(250, 900) elixir_before=6.07
+t= 63.6s CYCLE at 6.08 elixir -> Firecracker (3) @(250, 900) elixir_before=6.08
+t= 72.6s CYCLE at 6.05 elixir -> Knight (3) @(250, 900) elixir_before=6.05
+t= 81.7s CYCLE at 6.05 elixir -> Valkyrie (4) @(250, 900) elixir_before=6.05
+t= 92.8s CYCLE at 6.05 elixir -> Minions (3) @(250, 900) elixir_before=6.05
+t= 98.8s CYCLE at 6.25 elixir -> Mini P.E.K.K.A (4) @(250, 900) elixir_before=6.25
+t=112.0s CYCLE at 6.82 elixir -> Firecracker (3) @(250, 900) elixir_before=6.82
+t=115.8s CYCLE at 6.88 elixir -> Minions (3) @(250, 900) elixir_before=6.88
+t=119.7s CYCLE at 6.82 elixir -> Minions (3) @(250, 900) elixir_before=6.82
+t=125.7s CYCLE at 6.88 elixir -> Minions (3) @(250, 900) elixir_before=6.88
+t=129.7s CYCLE at 6.88 elixir -> Minions (3) @(250, 900) elixir_before=6.88
+t=133.6s CYCLE at 6.25 elixir -> Minions (3) @(250, 900) elixir_before=6.25
+t=139.7s CYCLE at 6.88 elixir -> Knight (3) @(250, 900) elixir_before=6.88
+t=143.7s CYCLE at 6.85 elixir -> Minions (3) @(250, 900) elixir_before=6.85
+t=149.8s CYCLE at 6.85 elixir -> Minions (3) @(250, 900) elixir_before=6.85
+t=153.6s CYCLE at 6.88 elixir -> Minions (3) @(250, 900) elixir_before=6.88
+t=159.7s CYCLE at 6.85 elixir -> Firecracker (3) @(250, 900) elixir_before=6.85
+t=163.6s CYCLE at 6.88 elixir -> Minions (3) @(250, 900) elixir_before=6.88
+t=167.4s CYCLE at 6.88 elixir -> Minions (3) @(250, 900) elixir_before=6.88
+t=173.7s CYCLE at 6.86 elixir -> Minions (3) @(250, 900) elixir_before=6.86
+t=177.6s CYCLE at 6.88 elixir -> Minions (3) @(250, 900) elixir_before=6.88
+t=181.3s CYCLE at 6.08 elixir -> Minions (3) @(250, 900) elixir_before=6.08
+t=187.6s CYCLE at 6.86 elixir -> Knight (3) @(250, 900) elixir_before=6.86
+t=191.7s CYCLE at 6.88 elixir -> Minions (3) @(250, 900) elixir_before=6.88
+t=195.6s CYCLE at 6.08 elixir -> Minions (3) @(250, 900) elixir_before=6.08
+t=199.6s CYCLE at 6.19 elixir -> Minions (3) @(250, 900) elixir_before=6.19
+  match over after 204s
+  deploys/min: 9.4
+  RESULT: win  (banner_y=537, trophy None)  deploys=32 defends=0  streak=1
+
+=== match 2 (strategy v6.3.0) ===
+    [not-battle] elixir=None hand_conf=[0.19, 0.16, 0.12, 0.21]
+    [not-battle] elixir=None hand_conf=[0.05, 0.11, 0.1, 0.02]
+    [not-battle] elixir=None hand_conf=[0.01, 0.06, 0.1, 0.0]
+    [not-battle] elixir=None hand_conf=[0.03, 0.02, 0.08, 0.03]
+    [not-battle] elixir=None hand_conf=[0.03, 0.13, 0.03, 0.03]
+    [not-battle] elixir=None hand_conf=[0.05, 0.05, 0.01, 0.02]
