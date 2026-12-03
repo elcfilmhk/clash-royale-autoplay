@@ -35,7 +35,7 @@ def tiles(prefix=None):
     return out
 
 
-def dedupe(paths, tol=10.0):
+def dedupe(paths, tol=35.0):
     """Drop crops that are the same picture (32x32 grey mean-abs-diff below `tol`)."""
     import numpy as np
     from PIL import Image
@@ -51,7 +51,7 @@ def dedupe(paths, tol=10.0):
 
 def montage(cols=5, tile=150, pad=8, label=True):
     from PIL import Image, ImageDraw
-    paths = dedupe(tiles(os.environ.get("CARD_PREFIX")))
+    paths = dedupe(tiles(os.environ.get("CARD_PREFIX")), float(os.environ.get("CARD_DEDUPE_TOL", "35")))
     if not paths:
         raise SystemExit("no tiles in shots/cards/ — run tools/read_collection.py first")
     rows = (len(paths) + cols - 1) // cols
