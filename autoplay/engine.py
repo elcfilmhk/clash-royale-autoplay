@@ -42,6 +42,9 @@ def _cluster(points, radius):
     return groups
 
 
+_lane_flip = 0
+
+
 def decide(state, s) -> Optional[dict]:
     """Return {card, target, reason} or None."""
     e = state["elixir"]
@@ -174,7 +177,24 @@ def decide(state, s) -> Optional[dict]:
 
     # --- 5. never leak ---------------------------------------------------------
     if e >= s.cycle_at:
-        return {"card": cheapest, "target": getattr(s, "cycle_target", SAFE),
-                "reason": f"CYCLE at {e} elixir"}
+        target = getattr(s, "cycle_target", SAFE)
+        why = f"CYCLE at {e} elixir"
+        # v6.9: placement by role instead of one constant. A tank is worth sending to the bridge; a
+        # ranged troop wants to stand behind whatever is already walking; cheap cycle cards go to the back
+        # of the lane we are least likely to get punished in.
+        if getattr(s, "cycle_split", False):
+            lanes = getattr(s, "cycle_lanes", (330, 470))
+            tw = [b for b in (state.get("enemy_towers") or []) if b.get("w")]
+            if len(tw) >= 2:
+                weak = min(tw, key=lambda b: b["w"])
+                lane = 0 if weak["x"] < 400 else 1
+            else:
+                lane = self._lane_flip
+                self._lane_flip ^= 1
+            y_by_cost = getattr(s, "cycle_y_by_cost", None) or {}
+            y = y_by_cost.get(cheapest["cost"], getattr(s, "cycle_y", 900))
+            target = (lanes[lane], y)
+            why = f"CYCLE at {e} elixir (lane {lane}, y={y} for cost {cheapest['cost']})"
+        return {"card": cheapest, "target": target, "reason": why}
 
     return None

@@ -53,7 +53,11 @@ class Strategy:
     push_clears: str = "field"            # "field" = no enemy unit anywhere; "our_half" = none threatening us
     defence_enabled: bool = True          # v6.3: the replay-opponent ladder says defending 1-for-1 costs more than it saves
     spells_enabled: bool = True           # v6.3: same for spells when cast on clusters we cannot follow up
-    search_cells: bool = False            # v6.4: rules pick the card, the simulator picks the cell
+    search_cells: bool = False
+    cycle_split: bool = False             # v6.9: lane chosen from the weaker tower, depth from the card's cost
+    cycle_lanes: tuple = (330, 470)
+    cycle_y: int = 900
+    cycle_y_by_cost: dict = None          # {5: bridge, 4: mid, 3: back}            # v6.4: rules pick the card, the simulator picks the cell
     bridge_push_at: float = 0.0           # with the bar this full and nothing threatening, spend into a push
     bridge_x: tuple = (330, 470)          # the two bridge columns
     bridge_y: int = 690                   # just below the river on our side
@@ -517,6 +521,34 @@ V68 = Strategy(
     search_cells=True,
 )
 REGISTRY["6.8"] = V68
+
+V69 = Strategy(
+    version="6.9.0",
+    name="role-placement",
+    notes=("v6.3's plan, but no more single constant placement: the lane is the one whose tower is weakest "
+           "(alternating when both are full), and the depth depends on what is being played — a 5-elixir tank "
+           "goes to the bridge, a 4-elixir troop to the middle, the 3-elixir cycle cards stay at the back. "
+           "Placement is the only change, so a series against v6.3 isolates it."),
+    win_condition="cycle",
+    defence_enabled=False,
+    spells_enabled=False,
+    giant_min_elixir=98.0,
+    giant_max_enemy_units=0,
+    push_clears="field",
+    cycle_at=6.0,
+    cycle_target=(250, 900),
+    cycle_split=True,
+    cycle_lanes=(330, 470),
+    cycle_y=900,
+    cycle_y_by_cost={5: 690, 4: 800, 3: 900},
+    counterpush=False,
+    lane_targeting=True,
+    layered_defence=False,
+    air_aware=False,
+    spell_finish_below=0,
+    bridge_push_at=0.0,
+)
+REGISTRY["6.9"] = V69
 
 
 def get(version: str) -> Strategy:
