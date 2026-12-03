@@ -68,3 +68,21 @@ re-run after any collection change so the "closest deck" stays honest.
 - The planner optimises "fewest unlocks to a meta deck", not "strongest deck for our skill". A deck we can
   actually pilot (see the simulator results: simple cycle policies beat elaborate ones) may beat a
   technically-meta deck we play badly.
+
+
+## Reading levels off the game (status 2026-12-04)
+
+| step | tool | state |
+|---|---|---|
+| levels + copy counts | `tools/read_collection.py` (Apple Vision OCR) | **works** — 6/6 cards on the deck view, `1級` / `25/4` tokens parsed |
+| card identity | `tools/label_cards.py` (numbered contact sheet → `data/card_labels.json`) | built, needs one pass over real crops |
+| writing `data/collection.json` | `read_collection.py --write` | wired, waiting on identity |
+
+**Blocker:** driving the game UI to the full Collection grid from a script is unreliable on this build — two
+attempts started unintended ladder matches (both played out and are in `runs/results.jsonl`), and the collection
+sub-views (tower troops, "unlock at arena N") are easy to land in by accident. The safe path is a human-opened
+Collection screen or a screenshot: drop a capture in `shots/`, run `read_collection.py --image <path>`, then one
+labelling pass.
+
+Numbers we do have: the deck screen shows per-card levels, and the deck itself is Knight 3 · Firecracker 3 ·
+Minions 3 · Arrows 3 · Fireball 4 · Giant 5 · Mini P.E.K.K.A 4 · Valkyrie 4.
