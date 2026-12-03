@@ -87,10 +87,26 @@ labelling pass.
 Numbers we do have: the deck screen shows per-card levels, and the deck itself is Knight 3 · Firecracker 3 ·
 Minions 3 · Arrows 3 · Fireball 4 · Giant 5 · Mini P.E.K.K.A 4 · Valkyrie 4.
 
-## Captured 2026-12-04 (Apple Vision OCR, live tablet)
 
-13 cards visible in 收藏 across two screens; **every one is level 1/2/3**. Card
-identity is still the open item — the grid draws art, not names — so `data/collection.json` holds levels/copies
-under `unknown_<x>x<y>` keys until a labelling pass maps them to names (`tools/label_cards.py`).
+## What the account actually owns (read live 2026-12-04)
 
-Sample: 124x715 lv2 (25, 4); 308x717 lv1 (6, 2); 491x715 lv1 (25, 2); 672x715 lv1 (1, 2); 124x1033 lv1 (); 489x1033 lv3 (3, 2).
+Correction to an earlier reading in this session: the grid badges OCR as `1級`/`3級`, but the **card detail
+popup says `11級` / `13級`** — Vision drops the leading `1` on the badge. The account's cards are **level 11-13**,
+not level 1-3, and the earlier "all level 1-3" note was an OCR artifact, not a finding.
+
+- **Cards collected: 10 of 123** (`已收集：10/123` in 我的牌庫 / card library).
+- Names read from the detail popups (Traditional Chinese, as the game is set): 弓箭手 (Archers), 萬箭齊發
+  (Arrows), 哥布林小屋 (Goblin Hut), 哥布林牢籠 (Goblin Cage), 骷髏兵 (Skeletons), 炸彈兵 (Bomber),
+  雷電法術 (Lightning, 史詩/Epic, 11級).
+- **Open question that matters:** that list does not match the deck the bot assumes it is playing
+  (Knight · Firecracker · Minions · Arrows · Fireball · Giant · Mini-P.E.K.K.A · Valkyrie). Only Arrows is
+  common to both, and the library holds 10 cards while the assumed deck needs 8 specific ones. If the deck is
+  different, the histogram card-identity mapping in `autoplay/cards_hist.py` is naming the wrong cards, and every
+  cost/decision in the engine is based on the wrong card — worth resolving before any further strategy work.
+
+How to read a card reliably: tap the card tile in 牌庫 → the popup shows the name and level → `adb` back returns
+to the grid. Done by script in this session; positions are (124/308/491/672, y-70 above each badge).
+
+Navigation notes for next time: the 皇室分紅 modal must be dismissed with 關閉 before the bottom tabs respond;
+the cards tab is at (240,1290); 牌組 / 收藏 / 我牌庫 are text tabs inside. Back-presses on the library can raise
+a "確定要離開《部落衝突：皇室戰爭》？" dialog — cancel it with 取消.
