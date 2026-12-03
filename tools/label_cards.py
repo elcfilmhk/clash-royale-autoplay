@@ -23,13 +23,35 @@ LABELS = os.path.join(ROOT, "data", "card_labels.json")
 SHEET = os.path.join(ROOT, "shots", "cards_sheet.jpg")
 
 
-def tiles():
-    return sorted(glob.glob(os.path.join(CARDS, "*.jpg")))
+def tiles(prefix=None):
+    """Card crops, newest capture only unless `prefix` is given.
+
+    Two capture sessions (the aborted first attempt and today's) leave the same card on disk twice, which is
+    what made the first contact sheet look duplicated.
+    """
+    out = sorted(glob.glob(os.path.join(CARDS, "*.jpg")))
+    if prefix:
+        out = [p for p in out if os.path.basename(p).startswith(prefix)]
+    return out
+
+
+def dedupe(paths, tol=10.0):
+    """Drop crops that are the same picture (32x32 grey mean-abs-diff below `tol`)."""
+    import numpy as np
+    from PIL import Image
+    kept, sigs = [], []
+    for p in paths:
+        v = np.asarray(Image.open(p).convert("L").resize((32, 32)), dtype=np.float32)
+        if any(np.abs(v - k).mean() < tol for k in sigs):
+            continue
+        kept.append(p)
+        sigs.append(v)
+    return kept
 
 
 def montage(cols=5, tile=150, pad=8, label=True):
     from PIL import Image, ImageDraw
-    paths = tiles()
+    paths = dedupe(tiles(os.environ.get("CARD_PREFIX")))
     if not paths:
         raise SystemExit("no tiles in shots/cards/ — run tools/read_collection.py first")
     rows = (len(paths) + cols - 1) // cols
