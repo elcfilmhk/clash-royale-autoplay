@@ -1,0 +1,6 @@
+strategy v6.3.0 (cycle-only)
+
+=== match 1 (strategy v6.3.0) ===
+t=  4.3s CYCLE at 10.0 elixir -> Firecracker (3) @(250, 900) elixir_before=10.0
+t=  8.3s CYCLE at 7.66 elixir -> Minions (3) @(250, 900) elixir_before=7.66
+t= 17.2s CYCLE at 6.05 elixir -> Minions (3) @(250, 900) elixir_before=6.05

@@ -1,0 +1,25 @@
+strategy v6.3.0 (cycle-only)
+
+=== match 1 (strategy v6.3.0) ===
+t=  4.2s CYCLE at 10.0 elixir -> Firecracker (3) @(250, 900) elixir_before=10.0
+t=  8.2s CYCLE at 7.66 elixir -> Minions (3) @(250, 900) elixir_before=7.66
+t= 17.3s CYCLE at 6.05 elixir -> Minions (3) @(250, 900) elixir_before=6.05
+t= 23.4s CYCLE at 6.08 elixir -> Knight (3) @(250, 900) elixir_before=6.08
+    [cell:search disabled] two deploys in a row spent no elixir
+t= 32.4s CYCLE at 6.08 elixir -> Valkyrie (4) @(250, 900) elixir_before=6.08
+t= 43.3s CYCLE at 6.04 elixir [cell:rules] -> Firecracker (3) @(250, 900) elixir_before=6.04
+t= 52.4s CYCLE at 6.05 elixir [cell:rules] -> Mini P.E.K.K.A (4) @(250, 900) elixir_before=6.05
+t= 63.3s CYCLE at 6.08 elixir [cell:rules] -> Minions (3) @(250, 900) elixir_before=6.08
+t= 72.2s CYCLE at 6.05 elixir [cell:rules] -> Knight (3) @(250, 900) elixir_before=6.05
+t= 81.2s CYCLE at 6.05 elixir [cell:rules] -> Valkyrie (4) @(250, 900) elixir_before=6.05
+t= 92.3s CYCLE at 6.05 elixir [cell:rules] -> Firecracker (3) @(250, 900) elixir_before=6.05
+t= 98.7s CYCLE at 6.05 elixir [cell:rules] -> Mini P.E.K.K.A (4) @(250, 900) elixir_before=6.05
+t=104.9s CYCLE at 6.05 elixir [cell:rules] -> Minions (3) @(250, 900) elixir_before=6.05
+t=108.7s CYCLE at 6.08 elixir [cell:rules] -> Minions (3) @(250, 900) elixir_before=6.08
+  match over after 117s (4 unreadable frames)
+    screen at exit: runs/miss-091416.jpg tokens=['獲勝者！', 'SpectRalYue', '無部落', 'VS', '123456', '1/-15', '無部落', '再來一場', '確定']
+  deploys/min: 7.1
+  RESULT: loss  (banner_y=144, trophy -15)  deploys=14 defends=0  streak=0
+
+summary:
+  loss  deploys=14  defends=0   gold ours=0 theirs=14697
