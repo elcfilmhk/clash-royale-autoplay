@@ -67,7 +67,7 @@ def v6_cycle_control():
                          and e + 1e-9 >= S.card_info(c)["elixir"]), None)
             if pick:
                 ty = t["ty"] + (1.1 if team == 0 else -1.1)
-                ty = max(4.2, min(15.0, ty)) if team == 0 else max(17.0, min(27.8, ty))
+                ty = max(2.0, min(14.0, ty)) if team == 0 else max(20.0, min(29.0, ty))
                 log(f"defend:{pick}")
                 return (pick, t["tx"], ty)
 
@@ -136,7 +136,7 @@ def cycle_control(push_gate="ahead", bridge_pressure=False, name="cycle-control"
                          and e + 1e-9 >= S.card_info(c)["elixir"]), None)
             if pick:
                 ty = t["ty"] + (1.1 if team == 0 else -1.1)
-                ty = max(4.2, min(15.0, ty)) if team == 0 else max(17.0, min(27.8, ty))
+                ty = max(2.0, min(14.0, ty)) if team == 0 else max(20.0, min(29.0, ty))
                 log(f"defend:{pick}")
                 return (pick, t["tx"], ty)
 
@@ -161,7 +161,7 @@ def cycle_control(push_gate="ahead", bridge_pressure=False, name="cycle-control"
             if cheap and e + 1e-9 >= cheap[0]["cost"]:
                 lane = ST.weakest_lane(v)
                 log(f"pressure:{cheap[0]['name']}")
-                return (cheap[0]["name"], 6.5 if lane == 0 else 11.5, 15.0 if team == 0 else 17.0)
+                return (cheap[0]["name"], 6.5 if lane == 0 else 11.5, 14.0 if team == 0 else 20.2)
 
         cheap = sorted([h for h in v.me["hand"] if h["kind"] == "TROOP"], key=lambda h: h["cost"])
         if cheap and e + 1e-9 >= cheap[0]["cost"]:

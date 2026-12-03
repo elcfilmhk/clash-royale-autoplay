@@ -20,16 +20,20 @@ def tile_to_xy(tx, ty):
 
 
 def own_zone(team):
-    """legal tile range (y) for a troop deploy."""
+    """legal tile range (y) for a troop deploy, measured with `probe_legal.py`.
+
+    Team 1's old band started at y=17.0, which is WATER (`check_deploy` -> 6) and the command was
+    silently dropped by the runner; the first legal tile is 20.0.
+    """
     if team == 0:
-        return (3.5, 15.0)
-    return (17.0, 28.5)
+        return (2.0, 14.0)
+    return (20.0, 29.0)
 
 
 def opponent_zone(team):
     if team == 0:
-        return (17.0, 28.5)
-    return (3.5, 15.0)
+        return (20.0, 29.0)
+    return (2.0, 14.0)
 
 
 class View:

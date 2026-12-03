@@ -66,7 +66,7 @@ def repo_policy(fix_gate=False, fix_hold=False, fix_defence=False, name="R0"):
                     ty = t["ty"] + (depth if team == 0 else -depth)
                 else:
                     ty = t["ty"] + (TH["intercept_dy"] / 45.0)   # -35 px ~ -0.8 tiles
-                ty = max(4.2, min(15.0, ty)) if team == 0 else max(17.0, min(27.8, ty))
+                ty = max(2.0, min(14.0, ty)) if team == 0 else max(20.0, min(29.0, ty))
                 log(f"defend:{pick}")
                 return (pick, t["tx"], ty)
 

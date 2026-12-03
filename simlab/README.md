@@ -37,6 +37,15 @@ pip install royalesim scikit-learn        # scikit-learn only for distill.py
 | `exp3_llm.py` | LLM-as-policy pilot (ollama or any OpenAI-compatible endpoint) |
 | `exp4_repo_rules.py` | `autoplay/engine.py`'s cascade ported to the sim + A/B of three proposed fixes |
 | `exp5_priors.py` | policy built from measured replay priors (5,000 battles) |
+| `opponents.py` | five **reactive** archetype opponents (beatdown/air/cycle/spellbait/siege), each with its own deck, win condition, defence and counterpush — the instrument for opponent-aware claims |
+| `live_policies.py` | the shipped strategy (v7.3) ported to the sim on the account's real deck, plus the cycle-only control |
+| `adaptive.py` | cycle-only + online deck read (revealed cards) + one archetype switch; `oracle_tag=` for the perfect-read bound |
+| `evalutil.py` | the single paired, side-swapped evaluator (see the bug list in the experiment doc) |
+| `calib.py` | per-cell calibration of the reactive opponents + the engine's side bias |
+| `exp6_adapt.py` | EX6: cycle-only vs v7.3 vs adaptive vs oracle, per archetype (N=150, ~17 min) |
+| `diag_tempo.py` | deploys/match per arm — the currency these matches are decided in |
+| `probe_legal.py` | measures the legal deploy bands per side (team 0 y 2-14, team 1 y 20-29) |
+| `stats_adapt.py` | two-proportion z / p for the EX6 result table |
 | `distill.py` | teacher→student distillation (card head + discrete-cell head) |
 | `llm_policy.py` | prompt/state rendering, JSON parsing, elixir gate, rule fallback |
 

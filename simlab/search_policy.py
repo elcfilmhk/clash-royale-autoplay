@@ -90,8 +90,8 @@ def candidates(v, team, e):
     foes = [u for u in v.units if u["team"] != team and u["kind"] == "TROOP"]
     threats = [f for f in foes if (f["ty"] < 16 if team == 0 else f["ty"] > 16)]
     out = []
-    back_y = 4.5 if team == 0 else 27.5
-    bridge_y = 15.0 if team == 0 else 17.0
+    back_y = 4.5 if team == 0 else 28.0
+    bridge_y = 14.0 if team == 0 else 20.2
     for h in hand:
         name = h["name"]
         spell = S.card_info(name)["card_kind"] == "SPELL"

@@ -23,6 +23,12 @@ v6.1.0 1W/3L, v6.2.0 4W/1L, **v6.3.0 10W/4L** — 19W–33L overall.
 The three wins came **without a single defensive play**. Cheap churn at 6 elixir beat every elaborate rule
 set — which the simulator had predicted before it was tried live.
 
+**Opponent-adaptive strategy: measured and rejected (2026-12-05).** With a new *reactive* archetype
+opponent model, the deck read from revealed cards is accurate (92-100%, 100% coverage), and every
+archetype-conditioned switch was still neutral or negative: cycle-only 76.7% → adaptive 62.0% vs beatdown
+(p≈0.006), 85.3% → 82.0% vs air, 62.0% → 53.3% vs spellbait, 93.3% → 87.3% vs siege, 98.0% → 98.0% vs
+cycle. Full table: `docs/experiments/2026-12-05-adaptive-opponents.md`.
+
 ## 2. What is in the repo now
 
 | path | what it is |
@@ -59,6 +65,12 @@ set — which the simulator had predicted before it was tried live.
    Fix direction: classify over legal tiles instead.
 6. **Language models lose as players.** Local A3B 35B (0.58 s/decision) 0W–4L; 9B (2.3 s) 0W–3L; both with
    100% valid JSON. They are usable as offline critics/labellers, not as the live brain.
+7. **"Adapt to the opponent's deck" does not pay on this deck.** Against five reactive archetypes (spread
+   **36 pp** for cycle-only, 62.0-98.0 — versus 8 pp for the replay harness), a cost-weighted read of
+   revealed cards is right 92-100% of the time, yet every tempo-neutral switch lost or tied. The oracle
+   arm (true archetype from tick 0) is **worse** than the online read vs beatdown (50.7 vs 62.0): acting
+   early on a deck read withholds the card that wins the midgame. Instrument: `simlab/opponents.py`,
+   `simlab/exp6_adapt.py`.
 
 ## 4. Retractions — numbers that must not be quoted
 
@@ -97,7 +109,14 @@ set — which the simulator had predicted before it was tried live.
 - **Search planner on the device is unproven**: it needs a simulator snapshot of a *pixel-sensed* state, and
   it only finds ~0.4 legal candidates per decision, so much of its edge is "concedes little".
 - **Opponents in the replay harness cannot react** — they replay a human's sequence; the defence fallback is
-  crude. Win rates there are a proxy, not a forecast.
+  crude. Win rates there are a proxy, not a forecast. `simlab/opponents.py` now supplies reactive
+  archetypes; use those for anything that claims to be opponent-aware.
+- **Three harness bugs found 2026-12-05, fixed in `main`**: team 1's deploy band was clamped to `y >= 17.0`,
+  which is water (`check_deploy` → 6), so those defence deploys were silently dropped (measured bands:
+  team 0 `y 2-14`, team 1 `y 20-29`, `simlab/probe_legal.py`); two evaluation scripts counted the other
+  team's win in the swap branch (`simlab/evalutil.py` is now the single implementation); and the engine has
+  a side bias (same policy both sides: team 0 14/40, team 1 25/40), so only paired, side-swapped numbers
+  count. Per-version tables recorded before this date may move by a few points.
 - **Card levels**: Vision OCR reads the *numbers* (`tools/read_collection.py` — 6/6 cards on screen), but the
   grid renders card *names* as art only, so identity needs a one-time labelling of the crops in `shots/cards/`.
   Levels stay `null` in `data/collection.json` until that pass is done.
