@@ -5,7 +5,7 @@ claim here is reproducible with the commands at the bottom.
 
 ## 1. Where it stands
 
-**142 live matches: 45W–97L (31.7%).** Milestone M1 (5 consecutive wins) is **not reached**; the best streak is
+**173 live matches: 55W–118L (31.8%).** Milestone M1 (5 consecutive wins) is **not reached**; the best streak is
 **4** (v6.3.0, one series). M2 (7) is untouched.
 
 | version | plan | live record |
@@ -19,7 +19,8 @@ claim here is reproducible with the commands at the bottom.
 | **v6.3.0** | **cycle-only** | **27W/40L (40%)** |
 | v6.5.0 | cycle + one-card defence | 6W/14L (30%) |
 | v6.6.0 | paired cycle (8.5 elixir) | 1W/12L (8%) |
-| v6.7.0 | fast cycle (5.0 elixir) | 2W/2L, series still running |
+| v6.7.0 | fast cycle (5.0 elixir) | 6W/6L (33%) |
+| v6.8.0 | cycle + search-chosen cell | **9W/10L (47%)**, best streak 3 — 1W/9L of its first run is void (coordinate bug) |
 
 ## 2. What is established
 

@@ -72,6 +72,10 @@ set — which the simulator had predicted before it was tried live.
 
 ## 5. Known weaknesses / open issues
 
+- **v6.8.0 clean live series: 9W/10L (47%), best streak 3.** Search-chosen placement works mechanically now
+  (targets land at (200,837); the earlier 1W/9L is void — double-scaled coordinates). It is +7 pp on v6.3's
+  40% but n=19, so it is **inside the noise band** and the all-or-nothing pattern is unchanged: wins deal
+  ~14,240, losses deal exactly 0.
 - **H1 (search survivability) passed offline**: score now includes HP still alive at the horizon;
   N=60 replay opponents gives 91.7% (55/1/4) with 5,495 dealt / 2,224 conceded, against 86.7% / 5,519 / 2,320
   before. Promoted as **v6.8.0** for a 40-match live test (see `docs/NEXT-STEPS.md`).
