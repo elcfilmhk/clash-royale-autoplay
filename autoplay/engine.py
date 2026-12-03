@@ -191,8 +191,11 @@ def decide(state, s) -> Optional[dict]:
             else:
                 lane = self._lane_flip
                 self._lane_flip ^= 1
+            # per-card depth beats per-cost depth: the corpus says a 4-cost Giant belongs at the river while a
+            # 4-cost Musketeer belongs at the back, so the card, not its price, decides the distance.
+            y_by_name = getattr(s, "cycle_y_by_name", None) or {}
             y_by_cost = getattr(s, "cycle_y_by_cost", None) or {}
-            y = y_by_cost.get(cheapest["cost"], getattr(s, "cycle_y", 900))
+            y = y_by_name.get(cheapest["name"], y_by_cost.get(cheapest["cost"], getattr(s, "cycle_y", 900)))
             target = (lanes[lane], y)
             why = f"CYCLE at {e} elixir (lane {lane}, y={y} for cost {cheapest['cost']})"
         return {"card": cheapest, "target": target, "reason": why}

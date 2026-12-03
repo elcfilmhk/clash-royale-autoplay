@@ -57,7 +57,8 @@ class Strategy:
     cycle_split: bool = False             # v6.9: lane chosen from the weaker tower, depth from the card's cost
     cycle_lanes: tuple = (330, 470)
     cycle_y: int = 900
-    cycle_y_by_cost: dict = None          # {5: bridge, 4: mid, 3: back}            # v6.4: rules pick the card, the simulator picks the cell
+    cycle_y_by_cost: dict = None          # {5: bridge, 4: mid, 3: back}
+    cycle_y_by_name: dict = None          # per-card screen y, fitted from the replay corpus            # v6.4: rules pick the card, the simulator picks the cell
     bridge_push_at: float = 0.0           # with the bar this full and nothing threatening, spend into a push
     bridge_x: tuple = (330, 470)          # the two bridge columns
     bridge_y: int = 690                   # just below the river on our side
@@ -549,6 +550,36 @@ V69 = Strategy(
     bridge_push_at=0.0,
 )
 REGISTRY["6.9"] = V69
+
+V70 = Strategy(
+    version="7.0.0",
+    name="human-placement",
+    notes=("Placement fitted to 332,607 real play_card actions from 5,000 ladder replays (HuggingFace corpus). "
+           "In the own frame (y=0 our back wall, y=16 the river, mirrored so both sides are comparable): Giant "
+           "median y=14 and Mini P.E.K.K.A 14 - i.e. at the river; Knight 12, Minions 13; Archers and Musketeer 7 "
+           "- at the back; spells land on the enemy side (Arrows 21, Fireball 22). Lanes are 50/50. The bot had "
+           "one cell for everything, always the left lane. Screen y = 1340 - y_tiles*41.875."),
+    win_condition="cycle",
+    defence_enabled=False,
+    spells_enabled=True,
+    giant_min_elixir=98.0,
+    giant_max_enemy_units=0,
+    push_clears="field",
+    cycle_at=6.0,
+    cycle_target=(355, 754),
+    cycle_split=True,
+    cycle_lanes=(330, 470),
+    cycle_y=838,
+    cycle_y_by_name={"Giant": 754, "Mini P.E.K.K.A": 754, "Knight": 838, "Minions": 796,
+                     "Archers": 1047, "Musketeer": 1047, "Fireball": 420, "Arrows": 460},
+    counterpush=False,
+    lane_targeting=True,
+    layered_defence=False,
+    air_aware=False,
+    spell_finish_below=0,
+    bridge_push_at=0.0,
+)
+REGISTRY["7.0"] = V70
 
 
 def get(version: str) -> Strategy:
