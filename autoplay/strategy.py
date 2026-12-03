@@ -58,7 +58,8 @@ class Strategy:
     cycle_lanes: tuple = (330, 470)
     cycle_y: int = 900
     cycle_y_by_cost: dict = None          # {5: bridge, 4: mid, 3: back}
-    cycle_y_by_name: dict = None          # per-card screen y, fitted from the replay corpus            # v6.4: rules pick the card, the simulator picks the cell
+    cycle_y_by_name: dict = None          # per-card screen y, fitted from the replay corpus
+    giant_target_y: int = 754             # corpus median for a Giant push (the river)            # v6.4: rules pick the card, the simulator picks the cell
     bridge_push_at: float = 0.0           # with the bar this full and nothing threatening, spend into a push
     bridge_x: tuple = (330, 470)          # the two bridge columns
     bridge_y: int = 690                   # just below the river on our side
@@ -641,6 +642,38 @@ V72 = Strategy(
     bridge_push_at=0.0,
 )
 REGISTRY["7.2"] = V72
+
+V73 = Strategy(
+    version="7.3.0",
+    name="giant-first",
+    notes=("Nine v7 matches dealt exactly 0 tower damage. Cause found in the logs: 'cheapest card' cycling "
+           "always picks 3-cost Archers, so the deck's only win condition (Giant, 5) was never played. v7.3 "
+           "pushes the Giant at 9 elixir when the field is clear, to the river in the weaker lane (corpus median "
+           "y=14 -> screen 754), and keeps v7.2's hold-and-defend cycle otherwise."),
+    win_condition="cycle",
+    defence_enabled=True,
+    spells_enabled=True,
+    elixir_reserve=2.0,
+    air_aware=True,
+    giant_min_elixir=9.0,
+    giant_max_enemy_units=0,
+    push_clears="field",
+    giant_target_y=754,
+    cycle_at=8.0,
+    cycle_target=(355, 754),
+    cycle_split=True,
+    cycle_lanes=(330, 470),
+    cycle_y=838,
+    cycle_y_by_name={"Giant": 754, "Mini P.E.K.K.A": 754, "Knight": 838, "Minions": 796,
+                     "Archers": 1047, "Musketeer": 1047, "Fireball": 420, "Arrows": 460},
+    defend_intercept_dy=0,
+    counterpush=False,
+    lane_targeting=True,
+    layered_defence=False,
+    spell_finish_below=0,
+    bridge_push_at=0.0,
+)
+REGISTRY["7.3"] = V73
 
 
 def get(version: str) -> Strategy:

@@ -156,7 +156,8 @@ def decide(state, s) -> Optional[dict]:
             lw = left[0]["w"] if left else 0
             rw = right[0]["w"] if right else 0
             if lw and rw and lw != rw:
-                target = (330, 900) if lw < rw else (470, 900)   # push the weaker tower
+                gy = getattr(s, "giant_target_y", 754)           # corpus: a Giant belongs at the river
+                target = (330, gy) if lw < rw else (470, gy)     # push the weaker tower
         return {"card": giant, "target": target,
                 "reason": f"PUSH Giant (elixir {e}, their units {len(gate_units)})"}
 
