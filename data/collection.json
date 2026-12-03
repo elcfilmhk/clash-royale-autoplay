@@ -1,36 +1,57 @@
 {
+ "observed": "2026-12-04, tablet R83W90N98RB, Traditional-Chinese UI",
+ "owned_count": "10/123 (已收集：10/123)",
+ "note": "Levels read from card-detail popups where shown; grid badges for the rest. The earlier '11級/13級' reading was an OCR artifact - the account has no card above level 3.",
  "cards": {
   "Knight": {
-   "level": null,
-   "copies": null
+   "level": 2,
+   "copies": null,
+   "zh": "騎士"
   },
-  "Firecracker": {
-   "level": null,
-   "copies": null
-  },
-  "Minions": {
-   "level": null,
-   "copies": null
+  "Archers": {
+   "level": 2,
+   "copies": null,
+   "zh": "弓箭手"
   },
   "Arrows": {
-   "level": null,
-   "copies": null
+   "level": 1,
+   "copies": null,
+   "zh": "萬箭齊發"
   },
-  "Fireball": {
-   "level": null,
-   "copies": null
+  "Minions": {
+   "level": 1,
+   "copies": null,
+   "zh": "亡靈"
   },
-  "Giant": {
+  "Musketeer": {
    "level": null,
-   "copies": null
+   "copies": null,
+   "zh": "火槍手"
   },
-  "MiniPekka": {
+  "GoblinHut": {
    "level": null,
-   "copies": null
+   "copies": null,
+   "zh": "哥布林小屋"
   },
-  "Valkyrie": {
+  "GoblinCage": {
    "level": null,
-   "copies": null
+   "copies": null,
+   "zh": "哥布林牢籠"
+  },
+  "Skeletons": {
+   "level": null,
+   "copies": null,
+   "zh": "骷髏兵"
+  },
+  "Bomber": {
+   "level": null,
+   "copies": null,
+   "zh": "炸彈兵"
+  },
+  "Lightning": {
+   "level": null,
+   "copies": null,
+   "zh": "雷電法術"
   },
   "unknown_124x715": {
    "level": 2,
@@ -120,6 +141,5 @@
     2
    ]
   }
- },
- "note": "Seeded from the deck the bot plays. The battle hand also showed Musketeer once, so the account probably owns more than these 8 - update this file (level/copies) from the Collection screen."
+ }
 }
