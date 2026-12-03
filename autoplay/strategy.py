@@ -612,6 +612,36 @@ V71 = Strategy(
 )
 REGISTRY["7.1"] = V71
 
+V72 = Strategy(
+    version="7.2.0",
+    name="hold-and-defend",
+    notes=("v7.1 plus elixir discipline: cycle_at 8.0 instead of 6.0, so the bot stops dumping cards at the cap "
+           "(the recorded loss cycled Archers four times at 10.0 elixir while the opponent pushed) and keeps "
+           "enough in hand to answer the next threat. Defence and corpus placement unchanged."),
+    win_condition="cycle",
+    defence_enabled=True,
+    spells_enabled=True,
+    elixir_reserve=2.0,
+    air_aware=True,
+    giant_min_elixir=98.0,
+    giant_max_enemy_units=0,
+    push_clears="field",
+    cycle_at=8.0,
+    cycle_target=(355, 754),
+    cycle_split=True,
+    cycle_lanes=(330, 470),
+    cycle_y=838,
+    cycle_y_by_name={"Giant": 754, "Mini P.E.K.K.A": 754, "Knight": 838, "Minions": 796,
+                     "Archers": 1047, "Musketeer": 1047, "Fireball": 420, "Arrows": 460},
+    defend_intercept_dy=0,
+    counterpush=False,
+    lane_targeting=True,
+    layered_defence=False,
+    spell_finish_below=0,
+    bridge_push_at=0.0,
+)
+REGISTRY["7.2"] = V72
+
 
 def get(version: str) -> Strategy:
     key = version.lstrip("v")
