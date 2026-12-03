@@ -13,6 +13,12 @@ RIVER_Y = 16 * TILE
 
 OUR_DECK = ["Knight", "Firecracker", "Minions", "Arrows", "Fireball", "Giant", "MiniPekka", "Valkyrie"]
 
+# The deck the account actually owns (`data/decks.json` -> "current-ladder"). `OUR_DECK` above is the
+# original lab deck and is kept only so recorded experiments stay reproducible; it lists Firecracker and
+# Valkyrie, which this account does not own. New experiments should pass OWNED_DECK explicitly
+# (`live_policies.OUR_DECK` is the same list, and "Archers" is `Archer` in royalesim 0.1.63).
+OWNED_DECK = ["Knight", "Archer", "Minions", "Arrows", "Fireball", "Giant", "MiniPekka", "Musketeer"]
+
 _catalogue = None
 _ids = None
 _cards = None
