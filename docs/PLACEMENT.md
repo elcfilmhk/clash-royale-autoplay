@@ -52,3 +52,16 @@ corpus medians put them on the enemy side).
 The tablet dropped off ADB before v7.0 could play a match, so every number in this file is corpus-side, not
 ladder-side. The claim to test is narrow and falsifiable: **does corpus-fitted placement change the damage-dealt
 column?** If yes, the all-or-nothing damage pattern was a placement problem; if no, it is the deck/levels.
+
+## 5. The change that mattered (2026-12-04)
+
+Nine v7 matches — v7.0 / v7.1 / v7.2 — dealt **exactly 0 tower damage**. Placement was varied, defence fired,
+elixir was held, and nothing changed the damage column, because the deck's only win condition had its gate
+disabled since v6.3 (`giant_min_elixir = 98`), so "cycle the cheapest card" always chose 3-cost Archers and Giant
+never left the hand.
+
+v7.3 pushes Giant at 9 elixir into the weaker lane at the river. First three matches: **2W–1L**, damage dealt
+**4,637 / 14,242 / 9,607** — mean 9,495/match against 0 for every previous v7 run, and even the loss dealt 4,637.
+
+The lesson is not "placement doesn't matter"; it is that a policy which never plays its win condition can't be
+fixed by placing the cards it does play more nicely.
