@@ -229,7 +229,9 @@ class Runner:
                 # A deploy whose touch misses still logs a decision, and elixir then never drops — the
                 # (8800,35154) run redeployed Valkyrie 17 times at 10.0 elixir. Two no-spend deploys in a row
                 # mean the searched cell is not reaching the game: drop back to the rule's cells.
-                if _last_elixir is not None and not search_off:
+                _search_on = (getattr(self.strategy, "search_cells", False)
+                              or os.environ.get("CRA_SEARCH_CELLS") == "1")
+                if _search_on and _last_elixir is not None and not search_off:
                     if before >= _last_elixir - 0.3:
                         _no_spend += 1
                         if _no_spend >= 2:
