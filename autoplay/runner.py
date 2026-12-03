@@ -267,11 +267,50 @@ class Runner:
             print(f"  deploys/min: {len(spends) / ((time.time()-t0)/60):.1f}")
         return log
 
+    def _record_start(self, tag):
+        """screenrecord the match (180 s per file, chained) so a loss can be reviewed instead of guessed at."""
+        self._rec = []
+        try:
+            self._rec_n = 1
+            self._rec_files = []
+            self._rec_proc = subprocess.Popen(
+                ["adb", "-s", SERIAL, "shell", "screenrecord", "--time-limit", "180",
+                 "--bit-rate", "2500000", f"/sdcard/rec_{tag}_{self._rec_n}.mp4"])
+        except Exception as e:
+            print(f"  recording unavailable: {e}")
+            self._rec_proc = None
+
+    def _record_stop(self, tag):
+        if not getattr(self, "_rec_proc", None):
+            return []
+        try:
+            self._rec_proc.wait(timeout=190)
+        except Exception:
+            subprocess.run(["adb", "-s", SERIAL, "shell", "pkill", "-INT", "screenrecord"], capture_output=True)
+            time.sleep(1.5)
+        out = []
+        os.makedirs("runs/videos", exist_ok=True)
+        for n in range(1, getattr(self, "_rec_n", 1) + 1):
+            remote = f"/sdcard/rec_{tag}_{n}.mp4"
+            local = f"runs/videos/{tag}_{n}.mp4"
+            r = subprocess.run(["adb", "-s", SERIAL, "pull", remote, local], capture_output=True, text=True)
+            if os.path.exists(local) and os.path.getsize(local) > 100000:
+                out.append(local)
+            subprocess.run(["adb", "-s", SERIAL, "shell", "rm", "-f", remote], capture_output=True)
+        if out:
+            print(f"  recorded: {', '.join(out)}")
+        return out
+
     def run_once(self, max_s=200, verbose=True):
         if self.ensure_lobby() != "battle":
             print("  could not start a battle")
             return None
+        tag = time.strftime("%H%M%S")
+        recording = os.environ.get("CRA_RECORD") == "1"
+        if recording:
+            self._record_start(tag)
         log = self.play_match(max_s, verbose)
+        videos = self._record_stop(tag) if recording else []
         for _ in range(12):
             time.sleep(2.5)
             res, img = self.read_result()
@@ -280,6 +319,8 @@ class Runner:
                 res["deploys"] = self.deploys
                 res["defends"] = self.defends
                 res["log"] = log
+                if videos:
+                    res["videos"] = videos
                 return res
         return None
 

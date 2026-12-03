@@ -1,0 +1,80 @@
+strategy v7.1.0 (human-placement+defence)
+deck current-ladder: Knight · Archers · Minions · Arrows · Fireball · Giant · Mini P.E.K.K.A · Musketeer
+
+=== match 1 (strategy v7.1.0) ===
+t=  2.8s DEFEND 3 threat(s) x=444 w=23 -> Minions (3) @(444, 800) elixir_before=10.0
+  match over after 9s (4 unreadable frames)
+    screen at exit: runs/miss-150938.jpg tokens=['亞', '獲勝者！', 'Adika', '無部落', 'VS', '123456', '12-14', '無部落', 'P4', '再來一場', '確定']
+  deploys/min: 6.0
+  recorded: runs/videos/150929_1.mp4
+  no result detected; retrying
+
+=== match 1 (strategy v7.1.0) ===
+    [not-battle] elixir=None hand_conf=[0.18, 0.12, 0.18, 0.2]
+    [not-battle] elixir=None hand_conf=[0.04, 0.03, 0.02, 0.02]
+t=  3.3s SPELL Fireball on 2 clustered units -> Fireball (4) @(202, 508) elixir_before=9.22
+t=  6.5s CYCLE at 6.88 elixir (lane 0, y=796 for cost 3) -> Minions (3) @(330, 796) elixir_before=6.88
+t= 16.0s CYCLE at 6.17 elixir (lane 1, y=796 for cost 3) -> Minions (3) @(470, 796) elixir_before=6.17
+t= 35.8s DEFEND 1 threat(s) x=396 w=19 -> Knight (3) @(396, 800) elixir_before=3.24
+t= 38.8s DEFEND 4 threat(s) x=130 w=26 -> Knight (3) @(130, 800) elixir_before=3.68
+t= 48.2s CYCLE at 6.05 elixir (lane 0, y=1047 for cost 3) -> Archers (3) @(330, 1047) elixir_before=6.05
+t= 51.3s CYCLE at 6.85 elixir (lane 1, y=838 for cost 3) -> Knight (3) @(470, 838) elixir_before=6.85
+t= 54.5s DEFEND 1 threat(s) x=700 w=24 -> Archers (3) @(700, 800) elixir_before=7.64
+t= 57.8s SPELL Arrows on 3 clustered units -> Arrows (3) @(186, 481) elixir_before=8.42
+t= 60.9s SPELL Fireball on 2 clustered units -> Fireball (4) @(210, 627) elixir_before=10.0
+t= 64.2s SPELL Fireball on 2 clustered units -> Fireball (4) @(211, 673) elixir_before=10.0
+t= 67.2s SPELL Fireball on 2 clustered units -> Fireball (4) @(254, 686) elixir_before=10.0
+t= 70.3s SPELL Arrows on 3 clustered units -> Arrows (3) @(322, 698) elixir_before=6.88
+t= 73.6s CYCLE at 6.85 elixir (lane 0, y=838 for cost 3) -> Knight (3) @(330, 838) elixir_before=6.85
+t= 76.7s DEFEND 2 threat(s) x=523 w=36 tank -> Mini P.E.K.K.A (4) @(523, 800) elixir_before=7.64
+t= 80.1s CYCLE at 9.22 elixir (lane 1, y=796 for cost 3) -> Minions (3) @(470, 796) elixir_before=9.22
+t= 83.3s CYCLE at 10.0 elixir (lane 0, y=1047 for cost 3) -> Archers (3) @(330, 1047) elixir_before=10.0
+t= 86.3s CYCLE at 10.0 elixir (lane 1, y=1047 for cost 3) -> Archers (3) @(470, 1047) elixir_before=10.0
+t= 89.5s CYCLE at 10.0 elixir (lane 0, y=838 for cost 3) -> Knight (3) @(330, 838) elixir_before=10.0
+t= 92.4s CYCLE at 10.0 elixir (lane 1, y=796 for cost 3) -> Minions (3) @(470, 796) elixir_before=10.0
+t= 95.8s CYCLE at 7.66 elixir (lane 0, y=796 for cost 3) -> Minions (3) @(330, 796) elixir_before=7.66
+t= 99.0s CYCLE at 7.64 elixir (lane 1, y=838 for cost 3) -> Knight (3) @(470, 838) elixir_before=7.64
+t=102.1s DEFEND 1 threat(s) x=418 w=33 tank -> Mini P.E.K.K.A (4) @(418, 800) elixir_before=9.22
+t=105.3s CYCLE at 10.0 elixir (lane 0, y=838 for cost 3) -> Knight (3) @(330, 838) elixir_before=10.0
+t=108.4s DEFEND 1 threat(s) x=500 w=23 -> Knight (3) @(500, 789) elixir_before=10.0
+t=111.7s DEFEND 1 threat(s) x=615 w=21 -> Knight (3) @(695, 800) elixir_before=10.0
+t=114.8s CYCLE at 10.0 elixir (lane 1, y=838 for cost 3) -> Knight (3) @(470, 838) elixir_before=10.0
+t=117.8s CYCLE at 7.66 elixir (lane 0, y=796 for cost 3) -> Minions (3) @(330, 796) elixir_before=7.66
+t=121.0s CYCLE at 8.42 elixir (lane 1, y=838 for cost 3) -> Knight (3) @(470, 838) elixir_before=8.42
+t=124.0s DEFEND 1 threat(s) x=573 w=92 tank -> Mini P.E.K.K.A (4) @(525, 800) elixir_before=10.0
+t=127.0s DEFEND 1 threat(s) x=292 w=23 -> Minions (3) @(300, 800) elixir_before=7.64
+t=130.2s CYCLE at 9.22 elixir (lane 0, y=796 for cost 3) -> Minions (3) @(330, 796) elixir_before=9.22
+t=133.5s CYCLE at 10.0 elixir (lane 1, y=796 for cost 3) -> Minions (3) @(470, 796) elixir_before=10.0
+t=137.5s DEFEND 1 threat(s) x=613 w=18 -> Minions (3) @(695, 800) elixir_before=7.64
+t=141.3s CYCLE at 6.88 elixir (lane 0, y=1047 for cost 3) -> Archers (3) @(330, 1047) elixir_before=6.88
+t=145.0s DEFEND 1 threat(s) x=276 w=35 tank -> Mini P.E.K.K.A (4) @(300, 800) elixir_before=9.16
+t=148.7s CYCLE at 10.0 elixir (lane 1, y=1047 for cost 3) -> Archers (3) @(470, 1047) elixir_before=10.0
+t=152.7s CYCLE at 7.64 elixir (lane 0, y=796 for cost 3) -> Minions (3) @(330, 796) elixir_before=7.64
+t=156.3s CYCLE at 6.85 elixir (lane 1, y=796 for cost 3) -> Minions (3) @(470, 796) elixir_before=6.85
+t=159.9s CYCLE at 6.83 elixir (lane 0, y=796 for cost 3) -> Minions (3) @(330, 796) elixir_before=6.83
+t=163.1s CYCLE at 6.05 elixir (lane 1, y=796 for cost 3) -> Minions (3) @(470, 796) elixir_before=6.05
+t=166.2s CYCLE at 7.64 elixir (lane 0, y=754 for cost 4) -> Mini P.E.K.K.A (4) @(330, 754) elixir_before=7.64
+t=169.5s SPELL Fireball on 2 clustered units -> Fireball (4) @(289, 767) elixir_before=10.0
+t=172.7s CYCLE at 6.85 elixir (lane 1, y=1047 for cost 3) -> Archers (3) @(470, 1047) elixir_before=6.85
+  match over after 179s (4 unreadable frames)
+    screen at exit: runs/miss-151639.jpg tokens=['亞', '獲勝者！', '厲害！', 'FROZeN-FRedi', '無部落', 'VS', '123456', '12-14', '無部落', '獎勵', '2X2', '30']
+  deploys/min: 14.7
+  recorded: runs/videos/151340_1.mp4
+  RESULT: loss  (banner_y=144, trophy -14)  deploys=45 defends=12  streak=0
+
+=== match 2 (strategy v7.1.0) ===
+    [not-battle] elixir=None hand_conf=[0.04, 0.03, 0.02, 0.02]
+t=  3.3s CYCLE at 9.22 elixir (lane 0, y=838 for cost 3) -> Knight (3) @(330, 838) elixir_before=9.22
+t=  6.3s CYCLE at 7.66 elixir (lane 1, y=796 for cost 3) -> Minions (3) @(470, 796) elixir_before=7.66
+t= 10.8s DEFEND 1 threat(s) x=257 w=24 -> Archers (3) @(300, 787) elixir_before=6.05
+t= 16.9s DEFEND 1 threat(s) x=214 w=18 -> Knight (3) @(130, 795) elixir_before=5.27
+t= 21.5s DEFEND 1 threat(s) x=96 w=33 tank -> Knight (3) @(96, 800) elixir_before=3.24
+t= 27.3s SPELL Arrows on 3 clustered units -> Arrows (3) @(207, 490) elixir_before=4.5
+t= 33.4s DEFEND 1 threat(s) x=302 w=24 -> Knight (3) @(302, 792) elixir_before=3.68
+t= 36.5s DEFEND 1 threat(s) x=130 w=26 -> Knight (3) @(130, 800) elixir_before=4.47
+t= 45.9s DEFEND 2 threat(s) x=130 w=26 -> Knight (3) @(130, 800) elixir_before=3.68
+t= 61.2s CYCLE at 6.04 elixir (lane 0, y=1047 for cost 3) -> Archers (3) @(330, 1047) elixir_before=6.04
+t= 64.2s CYCLE at 6.85 elixir (lane 1, y=1047 for cost 3) -> Archers (3) @(470, 1047) elixir_before=6.85
+t= 67.4s CYCLE at 7.64 elixir (lane 0, y=1047 for cost 3) -> Archers (3) @(330, 1047) elixir_before=7.64
+t= 70.5s DEFEND 1 threat(s) x=154 w=24 -> Knight (3) @(130, 797) elixir_before=8.42
+t= 73.6s DEFEND 2 threat(s) x=393 w=18 -> Minions (3) @(393, 800) elixir_before=6.88

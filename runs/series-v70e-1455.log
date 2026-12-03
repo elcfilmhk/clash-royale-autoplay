@@ -1,0 +1,89 @@
+strategy v7.0.0 (human-placement)
+deck current-ladder: Knight · Archers · Minions · Arrows · Fireball · Giant · Mini P.E.K.K.A · Musketeer
+
+=== match 1 (strategy v7.0.0) ===
+    [not-battle] elixir=None hand_conf=[0.24, 0.31, 0.17, 0.17]
+t=  3.3s CYCLE at 9.22 elixir (lane 0, y=1047 for cost 3) -> Archers (3) @(330, 1047) elixir_before=9.22
+t=  6.3s CYCLE at 10.0 elixir (lane 1, y=1047 for cost 3) -> Archers (3) @(470, 1047) elixir_before=10.0
+t=  9.4s CYCLE at 10.0 elixir (lane 0, y=1047 for cost 3) -> Archers (3) @(330, 1047) elixir_before=10.0
+t= 12.5s CYCLE at 10.0 elixir (lane 1, y=1047 for cost 3) -> Archers (3) @(470, 1047) elixir_before=10.0
+t= 15.7s SPELL Fireball on 2 clustered units -> Fireball (4) @(601, 630) elixir_before=10.0
+t= 18.8s CYCLE at 6.88 elixir (lane 0, y=796 for cost 3) -> Minions (3) @(330, 796) elixir_before=6.88
+t= 26.6s CYCLE at 6.05 elixir (lane 1, y=1047 for cost 3) -> Archers (3) @(470, 1047) elixir_before=6.05
+t= 29.9s CYCLE at 6.85 elixir (lane 0, y=1047 for cost 3) -> Archers (3) @(330, 1047) elixir_before=6.85
+t= 33.0s CYCLE at 7.64 elixir (lane 1, y=1047 for cost 3) -> Archers (3) @(470, 1047) elixir_before=7.64
+t= 36.1s CYCLE at 8.42 elixir (lane 0, y=1047 for cost 3) -> Archers (3) @(330, 1047) elixir_before=8.42
+t= 39.2s CYCLE at 9.22 elixir (lane 1, y=1047 for cost 3) -> Archers (3) @(470, 1047) elixir_before=9.22
+t= 42.5s CYCLE at 10.0 elixir (lane 0, y=1047 for cost 3) -> Archers (3) @(330, 1047) elixir_before=10.0
+t= 45.7s CYCLE at 10.0 elixir (lane 1, y=1047 for cost 3) -> Archers (3) @(470, 1047) elixir_before=10.0
+t= 48.8s CYCLE at 10.0 elixir (lane 0, y=1047 for cost 3) -> Archers (3) @(330, 1047) elixir_before=10.0
+t= 51.8s CYCLE at 10.0 elixir (lane 1, y=1047 for cost 3) -> Archers (3) @(470, 1047) elixir_before=10.0
+t= 55.0s CYCLE at 10.0 elixir (lane 0, y=1047 for cost 3) -> Archers (3) @(330, 1047) elixir_before=10.0
+  match over after 61s (4 unreadable frames)
+    screen at exit: runs/miss-145653.jpg tokens=['PaNcake59', '無部落', 'VS', '123456', '-14', '無部落']
+  deploys/min: 15.4
+  RESULT: loss  (banner_y=152, trophy -14)  deploys=16 defends=0  streak=0
+
+=== match 2 (strategy v7.0.0) ===
+    [not-battle] elixir=None hand_conf=[0.04, 0.02, 0.04, 0.04]
+t=  3.4s CYCLE at 9.22 elixir (lane 1, y=838 for cost 3) -> Knight (3) @(470, 838) elixir_before=9.22
+t=  6.6s CYCLE at 7.66 elixir (lane 0, y=796 for cost 3) -> Minions (3) @(330, 796) elixir_before=7.66
+t= 11.2s CYCLE at 6.05 elixir (lane 1, y=754 for cost 4) -> Mini P.E.K.K.A (4) @(470, 754) elixir_before=6.05
+t= 22.4s CYCLE at 6.08 elixir (lane 0, y=1047 for cost 3) -> Archers (3) @(330, 1047) elixir_before=6.08
+t= 25.6s CYCLE at 6.85 elixir (lane 1, y=1047 for cost 3) -> Archers (3) @(470, 1047) elixir_before=6.85
+t= 28.8s CYCLE at 7.64 elixir (lane 0, y=1047 for cost 3) -> Archers (3) @(330, 1047) elixir_before=7.64
+t= 31.9s CYCLE at 8.42 elixir (lane 1, y=1047 for cost 3) -> Archers (3) @(470, 1047) elixir_before=8.42
+t= 35.0s CYCLE at 9.22 elixir (lane 0, y=1047 for cost 3) -> Archers (3) @(330, 1047) elixir_before=9.22
+t= 38.2s CYCLE at 10.0 elixir (lane 1, y=1047 for cost 3) -> Archers (3) @(470, 1047) elixir_before=10.0
+t= 41.2s CYCLE at 10.0 elixir (lane 0, y=1047 for cost 3) -> Archers (3) @(330, 1047) elixir_before=10.0
+t= 44.3s CYCLE at 10.0 elixir (lane 1, y=1047 for cost 3) -> Archers (3) @(470, 1047) elixir_before=10.0
+t= 47.3s CYCLE at 10.0 elixir (lane 0, y=1047 for cost 3) -> Archers (3) @(330, 1047) elixir_before=10.0
+t= 50.5s SPELL Fireball on 2 clustered units -> Fireball (4) @(381, 700) elixir_before=10.0
+t= 53.5s CYCLE at 6.88 elixir (lane 1, y=1047 for cost 3) -> Archers (3) @(470, 1047) elixir_before=6.88
+t= 56.6s CYCLE at 6.85 elixir (lane 0, y=1047 for cost 3) -> Archers (3) @(330, 1047) elixir_before=6.85
+t= 59.6s CYCLE at 7.64 elixir (lane 1, y=1047 for cost 3) -> Archers (3) @(470, 1047) elixir_before=7.64
+t= 62.6s SPELL Arrows on 3 clustered units -> Arrows (3) @(430, 847) elixir_before=8.42
+t= 65.8s CYCLE at 7.6 elixir (lane 0, y=1047 for cost 3) -> Archers (3) @(330, 1047) elixir_before=7.6
+t= 69.1s CYCLE at 7.64 elixir (lane 1, y=1047 for cost 3) -> Archers (3) @(470, 1047) elixir_before=7.64
+t= 72.1s CYCLE at 9.22 elixir (lane 0, y=1047 for cost 3) -> Archers (3) @(330, 1047) elixir_before=9.22
+t= 75.2s CYCLE at 10.0 elixir (lane 1, y=1047 for cost 3) -> Archers (3) @(470, 1047) elixir_before=10.0
+t= 78.4s CYCLE at 10.0 elixir (lane 0, y=1047 for cost 3) -> Archers (3) @(330, 1047) elixir_before=10.0
+t= 81.6s CYCLE at 10.0 elixir (lane 1, y=1047 for cost 3) -> Archers (3) @(470, 1047) elixir_before=10.0
+  match over after 88s (4 unreadable frames)
+    screen at exit: runs/miss-145847.jpg tokens=['SPecTRallgNiS★', '無部落', 'VS', '123456', '-14', '無部落']
+  deploys/min: 15.5
+  RESULT: loss  (banner_y=144, trophy -14)  deploys=23 defends=0  streak=0
+
+=== match 3 (strategy v7.0.0) ===
+    [not-battle] elixir=None hand_conf=[0.05, 0.03, 0.02, 0.02]
+t=  3.4s CYCLE at 9.22 elixir (lane 0, y=796 for cost 3) -> Minions (3) @(330, 796) elixir_before=9.22
+t=  6.4s CYCLE at 7.66 elixir (lane 1, y=796 for cost 3) -> Minions (3) @(470, 796) elixir_before=7.66
+t= 17.2s CYCLE at 6.05 elixir (lane 0, y=1047 for cost 3) -> Archers (3) @(330, 1047) elixir_before=6.05
+t= 20.3s SPELL Arrows on 3 clustered units -> Arrows (3) @(558, 688) elixir_before=6.85
+t= 24.8s CYCLE at 6.05 elixir (lane 1, y=1047 for cost 3) -> Archers (3) @(470, 1047) elixir_before=6.05
+t= 27.8s CYCLE at 6.85 elixir (lane 0, y=1047 for cost 3) -> Archers (3) @(330, 1047) elixir_before=6.85
+t= 30.8s CYCLE at 7.64 elixir (lane 1, y=1047 for cost 3) -> Archers (3) @(470, 1047) elixir_before=7.64
+t= 33.8s CYCLE at 8.42 elixir (lane 0, y=1047 for cost 3) -> Archers (3) @(330, 1047) elixir_before=8.42
+  match over after 40s (4 unreadable frames)
+    screen at exit: runs/miss-145953.jpg tokens=['4', '獲勝者！', 'FROStYSalMON', '無部落', 'VS', '123456', '/-15', '無部落', '再來一場', '確定']
+  deploys/min: 11.7
+  RESULT: loss  (banner_y=147, trophy -15)  deploys=8 defends=0  streak=0
+
+=== match 4 (strategy v7.0.0) ===
+    [not-battle] elixir=None hand_conf=[0.04, 0.03, 0.02, 0.02]
+t=  3.1s CYCLE at 9.22 elixir (lane 1, y=796 for cost 3) -> Minions (3) @(470, 796) elixir_before=9.22
+t=  6.1s CYCLE at 7.66 elixir (lane 0, y=796 for cost 3) -> Minions (3) @(330, 796) elixir_before=7.66
+t= 10.8s CYCLE at 6.05 elixir (lane 1, y=838 for cost 3) -> Knight (3) @(470, 838) elixir_before=6.05
+t= 18.8s CYCLE at 6.13 elixir (lane 0, y=754 for cost 4) -> Mini P.E.K.K.A (4) @(330, 754) elixir_before=6.13
+t= 31.3s CYCLE at 6.05 elixir (lane 1, y=1047 for cost 3) -> Archers (3) @(470, 1047) elixir_before=6.05
+t= 34.3s CYCLE at 6.85 elixir (lane 0, y=1047 for cost 3) -> Archers (3) @(330, 1047) elixir_before=6.85
+t= 37.4s CYCLE at 7.64 elixir (lane 1, y=1047 for cost 3) -> Archers (3) @(470, 1047) elixir_before=7.64
+t= 40.5s CYCLE at 8.42 elixir (lane 0, y=1047 for cost 3) -> Archers (3) @(330, 1047) elixir_before=8.42
+t= 43.5s SPELL Fireball on 2 clustered units -> Fireball (4) @(213, 656) elixir_before=9.22
+t= 46.7s CYCLE at 6.88 elixir (lane 1, y=796 for cost 3) -> Minions (3) @(470, 796) elixir_before=6.88
+t= 54.9s CYCLE at 6.05 elixir (lane 0, y=1047 for cost 3) -> Archers (3) @(330, 1047) elixir_before=6.05
+t= 58.0s CYCLE at 6.85 elixir (lane 1, y=1047 for cost 3) -> Archers (3) @(470, 1047) elixir_before=6.85
+t= 61.1s CYCLE at 7.64 elixir (lane 0, y=1047 for cost 3) -> Archers (3) @(330, 1047) elixir_before=7.64
+t= 64.0s CYCLE at 9.23 elixir (lane 1, y=1047 for cost 3) -> Archers (3) @(470, 1047) elixir_before=9.23
+t= 67.1s CYCLE at 9.95 elixir (lane 0, y=1047 for cost 3) -> Archers (3) @(330, 1047) elixir_before=9.95
+t= 70.3s CYCLE at 10.0 elixir (lane 1, y=1047 for cost 3) -> Archers (3) @(470, 1047) elixir_before=10.0

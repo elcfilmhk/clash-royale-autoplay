@@ -1,0 +1,93 @@
+strategy v7.0.0 (human-placement)
+deck current-ladder: Knight · Archers · Minions · Arrows · Fireball · Giant · Mini P.E.K.K.A · Musketeer
+
+=== match 1 (strategy v7.0.0) ===
+    [not-battle] elixir=None hand_conf=[0.08, 0.12, 0.11, 0.07]
+    [not-battle] elixir=None hand_conf=[0.03, 0.03, 0.03, 0.03]
+Traceback (most recent call last):
+  File "/opt/anaconda3/lib/python3.13/site-packages/uiautomator2/core.py", line 105, in connect
+    self.sock = self.__device.create_connection(adbutils.Network.TCP, self.__port)
+                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.13/site-packages/adbutils/_device_base.py", line 610, in create_connection
+    return _connect(c)
+  File "/opt/anaconda3/lib/python3.13/site-packages/adbutils/_device_base.py", line 591, in _connect
+    c.check_okay()
+    ~~~~~~~~~~~~^^
+  File "/opt/anaconda3/lib/python3.13/site-packages/adbutils/_adb.py", line 192, in check_okay
+    raise AdbError(self.read_string_block())
+adbutils.errors.AdbError: closed
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/opt/anaconda3/lib/python3.13/site-packages/uiautomator2/core.py", line 331, in jsonrpc_call
+    return _jsonrpc_call(self._dev, self._device_server_port, method, params, timeout, self._debug)
+  File "/opt/anaconda3/lib/python3.13/site-packages/uiautomator2/core.py", line 181, in _jsonrpc_call
+    r = _http_request(dev, device_port, "POST", "/jsonrpc/0", payload, timeout=timeout, print_request=print_request)
+  File "/opt/anaconda3/lib/python3.13/site-packages/uiautomator2/core.py", line 147, in _http_request
+    conn.request(method, path, json.dumps(data), headers=headers)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.13/http/client.py", line 1338, in request
+    self._send_request(method, url, body, headers, encode_chunked)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.13/http/client.py", line 1384, in _send_request
+    self.endheaders(body, encode_chunked=encode_chunked)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.13/http/client.py", line 1333, in endheaders
+    self._send_output(message_body, encode_chunked=encode_chunked)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.13/http/client.py", line 1093, in _send_output
+    self.send(msg)
+    ~~~~~~~~~^^^^^
+  File "/opt/anaconda3/lib/python3.13/http/client.py", line 1037, in send
+    self.connect()
+    ~~~~~~~~~~~~^^
+  File "/opt/anaconda3/lib/python3.13/site-packages/uiautomator2/core.py", line 107, in connect
+    raise HTTPError(f"Unable to connect to uiautomator2 server: {e}") from e
+uiautomator2.exceptions.HTTPError: Unable to connect to uiautomator2 server: closed
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/Users/jerryho/.hermes/cache/scratch/cra/autoplay/__main__.py", line 49, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/Users/jerryho/.hermes/cache/scratch/cra/autoplay/__main__.py", line 40, in main
+    res = r.run_series(n=a.matches, max_s=a.max_seconds, max_matches=a.max_matches)
+  File "/Users/jerryho/.hermes/cache/scratch/cra/autoplay/runner.py", line 291, in run_series
+    res = self.run_once(max_s)
+  File "/Users/jerryho/.hermes/cache/scratch/cra/autoplay/runner.py", line 271, in run_once
+    if self.ensure_lobby() != "battle":
+       ~~~~~~~~~~~~~~~~~^^
+  File "/Users/jerryho/.hermes/cache/scratch/cra/autoplay/runner.py", line 164, in ensure_lobby
+    self.d.click(400, 1290)
+    ~~~~~~~~~~~~^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.13/site-packages/uiautomator2/__init__.py", line 242, in click
+    self.jsonrpc.click(x, y)
+    ~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/opt/anaconda3/lib/python3.13/site-packages/uiautomator2/base.py", line 160, in __call__
+    return self.server.jsonrpc_call(self.method, params, http_timeout)
+           ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.13/site-packages/uiautomator2/core.py", line 335, in jsonrpc_call
+    self.start_uiautomator()
+    ~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/opt/anaconda3/lib/python3.13/site-packages/uiautomator2/core.py", line 249, in start_uiautomator
+    self._setup_jar()
+    ~~~~~~~~~~~~~~~^^
+  File "/opt/anaconda3/lib/python3.13/site-packages/uiautomator2/core.py", line 260, in _setup_jar
+    if self._check_device_file_hash(jar_path, target_path):
+       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.13/site-packages/uiautomator2/core.py", line 273, in _check_device_file_hash
+    output = self._dev.shell(["toybox", "md5sum", remote_file])
+  File "/opt/anaconda3/lib/python3.13/site-packages/adbutils/_device_base.py", line 252, in shell
+    c = self.open_shell(cmdargs)
+  File "/opt/anaconda3/lib/python3.13/site-packages/adbutils/_device_base.py", line 175, in open_shell
+    c = self.open_transport()
+  File "/opt/anaconda3/lib/python3.13/site-packages/adbutils/_device_base.py", line 92, in open_transport
+    c.check_okay()
+    ~~~~~~~~~~~~^^
+  File "/opt/anaconda3/lib/python3.13/site-packages/adbutils/_adb.py", line 192, in check_okay
+    raise AdbError(self.read_string_block())
+adbutils.errors.AdbError: device 'R83W90N98RB' not found

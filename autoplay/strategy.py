@@ -581,6 +581,37 @@ V70 = Strategy(
 )
 REGISTRY["7.0"] = V70
 
+V71 = Strategy(
+    version="7.1.0",
+    name="human-placement+defence",
+    notes=("v7.0 placement plus defence, which v7.0 never did: every one of its three live matches logged "
+           "defends=0 while the opponent pushed, and the corpus shows humans answer a threat in its own lane, on "
+           "top of it (median offset dx 0, dy 0). defend_intercept_dy is therefore 0 instead of 45 px. Same deck, "
+           "same cycle depth - the only change is that a threat in our half gets a card."),
+    win_condition="cycle",
+    defence_enabled=True,
+    spells_enabled=True,
+    elixir_reserve=2.0,
+    air_aware=True,
+    giant_min_elixir=98.0,
+    giant_max_enemy_units=0,
+    push_clears="field",
+    cycle_at=6.0,
+    cycle_target=(355, 754),
+    cycle_split=True,
+    cycle_lanes=(330, 470),
+    cycle_y=838,
+    cycle_y_by_name={"Giant": 754, "Mini P.E.K.K.A": 754, "Knight": 838, "Minions": 796,
+                     "Archers": 1047, "Musketeer": 1047, "Fireball": 420, "Arrows": 460},
+    defend_intercept_dy=0,
+    counterpush=False,
+    lane_targeting=True,
+    layered_defence=False,
+    spell_finish_below=0,
+    bridge_push_at=0.0,
+)
+REGISTRY["7.1"] = V71
+
 
 def get(version: str) -> Strategy:
     key = version.lstrip("v")
