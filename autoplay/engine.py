@@ -42,7 +42,7 @@ def _cluster(points, radius):
     return groups
 
 
-_lane_flip = 0
+_LANE = {"flip": 0}
 
 
 def decide(state, s) -> Optional[dict]:
@@ -189,8 +189,8 @@ def decide(state, s) -> Optional[dict]:
                 weak = min(tw, key=lambda b: b["w"])
                 lane = 0 if weak["x"] < 400 else 1
             else:
-                lane = self._lane_flip
-                self._lane_flip ^= 1
+                lane = _LANE["flip"]
+                _LANE["flip"] ^= 1
             # per-card depth beats per-cost depth: the corpus says a 4-cost Giant belongs at the river while a
             # 4-cost Musketeer belongs at the back, so the card, not its price, decides the distance.
             y_by_name = getattr(s, "cycle_y_by_name", None) or {}
