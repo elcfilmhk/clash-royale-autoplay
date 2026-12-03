@@ -39,6 +39,15 @@ def back_cell(v, lane):
     return (6.0 if lane == 0 else 12.0, 4.2 if v.team == 0 else 27.8)
 
 
+def place(v, lane, card, placement=None):
+    """x from the lane, y from the corpus median for this card (falls back to the old constant)."""
+    x = 6.0 if lane == 0 else 12.0
+    y = None
+    if placement:
+        y = placement.get(card)
+    return (x, y if y is not None else (4.2 if v.team == 0 else 27.8))
+
+
 def lane_of(tx):
     return 0 if tx < 9 else 1
 
@@ -60,8 +69,14 @@ def behind(v, unit, tiles=1.1):
     return (unit["tx"], unit["ty"] + off)
 
 
+# placement fitted from the replay corpus (docs/PLACEMENT.md): own-frame y where 0 is our back wall and
+# 16 is the river. The sim's team-0 half uses the same orientation, and check_deploy allows y <= 13.
+CORPUS_Y = {"Giant": 13.0, "MiniPekka": 13.0, "Knight": 11.5, "Minions": 12.0, "Skeletons": 11.0,
+            "Archers": 7.0, "Musketeer": 7.0, "BarbarianHut": 8.0, "GoblinHut": 8.0}
+
+
 def make_policy(support=(), spells=(), defence=(), counter=(), push_card="Giant",
-                name="", use_push=True, allowed=None):
+                name="", use_push=True, allowed=None, placement=None):
     """`allowed` = the cards this step has unlocked; None means the whole deck is available."""
     allowed = set(allowed) if allowed is not None else None
     stats = {}
@@ -105,10 +120,10 @@ def make_policy(support=(), spells=(), defence=(), counter=(), push_card="Giant"
             if e + 1e-9 >= PUSH_AT and not foes:
                 lane = weakest_lane(v)
                 log(f"push:{push_card}")
-                return (push_card,) + back_cell(v, lane)
+                return (push_card,) + place(v, lane, push_card, placement)
             if e + 1e-9 >= cost(push_card) and big:
                 log(f"push:{push_card}:second")
-                return (push_card,) + back_cell(v, lane_of(big[0]["tx"]))
+                return (push_card,) + place(v, lane_of(big[0]["tx"]), push_card, placement)
 
         # 4. support the push --------------------------------------------------
         if big:
@@ -139,7 +154,7 @@ def make_policy(support=(), spells=(), defence=(), counter=(), push_card="Giant"
             if e - h["cost"] < reserve:
                 continue
             log(f"cycle:{h['name']}")
-            return (h["name"],) + back_cell(v, rng.choice([0, 1]))
+            return (h["name"],) + place(v, rng.choice([0, 1]), h["name"], placement)
         log("idle:reserve")
         return None
 
