@@ -38,13 +38,23 @@ class Runner:
         self.defends = 0
 
     # --- io -----------------------------------------------------------------
-    def snap(self, path=None):
-        png = subprocess.run(["adb", "-s", SERIAL, "exec-out", "screencap", "-p"],
-                             capture_output=True, timeout=90).stdout
-        img = np.array(Image.open(io.BytesIO(png)).convert("RGB"))
-        if path:
-            Image.fromarray(img).save(path)
-        return img
+    def snap(self, path=None, tries=4):
+        """One frame. `adb exec-out screencap` occasionally returns a truncated PNG (USB hiccup), which used to
+        kill the whole series with UnidentifiedImageError - retry before giving up."""
+        last = None
+        for i in range(tries):
+            png = subprocess.run(["adb", "-s", SERIAL, "exec-out", "screencap", "-p"],
+                                 capture_output=True, timeout=90).stdout
+            try:
+                img = np.array(Image.open(io.BytesIO(png)).convert("RGB"))
+                if path:
+                    Image.fromarray(img).save(path)
+                return img
+            except Exception as e:                 # truncated / empty PNG
+                last = e
+                time.sleep(0.6 + 0.4 * i)
+                subprocess.run(["adb", "-s", SERIAL, "shell", "true"], capture_output=True)
+        raise RuntimeError(f"screencap failed {tries}x: {last}")
 
     def tap_label(self, *needles):
         self.snap("/tmp/nav.png")
