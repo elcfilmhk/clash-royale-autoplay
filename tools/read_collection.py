@@ -69,7 +69,11 @@ def crop_tiles(img_path, found, prefix):
     im = Image.open(img_path)
     saved = []
     for i, c in enumerate(found):
-        box = (max(0, c["x"] - 52), max(0, c["y"] - 120), min(im.width, c["x"] + 52), c["y"] - 6)
+        y0 = max(0, c["y"] - 120)
+        y1 = min(im.height, c["y"] - 6)
+        if y1 - y0 < 12:                       # badge sits at the very top of the screen: nothing to crop
+            continue
+        box = (max(0, c["x"] - 52), y0, min(im.width, c["x"] + 52), y1)
         p = os.path.join(SHOTS, "cards", f"{prefix}_{i:02d}_lv{c['level']}.jpg")
         im.crop(box).convert("RGB").save(p, quality=90)
         saved.append(p)

@@ -31,6 +31,94 @@
   "Valkyrie": {
    "level": null,
    "copies": null
+  },
+  "unknown_124x715": {
+   "level": 2,
+   "copies": [
+    25,
+    4
+   ]
+  },
+  "unknown_308x717": {
+   "level": 1,
+   "copies": [
+    6,
+    2
+   ]
+  },
+  "unknown_491x715": {
+   "level": 1,
+   "copies": [
+    25,
+    2
+   ]
+  },
+  "unknown_672x715": {
+   "level": 1,
+   "copies": [
+    1,
+    2
+   ]
+  },
+  "unknown_124x1033": {
+   "level": 1,
+   "copies": null
+  },
+  "unknown_489x1033": {
+   "level": 3,
+   "copies": [
+    3,
+    2
+   ]
+  },
+  "unknown_672x1031": {
+   "level": 3,
+   "copies": [
+    3,
+    2
+   ]
+  },
+  "unknown_306x1": {
+   "level": 1,
+   "copies": [
+    6,
+    2
+   ]
+  },
+  "unknown_307x317": {
+   "level": 3,
+   "copies": [
+    3,
+    2
+   ]
+  },
+  "unknown_490x315": {
+   "level": 3,
+   "copies": [
+    3,
+    2
+   ]
+  },
+  "unknown_672x317": {
+   "level": 3,
+   "copies": [
+    3,
+    2
+   ]
+  },
+  "unknown_125x635": {
+   "level": 3,
+   "copies": [
+    20,
+    2
+   ]
+  },
+  "unknown_307x635": {
+   "level": 3,
+   "copies": [
+    3,
+    2
+   ]
   }
  },
  "note": "Seeded from the deck the bot plays. The battle hand also showed Musketeer once, so the account probably owns more than these 8 - update this file (level/copies) from the Collection screen."
