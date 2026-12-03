@@ -12,17 +12,32 @@ import json
 import numpy as np
 from PIL import Image
 
-DECK = [
-    # (name, cost, col, row)
-    ("Knight", 3, 0, 0),
-    ("Firecracker", 3, 1, 0),
-    ("Minions", 3, 2, 0),
-    ("Arrows", 3, 3, 0),
-    ("Fireball", 4, 0, 1),
-    ("Giant", 5, 1, 1),
-    ("Mini P.E.K.K.A", 4, 2, 1),
-    ("Valkyrie", 4, 3, 1),
-]
+import os
+
+COST = {"Giant": 5, "Knight": 3, "Musketeer": 4, "Mini P.E.K.K.A": 4, "Goblin Hut": 5, "Fireball": 4,
+        "Archers": 3, "Goblins": 2, "Minions": 3, "Arrows": 3}
+DECKS_JSON = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data", "decks.json")
+
+
+def load_deck(name=None):
+    """Deck combo from data/decks.json -> [(name, cost, col, row)].
+
+    IMPORTANT: (col, row) describes where the card sits on the in-game deck screen, because the templates are
+    cropped from that screenshot (deck1.png). The bot cannot verify what deck is set in the game, so the combo
+    named here must actually be the one equipped — otherwise the histogram identity names the wrong cards.
+    """
+    name = name or os.environ.get("CRA_DECK") or "current-ladder"
+    try:
+        import json
+        d = json.load(open(DECKS_JSON))
+        cards = d["decks"][name]["cards"]
+        return [(c, COST[c], i % 4, i // 4) for i, c in enumerate(cards)], name
+    except Exception:
+        return [(c, 3, i % 4, i // 4) for i, c in enumerate(
+            ["Knight", "Archers", "Goblins", "Minions", "Arrows", "Giant", "Musketeer", "Fireball"])], "fallback"
+
+
+DECK, DECK_NAME = load_deck()
 COL_X = [124, 308, 490, 672]
 ROW_Y = [375, 670]
 HALF_W, HALF_H = 66, 78

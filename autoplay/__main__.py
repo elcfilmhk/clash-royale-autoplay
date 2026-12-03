@@ -1,5 +1,6 @@
 """CLI: python -m autoplay.runner --version v3 --matches 3 [--max-seconds 200]"""
 import argparse
+import os
 import json
 import sys
 
@@ -9,6 +10,8 @@ from .runner import Runner
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--version", default="v3", help="strategy version (v1/v2/v3 or full 3.0.0)")
+    ap.add_argument("--deck", default=None,
+                    help="deck combo from data/decks.json (the in-game deck must match it)")
     ap.add_argument("--matches", type=int, default=1, help="target consecutive wins")
     ap.add_argument("--max-seconds", type=int, default=200, help="per-match cap")
     ap.add_argument("--max-matches", type=int, default=5)
@@ -25,8 +28,15 @@ def main(argv=None):
               "and there is intentionally no unattended/cron entry point.", file=sys.stderr)
         return 2
 
+    if a.deck:
+        os.environ["CRA_DECK"] = a.deck
     r = Runner(version=a.version)
     print(f"strategy v{r.strategy.version} ({r.strategy.name})")
+    try:
+        from .cards import DECK_NAME, DECK
+        print(f"deck {DECK_NAME}: " + " · ".join(c[0] for c in DECK))
+    except Exception:
+        pass
     res = r.run_series(n=a.matches, max_s=a.max_seconds, max_matches=a.max_matches)
     print("\nsummary:")
     for x in res:

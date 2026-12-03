@@ -1,0 +1,109 @@
+{
+ "note": "Deck library, built only from cards the account owns (data/collection.json, 10/123). Switch with --deck <id> or CRA_DECK=<id>. Costs are the in-game elixir costs.",
+ "owned": [
+  "Giant",
+  "Knight",
+  "Musketeer",
+  "Mini P.E.K.K.A",
+  "Goblin Hut",
+  "Fireball",
+  "Archers",
+  "Goblins",
+  "Minions",
+  "Arrows"
+ ],
+ "levels": {
+  "Giant": 3,
+  "Knight": 2,
+  "Musketeer": 3,
+  "Mini P.E.K.K.A": 3,
+  "Goblin Hut": 3,
+  "Fireball": 3,
+  "Archers": 1,
+  "Goblins": 1,
+  "Minions": 1,
+  "Arrows": 1
+ },
+ "decks": {
+  "giant-beatdown": {
+   "title": "Giant beatdown (default)",
+   "purpose": "Giant in front, Musketeer and Mini P.E.K.K.A behind. The only list with a real win condition, so it is the one to play when the goal is crowns rather than survival.",
+   "when": "Default for the ladder. Best against decks that cannot answer a 5-cost tank.",
+   "weak_vs": "Inferno Tower / swarm spam without Arrows in hand.",
+   "cards": [
+    "Giant",
+    "Knight",
+    "Musketeer",
+    "Mini P.E.K.K.A",
+    "Archers",
+    "Goblins",
+    "Minions",
+    "Fireball"
+   ]
+  },
+  "counter-push": {
+   "title": "Counter-push (no Giant)",
+   "purpose": "Cheapest list (2.9 avg). Defend with Knight + Musketeer, then push the surviving tank with Mini P.E.K.K.A behind it.",
+   "when": "When the opponent out-levels us and a Giant would just feed their defence.",
+   "weak_vs": "Turtle decks — this list has no way to break a defended tower.",
+   "cards": [
+    "Knight",
+    "Musketeer",
+    "Mini P.E.K.K.A",
+    "Archers",
+    "Goblins",
+    "Minions",
+    "Fireball",
+    "Arrows"
+   ]
+  },
+  "spawner-siege": {
+   "title": "Goblin Hut siege",
+   "purpose": "Goblin Hut chips and pulls aggro; Giant goes the other lane. Tests whether a building changes the all-or-nothing damage pattern.",
+   "when": "Experiment only — one series, compared against giant-beatdown on the same session.",
+   "weak_vs": "Fireball/Poison value on the hut.",
+   "cards": [
+    "Goblin Hut",
+    "Giant",
+    "Knight",
+    "Musketeer",
+    "Mini P.E.K.K.A",
+    "Archers",
+    "Minions",
+    "Fireball"
+   ]
+  },
+  "air-defence": {
+   "title": "Anti-air / defence-first",
+   "purpose": "Maximises air coverage (Archers, Minions, Musketeer, Arrows). Built for the losses where an air push took three crowns in 35 s.",
+   "when": "Only after two consecutive losses to air decks in the same session.",
+   "weak_vs": "Nothing to pressure with; games become long and end on overtime.",
+   "cards": [
+    "Knight",
+    "Musketeer",
+    "Archers",
+    "Minions",
+    "Arrows",
+    "Fireball",
+    "Mini P.E.K.K.A",
+    "Goblins"
+   ]
+  },
+  "current-ladder": {
+   "title": "Equipped in game (captured 2026-12-04)",
+   "purpose": "This is the deck actually set on the account, read off the deck screen and named by art matching (tools/capture_deck.py). It is the bot's default because the card templates are cropped from this deck's screenshot — any other combo requires a re-capture.",
+   "when": "Always, unless the deck is deliberately changed in game and re-captured.",
+   "weak_vs": "Unknown; no series has been run with correct card identity yet.",
+   "cards": [
+    "Knight",
+    "Archers",
+    "Minions",
+    "Arrows",
+    "Fireball",
+    "Giant",
+    "Mini P.E.K.K.A",
+    "Musketeer"
+   ]
+  }
+ }
+}

@@ -37,6 +37,7 @@ turned a 3W–18L bot into a 10W–4L one.
 [`docs/CONCLUSION-2026-12-03.md`](docs/CONCLUSION-2026-12-03.md) before running more series: the rule family
 tops out around 40% and the next levers are card levels and a search score that survives live play.**
 Planned changes, with hypothesis and kill condition for each: [`docs/NEXT-STEPS.md`](docs/NEXT-STEPS.md).
+Stored deck combos and the deck-switch procedure: [`docs/DECKS.md`](docs/DECKS.md).
 
 **Current state of the project, all measured findings and the retractions:
 [`docs/STATUS.md`](docs/STATUS.md).**

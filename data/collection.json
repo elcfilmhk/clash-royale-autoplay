@@ -38,20 +38,20 @@
    "copies": null,
    "zh": "火槍手"
   },
-  "MiniPekka": {
-   "level": 3,
-   "copies": null,
-   "zh": "迷你皮卡"
-  },
-  "GoblinHut": {
-   "level": 3,
-   "copies": null,
-   "zh": "哥布林小屋"
-  },
   "Fireball": {
    "level": 3,
    "copies": null,
    "zh": "火球"
+  },
+  "Mini P.E.K.K.A": {
+   "level": 3,
+   "copies": null,
+   "zh": "迷你皮卡"
+  },
+  "Goblin Hut": {
+   "level": 3,
+   "copies": null,
+   "zh": "哥布林小屋"
   }
  },
  "notes": [
