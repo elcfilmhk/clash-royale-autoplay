@@ -95,14 +95,13 @@ popup says `11級` / `13級`** — Vision drops the leading `1` on the badge. Th
 not level 1-3, and the earlier "all level 1-3" note was an OCR artifact, not a finding.
 
 - **Cards collected: 10 of 123** (`已收集：10/123` in 我的牌庫 / card library).
-- Names read from the detail popups (Traditional Chinese, as the game is set): 弓箭手 (Archers), 萬箭齊發
-  (Arrows), 哥布林小屋 (Goblin Hut), 哥布林牢籠 (Goblin Cage), 骷髏兵 (Skeletons), 炸彈兵 (Bomber),
-  雷電法術 (Lightning, 史詩/Epic, 11級).
-- **Open question that matters:** that list does not match the deck the bot assumes it is playing
-  (Knight · Firecracker · Minions · Arrows · Fireball · Giant · Mini-P.E.K.K.A · Valkyrie). Only Arrows is
-  common to both, and the library holds 10 cards while the assumed deck needs 8 specific ones. If the deck is
-  different, the histogram card-identity mapping in `autoplay/cards_hist.py` is naming the wrong cards, and every
-  cost/decision in the engine is based on the wrong card — worth resolving before any further strategy work.
+- Full library, resolved by ORB matching against RoyaleAPI card art (`tools/match_cards.py`): Knight, Archers,
+  Goblins, Minions, Arrows, Giant, Musketeer, Mini P.E.K.K.A, Goblin Hut, Fireball — levels 1-3 (see
+  `docs/UPGRADE-PLAN.md`).
+- **Still open, and it matters:** the engine's `DECK` lists Firecracker and Valkyrie, and **neither is owned**.
+  The account instead owns Archers, Goblins, Musketeer, Goblin Hut, Fireball. Because identity comes from colour
+  histograms against an old deck screenshot, a hand slot that is really Archers can be labelled Firecracker — so
+  the engine spends elixir for a card the account does not have. Correct `DECK` before the next ladder series.
 
 How to read a card reliably: tap the card tile in 牌庫 → the popup shows the name and level → `adb` back returns
 to the grid. Done by script in this session; positions are (124/308/491/672, y-70 above each badge).

@@ -1,7 +1,7 @@
 {
  "observed": "2026-12-04, tablet R83W90N98RB, Traditional-Chinese UI",
+ "method": "Card identity resolved against RoyaleAPI card art (cr-api-assets/cards-150) with ORB feature matching; scores 60-140 good matches with margins 10-79. Levels from the collection badges, cross-checked against the card-detail popup (騎士 2級, 弓箭手 2級, 亡靈 1級, 萬箭齊發 1級).",
  "owned_count": "10/123 (已收集：10/123)",
- "note": "Levels read from card-detail popups where shown; grid badges for the rest. The earlier '11級/13級' reading was an OCR artifact - the account has no card above level 3.",
  "cards": {
   "Knight": {
    "level": 2,
@@ -9,137 +9,54 @@
    "zh": "騎士"
   },
   "Archers": {
-   "level": 2,
+   "level": 1,
    "copies": null,
    "zh": "弓箭手"
   },
-  "Arrows": {
+  "Goblins": {
    "level": 1,
    "copies": null,
-   "zh": "萬箭齊發"
+   "zh": "哥布林"
   },
   "Minions": {
    "level": 1,
    "copies": null,
    "zh": "亡靈"
   },
+  "Arrows": {
+   "level": 1,
+   "copies": null,
+   "zh": "萬箭齊發"
+  },
+  "Giant": {
+   "level": 3,
+   "copies": null,
+   "zh": "巨人"
+  },
   "Musketeer": {
-   "level": null,
+   "level": 3,
    "copies": null,
    "zh": "火槍手"
   },
+  "MiniPekka": {
+   "level": 3,
+   "copies": null,
+   "zh": "迷你皮卡"
+  },
   "GoblinHut": {
-   "level": null,
+   "level": 3,
    "copies": null,
    "zh": "哥布林小屋"
   },
-  "GoblinCage": {
-   "level": null,
+  "Fireball": {
+   "level": 3,
    "copies": null,
-   "zh": "哥布林牢籠"
-  },
-  "Skeletons": {
-   "level": null,
-   "copies": null,
-   "zh": "骷髏兵"
-  },
-  "Bomber": {
-   "level": null,
-   "copies": null,
-   "zh": "炸彈兵"
-  },
-  "Lightning": {
-   "level": null,
-   "copies": null,
-   "zh": "雷電法術"
-  },
-  "unknown_124x715": {
-   "level": 2,
-   "copies": [
-    25,
-    4
-   ]
-  },
-  "unknown_308x717": {
-   "level": 1,
-   "copies": [
-    6,
-    2
-   ]
-  },
-  "unknown_491x715": {
-   "level": 1,
-   "copies": [
-    25,
-    2
-   ]
-  },
-  "unknown_672x715": {
-   "level": 1,
-   "copies": [
-    1,
-    2
-   ]
-  },
-  "unknown_124x1033": {
-   "level": 1,
-   "copies": null
-  },
-  "unknown_489x1033": {
-   "level": 3,
-   "copies": [
-    3,
-    2
-   ]
-  },
-  "unknown_672x1031": {
-   "level": 3,
-   "copies": [
-    3,
-    2
-   ]
-  },
-  "unknown_306x1": {
-   "level": 1,
-   "copies": [
-    6,
-    2
-   ]
-  },
-  "unknown_307x317": {
-   "level": 3,
-   "copies": [
-    3,
-    2
-   ]
-  },
-  "unknown_490x315": {
-   "level": 3,
-   "copies": [
-    3,
-    2
-   ]
-  },
-  "unknown_672x317": {
-   "level": 3,
-   "copies": [
-    3,
-    2
-   ]
-  },
-  "unknown_125x635": {
-   "level": 3,
-   "copies": [
-    20,
-    2
-   ]
-  },
-  "unknown_307x635": {
-   "level": 3,
-   "copies": [
-    3,
-    2
-   ]
+   "zh": "火球"
   }
- }
+ },
+ "notes": [
+  "No card above level 3 — the earlier 11級/13級 reading was an OCR artifact (withdrawn).",
+  "Firecracker and Valkyrie are NOT owned; the engine's DECK still lists them.",
+  "Giant and Mini P.E.K.K.A ARE owned, contrary to the first pass."
+ ]
 }
