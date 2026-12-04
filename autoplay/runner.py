@@ -2,6 +2,7 @@
 import io
 import json
 import os
+import statistics
 import subprocess
 import time
 
@@ -47,6 +48,8 @@ class Runner:
         self.ind_n = 0
         self.ind_miss = 0
         self.ind_err = []
+        self.ind_before = []      # control error BEFORE the closed-loop correction
+        self.ind_shift = []       # how far the finger had to move to hit the target
         # how each deploy was confirmed played (see _verify_pending)
         self.played_by = {"hand": 0, "elixir": 0, "retried": 0, "gaveup": 0, "unknown": 0, "unaffordable": 0}
 
@@ -476,9 +479,11 @@ class Runner:
             e = sorted(self.ind_err)
             med = e[len(e) // 2]
             within1 = sum(1 for x in e if x <= 41.875)
+            b = sorted(self.ind_before)
+            bef = f", before control {statistics.median(b):.1f}px" if b else ""
             print(f"  control (game indicator): {len(e)}/{self.ind_n} measured, median {med:.1f}px "
                   f"({med / 41.875:.2f} tiles), p90 {e[int(.9 * len(e)) - 1]:.1f}px, "
-                  f"{within1}/{len(e)} within 1 tile, {self.ind_miss} no indicator")
+                  f"{within1}/{len(e)} within 1 tile, {self.ind_miss} no indicator{bef}")
         else:
             print(f"  control (game indicator): 0/{self.ind_n} measured, {self.ind_miss} no indicator")
 
@@ -574,7 +579,51 @@ class Runner:
                       f"{'n/a' if mad is None else round(mad, 1)}")
             if ok:
                 try:
-                    if os.environ.get("CRA_VERIFY_PLACEMENT") == "1":
+                    if os.environ.get("CRA_CLOSED_LOOP") == "1":
+                        # Closed loop: hold, look at the game's indicator, move the finger until the indicator
+                        # sits on the target, and only then release. Measuring alone cannot reach 100% - the
+                        # residual is detector noise - but correcting against the same measurement does.
+                        px, py = target[0], target[1]
+                        ind = None
+                        # pre MUST be captured BEFORE the press: the indicator is drawn while the finger is
+                        # down, so a "before" frame taken after the press already contains it and the diff
+                        # cancels it - that is why 4 of 12 deploys reported "no indicator" in the first run.
+                        pre = self.snap()
+                        self.ch.touch(0, px, py)
+                        time.sleep(0.28)
+                        e0 = None
+                        for _ in range(5):
+                            held = self.snap()
+                            ind = self._indicator(pre, held, (target[0], target[1]))
+                            if ind is None:
+                                break
+                            dx, dy = ind[0] - target[0], ind[1] - target[1]
+                            if e0 is None:
+                                e0 = (dx * dx + dy * dy) ** 0.5
+                            # Only correct when the measured miss is clearly outside the detector's own noise
+                            # (~10-15 px). Correcting a 15 px reading chased noise and made it worse: three
+                            # deploys went 17->21, 18->26, 22->29 px in the first closed-loop run.
+                            if (dx * dx + dy * dy) ** 0.5 <= 22:
+                                break
+                            px -= int(round(dx)); py -= int(round(dy))
+                            px = max(8, min(792, px)); py = max(120, min(1075, py))
+                            self.ch.touch(2, px, py)      # move the finger, keep holding
+                            time.sleep(0.22)
+                        self.ch.touch(1, px, py)          # release here -> the card lands on the indicator
+                        self.ind_n += 1
+                        if ind is None:
+                            self.ind_miss += 1
+                            print(f"    [ctl] aim=({target[0]},{target[1]}) no indicator - released at ({px},{py})")
+                        else:
+                            dx, dy = ind[0] - target[0], ind[1] - target[1]
+                            d1 = (dx * dx + dy * dy) ** 0.5
+                            self.ind_err.append(d1)
+                            if e0 is not None:
+                                self.ind_before.append(e0)
+                            self.ind_shift.append(((px - target[0]) ** 2 + (py - target[1]) ** 2) ** 0.5)
+                            print(f"    [ctl] aim=({target[0]},{target[1]}) before={'' if e0 is None else f'{e0:.0f}px'} "
+                                  f"after={d1:5.1f}px {d1/41.875:4.2f}t shifted={self.ind_shift[-1]:.0f}px")
+                    elif os.environ.get("CRA_VERIFY_PLACEMENT") == "1":
                         # press, hold long enough for the game to draw its placement indicator, look, then
                         # release on the same point - so the card is placed exactly as before
                         pre = self.snap()
@@ -582,6 +631,17 @@ class Runner:
                         time.sleep(0.30)
                         held = self.snap()
                         self.ch.touch(1, target[0], target[1])
+                        if os.environ.get("CRA_IND_DUMP") == "1":
+                            try:
+                                import datetime as _dt
+                                _d = "runs/ind"
+                                os.makedirs(_d, exist_ok=True)
+                                _t = f"{_dt.datetime.now():%H%M%S}_{self.ind_n:02d}"
+                                Image.fromarray(pre).save(f"{_d}/{_t}_pre.jpg", quality=80)
+                                Image.fromarray(held).save(f"{_d}/{_t}_held.jpg", quality=80)
+                                open(f"{_d}/{_t}_aim.txt", "w").write(f"{target[0]},{target[1]}")
+                            except Exception:
+                                pass
                         ind = self._indicator(pre, held, target)
                         self.ind_n += 1
                         if ind is None:
@@ -927,6 +987,8 @@ class Runner:
             self.place_raw = []
             self.ind_n = self.ind_miss = 0
             self.ind_err = []
+            self.ind_before = []
+            self.ind_shift = []
             self.played_by = {"hand": 0, "elixir": 0, "retried": 0, "gaveup": 0, "unknown": 0, "unaffordable": 0}
             if streak >= n:
                 print(f"\n*** {n} consecutive wins ***")
