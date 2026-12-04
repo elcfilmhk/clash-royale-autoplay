@@ -359,9 +359,13 @@ class Runner:
                 # static-suppression tracker (a real unit would start looking like scenery) and it must not
                 # depend on that suppression either, or a freshly spawned unit gets filtered as "static".
                 frame = self.snap()
-                units = [u for u in self.sen._bars(frame) if u["w"] <= 45 and u["y"] < 1080]   # unit bars, not towers
+                units = [u for u in self.sen._bars(frame)
+                         if u["w"] <= 45 and u["y"] < 1080 and u.get("side") == "ours"]   # our unit bars only
+                # 60 px, not 28: an enemy or friendly unit that simply WALKED 50-80 px between frames used to
+                # count as "newly spawned", which is how the audit ended up reporting land points on the
+                # enemy half (y=151, 280, 428) and 12-tile "errors" for cards placed at our own tower.
                 fresh = [u for u in units
-                         if all(((u["x"] - b["x"]) ** 2 + (u["y"] - b["y"]) ** 2) ** 0.5 > 28 for b in before_units)]
+                         if all(((u["x"] - b["x"]) ** 2 + (u["y"] - b["y"]) ** 2) ** 0.5 > 60 for b in before_units)]
                 looks.append((time.time(), fresh, units))
                 # keep looking after the first sighting: a single sample cannot be corrected for walk-off, and
                 # Archers/Minions arrive as three units whose centroid is the real placement
@@ -748,7 +752,8 @@ class Runner:
                     # perception list meant any unit that static-suppression had dropped counted as "new"
                     # afterwards, so the audit locked onto one persistent unit and reported the identical
                     # land coordinate for four different cards.
-                    _pre_raw = [u for u in self.sen._bars(self._frame) if u["w"] <= 45 and u["y"] < 1080]
+                    _pre_raw = [u for u in self.sen._bars(self._frame)
+                                if u["w"] <= 45 and u["y"] < 1080 and u.get("side") == "ours"]
                     self._audit_placement(act, _pre_raw, before, _t_dep)
                 if act["reason"].startswith("DEFEND"):
                     self.defends += 1
