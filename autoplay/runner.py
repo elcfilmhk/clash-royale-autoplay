@@ -524,6 +524,26 @@ class Runner:
         mad = float(abs(a - b).mean())
         return mad >= 5.0, mad
 
+    def _indicator_avg(self, pre, aim, n=3, gap=0.14):
+        """Indicator position from several held frames, median-combined.
+
+        A single diff is noisy (~10-15 px) because the changed region also contains moving units and the card
+        portrait. The finger is stationary while held, so the ring is the only part that stays put: taking the
+        median of several independent readings removes most of that noise without changing what is measured.
+        """
+        xs, ys = [], []
+        for _ in range(n):
+            held = self.snap()
+            got = self._indicator(pre, held, aim)
+            if got:
+                xs.append(got[0]); ys.append(got[1])
+            time.sleep(gap)
+        if not xs:
+            return None
+        xs.sort(); ys.sort()
+        mid = len(xs) // 2
+        return (xs[mid], ys[mid], len(xs))
+
     def _indicator(self, pre, held, aim):
         """Where does the GAME think we are pointing?
 
@@ -593,8 +613,7 @@ class Runner:
                         time.sleep(0.28)
                         e0 = None
                         for _ in range(5):
-                            held = self.snap()
-                            ind = self._indicator(pre, held, (target[0], target[1]))
+                            ind = self._indicator_avg(pre, (target[0], target[1]))
                             if ind is None:
                                 break
                             dx, dy = ind[0] - target[0], ind[1] - target[1]
