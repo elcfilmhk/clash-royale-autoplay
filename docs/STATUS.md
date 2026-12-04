@@ -163,3 +163,29 @@ swept geometry (7/12), deck-screen correlation (2-4/12), official card art (0-1/
 
 Slot **positions** and the deploy gesture are fixed and verified: cards sit 140 px apart at 200/340/480/620
 (measured by tapping), deploys are tap-tap only, and a slot used inside 1.15 s is waited out.
+
+## 2026-12-04 — the actuator is fixed; the strategy question is answered by re-measurement
+
+Three things were measured today, in this order, one match or one invariant at a time.
+
+**1. Deploy reliability (the actual "you cannot put the card down" bug).** Slot centres were the cards' left
+edges (200/340/480/620) instead of their centres (256/396/540/676, card body y 1112-1268). Identity validity on
+12 recorded frames went 1/12 -> 7/12 with the same matcher, and the distinct-assignment decoder (four slots must
+name four different cards, 1680 permutations) finished the job: 12/12 valid hands offline. Deploy verification was
+rewritten: hand-advanced -> elixir-drop -> one retry at x+-18 -> give up; unreadable elixir no longer retries
+blind (it used to spend a second card when the first had already played), and a pending created with tries=1 had
+been disabling the retry entirely. Measured after: 25/25 deploys confirmed, 0 give-ups.
+
+**2. Placement is aligned to the instruction.** Per-deploy audit (aim vs nearest genuinely-new unit, with role
+checks): lane 25/25 correct, depth 25/25 within 120px. Raw pixel offsets (median ~90-140px) are dominated by
+walk-off during the 0.7s frame and by multi-unit cards, and are not a misplacement figure. Video of what the bot
+saw, annotated with aim and landing: runs/review-*.mp4.
+
+**3. The strategy was the other half of the problem, and v7.5 is a negative result.** Measured from the dumped
+frames: v7.3 put our units on the enemy half in 1 of 102 and 2 of 117 frames - it never contested, so 0 damage
+was structural, not bad luck. v7.5 moved the ranged cycle cards from y=1047 to y=760 to fix that and made it
+worse: one match, 13 deploys, 0 frames across the river, 14,691 conceded (three towers). Reverted.
+
+**Re-measured with the fixed actuator: v6.3 (cycle-only, no defence) wins again** - 25 deploys, 0 defends, 4,616
+dealt and 0 conceded, lane 25/25. That is consistent with the whole session's evidence: every defence-heavy
+variant loses, and the churn policy is the only one that has ever produced a live streak.
