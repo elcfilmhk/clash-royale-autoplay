@@ -83,12 +83,11 @@ class Senses:
             # Per-slot calibration. Fixed slot centres drift with the UI (measured: best match for the
             # third card sat ~30 px left of the constant), and a mis-aimed tap plays the neighbouring card
             # or nothing at all - the deploy probe caught deploys whose elixir drop did not match the card.
-            best = None
-            for dx in (-30, -20, -10, 0, 10, 20, 30):
-                b, s = match(pil, self.tpl, cx + dx, cy, 68, 78)
-                if best is None or b[0] > best[0][0]:
-                    best = (b, s, cx + dx)
-            b, s, used_x = best
+            # Fixed centres (measured by tapping, see tools/calibrate_hand.py). A per-slot sweep for the best
+            # match was tried and REMOVED: each slot drifted independently, two slots could converge on the same
+            # card and the hand then read 'Archers, Archers, Knight, Minions' - a hand no deck can hold.
+            b, s = match(pil, self.tpl, cx, cy, 68, 78)
+            used_x = cx
             # Playability, straight from the pixels. Clash Royale greys a card out when the player cannot
             # afford it and leaves the slot blank for a few frames while the next card slides in. Tapping
             # either does nothing at all, with no feedback - which is exactly what the deploy logs showed.

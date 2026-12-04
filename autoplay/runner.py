@@ -155,7 +155,17 @@ class Runner:
         conf = [h.get("conf", 0) for h in (st.get("hand") or [])]
         return sum(1 for c in conf if c and c >= 0.5) >= 1      # one recognisable card is enough
 
+    def _searching(self):
+        """True if the screen is the 'searching for opponent' state."""
+        try:
+            self.snap("/tmp/nav.png")
+            toks = [t["text"] for t in ocr("/tmp/nav.png")]
+        except Exception:
+            return False
+        return any(("搜尋" in t) or ("尋找" in t) for t in toks)
+
     def ensure_lobby(self, tries=14):
+        search_wait = 0
         for _ in range(tries):
             img = self.snap()
             st = self.sen.read(img)
@@ -166,6 +176,17 @@ class Runner:
             res, _ = self.read_result()
             if res:
                 self.dismiss()
+                continue
+            # Matchmaking: the game can sit on 搜尋對手 (searching for an opponent) for a long time. Tapping
+            # 對戰 again does nothing, and the old loop's blind click at (400,1290) just re-armed the search -
+            # which is how a whole run produced zero deploys while the screen said 搜尋對手.
+            if self._searching():
+                time.sleep(4.0)
+                search_wait += 1
+                if search_wait >= 5:
+                    self.tap_label("取消")
+                    time.sleep(2.0)
+                    search_wait = 0
                 continue
             if self.tap_label("對戰", "戰鬥"):
                 time.sleep(3.0)
@@ -487,9 +508,22 @@ class Runner:
                 # is how the bot played a card it never chose.
                 names = [h.get("name") for h in (st.get("hand") or [])]
                 if len(names) == 4 and len(set(names)) < 4:
+                    # Do NOT drop the frame: that froze the bot entirely (162 consecutive skips, zero cards
+                    # played, which is what 'I cannot see you put any card' was). Resolve the ambiguity
+                    # instead - keep the highest-confidence slot for each name, mark the rest unknown and
+                    # unplayable for this decision.
+                    seen = {}
+                    for h in st["hand"]:
+                        n = h.get("name")
+                        if n not in seen or h.get("conf", 0) > seen[n].get("conf", 0):
+                            seen[n] = h
+                    for h in st["hand"]:
+                        if seen.get(h.get("name")) is not h:
+                            h["ready"] = False
+                            h["dup"] = True
                     if os.environ.get("CRA_PROBE") == "1":
-                        print(f"    [skip] hand read not unique: {names} - frame dropped")
-                    continue
+                        print(f"    [hand] ambiguous read {names} - keeping "
+                              f"{[h['name'] for h in st['hand'] if not h.get('dup')]}")
                 self._pre_units = st.get("all_units") or []
                 self._pre_elixir = st.get("elixir")
                 self._pre_elixir_conf = st.get("elixir_conf")
