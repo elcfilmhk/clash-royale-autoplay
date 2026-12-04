@@ -67,7 +67,25 @@ class Runner:
         import struct
         w, h = struct.unpack("<II", d[:8])
         px = np.frombuffer(d[16:16 + w * h * 4], dtype=np.uint8).reshape(h, w, 4)
-        return px[:, :, :3].copy()
+        frame = px[:, :, :3].copy()
+        self._dump(frame)          # the main loop reads through here, so this is where a full recording comes from
+        return frame
+
+    def _dump(self, frame):
+        """Record every frame the bot actually sees (CRA_DUMP=1).
+
+        Dumping only from the main loop covered ~40% of a match: a deploy costs 2-4 extra screencaps (selection
+        check, placement, audit) that were never saved, so a 170 s match yielded 69 frames. Recording inside
+        snap() means the recording is exactly the bot's visual input, at its full capture rate.
+        """
+        if os.environ.get("CRA_DUMP") != "1" or not getattr(self, "_dump_dir", None):
+            return
+        try:
+            from PIL import Image as _Im
+            _Im.fromarray(frame).save(os.path.join(self._dump_dir, f"{self._dump_n:05d}.jpg"), quality=70)
+            self._dump_n += 1
+        except Exception:
+            pass
 
     def snap(self, path=None, tries=4):
         """One frame. `adb exec-out screencap` occasionally returns a truncated PNG (USB hiccup), which used to
@@ -80,6 +98,7 @@ class Runner:
                 img = np.array(Image.open(io.BytesIO(png)).convert("RGB"))
                 if path:
                     Image.fromarray(img).save(path)
+                self._dump(img)
                 return img
             except Exception as e:                 # truncated / empty PNG
                 last = e
@@ -821,14 +840,6 @@ class Runner:
             # CRA_DUMP=1 writes every frame the bot actually saw. Recording the device with screenrecord
             # instead is not an option: on this tablet it makes screencap return black frames, so the bot
             # loses the elixir row, declares the match over after 11 s and books a loss that never happened.
-            if os.environ.get("CRA_DUMP") == "1":
-                try:
-                    from PIL import Image as _Im
-                    _Im.fromarray(frame).save(os.path.join(self._dump_dir, f"{self._dump_n:05d}.jpg"),
-                                              quality=70)
-                    self._dump_n += 1
-                except Exception:
-                    pass
             _frame_ms = (time.time() - _t0) * 1000
             _frames.append(_frame_ms)
             self._frame = frame
