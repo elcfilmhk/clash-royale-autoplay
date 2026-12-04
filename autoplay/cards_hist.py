@@ -32,6 +32,37 @@ def match(img, tpl, cx, cy, hw, hh):
     return scores[0], scores[1]
 
 
+def score_matrix(img, tpl, centres, cy, hw, hh):
+    """S[i][j] = histogram-intersection score of slot i against card j. Rows = slots, cols = cards."""
+    return np.array([[float(np.minimum(hist(img, cx, cy, hw, hh), t[2]).sum()) for t in tpl]
+                     for cx in centres], dtype=np.float32)
+
+
+def assign(S):
+    """Best INJECTIVE slot -> card assignment, i.e. four distinct cards.
+
+    A deck holds one copy of each card, so a real hand can never show the same card twice. Reading slots
+    independently throws that away and produces exactly the duplicate hands the probes kept logging
+    ('Knight, Knight, Knight, Knight'). Choosing the best injective assignment makes duplicates impossible
+    by construction: 8*7*6*5 = 1680 permutations for a 4-slot hand out of an 8-card deck.
+
+    Returns (indices, score) where indices[i] is the card index given to slot i.
+    """
+    import itertools
+    n_slots, n_cards = S.shape
+    if n_cards < n_slots:
+        raise ValueError(f"{n_slots} slots but only {n_cards} cards")
+    best_score, best = -1e18, None
+    for perm in itertools.permutations(range(n_cards), n_slots):
+        s = 0.0
+        for i, j in enumerate(perm):
+            s += S[i, j]
+        if s > best_score:
+            best_score, best = s, perm
+    assert best is not None
+    return list(best), float(best_score)
+
+
 if __name__ == "__main__":
     tpl = build("/Volumes/Mac_extended2/study/gesture/deck1.png")
     deck = Image.open("/Volumes/Mac_extended2/study/gesture/deck1.png")
