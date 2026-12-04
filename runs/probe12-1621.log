@@ -447,3 +447,28 @@ t=270.1s DEFEND 1 threat(s) x=452 w=29 -> Knight (3) @(452, 773) elixir_before=8
     [deploy] Minions slot 1 via tap @x=230
 t=275.2s DEFEND 2 threat(s) x=787 w=26 -> Minions (3) @(740, 800) elixir_before=6.08
     [deploy] Minions slot 1: no spend - retry as drag from x=200
+    [select] slot 1 x=170 selection_changed=True mad=56.0
+    [deploy] Minions slot 1 via tap @x=170
+t=280.6s DEFEND 2 threat(s) x=313 w=18 -> Minions (3) @(313, 800) elixir_before=5.29
+    [deploy] Minions slot 1: played (hand advanced)
+    [select] slot 2 x=310 selection_changed=True mad=n/a
+    [deploy] Knight slot 2 via tap @x=310
+t=282.5s DEFEND 1 threat(s) x=787 w=25 -> Knight (3) @(740, 800) elixir_before=6.88
+    [deploy] Knight slot 2: no spend - retry as drag from x=340
+    [deploy] Knight slot 2: still in hand after retry - giving up
+    [select] slot 1 x=170 selection_changed=True mad=n/a
+    [deploy] Minions slot 1 via tap @x=170
+t=287.4s DEFEND 3 threat(s) x=398 w=52 tank -> Minions (3) @(398, 800) elixir_before=7.66
+    [deploy] Minions slot 1: no spend - retry as drag from x=200
+    [select] slot 1 x=230 selection_changed=True mad=37.4
+    [deploy] Minions slot 1 via tap @x=230
+t=292.9s DEFEND 3 threat(s) x=789 w=21 -> Minions (3) @(740, 800) elixir_before=6.08
+    [deploy] Minions slot 1: no spend - retry as drag from x=200
+    [deploy] Minions slot 1: played (hand advanced)
+  frame time: mean 717 ms over 165 frames
+  match over after 300s (4 unreadable frames)
+    screen at exit: runs/miss-163122.jpg tokens=['加時賚', '208', 'X3', 'SpectRalTHOR~', '無部落', 'US', '123456', '-15', '無部落']
+  deploys/min: 12.3
+  RESULT: loss  (banner_y=145, trophy -15)  deploys=62 defends=55  streak=0
+
+=== match 3 (strategy v7.3.0) ===

@@ -218,8 +218,11 @@ class Runner:
         self._pending = None
         nominal_x = SLOTS[p["slot"] - 1][0]
         try:
-            self._drag(nominal_x, 1190, p["target"])
-            print(f"    [deploy] {name} slot {p['slot']}: no spend - retry as drag from x={nominal_x}")
+            self.ch.touch(0, nominal_x, 1190); time.sleep(0.05); self.ch.touch(1, nominal_x, 1190)
+            time.sleep(0.20)
+            self.ch.touch(0, p["target"][0], p["target"][1]); time.sleep(0.06)
+            self.ch.touch(1, p["target"][0], p["target"][1])
+            print(f"    [deploy] {name} slot {p['slot']}: no spend - retry as tap from x={nominal_x}")
             self._slot_used[p["slot"]] = time.time()
             self._pending = {"slot": p["slot"], "name": name, "target": p["target"],
                              "x": nominal_x, "tries": p["tries"] + 1}
@@ -354,7 +357,10 @@ class Runner:
         if not risky:
             frame0 = None
 
-        attempts = [(x, "tap"), (x - 14, "tap"), (nx, "tap"), (x, "drag")]
+        # Tap to select, tap to place - never a drag. A drag depends on velocity and path, and a release a few
+        # pixels off lands the card somewhere else or nowhere; two discrete taps place exactly where the second
+        # one lands. Retries move the SELECT tap (the only part that can miss), not the placement.
+        attempts = [(x, "tap"), (x - 14, "tap"), (x + 14, "tap"), (nx, "tap")]
         for ax, mode in attempts:
             ok = self._drag(ax, y, target) if mode == "drag" else self._tap_place(ax, y, target, frame0, slot)
             if not ok:
