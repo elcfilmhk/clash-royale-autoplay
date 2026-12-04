@@ -744,7 +744,12 @@ class Runner:
                 self.deploy(act["card"], act["target"])
                 self.deploys += 1
                 if os.environ.get("CRA_PROBE") == "1":
-                    self._audit_placement(act, self._pre_units, before, _t_dep)
+                    # before-list from the SAME detector the audit uses, on the decision frame. Using the
+                    # perception list meant any unit that static-suppression had dropped counted as "new"
+                    # afterwards, so the audit locked onto one persistent unit and reported the identical
+                    # land coordinate for four different cards.
+                    _pre_raw = [u for u in self.sen._bars(self._frame) if u["w"] <= 45 and u["y"] < 1080]
+                    self._audit_placement(act, _pre_raw, before, _t_dep)
                 if act["reason"].startswith("DEFEND"):
                     self.defends += 1
                 msg = (f"t={time.time()-t0:5.1f}s {act['reason']} -> {act['card']['name']} "
