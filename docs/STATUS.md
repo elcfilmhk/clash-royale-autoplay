@@ -153,3 +153,13 @@ CRA_ONNX_UNITS=1 python -m autoplay --version v6.3 --matches 3 --max-matches 8 -
 3. **Label the collection crops once**, then levels flow into `data/collection.json` automatically.
 4. **Start the card path**: unlock Witch/Bowler/Snowball/Graveyard (chests, not requests), then request
    BarbLog/Zap/Bowler every 7 h; upgrade win condition → spells → shared supports.
+
+## Hand reading (2026-12-04)
+
+Card **identity** in the battle hand is unresolved and is the current blocker. Measured on 12 frames from
+recorded matches, the reader returns a valid (four-distinct) hand in **1/12** frames; every alternative tried —
+swept geometry (7/12), deck-screen correlation (2-4/12), official card art (0-1/12) — is in
+[`docs/HAND-READER.md`](HAND-READER.md) with numbers.
+
+Slot **positions** and the deploy gesture are fixed and verified: cards sit 140 px apart at 200/340/480/620
+(measured by tapping), deploys are tap-tap only, and a slot used inside 1.15 s is waited out.
