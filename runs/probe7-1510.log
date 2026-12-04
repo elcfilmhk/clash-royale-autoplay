@@ -1,0 +1,49 @@
+strategy v7.3.0 (giant-first)
+deck current-ladder: Knight · Archers · Minions · Arrows · Fireball · Giant · Mini P.E.K.K.A · Musketeer
+
+=== match 1 (strategy v7.3.0) ===
+    [not-battle] elixir=None hand_conf=[0.05, 0.04, 0.04, 0.04]
+    [deploy] Knight slot 4 @x=668 conf=0.58: played (hand advanced)
+    [probe] Knight cost 3: elixir 9.2 -> 7.6  => NOT PLAYED (elixir unchanged)
+    [probe] Knight aimed (330,838) nearest unit (436,1077) off by 261px = 6.2 tiles
+t=  5.9s CYCLE at 9.22 elixir (lane 0, y=838 for cost 3) -> Knight (3) @(330, 838) elixir_before=9.22
+    [deploy] Minions slot 4 @x=698 conf=0.65: played (hand advanced)
+    [probe] Minions cost 3: elixir 8.4 -> 7.7  => NOT PLAYED (elixir unchanged)
+    [probe] Minions aimed (470,796) nearest unit (233,674) off by 267px = 6.4 tiles
+t= 13.9s CYCLE at 8.42 elixir (lane 1, y=796 for cost 3) -> Minions (3) @(470, 796) elixir_before=8.42
+    [deploy] Fireball slot 1 @x=272 conf=0.58: played (hand advanced)
+    [probe] Fireball cost 4: elixir 8.4 -> 6.8  => NOT PLAYED (elixir unchanged)
+    [probe] Fireball aimed (173,490) nearest unit (166,396) off by 94px = 2.3 tiles
+t= 21.9s SPELL Fireball on 2 clustered units -> Fireball (4) @(173, 490) elixir_before=8.42
+    [deploy] Archers slot 1 @x=257 conf=0.52: played (hand advanced)
+    [probe] Archers cost 3: elixir 8.4 -> 7.7  => NOT PLAYED (elixir unchanged)
+    [probe] Archers aimed (130,800) nearest unit (117,1033) off by 233px = 5.6 tiles
+t= 33.3s DEFEND 1 threat(s) x=130 w=26 -> Archers (3) @(130, 800) elixir_before=8.42
+    [deploy] Musketeer slot 1 @x=242 conf=0.55: played (hand advanced)
+    [probe] Musketeer cost 4: elixir 7.6 -> 6.0  => NOT PLAYED (elixir unchanged)
+    [probe] Musketeer aimed (130,800) nearest unit (268,822) off by 140px = 3.3 tiles
+t= 39.9s DEFEND 3 threat(s) x=130 w=26 -> Musketeer (4) @(130, 800) elixir_before=7.64
+    [deploy] Knight slot 1 @x=257 conf=0.58: played (hand advanced)
+    [probe] Knight cost 3: elixir 6.9 -> 5.3  => NOT PLAYED (elixir unchanged)
+    [probe] Knight aimed (393,800) nearest unit (406,1077) off by 277px = 6.6 tiles
+t= 46.4s DEFEND 3 threat(s) x=393 w=18 -> Knight (3) @(393, 800) elixir_before=6.88
+    [deploy] Minions slot 1 @x=257 conf=0.65: played (hand advanced)
+    [probe] Minions cost 3: elixir 7.6 -> 6.8  => NOT PLAYED (elixir unchanged)
+    [probe] Minions aimed (396,800) nearest unit (302,792) off by 94px = 2.3 tiles
+t= 59.3s DEFEND 1 threat(s) x=396 w=18 -> Minions (3) @(396, 800) elixir_before=7.64
+    [deploy] Mini P.E.K.K.A slot 3 @x=556 conf=0.59: played (hand advanced)
+    [probe] Mini P.E.K.K.A cost 4: elixir 8.4 -> 6.0  => NOT PLAYED (elixir unchanged)
+    [probe] Mini P.E.K.K.A aimed (330,754) nearest unit (340,717) off by 38px = 0.9 tiles
+t= 68.9s CYCLE at 8.42 elixir (lane 0, y=754 for cost 4) -> Mini P.E.K.K.A (4) @(330, 754) elixir_before=8.42
+    [deploy] Archers slot 3 @x=541 conf=0.52: played (hand advanced)
+    [probe] Archers cost 3: elixir 8.6 -> 9.2  => NOT PLAYED (elixir unchanged)
+    [probe] Archers aimed (470,1047) nearest unit (424,1076) off by 54px = 1.3 tiles
+t= 80.1s CYCLE at 8.56 elixir (lane 1, y=1047 for cost 3) -> Archers (3) @(470, 1047) elixir_before=8.56
+    [deploy] Giant slot 3 @x=631 conf=0.53: played (hand advanced)
+    [probe] Giant cost 5: elixir 10.0 -> 6.0  => NOT PLAYED (elixir unchanged)
+    [probe] Giant -> (400,940): no unit detected after deploy
+t= 86.6s PUSH Giant (elixir 10.0, their units 0) -> Giant (5) @(400, 940) elixir_before=10.0
+    [deploy] Archers slot 3 @x=541 conf=0.52: played (hand advanced)
+    [probe] Archers cost 3: elixir 6.9 -> 5.3  => NOT PLAYED (elixir unchanged)
+    [probe] Archers aimed (350,800) nearest unit (202,560) off by 282px = 6.7 tiles
+t= 93.0s DEFEND 1 threat(s) x=350 w=61 tank -> Archers (3) @(350, 800) elixir_before=6.88

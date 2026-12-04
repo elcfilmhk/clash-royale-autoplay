@@ -208,17 +208,36 @@ class Runner:
         """
         if os.environ.get("CRA_DEPLOY", "tap") == "tap":
             sx, sy = card.get("x", SLOTS[card["slot"] - 1][0]), card.get("y", SLOTS[card["slot"] - 1][1])
-            for _ in range(2):
+            want = card["cost"]
+            for attempt in range(3):
                 try:
-                    self.ch.touch(0, sx, sy); time.sleep(0.04); self.ch.touch(1, sx, sy)
-                    time.sleep(0.12)
-                    self.ch.touch(0, target[0], target[1]); time.sleep(0.04)
+                    # select the card, give the game time to raise it, then place it
+                    self.ch.touch(0, sx, sy); time.sleep(0.05); self.ch.touch(1, sx, sy)
+                    time.sleep(0.28)
+                    self.ch.touch(0, target[0], target[1]); time.sleep(0.06)
                     self.ch.touch(1, target[0], target[1])
-                    if os.environ.get("CRA_PROBE") == "1":
-                        self._probe_deploy(card, target, elixir_before=self._pre_elixir)
-                    return True
                 except Exception:
                     self.ch.close(); time.sleep(0.4); self.ch.connect()
+                    continue
+                # Verify with the HAND, not the elixir bar: a played card leaves the hand and the next card
+                # takes its place, which is a discrete, unambiguous signal. The elixir bar lags by hundreds of
+                # ms and refreshes fast, so "delta < cost" cannot tell a missed tap from a slow animation - and
+                # retrying on that signal double-deployed cards (measured: a 3-cost play reading as a 3.9 drop).
+                time.sleep(0.6)
+                try:
+                    after = self.sen.read(self.snap())
+                except Exception:
+                    after = None
+                still_there = False
+                if after and after.get("hand"):
+                    h = [x for x in after["hand"] if x.get("slot") == card["slot"]]
+                    still_there = bool(h) and h[0].get("name") == card["name"]
+                if os.environ.get("CRA_PROBE") == "1":
+                    print(f"    [deploy] {card['name']} slot {card['slot']} @x={card.get('x')} "
+                          f"conf={card.get('conf')}: "
+                          f"{'NOT PLAYED (card still in hand)' if still_there else 'played (hand advanced)'}")
+                    self._probe_deploy(card, target, elixir_before=self._pre_elixir)
+                return not still_there
             return False
         sx, sy = card.get("x", SLOTS[card["slot"] - 1][0]), card.get("y", SLOTS[card["slot"] - 1][1])
         pts = line(sx, sy, target[0], target[1], 18)

@@ -75,7 +75,7 @@ class Senses:
             # third card sat ~30 px left of the constant), and a mis-aimed tap plays the neighbouring card
             # or nothing at all - the deploy probe caught deploys whose elixir drop did not match the card.
             best = None
-            for dx in (-45, -30, -15, 0, 15, 30, 45):
+            for dx in (-75, -60, -45, -30, -15, 0, 15, 30, 45, 60, 75):
                 b, s = match(pil, self.tpl, cx + dx, cy, 68, 78)
                 if best is None or b[0] > best[0][0]:
                     best = (b, s, cx + dx)
