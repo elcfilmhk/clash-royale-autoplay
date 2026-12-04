@@ -64,10 +64,16 @@ class Senses:
         # elixir
         pink = (R > 160) & (B > 120) & (G < 150) & (R - G > 55) & (B - G > 20)
         elix = None
+        elix_conf = 0.0
         for y in range(BAR_ROW - 5, BAR_ROW + 6):
             cols = np.where(pink[y])[0]
             if len(cols) > 100:
-                elix = round(float((cols.max() - 85) / 666 * 10), 2)
+                right = float(np.percentile(cols, 99.0))
+                left = float(np.percentile(cols, 1.0))
+                elix = round(max(0.0, min(10.0, (right - 85) / 666 * 10)), 2)
+                # how full and how continuous the filled part is: a guttering bar reads low confidence
+                filled = float(len(cols)) / max(1.0, right - 85 + 1)
+                elix_conf = round(max(0.0, min(1.0, filled)), 2)
                 break
 
         # hand
@@ -83,8 +89,16 @@ class Senses:
                 if best is None or b[0] > best[0][0]:
                     best = (b, s, cx + dx)
             b, s, used_x = best
+            # Playability, straight from the pixels. Clash Royale greys a card out when the player cannot
+            # afford it and leaves the slot blank for a few frames while the next card slides in. Tapping
+            # either does nothing at all, with no feedback - which is exactly what the deploy logs showed.
+            crop = img[cy - 45:cy + 45, max(0, used_x - 55):used_x + 55].astype(np.int16)
+            sat = float((crop.max(axis=2) - crop.min(axis=2)).mean())
+            val = float(crop.mean())
+            ready = (sat >= 26.0) and (val >= 55.0)
             hand.append({"slot": i + 1, "name": b[1], "cost": int(b[2]), "x": used_x, "y": cy,
-                         "conf": round(b[0], 2), "margin": round(b[0] - s[0], 2)})
+                         "conf": round(b[0], 2), "margin": round(b[0] - s[0], 2),
+                         "sat": round(sat, 1), "val": round(val, 1), "ready": ready})
 
         # bars
         raw = self._bars(img)
@@ -154,6 +168,6 @@ class Senses:
         threats = [u for u in enemies if u["y"] > OUR_HALF_Y]
         enemy_towers = [b for b in raw if b["side"] == "enemy" and b["y"] < 300 and b["w"] >= 40]
         our_towers = [b for b in raw if b["side"] == "ours" and 780 < b["y"] < 900]
-        return {"elixir": elix, "hand": hand, "enemy_units": enemies,
+        return {"elixir": elix, "elixir_conf": elix_conf, "hand": hand, "enemy_units": enemies,
                 "threats": threats, "towers": towers, "all_units": units,
                 "enemy_towers": enemy_towers, "our_towers": our_towers}

@@ -51,6 +51,13 @@ def decide(state, s) -> Optional[dict]:
     hand = state["hand"]
     if e is None or not hand:
         return None
+    # Card availability. Two things make a card unplayable regardless of elixir: the slot is mid-refill (empty
+    # while the next card slides in) and the card is greyed because the player cannot afford it. Both refuse the
+    # tap silently, so they are filtered here instead of being discovered by a failed deploy.
+    playable = [h for h in hand if h.get("ready", True) and h["cost"] <= e]
+    if not playable:
+        return None
+    hand = playable
 
     threats = sorted(state["threats"], key=lambda b: -b["y"])
     enemy_units = state["enemy_units"]
@@ -177,7 +184,10 @@ def decide(state, s) -> Optional[dict]:
                     "reason": f"PRESSURE {troop['name']} at bridge lane {lane} (elixir {e}, no threats)"}
 
     # --- 5. never leak ---------------------------------------------------------
-    if e >= s.cycle_at:
+    # Elixir arrives 1x/2x/3x as the match clock runs; the cycle threshold is a share of the bar, so scale it
+    # with the rate or the bot keeps hoarding while the opponent doubles up.
+    _m = state.get("elixir_mult", 1.0) or 1.0
+    if e >= (s.cycle_at / _m):
         target = getattr(s, "cycle_target", SAFE)
         why = f"CYCLE at {e} elixir"
         # v6.9: placement by role instead of one constant. A tank is worth sending to the bridge; a

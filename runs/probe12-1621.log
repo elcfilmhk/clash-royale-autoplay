@@ -1,0 +1,165 @@
+strategy v7.3.0 (giant-first)
+deck current-ladder: Knight · Archers · Minions · Arrows · Fireball · Giant · Mini P.E.K.K.A · Musketeer
+
+=== match 1 (strategy v7.3.0) ===
+    [not-battle] elixir=None hand_conf=[0.13, 0.14, 0.14, 0.13]
+    [select] slot 1 x=230 selection_changed=True mad=n/a
+    [deploy] Minions slot 1 via tap @x=230
+t=  1.9s CYCLE at 9.2 elixir (lane 0, y=796 for cost 3) -> Minions (3) @(330, 796) elixir_before=9.2
+    [deploy] Minions slot 1: hand looks unchanged but elixir fell 2.3 of 3 - played
+    [select] slot 1 x=230 selection_changed=True mad=n/a
+    [deploy] Mini P.E.K.K.A slot 1 via tap @x=230
+t=  6.9s DEFEND 1 threat(s) x=451 w=24 -> Mini P.E.K.K.A (4) @(451, 800) elixir_before=7.64
+    [deploy] Mini P.E.K.K.A slot 1: no spend - retry as drag from x=200
+    [select] slot 3 x=510 selection_changed=True mad=n/a
+    [deploy] Fireball slot 3 via tap @x=510
+t= 10.6s SPELL Fireball on 2 clustered units -> Fireball (4) @(229, 586) elixir_before=8.42
+    [deploy] Fireball slot 3: played (hand advanced)
+    [select] slot 1 x=170 selection_changed=True mad=n/a
+    [deploy] Minions slot 1 via tap @x=170
+t= 14.9s DEFEND 2 threat(s) x=166 w=31 tank -> Minions (3) @(130, 800) elixir_before=3.68
+    [deploy] Minions slot 1: played (hand advanced)
+    [select] slot 3 x=510 selection_changed=True mad=n/a
+    [deploy] Knight slot 3 via tap @x=510
+t= 16.7s DEFEND 1 threat(s) x=130 w=26 -> Knight (3) @(130, 800) elixir_before=4.5
+    [deploy] Knight slot 3: played (hand advanced)
+    [select] slot 4 x=650 selection_changed=True mad=n/a
+    [deploy] Musketeer slot 4 via tap @x=650
+t= 31.0s DEFEND 2 threat(s) x=130 w=26 -> Musketeer (4) @(130, 800) elixir_before=6.08
+    [deploy] Musketeer slot 4: no spend - retry as drag from x=620
+    [deploy] Musketeer slot 4: still in hand after retry - giving up
+    [select] slot 4 x=650 selection_changed=True mad=48.5
+    [deploy] Minions slot 4 via tap @x=650
+t= 42.5s DEFEND 2 threat(s) x=708 w=19 -> Minions (3) @(708, 800) elixir_before=6.07
+    [deploy] Minions slot 4: played (hand advanced)
+    [select] slot 4 x=650 selection_changed=True mad=43.3
+    [deploy] Knight slot 4 via tap @x=650
+t= 45.3s DEFEND 1 threat(s) x=131 w=19 -> Knight (3) @(130, 800) elixir_before=4.5
+    [deploy] Knight slot 4: no spend - retry as drag from x=620
+    [deploy] Knight slot 4: still in hand after retry - giving up
+t= 51.5s DEFEND 1 threat(s) x=305 w=18 -> Knight (3) @(305, 791) elixir_before=3.51
+    [select] slot 3 x=450 selection_changed=True mad=n/a
+    [deploy] Knight slot 3 via tap @x=450
+t= 59.7s DEFEND 1 threat(s) x=400 w=58 tank -> Knight (3) @(400, 800) elixir_before=5.27
+    [deploy] Knight slot 3: no spend - retry as drag from x=480
+    [deploy] Knight slot 3: played (hand advanced)
+    [select] slot 1 x=170 selection_changed=True mad=n/a
+    [deploy] Minions slot 1 via tap @x=170
+t= 70.7s DEFEND 2 threat(s) x=261 w=58 tank -> Minions (3) @(300, 800) elixir_before=3.68
+    [deploy] Minions slot 1: played (hand advanced)
+    [select] slot 1 x=180 selection_changed=True mad=5.2
+    [deploy] Knight slot 1 via tap @x=180
+t= 73.9s DEFEND 1 threat(s) x=400 w=60 tank -> Knight (3) @(400, 800) elixir_before=4.5
+    [deploy] Knight slot 1: no spend - retry as drag from x=200
+    [deploy] Knight slot 1: still in hand after retry - giving up
+t= 80.0s DEFEND 2 threat(s) x=421 w=19 -> Knight (3) @(421, 800) elixir_before=4.5
+t= 81.1s DEFEND 1 threat(s) x=385 w=28 -> Knight (3) @(385, 794) elixir_before=4.47
+    [select] slot 4 x=620 selection_changed=True mad=80.5
+    [deploy] Knight slot 4 via tap @x=620
+t= 84.2s DEFEND 2 threat(s) x=451 w=28 -> Knight (3) @(451, 794) elixir_before=4.47
+    [deploy] Knight slot 4: no spend - retry as drag from x=620
+    [deploy] Knight slot 4: still in hand after retry - giving up
+t= 88.4s DEFEND 1 threat(s) x=246 w=23 -> Knight (3) @(300, 786) elixir_before=3.71
+t= 89.5s DEFEND 1 threat(s) x=265 w=19 -> Knight (3) @(300, 800) elixir_before=3.68
+t= 90.5s DEFEND 1 threat(s) x=305 w=43 tank -> Knight (3) @(305, 800) elixir_before=3.68
+    [select] slot 2 x=370 selection_changed=True mad=n/a
+    [deploy] Minions slot 2 via tap @x=370
+t= 92.4s DEFEND 1 threat(s) x=314 w=33 tank -> Minions (3) @(314, 800) elixir_before=4.47
+    [deploy] Minions slot 2: no spend - retry as drag from x=340
+    [select] slot 1 x=170 selection_changed=True mad=65.6
+    [deploy] Minions slot 1 via tap @x=170
+t= 96.8s DEFEND 2 threat(s) x=275 w=34 tank -> Minions (3) @(300, 800) elixir_before=4.47
+    [deploy] Minions slot 1: no spend - retry as drag from x=200
+    [deploy] Minions slot 1: played (hand advanced)
+    [select] slot 1 x=170 selection_changed=True mad=36.0
+    [deploy] Knight slot 1 via tap @x=170
+t=102.9s DEFEND 1 threat(s) x=608 w=18 -> Knight (3) @(525, 795) elixir_before=3.68
+    [deploy] Knight slot 1: played (hand advanced)
+    [select] slot 1 x=170 selection_changed=False mad=2.3
+    [select] slot 1 x=170 selection_changed=True mad=n/a
+    [deploy] Minions slot 1 via tap @x=170
+t=107.0s DEFEND 1 threat(s) x=398 w=31 tank -> Minions (3) @(398, 800) elixir_before=5.3
+    [deploy] Minions slot 1: hand looks unchanged but elixir fell 2.3 of 3 - played
+    [select] slot 1 x=170 selection_changed=True mad=n/a
+    [deploy] Knight slot 1 via tap @x=170
+t=114.0s DEFEND 1 threat(s) x=100 w=27 -> Knight (3) @(100, 800) elixir_before=3.68
+    [deploy] Knight slot 1: played (hand advanced)
+    [select] slot 2 x=370 selection_changed=True mad=n/a
+    [deploy] Minions slot 2 via tap @x=370
+t=116.9s DEFEND 1 threat(s) x=400 w=57 tank -> Minions (3) @(400, 800) elixir_before=6.07
+    [deploy] Minions slot 2: played (hand advanced)
+    [select] slot 2 x=370 selection_changed=True mad=n/a
+    [deploy] Knight slot 2 via tap @x=370
+t=126.9s DEFEND 1 threat(s) x=394 w=46 tank -> Knight (3) @(394, 800) elixir_before=5.42
+    [deploy] Knight slot 2: no spend - retry as drag from x=340
+    [deploy] Knight slot 2: hand looks unchanged but elixir fell 2.4 of 3 - played
+    [select] slot 3 x=480 selection_changed=True mad=n/a
+    [deploy] Knight slot 3 via tap @x=480
+t=135.0s DEFEND 1 threat(s) x=311 w=33 tank -> Knight (3) @(311, 800) elixir_before=4.49
+    [deploy] Knight slot 3: played (hand advanced)
+    [select] slot 1 x=230 selection_changed=True mad=n/a
+    [deploy] Minions slot 1 via tap @x=230
+t=141.8s DEFEND 1 threat(s) x=310 w=24 -> Minions (3) @(310, 792) elixir_before=5.27
+    [deploy] Minions slot 1: no spend - retry as drag from x=200
+    [select] slot 4 x=650 selection_changed=True mad=78.1
+    [deploy] Arrows slot 4 via tap @x=650
+t=146.4s SPELL Arrows on 6 clustered units -> Arrows (3) @(329, 607) elixir_before=6.86
+    [deploy] Arrows slot 4: played (hand advanced)
+    [select] slot 1 x=180 selection_changed=True mad=n/a
+    [deploy] Knight slot 1 via tap @x=180
+t=148.1s DEFEND 1 threat(s) x=393 w=18 -> Knight (3) @(393, 800) elixir_before=4.47
+    [deploy] Knight slot 1: played (hand advanced)
+    [select] slot 1 x=170 selection_changed=True mad=n/a
+    [deploy] Knight slot 1 via tap @x=170
+t=156.6s DEFEND 1 threat(s) x=396 w=18 -> Knight (3) @(396, 800) elixir_before=3.69
+    [deploy] Knight slot 1: no spend - retry as drag from x=200
+    [select] slot 1 x=190 selection_changed=True mad=27.7
+    [deploy] Knight slot 1 via tap @x=190
+t=162.3s DEFEND 1 threat(s) x=479 w=19 -> Knight (3) @(479, 800) elixir_before=5.24
+    [deploy] Knight slot 1: played (hand advanced)
+    [select] slot 4 x=650 selection_changed=True mad=n/a
+    [deploy] Musketeer slot 4 via tap @x=650
+t=167.2s DEFEND 1 threat(s) x=387 w=21 -> Musketeer (4) @(387, 778) elixir_before=7.66
+    [deploy] Musketeer slot 4: played (hand advanced)
+    [select] slot 2 x=370 selection_changed=True mad=n/a
+    [deploy] Minions slot 2 via tap @x=370
+t=168.9s DEFEND 1 threat(s) x=419 w=19 -> Minions (3) @(419, 800) elixir_before=8.42
+    [deploy] Minions slot 2: played (hand advanced)
+    [select] slot 4 x=650 selection_changed=True mad=n/a
+    [deploy] Musketeer slot 4 via tap @x=650
+t=172.7s DEFEND 1 threat(s) x=400 w=58 tank -> Musketeer (4) @(400, 800) elixir_before=7.64
+    [deploy] Musketeer slot 4: no spend - retry as drag from x=620
+    [select] slot 2 x=370 selection_changed=True mad=n/a
+    [deploy] Knight slot 2 via tap @x=370
+t=176.6s DEFEND 2 threat(s) x=130 w=26 -> Knight (3) @(130, 800) elixir_before=6.88
+    [deploy] Knight slot 2: no spend - retry as drag from x=340
+    [deploy] Knight slot 2: hand looks unchanged but elixir fell 3.1 of 3 - played
+    [select] slot 2 x=340 selection_changed=True mad=61.4
+    [deploy] Knight slot 2 via tap @x=340
+t=182.1s DEFEND 1 threat(s) x=788 w=24 -> Knight (3) @(740, 800) elixir_before=3.77
+    [deploy] Knight slot 2: played (hand advanced)
+    [select] slot 1 x=180 selection_changed=True mad=n/a
+    [deploy] Knight slot 1 via tap @x=180
+t=186.3s DEFEND 1 threat(s) x=788 w=24 -> Knight (3) @(740, 800) elixir_before=3.68
+    [deploy] Knight slot 1: played (hand advanced)
+    [select] slot 1 x=180 selection_changed=True mad=n/a
+    [deploy] Knight slot 1 via tap @x=180
+t=191.2s DEFEND 1 threat(s) x=787 w=25 -> Knight (3) @(740, 800) elixir_before=3.72
+    [deploy] Knight slot 1: played (hand advanced)
+    [select] slot 2 x=370 selection_changed=True mad=n/a
+    [deploy] Minions slot 2 via tap @x=370
+t=193.1s DEFEND 1 threat(s) x=479 w=19 -> Minions (3) @(479, 800) elixir_before=4.47
+    [deploy] Minions slot 2: no spend - retry as drag from x=340
+    [deploy] Minions slot 2: played (hand advanced)
+    [select] slot 3 x=470 selection_changed=True mad=n/a
+    [deploy] Knight slot 3 via tap @x=470
+t=197.9s DEFEND 2 threat(s) x=787 w=25 -> Knight (3) @(740, 800) elixir_before=4.47
+    [deploy] Knight slot 3: played (hand advanced)
+    [select] slot 2 x=370 selection_changed=True mad=n/a
+    [deploy] Giant slot 2 via tap @x=370
+t=200.7s DEFEND 1 threat(s) x=389 w=35 tank -> Giant (5) @(389, 800) elixir_before=6.95
+    [deploy] Giant slot 2: played (hand advanced)
+    [select] slot 3 x=460 selection_changed=True mad=n/a
+    [deploy] Knight slot 3 via tap @x=460
+t=203.5s DEFEND 1 threat(s) x=382 w=69 tank -> Knight (3) @(382, 780) elixir_before=4.29
+    [deploy] Knight slot 3: played (hand advanced)

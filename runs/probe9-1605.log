@@ -1,0 +1,106 @@
+strategy v7.3.0 (giant-first)
+deck current-ladder: Knight · Archers · Minions · Arrows · Fireball · Giant · Mini P.E.K.K.A · Musketeer
+
+=== match 1 (strategy v7.3.0) ===
+    [not-battle] elixir=3.71 hand_conf=[0.23, 0.19, 0.19, 0.18]
+    [not-battle] elixir=2.96 hand_conf=[0.19, 0.18, 0.18, 0.18]
+    [not-battle] elixir=3.89 hand_conf=[0.23, 0.18, 0.18, 0.18]
+    [not-battle] elixir=2.96 hand_conf=[0.2, 0.18, 0.18, 0.18]
+    [not-battle] elixir=5.3 hand_conf=[0.2, 0.18, 0.13, 0.13]
+    [not-battle] elixir=3.68 hand_conf=[0.26, 0.2, 0.18, 0.18]
+    [not-battle] elixir=None hand_conf=[0.17, 0.17, 0.17, 0.16]
+    [not-battle] elixir=None hand_conf=[0.19, 0.19, 0.18, 0.18]
+    [not-battle] elixir=None hand_conf=[0.2, 0.19, 0.17, 0.15]
+    [not-battle] elixir=None hand_conf=[0.21, 0.19, 0.18, 0.18]
+    [select] slot 1 x=230 selection_changed=True mad=48.4
+    [deploy] Musketeer slot 1 via tap @x=230
+t=  2.7s DEFEND 1 threat(s) x=396 w=18 -> Musketeer (4) @(396, 800) elixir_before=8.42
+    [deploy] Musketeer slot 1: played (hand advanced)
+    [select] slot 1 x=170 selection_changed=True mad=33.0
+    [deploy] Minions slot 1 via tap @x=170
+t=  5.6s DEFEND 1 threat(s) x=228 w=24 -> Minions (3) @(300, 771) elixir_before=6.88
+    [deploy] Minions slot 1: played (hand advanced)
+    [select] slot 1 x=230 selection_changed=True mad=33.0
+    [deploy] Mini P.E.K.K.A slot 1 via tap @x=230
+t=  8.5s DEFEND 1 threat(s) x=301 w=23 -> Mini P.E.K.K.A (4) @(301, 792) elixir_before=7.64
+    [deploy] Mini P.E.K.K.A slot 1: played (hand advanced)
+    [select] slot 1 x=230 selection_changed=True mad=32.0
+    [deploy] Minions slot 1 via tap @x=230
+t= 14.6s CYCLE at 8.39 elixir (lane 0, y=796 for cost 3) -> Minions (3) @(330, 796) elixir_before=8.39
+    [deploy] Minions slot 1: no spend - retry as drag from x=200
+    [select] slot 1 x=230 selection_changed=True mad=34.8
+    [deploy] Minions slot 1 via tap @x=230
+t= 20.3s CYCLE at 9.47 elixir (lane 1, y=796 for cost 3) -> Minions (3) @(470, 796) elixir_before=9.47
+    [deploy] Minions slot 1: no spend - retry as drag from x=200
+    [select] slot 2 x=370 selection_changed=True mad=103.7
+    [deploy] Arrows slot 2 via tap @x=370
+t= 24.8s SPELL Arrows on 3 clustered units -> Arrows (3) @(368, 651) elixir_before=6.88
+    [deploy] Arrows slot 2: played (hand advanced)
+    [select] slot 1 x=170 selection_changed=True mad=37.1
+    [deploy] Knight slot 1 via tap @x=170
+t= 27.3s DEFEND 1 threat(s) x=452 w=39 tank -> Knight (3) @(452, 800) elixir_before=3.69
+    [deploy] Knight slot 1: played (hand advanced)
+    [select] slot 1 x=170 selection_changed=True mad=36.6
+    [deploy] Knight slot 1 via tap @x=170
+t= 31.0s DEFEND 1 threat(s) x=313 w=24 -> Knight (3) @(313, 791) elixir_before=3.72
+    [deploy] Knight slot 1: played (hand advanced)
+    [select] slot 1 x=230 selection_changed=True mad=32.0
+    [deploy] Minions slot 1 via tap @x=230
+t= 34.7s DEFEND 1 threat(s) x=393 w=18 -> Minions (3) @(393, 800) elixir_before=5.27
+    [deploy] Minions slot 1: no spend - retry as drag from x=200
+    [select] slot 1 x=170 selection_changed=True mad=46.8
+    [deploy] Minions slot 1 via tap @x=170
+t= 40.5s DEFEND 1 threat(s) x=381 w=45 tank -> Minions (3) @(381, 778) elixir_before=4.5
+    [deploy] Minions slot 1: played (hand advanced)
+    [select] slot 3 x=510 selection_changed=True mad=53.2
+    [deploy] Giant slot 3 via tap @x=510
+t= 48.8s CYCLE at 8.44 elixir (lane 0, y=754 for cost 5) -> Giant (5) @(330, 754) elixir_before=8.44
+    [deploy] Giant slot 3: played (hand advanced)
+  frame time: mean 721 ms over 26 frames
+  match over after 55s (4 unreadable frames)
+    screen at exit: runs/miss-160726.jpg tokens=['qoat', '無部落', '314', 'Kopisoa', '4', 'GBO', '閭 2078-']
+  deploys/min: 11.8
+  RESULT: loss  (banner_y=144, trophy -15)  deploys=11 defends=7  streak=0
+
+=== match 2 (strategy v7.3.0) ===
+    [not-battle] elixir=None hand_conf=[0.05, 0.04, 0.04, 0.01]
+    [select] slot 1 x=230 selection_changed=True mad=43.8
+    [deploy] Mini P.E.K.K.A slot 1 via tap @x=230
+t=  2.7s CYCLE at 9.22 elixir (lane 1, y=754 for cost 4) -> Mini P.E.K.K.A (4) @(470, 754) elixir_before=9.22
+    [deploy] Mini P.E.K.K.A slot 1: played (hand advanced)
+    [select] slot 3 x=510 selection_changed=True mad=66.5
+    [deploy] Arrows slot 3 via tap @x=510
+t=  5.2s SPELL Arrows on 3 clustered units -> Arrows (3) @(408, 684) elixir_before=6.85
+    [deploy] Arrows slot 3: no spend - retry as drag from x=480
+    [deploy] Arrows slot 3: played (hand advanced)
+    [select] slot 2 x=320 selection_changed=True mad=63.7
+    [deploy] Knight slot 2 via tap @x=320
+t= 10.7s DEFEND 2 threat(s) x=438 w=28 -> Knight (3) @(438, 800) elixir_before=3.24
+    [deploy] Knight slot 2: no spend - retry as drag from x=340
+    [select] slot 1 x=170 selection_changed=True mad=22.8
+    [deploy] Knight slot 1 via tap @x=170
+t= 15.4s DEFEND 2 threat(s) x=279 w=28 -> Knight (3) @(300, 800) elixir_before=3.68
+    [deploy] Knight slot 1: played (hand advanced)
+    [select] slot 2 x=320 selection_changed=True mad=32.5
+    [deploy] Knight slot 2 via tap @x=320
+t= 23.1s DEFEND 2 threat(s) x=130 w=26 -> Knight (3) @(130, 800) elixir_before=3.72
+    [deploy] Knight slot 2: no spend - retry as drag from x=340
+    [deploy] Knight slot 2: still in hand after retry - giving up
+    [select] slot 2 x=320 selection_changed=True mad=37.2
+    [deploy] Knight slot 2 via tap @x=320
+t= 30.9s DEFEND 1 threat(s) x=369 w=24 -> Knight (3) @(369, 771) elixir_before=3.72
+    [deploy] Knight slot 2: no spend - retry as drag from x=340
+    [select] slot 1 x=170 selection_changed=True mad=53.3
+    [deploy] Knight slot 1 via tap @x=170
+t= 35.6s DEFEND 1 threat(s) x=324 w=42 tank -> Knight (3) @(324, 800) elixir_before=3.68
+    [deploy] Knight slot 1: no spend - retry as drag from x=200
+    [deploy] Knight slot 1: played (hand advanced)
+  frame time: mean 690 ms over 19 frames
+  match over after 42s (4 unreadable frames)
+    screen at exit: runs/miss-160834.jpg tokens=['VS']
+  deploys/min: 9.7
+  RESULT: loss  (banner_y=143, trophy None)  deploys=7 defends=5  streak=0
+
+summary:
+  loss  deploys=11  defends=7   gold ours=0 theirs=4747
+  loss  deploys=7   defends=5   gold ours=0 theirs=14714

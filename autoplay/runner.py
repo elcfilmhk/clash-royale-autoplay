@@ -196,19 +196,31 @@ class Runner:
                 print(f"    [deploy] {p['name']} slot {p['slot']}: played (hand advanced)")
             self._pending = None
             return
+        # Second opinion before calling it a miss: name matching can be wrong (two 3-cost troops in the same
+        # slot look alike at hand size), but a card that really played took its elixir with it.
+        e_now = st.get("elixir")
+        cost = self._pending_cost.get(p["name"])
+        if e_now is not None and self._pre_elixir is not None and cost:
+            drop = self._pre_elixir - e_now
+            if drop >= 0.7 * cost:
+                if os.environ.get("CRA_PROBE") == "1":
+                    print(f"    [deploy] {p['name']} slot {p['slot']}: hand looks unchanged but elixir fell "
+                          f"{drop:.1f} of {cost} - played")
+                self._pending = None
+                return
         if p["tries"] >= 2:
             print(f"    [deploy] {p['name']} slot {p['slot']}: still in hand after retry - giving up")
+            self._slot_failed[p["slot"]] = True
+            self._card_rest[p["name"]] = time.time() + 4.0
             self._pending = None
             return
         name = p["name"]
         self._pending = None
         nominal_x = SLOTS[p["slot"] - 1][0]
         try:
-            self.ch.touch(0, nominal_x, 1190); time.sleep(0.05); self.ch.touch(1, nominal_x, 1190)
-            time.sleep(0.16)
-            self.ch.touch(0, p["target"][0], p["target"][1]); time.sleep(0.06)
-            self.ch.touch(1, p["target"][0], p["target"][1])
-            print(f"    [deploy] {name} slot {p['slot']}: no spend - retry at nominal x={nominal_x}")
+            self._drag(nominal_x, 1190, p["target"])
+            print(f"    [deploy] {name} slot {p['slot']}: no spend - retry as drag from x={nominal_x}")
+            self._slot_used[p["slot"]] = time.time()
             self._pending = {"slot": p["slot"], "name": name, "target": p["target"],
                              "x": nominal_x, "tries": p["tries"] + 1}
         except Exception:
@@ -247,48 +259,118 @@ class Runner:
         except Exception as e:
             print(f"    [probe] failed: {e}")
 
-    def deploy(self, card, target):
-        """Play a card. Two modes, because a drag is not the only way and may not be the reliable one.
+    # ---- deploy -----------------------------------------------------------------------------------
+    def _slot_crop(self, frame, slot):
+        x = SLOTS[slot - 1][0]
+        return frame[1135:1245, max(0, x - 70):min(frame.shape[1], x + 70)]
 
-        tap  (default): tap the card to select, tap the field to place. Two discrete events, no velocity, no
-             path - if a drag ends a few pixels off the game still places exactly where the second tap lands.
-        drag: the original press-move-release gesture (CRA_DEPLOY=drag).
+    def _selected(self, frame0, slot):
+        """True if tapping a card actually selected it.
+
+        In Clash Royale a selected card lifts out of the hand and the rest of the bar dims, so the slot's
+        pixels change even though the arena does not. The hand is fixed UI, so camera movement cannot fake
+        this; an unchanged slot crop means the tap missed (card mid-refill, or the slot was empty).
         """
-        if os.environ.get("CRA_DEPLOY", "tap") == "tap":
-            sx, sy = card.get("x", SLOTS[card["slot"] - 1][0]), card.get("y", SLOTS[card["slot"] - 1][1])
-            want = card["cost"]
-            for attempt in range(3):
+        if frame0 is None:
+            return True, None
+        try:
+            after = self.snap_raw()
+        except Exception:
+            return True, None
+        a = self._slot_crop(frame0, slot).astype("int16")
+        b = self._slot_crop(after, slot).astype("int16")
+        if a.shape != b.shape:
+            return True, None
+        mad = float(abs(a - b).mean())
+        return mad >= 5.0, mad
+
+    def _tap_place(self, x, y, target, frame0, slot):
+        for k in range(2):
+            try:
+                self.ch.touch(0, x, y); time.sleep(0.05); self.ch.touch(1, x, y)
+            except Exception:
+                self.ch.close(); time.sleep(0.35); self.ch.connect()
+                continue
+            time.sleep(0.18)
+            ok, mad = self._selected(frame0, slot)
+            if os.environ.get("CRA_PROBE") == "1":
+                print(f"    [select] slot {slot} x={x} selection_changed={ok} mad="
+                      f"{'n/a' if mad is None else round(mad, 1)}")
+            if ok:
                 try:
-                    # select the card, give the game time to raise it, then place it
-                    self.ch.touch(0, sx, sy); time.sleep(0.05); self.ch.touch(1, sx, sy)
-                    time.sleep(0.16)
                     self.ch.touch(0, target[0], target[1]); time.sleep(0.06)
                     self.ch.touch(1, target[0], target[1])
                 except Exception:
-                    self.ch.close(); time.sleep(0.4); self.ch.connect()
-                    continue
-                # No blocking verification: the next frame of the main loop doubles as the check (see
-                # _verify_pending). Sleeping 0.6 s plus a second screencap here cost ~1.5 s per deploy and was
-                # the reason matches showed 8-11 deploys instead of 25-45.
-                self._pending = {"slot": card["slot"], "name": card["name"], "target": target,
-                                 "x": sx, "tries": 1}
+                    return False
                 return True
-            self._pending = None
+            frame0 = None      # the card was not selected; a fresh comparison is not meaningful
+        return False
+
+    def _drag(self, x, y, target):
+        pts = line(x, y, target[0], target[1], 18)
+        try:
+            self.ch.touch(0, *pts[0]); time.sleep(0.12)
+            for p in pts[1:]:
+                self.ch.touch(2, *p); time.sleep(0.008)
+            time.sleep(0.12)
+            self.ch.touch(1, *pts[-1])
+            return True
+        except Exception:
+            self.ch.close(); time.sleep(0.35); self.ch.connect()
             return False
-        sx, sy = card.get("x", SLOTS[card["slot"] - 1][0]), card.get("y", SLOTS[card["slot"] - 1][1])
-        pts = line(sx, sy, target[0], target[1], 18)
-        for _ in range(2):
-            try:
-                self.ch.touch(0, *pts[0]); time.sleep(0.12)
-                for p in pts[1:]:
-                    self.ch.touch(2, *p); time.sleep(0.008)
-                time.sleep(0.12)
-                self.ch.touch(1, *pts[-1])
-                if os.environ.get("CRA_PROBE") == "1":
-                    self._probe_deploy(card, target, elixir_before=self._pre_elixir)
-                return True
-            except Exception:
-                self.ch.close(); time.sleep(0.4); self.ch.connect()
+
+    def deploy(self, card, target):
+        """Play a card, verified at every step.
+
+        Three failure modes are handled explicitly, because each one was measured in the logs:
+          * the slot is mid-refill (card animating out, replacement sliding in) - tapping it does nothing, so
+            a slot that was used in the last 1.15 s is waited out first;
+          * the card tap does not register - the selection is verified from the hand pixels and re-tapped at
+            +-14 px before placing anything;
+          * tap-to-place does not take - the last attempt uses a press-move-release drag, a different
+            modality, instead of repeating the gesture that just failed.
+        """
+        slot = card["slot"]
+        nx, ny = SLOTS[slot - 1]
+        x, y = card.get("x", nx), card.get("y", ny)
+        # Affordability guard. Every un-playable card in the logs was a 3-cost Knight attempted at 3.1-5.3
+        # elixir: the bar is read with a ~0.5 elixir error, so ">= cost" is not enough and the game refuses the
+        # play with no feedback. Only attempt when there is a margin, and rest a card that failed twice.
+        now = time.time()
+        if self._card_rest.get(card["name"], 0) > now:
+            return False
+        e = self._pre_elixir
+        if e is not None and e < card["cost"] + 0.45:
+            return False
+        gap = (1.15 / self._mult) - (time.time() - self._slot_used.get(slot, 0.0))
+        if gap > 0:
+            time.sleep(min(gap, 1.2))
+        frame0 = getattr(self, "_frame", None)
+        # Adaptive verification: the selection check costs an extra screencap (~0.7 s), so spend it only when
+        # the tap is actually at risk - the slot was used moments ago, or its last deploy failed. Otherwise the
+        # gesture is trusted and the next loop frame still verifies the play itself.
+        since = time.time() - self._slot_used.get(slot, 0.0)
+        risky = since < 2.2 or self._slot_failed.get(slot, False)
+        if not risky:
+            frame0 = None
+
+        attempts = [(x, "tap"), (x - 14, "tap"), (nx, "tap"), (x, "drag")]
+        for ax, mode in attempts:
+            ok = self._drag(ax, y, target) if mode == "drag" else self._tap_place(ax, y, target, frame0, slot)
+            if not ok:
+                continue
+            self._slot_used[slot] = time.time()
+            self._slot_failed[slot] = False
+            self._card_rest.pop(card["name"], None)
+            self._pending_cost = getattr(self, '_pending_cost', {})
+            self._pending_cost[card["name"]] = card["cost"]
+            self._pending = {"slot": slot, "name": card["name"], "target": target, "x": ax, "tries": 1}
+            if os.environ.get("CRA_PROBE") == "1":
+                print(f"    [deploy] {card['name']} slot {slot} via {mode} @x={ax} "
+                      f"sat={card.get('sat')} val={card.get('val')} elixir={self._pre_elixir}")
+            return True
+        self._pending = None
+        print(f"    [deploy] {card['name']} slot {slot}: all attempts failed")
         return False
 
     def play_match(self, max_s=200, verbose=True):
@@ -301,10 +383,16 @@ class Runner:
         pause, and infer spend from the next frame.
         """
         t0 = time.time()
+        self._battle_t0 = None          # set at the first frame with readable elixir
         log = []
         spends = []
         miss = 0
         _frames = []
+        self._slot_used = getattr(self, '_slot_used', {})
+        self._slot_failed = getattr(self, '_slot_failed', {})
+        self._card_rest = getattr(self, '_card_rest', {})
+        self._slot_failed = getattr(self, '_slot_failed', {})
+        self._card_rest = getattr(self, '_card_rest', {})
         search_off = False          # set when a searched cell has twice failed to actually deploy
         _no_spend = 0
         _last_elixir = None
@@ -314,7 +402,25 @@ class Runner:
             st = self.sen.read(frame)
             _frame_ms = (time.time() - _t0) * 1000
             _frames.append(_frame_ms)
+            self._frame = frame
+            if st.get("elixir") is not None and self._battle_t0 is None:
+                self._battle_t0 = time.time()
             self._verify_pending(st)
+            # Elixir rate changes with match time: 1x for the first 3 minutes, 2x in overtime, 3x in sudden
+            # death. The bot has to know which clock it is on, otherwise it cycles at a 1x cadence while the
+            # opponent is generating double, which is how a 4,700-conceded loss still shows 0 damage dealt.
+            elapsed = 0.0 if self._battle_t0 is None else time.time() - self._battle_t0
+            mult = 1.0 if elapsed < 180 else (2.0 if elapsed < 240 else 3.0)
+            st["elapsed"] = elapsed
+            st["elixir_mult"] = mult
+            self._mult = mult
+            _now = time.time()
+            if os.environ.get("CRA_PROBE") == "1" and _now - getattr(self, "_last_status", 0) >= 8.0:
+                self._last_status = _now
+                hd = " ".join(f"{h['name'][:4]}{h['cost']}{'*' if not h.get('ready', True) else ''}"
+                              f"@{h.get('sat')}/{h.get('val')}" for h in (st.get('hand') or []))
+                print(f"    [clock] t={elapsed:.0f}s elixir_rate={mult:.0f}x elixir={st.get('elixir')} "
+                      f"conf={st.get('elixir_conf')} hand: {hd}")
             if st["elixir"] is None:
                 # A single unreadable frame is not the end of a match: a deploy animation, a troop covering
                 # the bar or a transient overlay all hide the elixir row. Declaring the match over on the
@@ -371,6 +477,7 @@ class Runner:
                 _last_elixir = before
                 self._pre_units = st.get("all_units") or []
                 self._pre_elixir = st.get("elixir")
+                self._pre_elixir_conf = st.get("elixir_conf")
                 self.deploy(act["card"], act["target"])
                 self.deploys += 1
                 if act["reason"].startswith("DEFEND"):
