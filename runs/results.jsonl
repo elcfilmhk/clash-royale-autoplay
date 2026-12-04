@@ -199,3 +199,4 @@
 {"verdict": "loss", "basis": "banner_y=144", "gold_top": 4783, "gold_bottom": 0, "trophy_delta": null, "tokens": ["獲勝者！", "B71524", "SWiftNeRO！！", "無部落", "BE", "VS", "4", "123456", "無部落", "獎勵"], "strategy": "7.3.0", "deploys": 24, "defends": 13}
 {"verdict": "loss", "basis": "banner_y=144", "gold_top": 14575, "gold_bottom": 0, "trophy_delta": null, "tokens": ["獲勝者！", "AuRE", "無部落", "US", "123456", "0", "無部落", "4", "4", "④"], "strategy": "7.3.0", "deploys": 8, "defends": 7}
 {"verdict": "loss", "basis": "banner_y=144", "gold_top": 14524, "gold_bottom": 0, "trophy_delta": null, "tokens": ["獲勝者！", "AuRE", "無部落", "US", "123456", "0", "無部落", "4", "4", "④"], "strategy": "7.3.0", "deploys": 7, "defends": 7}
+{"verdict": "loss", "basis": "banner_y=140", "gold_top": 4809, "gold_bottom": 0, "trophy_delta": null, "tokens": ["函", "獲勝者？", "N71624", "BalaNcedYuRi", "無部落", "VS", "123456", "無部落", "獎勵", "35"], "strategy": "7.3.0", "deploys": 43, "defends": 21}

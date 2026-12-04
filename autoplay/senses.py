@@ -14,7 +14,10 @@ Y0, Y1 = 120, 1080     # includes the enemy tower bars (~y150-200); HUD (>1080) 
 UNIT_Y0 = 260          # a *unit* bar must be below this (above it are enemy tower bars)
 OUR_HALF_Y = 770          # below this = our side of the river (tower bars sit at y~838)
 BAR_ROW = 1312
-SLOTS = [(272, 1190), (414, 1190), (556, 1190), (698, 1190)]
+# Measured in a live battle by tools/calibrate_hand.py (tap sweep): the four hands sit 140 px apart at
+# x = 200, 340, 480, 620. The old constants (272/414/556/698) were ~75 px right of every card, which is
+# why taps landed on the gap or the neighbouring card and silently did nothing.
+SLOTS = [(200, 1190), (340, 1190), (480, 1190), (620, 1190)]
 
 
 def quant(x, y):
@@ -75,7 +78,7 @@ class Senses:
             # third card sat ~30 px left of the constant), and a mis-aimed tap plays the neighbouring card
             # or nothing at all - the deploy probe caught deploys whose elixir drop did not match the card.
             best = None
-            for dx in (-75, -60, -45, -30, -15, 0, 15, 30, 45, 60, 75):
+            for dx in (-30, -20, -10, 0, 10, 20, 30):
                 b, s = match(pil, self.tpl, cx + dx, cy, 68, 78)
                 if best is None or b[0] > best[0][0]:
                     best = (b, s, cx + dx)
