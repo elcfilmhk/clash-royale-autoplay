@@ -197,6 +197,17 @@ def decide(state, s) -> Optional[dict]:
     if _opening:
         _thresh = min(_thresh, float(cheapest["cost"]))
     if e >= _thresh:
+        # Hold for the win condition. Measured: cycle_at 8.0 is BELOW giant_min_elixir 9.0, so the bot dumped a
+        # cheap card at 8 and never reached 9 - the Giant was in hand all match and PUSH Giant fired 0 times in
+        # back-to-back matches, while the deck dealt 0 tower damage. Cycling is only correct when the elixir
+        # cannot be spent on the card the strategy is actually built around.
+        _wc = getattr(s, "win_condition", "")
+        if getattr(s, "hold_for_wincon", True) and _wc and not _opening:
+            _wc_in_hand = any(h["name"] == _wc for h in hand)
+            _wc_need = max(float(getattr(s, "wincon_min_elixir", 9.0)),
+                           float(next((h["cost"] for h in hand if h["name"] == _wc), 0)))
+            if _wc_in_hand and e < _wc_need and e < 9.4:
+                return None
         target = getattr(s, "cycle_target", SAFE)
         why = f"{'OPENING ' if _opening else ''}CYCLE at {e} elixir"
         # v6.9: placement by role instead of one constant. A tank is worth sending to the bridge; a

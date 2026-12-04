@@ -35,6 +35,9 @@ class Strategy:
     # soon as it is affordable instead of waiting for a full bar.
     opening_seconds: float = 20.0
     opening_margin: float = 0.15         # affordability margin used inside the opening window (see runner)
+    win_condition: str = "Giant"    # the card the strategy is built around (drives hold-for-wincon below)
+    hold_for_wincon: bool = True    # do not cycle away elixir that the win condition needs
+    wincon_min_elixir: float = 9.0  # elixir the win condition needs before it may be played
     cycle_target: tuple = (250, 900)     # where a cycle card goes
     # counterpush
     counterpush: bool = False
@@ -680,6 +683,40 @@ V73 = Strategy(
     bridge_push_at=0.0,
 )
 REGISTRY["7.3"] = V73
+
+V75 = Strategy(
+    version="7.5.0",
+    name="ranged-cycle-reaches-the-river",
+    notes=("Same strategy as v7.3 with one placement change. Measured on the frames the bot itself saw: our "
+           "units were on the enemy half of the board in 1 of 102 frames (match 1) and 2 of 117 (match 2), and "
+           "both matches dealt 0 tower damage. Cause: the cycle placed Archers and Musketeer at y=1047, our own "
+           "back line, so they had ~700 px to walk and died on the way - the cycle could never chip. v7.5 keeps "
+           "everything else identical (cycle_at 8.0, Giant gate untouched) and moves the two ranged cards to "
+           "y=760, just behind the bridge, so a cycle card can actually reach a tower."),
+    win_condition="cycle",
+    defence_enabled=True,
+    spells_enabled=True,
+    elixir_reserve=2.0,
+    air_aware=True,
+    giant_min_elixir=9.0,
+    giant_max_enemy_units=0,
+    push_clears="field",
+    giant_target_y=754,
+    cycle_at=8.0,
+    cycle_target=(355, 754),
+    cycle_split=True,
+    cycle_lanes=(330, 470),
+    cycle_y=838,
+    cycle_y_by_name={"Giant": 754, "Mini P.E.K.K.A": 754, "Knight": 838, "Minions": 760,
+                     "Archers": 760, "Musketeer": 760, "Fireball": 420, "Arrows": 460},
+    defend_intercept_dy=0,
+    counterpush=False,
+    lane_targeting=True,
+    layered_defence=False,
+    spell_finish_below=0,
+    bridge_push_at=0.0,
+)
+REGISTRY["7.5"] = V75
 
 V74 = Strategy(
     version="7.4.0",
