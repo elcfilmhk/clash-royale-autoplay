@@ -718,6 +718,39 @@ V75 = Strategy(
 )
 REGISTRY["7.5"] = V75
 
+V76 = Strategy(
+    version="7.6.0",
+    name="giant-enabled-cycle",
+    notes=("v6.3's churn, but with the deck's only win condition actually playable. Measured reason: in 12 recent "
+           "matches PUSH Giant fired 0 times, every loss dealt exactly 0 tower damage, and two of eight deck slots "
+           "(Giant 5, Fireball 4) were never played because the cycle always takes the cheapest card - 34 of 40 "
+           "deploys came from one slot in one match. v7.6 keeps cycle_at 6.0, no defence, no spells and the same "
+           "cycle placement, but sets giant_min_elixir to 9.0, allows the push when OUR half is clear "
+           "(push_clears='our_half', at most one enemy unit) instead of demanding an empty field, and holds elixir "
+           "for the Giant instead of dumping it at 6."),
+    win_condition="giant",
+    hold_for_wincon=True,
+    wincon_min_elixir=9.0,
+    defence_enabled=False,
+    spells_enabled=False,
+    elixir_reserve=2.0,
+    air_aware=False,
+    giant_min_elixir=9.0,
+    giant_max_enemy_units=1,
+    push_clears="our_half",
+    giant_target_y=754,
+    cycle_at=6.0,
+    cycle_target=(250, 900),
+    cycle_y=900,
+    defend_intercept_dy=0,
+    counterpush=False,
+    lane_targeting=True,
+    layered_defence=False,
+    spell_finish_below=0,
+    bridge_push_at=0.0,
+)
+REGISTRY["7.6"] = V76
+
 V74 = Strategy(
     version="7.4.0",
     name="giant-race-no-defence",

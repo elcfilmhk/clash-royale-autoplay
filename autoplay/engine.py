@@ -207,7 +207,11 @@ def decide(state, s) -> Optional[dict]:
         # cheap card at 8 and never reached 9 - the Giant was in hand all match and PUSH Giant fired 0 times in
         # back-to-back matches, while the deck dealt 0 tower damage. Cycling is only correct when the elixir
         # cannot be spent on the card the strategy is actually built around.
-        _wc = getattr(s, "win_condition", "")
+        # win_condition is a MODE ("giant" = push to win, "cycle" = chip), not a card name; map it to the card
+        # that elixir should be saved for. Before this, hold-for-wincon compared "giant" against hand names
+        # like "Giant" and therefore never fired at all.
+        _wc_mode = str(getattr(s, "win_condition", "")).lower()
+        _wc = "Giant" if _wc_mode == "giant" else str(getattr(s, "hold_card", "") or "")
         if getattr(s, "hold_for_wincon", True) and _wc and not _opening:
             _wc_in_hand = any(h["name"] == _wc for h in hand)
             _wc_need = max(float(getattr(s, "wincon_min_elixir", 9.0)),
