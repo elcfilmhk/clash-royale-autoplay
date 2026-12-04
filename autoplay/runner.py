@@ -556,7 +556,7 @@ class Runner:
             self._card_rest.pop(card["name"], None)
             self._pending_cost = getattr(self, '_pending_cost', {})
             self._pending_cost[card["name"]] = card["cost"]
-            self._pending = {"slot": slot, "name": card["name"], "target": target, "x": ax, "tries": 1}
+            self._pending = {"slot": slot, "name": card["name"], "target": target, "x": ax, "tries": 0}
             if os.environ.get("CRA_PROBE") == "1":
                 print(f"    [deploy] {card['name']} slot {slot} via {mode} @x={ax} "
                       f"sat={card.get('sat')} val={card.get('val')} elixir={self._pre_elixir}")
