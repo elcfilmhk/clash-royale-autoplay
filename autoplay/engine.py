@@ -57,6 +57,12 @@ def decide(state, s) -> Optional[dict]:
     playable = [h for h in hand if h.get("ready", True) and h["cost"] <= e]
     if not playable:
         return None
+    # Prefer cards from a hand the decoder actually committed to. `amb` means the best and second-best injective
+    # assignments were within 0.15 of each other, i.e. the identity is a coin flip; the card is still playable,
+    # it just should not be the first choice when a confident alternative exists.
+    sure = [h for h in playable if not h.get("amb")]
+    if sure:
+        playable = sure
     hand = playable
 
     threats = sorted(state["threats"], key=lambda b: -b["y"])

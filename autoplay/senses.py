@@ -89,12 +89,19 @@ class Senses:
         # makes duplicates impossible by construction and keeps the whole deck's cost as a cross-check.
         centres = [cx for cx, _ in SLOTS]
         S = score_matrix(pil, self.tpl, centres, SLOTS[0][1], 68, 78)
-        idx, _ = assign(S)
+        idx, total, second = assign(S)
+        # How committed is the decoder to THIS hand? The gap between the best and second-best injective
+        # assignment. Per-slot margins were meaningless (they ignored the injectivity constraint and came out
+        # negative in 11 of 48 slots); this one is measured against a genuinely different hand.
+        _gap = None if second != second else round(float(total - second), 3)   # NaN-safe
+        self.hand_score = round(float(total), 2)
+        self.hand_gap = _gap
+        self.hand_amb = bool(_gap is not None and _gap < 0.15)
         hand = []
         for i, (cx, cy) in enumerate(SLOTS):
             j = idx[i]
             name, cost, _h = self.tpl[j]
-            other = max((S[i, k] for k in range(len(self.tpl)) if k != j), default=0.0)
+            other = max((S[i, k] for k in range(len(self.tpl)) if k != j), default=0.0)   # informational only
             used_x = cx
             # Playability, straight from the pixels. Clash Royale greys a card out when the player cannot
             # afford it and leaves the slot blank for a few frames while the next card slides in. Tapping
@@ -104,7 +111,8 @@ class Senses:
             val = float(crop.mean())
             ready = (sat >= 26.0) and (val >= 55.0)
             hand.append({"slot": i + 1, "name": name, "cost": int(cost), "x": used_x, "y": cy,
-                         "conf": round(float(S[i, j]), 2), "margin": round(float(S[i, j] - other), 2),
+                         "conf": round(float(S[i, j]), 2), "margin": _gap,
+                         "amb": self.hand_amb,
                          "sat": round(sat, 1), "val": round(val, 1), "ready": ready})
 
         # bars

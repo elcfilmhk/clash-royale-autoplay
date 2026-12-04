@@ -39,28 +39,36 @@ def score_matrix(img, tpl, centres, cy, hw, hh):
 
 
 def assign(S):
-    """Best INJECTIVE slot -> card assignment, i.e. four distinct cards.
+    """Best INJECTIVE slot -> card assignment, with the frame's own confidence.
 
     A deck holds one copy of each card, so a real hand can never show the same card twice. Reading slots
     independently throws that away and produces exactly the duplicate hands the probes kept logging
-    ('Knight, Knight, Knight, Knight'). Choosing the best injective assignment makes duplicates impossible
-    by construction: 8*7*6*5 = 1680 permutations for a 4-slot hand out of an 8-card deck.
+    ('Knight, Knight, Knight, Knight'). Choosing the best injective assignment makes duplicates impossible by
+    construction: 8*7*6*5 = 1680 permutations for a 4-slot hand out of an 8-card deck.
 
-    Returns (indices, score) where indices[i] is the card index given to slot i.
+    Returns (indices, total_score, runner_up_score). The gap between the two is the only honest measure of how
+    much the decoder committed to THIS hand: a frame whose best assignment scores 0.5 out of 4.0 with a runner-up
+    at 0.45 is a guess, and saying so is better than emitting four confident-looking names.
     """
     import itertools
     n_slots, n_cards = S.shape
     if n_cards < n_slots:
-        raise ValueError(f"{n_slots} slots but only {n_cards} cards")
+        # Degenerate deck (fewer cards than slots): keep the per-slot argmax instead of crashing every frame.
+        idx = [int(S[i].argmax()) for i in range(n_slots)]
+        return idx, float(sum(S[i, j] for i, j in enumerate(idx))), float("nan")
     best_score, best = -1e18, None
+    second = -1e18
     for perm in itertools.permutations(range(n_cards), n_slots):
         s = 0.0
         for i, j in enumerate(perm):
             s += S[i, j]
         if s > best_score:
+            second = best_score
             best_score, best = s, perm
+        elif s > second:
+            second = s
     assert best is not None
-    return list(best), float(best_score)
+    return list(best), float(best_score), float(second)
 
 
 if __name__ == "__main__":

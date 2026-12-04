@@ -36,6 +36,7 @@ class Runner:
         self.ch.connect()
         self.sen = Senses(deck_png=os.path.join(os.path.dirname(__file__), "deck1.png"))
         self.deploys = 0
+        self.deploy_attempts = 0
         self.defends = 0
         # placement audit (CRA_PROBE=1): aim vs land, per deployed unit
         self.place_n = 0
@@ -605,6 +606,7 @@ class Runner:
                         # residual is detector noise - but correcting against the same measurement does.
                         px, py = target[0], target[1]
                         ind = None
+                        best_px, best_py, best_err = px, py, None
                         # pre MUST be captured BEFORE the press: the indicator is drawn while the finger is
                         # down, so a "before" frame taken after the press already contains it and the diff
                         # cancels it - that is why 4 of 12 deploys reported "no indicator" in the first run.
@@ -622,12 +624,20 @@ class Runner:
                             # Only correct when the measured miss is clearly outside the detector's own noise
                             # (~10-15 px). Correcting a 15 px reading chased noise and made it worse: three
                             # deploys went 17->21, 18->26, 22->29 px in the first closed-loop run.
-                            if (dx * dx + dy * dy) ** 0.5 <= 22:
+                            err = (dx * dx + dy * dy) ** 0.5
+                            if best_err is None or err < best_err:      # closest the loop ever got
+                                best_err, best_px, best_py = err, px, py
+                            if err <= 22:
                                 break
                             px -= int(round(dx)); py -= int(round(dy))
                             px = max(8, min(792, px)); py = max(120, min(1075, py))
                             self.ch.touch(2, px, py)      # move the finger, keep holding
                             time.sleep(0.22)
+                        # Release at the BEST point measured, not merely the last one. The loop is capped at five
+                        # iterations and used to release wherever it happened to stop: that is exactly how the
+                        # 44.9 px outlier appeared, even though an earlier iteration had been closer.
+                        if best_err is not None:
+                            px, py = best_px, best_py
                         self.ch.touch(1, px, py)          # release here -> the card lands on the indicator
                         self.ind_n += 1
                         if ind is None:
@@ -875,34 +885,15 @@ class Runner:
                     else:
                         _no_spend = 0
                 _last_elixir = before
-                # A hand read is only trustworthy when every slot names a different card: a Clash Royale deck
-                # holds one copy of each card, so duplicates mean the bar is dimmed mid-select (a lifted card
-                # dims the others and all four read the same) or the crop is misaligned. Acting on such a frame
-                # is how the bot played a card it never chose.
-                names = [h.get("name") for h in (st.get("hand") or [])]
-                if len(names) == 4 and len(set(names)) < 4:
-                    # Do NOT drop the frame: that froze the bot entirely (162 consecutive skips, zero cards
-                    # played, which is what 'I cannot see you put any card' was). Resolve the ambiguity
-                    # instead - keep the highest-confidence slot for each name, mark the rest unknown and
-                    # unplayable for this decision.
-                    seen = {}
-                    for h in st["hand"]:
-                        n = h.get("name")
-                        if n not in seen or h.get("conf", 0) > seen[n].get("conf", 0):
-                            seen[n] = h
-                    for h in st["hand"]:
-                        if seen.get(h.get("name")) is not h:
-                            h["ready"] = False
-                            h["dup"] = True
-                    if os.environ.get("CRA_PROBE") == "1":
-                        print(f"    [hand] ambiguous read {names} - keeping "
-                              f"{[h['name'] for h in st['hand'] if not h.get('dup')]}")
+                # Identity is decoded by injective assignment (cards_hist.assign), so duplicate names are
+                # impossible by construction and the old "resolve the ambiguous read" block was dead code.
                 self._pre_units = st.get("all_units") or []
                 self._pre_elixir = st.get("elixir")
                 self._pre_elixir_conf = st.get("elixir_conf")
                 _t_dep = time.time()
-                self.deploy(act["card"], act["target"])
-                self.deploys += 1
+                if self.deploy(act["card"], act["target"]):
+                    pass          # counted on verdict, not on attempt: see deploy_report
+                self.deploy_attempts += 1
                 if os.environ.get("CRA_PROBE") == "1":
                     # before-list from the SAME detector the audit uses, on the decision frame. Using the
                     # perception list meant any unit that static-suppression had dropped counted as "new"
@@ -1009,6 +1000,13 @@ class Runner:
             self.ind_before = []
             self.ind_shift = []
             self.played_by = {"hand": 0, "elixir": 0, "retried": 0, "gaveup": 0, "unknown": 0, "unaffordable": 0}
+            # A new match must not inherit the previous one's pending deploy: the first frame of the next match
+            # used to be able to "verify" the last match's card, counting a play that never happened.
+            self._pending = None
+            self._pre_elixir = None
+            self._slot_used = {}
+            self._slot_failed = {}
+            self._card_rest = {}
             if streak >= n:
                 print(f"\n*** {n} consecutive wins ***")
                 break

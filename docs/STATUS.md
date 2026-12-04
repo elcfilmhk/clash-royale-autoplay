@@ -156,13 +156,18 @@ CRA_ONNX_UNITS=1 python -m autoplay --version v6.3 --matches 3 --max-matches 8 -
 
 ## Hand reading (2026-12-04)
 
-Card **identity** in the battle hand is unresolved and is the current blocker. Measured on 12 frames from
-recorded matches, the reader returns a valid (four-distinct) hand in **1/12** frames; every alternative tried —
-swept geometry (7/12), deck-screen correlation (2-4/12), official card art (0-1/12) — is in
-[`docs/HAND-READER.md`](HAND-READER.md) with numbers.
+Card **identity** in the battle hand is unresolved and is the current blocker, and the number below is worse than
+the earlier note claimed.
 
-Slot **positions** and the deploy gesture are fixed and verified: cards sit 140 px apart at 200/340/480/620
-(measured by tapping), deploys are tap-tap only, and a slot used inside 1.15 s is waited out.
+Slot **positions** are fixed: card centres are 256/396/540/676 (card body y 1112-1268), measured by profiling the
+recorded frames — NOT by tapping. A tap sweep cannot find centres, because any tap inside a card plays it. The old
+constants 200/340/480/620 were the cards' left edges.
+
+With the corrected geometry the reader produces four DISTINCT names in 7 of 12 frames (1/12 before). **Distinctness
+is not correctness**: it is guaranteed by the injective decoder, and a separately measured ambiguity test shows
+**9 of 12 frames are ambiguous** — the best and second-best injective assignments are within 0.15 of each other
+(the assignment scores 0.5-2.2 out of a possible 4.0). So on most frames the identity is close to a coin flip, and
+there is no ground-truth accuracy number for it anywhere. Numbers: [`docs/HAND-READER.md`](HAND-READER.md).
 
 ## 2026-12-04 — the actuator is fixed; the strategy question is answered by re-measurement
 
@@ -170,11 +175,16 @@ Three things were measured today, in this order, one match or one invariant at a
 
 **1. Deploy reliability (the actual "you cannot put the card down" bug).** Slot centres were the cards' left
 edges (200/340/480/620) instead of their centres (256/396/540/676, card body y 1112-1268). Identity validity on
-12 recorded frames went 1/12 -> 7/12 with the same matcher, and the distinct-assignment decoder (four slots must
-name four different cards, 1680 permutations) finished the job: 12/12 valid hands offline. Deploy verification was
-rewritten: hand-advanced -> elixir-drop -> one retry at x+-18 -> give up; unreadable elixir no longer retries
-blind (it used to spend a second card when the first had already played), and a pending created with tries=1 had
-been disabling the retry entirely. Measured after: 25/25 deploys confirmed, 0 give-ups.
+12 recorded frames went 1/12 -> 7/12 with the same matcher; the injective decoder then makes four distinct names
+certain by construction, which is a property of the decoder, not an accuracy measurement (see the ambiguity result
+above: 9/12 frames are ambiguous). Deploy verification was rewritten: hand-advanced -> elixir-drop -> one retry at
+x+-18 -> give up; unreadable elixir no longer retries blind (it used to spend a second card when the first had
+already played), and a pending created with tries=1 had been disabling the retry entirely.
+
+Honest status of that verification: the elixir-drop branch has fired on only 8 of 434 logged verdicts, so in
+practice 98% of "confirmed" deploys rest on the slot's name changing — i.e. on the identity reader, which is the
+weak part. Best measured match: 25/25 confirmed, 0 give-ups; worst in the same folder: 5 give-ups, and one run
+retried 3 of 4 deploys.
 
 **2. Placement is aligned to the instruction.** Per-deploy audit (aim vs nearest genuinely-new unit, with role
 checks): lane 25/25 correct, depth 25/25 within 120px. Raw pixel offsets (median ~90-140px) are dominated by
