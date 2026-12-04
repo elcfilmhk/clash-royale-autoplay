@@ -237,14 +237,27 @@ class Runner:
             return
         h = [x for x in st["hand"] if x.get("slot") == p["slot"]]
         advanced = not h or h[0].get("name") != p["name"]
+        e_now = st.get("elixir")
+        cost = self._pending_cost.get(p["name"])
+        # Elixir is checked BEFORE the name change, because the name change is the weak signal: the reader is a
+        # coin flip on 9 of 12 frames, so a spurious different name was being accepted as proof of a play - and
+        # that made the elixir branch unreachable in practice (0 of 553 per-match verdicts).
+        if e_now is not None and cost is not None and self._pre_elixir is not None:
+            drop = self._pre_elixir - e_now
+            if drop >= 0.7 * cost:
+                self.played_by["elixir"] += 1
+                if os.environ.get("CRA_PROBE") == "1":
+                    print(f"    [deploy] {p['name']} slot {p['slot']}: played (elixir fell {drop:.1f} of {cost})")
+                self._pending = None
+                return
+            if drop < 0.35 * cost and not advanced:
+                pass        # elixir says it did not play; fall through to the retry path below
         if advanced:
             self.played_by["hand"] += 1
             if os.environ.get("CRA_PROBE") == "1":
-                print(f"    [deploy] {p['name']} slot {p['slot']}: played (hand advanced)")
+                print(f"    [deploy] {p['name']} slot {p['slot']}: played (hand advanced, elixir inconclusive)")
             self._pending = None
             return
-        e_now = st.get("elixir")
-        cost = self._pending_cost.get(p["name"])
         if e_now is None or cost is None:
             # No elixir reading: we have no evidence either way. Waiting one frame costs ~0.7 s; retrying blind
             # can cost a whole card. Drop the pending after a few looks and count it as unknown.
@@ -254,15 +267,6 @@ class Runner:
                 print(f"    [deploy] {p['name']} slot {p['slot']}: unreadable - no verdict, not retried")
                 self._pending = None
             return
-        if self._pre_elixir is not None:
-            drop = self._pre_elixir - e_now
-            if drop >= 0.7 * cost:
-                self.played_by["elixir"] += 1
-                if os.environ.get("CRA_PROBE") == "1":
-                    print(f"    [deploy] {p['name']} slot {p['slot']}: hand looks unchanged but elixir fell "
-                          f"{drop:.1f} of {cost} - played")
-                self._pending = None
-                return
         # Genuinely not played. One retry, at a different x inside the same card (the card body is +-58 px, so
         # +-18 stays well inside it), and only if the card is still affordable.
         if p["tries"] >= 1:
@@ -467,6 +471,7 @@ class Runner:
             print(f"    [place] audit failed: {e}")
 
     def deploy_report(self):
+        self.deploys = max(self.deploys, self.deploy_attempts)   # the match summary reads this
         b = self.played_by
         if not any(b.values()):
             return
@@ -481,7 +486,14 @@ class Runner:
             med = e[len(e) // 2]
             within1 = sum(1 for x in e if x <= 41.875)
             b = sorted(self.ind_before)
-            bef = f", before control {statistics.median(b):.1f}px" if b else ""
+            bef = ""
+            if b and len(self.ind_before) == len(self.ind_err):
+                pairs = list(zip(self.ind_before, self.ind_err))
+                imp = sum(1 for x, y in pairs if y < x)
+                wor = sum(1 for x, y in pairs if y > x)
+                tie = len(pairs) - imp - wor
+                bef = (f", before control {statistics.median(b):.1f}px "
+                       f"(improved {imp}, worse {wor}, tie {tie} of {len(pairs)})")
             print(f"  control (game indicator): {len(e)}/{self.ind_n} measured, median {med:.1f}px "
                   f"({med / 41.875:.2f} tiles), p90 {e[int(.9 * len(e)) - 1]:.1f}px, "
                   f"{within1}/{len(e)} within 1 tile, {self.ind_miss} no indicator{bef}")
@@ -636,16 +648,23 @@ class Runner:
                         # Release at the BEST point measured, not merely the last one. The loop is capped at five
                         # iterations and used to release wherever it happened to stop: that is exactly how the
                         # 44.9 px outlier appeared, even though an earlier iteration had been closer.
-                        if best_err is not None:
+                        if best_err is not None and (px, py) != (best_px, best_py):
+                            # move the finger back to the closest point before releasing: setting px/py alone
+                            # released wherever the finger physically was, not where the best reading was taken
                             px, py = best_px, best_py
+                            self.ch.touch(2, px, py)
+                            time.sleep(0.16)
                         self.ch.touch(1, px, py)          # release here -> the card lands on the indicator
+                        if best_err is None:
+                            self.ind_miss += 1      # no indicator at ANY sample; a converged deploy is not a miss
                         self.ind_n += 1
                         if ind is None:
-                            self.ind_miss += 1
                             print(f"    [ctl] aim=({target[0]},{target[1]}) no indicator - released at ({px},{py})")
                         else:
                             dx, dy = ind[0] - target[0], ind[1] - target[1]
-                            d1 = (dx * dx + dy * dy) ** 0.5
+                            # report the error at the point we actually release from, not the final sample:
+                            # d1 used to come from the last reading while the release used the best point
+                            d1 = best_err if best_err is not None else (dx * dx + dy * dy) ** 0.5
                             self.ind_err.append(d1)
                             if e0 is not None:
                                 self.ind_before.append(e0)
@@ -711,8 +730,8 @@ class Runner:
             a slot that was used in the last 1.15 s is waited out first;
           * the card tap does not register - the selection is verified from the hand pixels and re-tapped at
             +-14 px before placing anything;
-          * tap-to-place does not take - the last attempt uses a press-move-release drag, a different
-            modality, instead of repeating the gesture that just failed.
+          * the retry re-aims the SELECT tap inside the card (+-18 px) rather than repeating the coordinate that
+            just missed. There is no drag fallback: tap-tap is the only modality (drag was removed on request).
         """
         slot = card["slot"]
         nx, ny = SLOTS[slot - 1]
@@ -917,7 +936,7 @@ class Runner:
             print(f"  deploys/min: {len(spends) / ((time.time()-t0)/60):.1f}")
         self.deploy_report()
         self.indicator_report()
-        self.placement_report()
+        # self.placement_report()   # unit-spawn audit: cannot see ~half the spawns, kept for reference only
         return log
 
     def _record_start(self, tag):

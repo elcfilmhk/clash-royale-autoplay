@@ -89,3 +89,30 @@ Identity is only needed for "play the Giant" and "spell this cluster", both of w
 `autoplay/senses.py` now carries the measured centres **256 / 396 / 540 / 676 at y 1190**, and the readiness
 crop is the card body (x ± 55, y ± 45) rather than a half-card. Deploy is tap-tap only (click the card, click
 the field); drag is gone. If the UI ever shifts, re-measure by **profiling the frames**, not by tapping.
+
+## Card control, measured against the game's own indicator (2026-12-04)
+
+Holding a card over the arena makes Clash Royale draw a placement indicator at the cell it will use. Screenshotting
+while the finger is still down, and diffing against a frame taken *before* the press, isolates that indicator
+without needing to know its colour.
+
+Across six recorded matches, **56 deploys** have a paired before/after reading:
+
+| | before correction | after correction |
+|---|---|---|
+| median | 20.0 px (0.48 tiles) | **13.1 px (0.31 tiles)** |
+| within one tile | 42 / 56 | **55 / 56** |
+
+Per-deploy: **36 improved, 19 worse, 1 tie** (sign test p = 0.030). So closed-loop correction helps, but it is not
+the clean win the first write-up implied, and 48 of 56 readings sit at or below the 22 px break, i.e. many never
+needed correcting at all.
+
+**Two limits, stated plainly.** (1) This is self-referential: the same blob detector sets the target, is corrected
+against, and scores the result, so it demonstrates self-consistency with the game's indicator, not independently
+verified spawn positions. (2) The unit-spawn audit in the same runs disagrees by an order of magnitude, but that
+instrument cannot see roughly half the spawns, so it is not a usable referee either. External ground truth is the
+next thing to build.
+
+Reproduce the hand-reader numbers with `python tools/eval_hand_reader.py` (frames are committed under
+`docs/evidence/hand_eval/`). On those 12 frames: argmax 7/12 valid, assignment 12/12 valid by construction,
+**9/12 ambiguous** (best vs second-best hand within 0.15).
