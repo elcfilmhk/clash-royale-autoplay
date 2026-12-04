@@ -2,3 +2,672 @@ strategy v6.3.0 (cycle-only)
 deck current-ladder: Knight · Archers · Minions · Arrows · Fireball · Giant · Mini P.E.K.K.A · Musketeer
 
 === match 1 (strategy v6.3.0) ===
+    [not-battle] elixir=None hand_conf=[0.04, 0.0, 0.0, 0.01]
+    [clock] t=0s elixir_rate=1x elixir=9.93 conf=0.71 hand: Mini3@75.6/90.6 Musk4@53.7/130.5 Mini4@58.6/100.9 Arch3@94.1/106.1
+    [select] slot 1 x=256 selection_changed=True mad=n/a
+    [deploy] Minions slot 1 via tap @x=256 sat=75.6 val=90.6 elixir=9.93
+    [place] Minions        OPENING aim=(250, 900) land=(167,906) err= 83.2px  2.0t lane=ok depth=ok
+t=  3.4s OPENING CYCLE at 9.93 elixir -> Minions (3) @(250, 900) elixir_before=9.93
+    [deploy] Minions slot 1: played (hand advanced)
+    [select] slot 1 x=256 selection_changed=True mad=n/a
+    [deploy] Knight slot 1 via tap @x=256 sat=77.6 val=132.2 elixir=7.59
+    [place] Knight         OPENING aim=(250, 900) land=(399,982) err=170.1px  4.1t lane=ok depth=ok
+t=  6.6s OPENING CYCLE at 7.59 elixir -> Knight (3) @(250, 900) elixir_before=7.59
+    [deploy] Knight slot 1: played (hand advanced)
+    [select] slot 4 x=676 selection_changed=True mad=n/a
+    [deploy] Archers slot 4 via tap @x=676 sat=94.1 val=106.1 elixir=6.01
+    [place] Archers        OPENING aim=(250, 900) land=(238,906) err= 13.4px  0.3t lane=ok depth=ok
+t=  9.6s OPENING CYCLE at 6.01 elixir -> Archers (3) @(250, 900) elixir_before=6.01
+    [deploy] Archers slot 4: played (hand advanced)
+    [clock] t=10s elixir_rate=1x elixir=4.45 conf=0.58 hand: Musk4*@0.0/142.4 Knig3*@0.0/133.4 Arch3*@0.0/100.6 Arro3*@0.0/166.0
+    [select] slot 2 x=396 selection_changed=True mad=n/a
+    [deploy] Musketeer slot 2 via tap @x=396 sat=53.7 val=130.5 elixir=5.23
+    [place] Musketeer      OPENING aim=(250, 900) land=(130,822) err=143.1px  3.4t lane=ok depth=ok
+t= 14.9s OPENING CYCLE at 5.23 elixir -> Musketeer (4) @(250, 900) elixir_before=5.23
+    [deploy] Musketeer slot 2: played (hand advanced)
+    [clock] t=18s elixir_rate=1x elixir=3.67 conf=0.54 hand: Musk4*@0.0/160.0 Arro3*@0.0/182.6 Knig3*@0.0/138.1 Mini4*@0.0/190.8
+    [select] slot 3 x=540 selection_changed=True mad=n/a
+    [deploy] Mini P.E.K.K.A slot 3 via tap @x=540 sat=58.7 val=100.9 elixir=6.01
+    [place] Mini P.E.K.K.A CYCLE   aim=(250, 900) land=(275,824) err= 80.0px  1.9t lane=ok depth=ok
+t= 29.4s CYCLE at 6.01 elixir -> Mini P.E.K.K.A (4) @(250, 900) elixir_before=6.01
+    [deploy] Mini P.E.K.K.A slot 3: played (hand advanced)
+    [clock] t=30s elixir_rate=1x elixir=3.68 conf=0.5 hand: Musk4*@0.0/158.6 Arro3*@0.0/180.2 Arch3*@0.0/94.5 Knig3*@0.0/190.3
+    [clock] t=38s elixir_rate=1x elixir=6.01 conf=0.7 hand: Gian5@105.7/112.8 Arro3@71.2/181.5 Mini3@75.5/90.5 Fire4@145.5/142.5
+    [select] slot 3 x=540 selection_changed=True mad=n/a
+    [deploy] Minions slot 3 via tap @x=540 sat=75.5 val=90.5 elixir=6.01
+    [place] Minions        CYCLE   aim=(250, 900) land=(130,822) err=143.1px  3.4t lane=ok depth=ok
+t= 41.2s CYCLE at 6.01 elixir -> Minions (3) @(250, 900) elixir_before=6.01
+    [deploy] Minions slot 3: played (hand advanced)
+    [select] slot 3 x=540 selection_changed=True mad=n/a
+    [deploy] Knight slot 3 via tap @x=540 sat=77.6 val=132.2 elixir=6.04
+    [place] Knight         CYCLE   aim=(250, 900) land=(203,825) err= 88.5px  2.1t lane=ok depth=ok
+t= 48.5s CYCLE at 6.04 elixir -> Knight (3) @(250, 900) elixir_before=6.04
+    [deploy] Knight slot 3: played (hand advanced)
+    [clock] t=49s elixir_rate=1x elixir=4.45 conf=0.58 hand: Knig3*@0.0/146.9 Arro3@71.2/181.5 Arch3@95.8/106.9 Musk4*@0.0/168.4
+    [select] slot 3 x=540 selection_changed=True mad=n/a
+    [deploy] Archers slot 3 via tap @x=540 sat=95.8 val=106.9 elixir=6.04
+    [place] Archers        CYCLE   aim=(250, 900) land=(130,822) err=143.1px  3.4t lane=ok depth=ok
+t= 57.4s CYCLE at 6.04 elixir -> Archers (3) @(250, 900) elixir_before=6.04
+    [deploy] Archers slot 3: played (hand advanced)
+    [clock] t=58s elixir_rate=1x elixir=4.45 conf=0.58 hand: Musk4*@0.0/142.8 Arro3@71.2/181.5 Knig3*@0.0/132.5 Mini4*@0.0/166.1
+    [select] slot 3 x=540 selection_changed=True mad=n/a
+    [deploy] Musketeer slot 3 via tap @x=540 sat=54.0 val=129.7 elixir=6.04
+    [place] Musketeer      CYCLE   aim=(250, 900) land=(130,822) err=143.1px  3.4t lane=ok depth=ok
+t= 66.1s CYCLE at 6.04 elixir -> Musketeer (4) @(250, 900) elixir_before=6.04
+    [deploy] Musketeer slot 3: played (hand advanced)
+    [clock] t=66s elixir_rate=1x elixir=3.68 conf=0.5 hand: Musk4*@0.0/158.5 Arro3*@0.0/180.1 Knig3*@0.0/136.0 Mini4*@0.0/190.3
+    [select] slot 3 x=540 selection_changed=True mad=n/a
+    [deploy] Mini P.E.K.K.A slot 3 via tap @x=540 sat=58.7 val=100.9 elixir=6.01
+    [place] Mini P.E.K.K.A CYCLE   aim=(250, 900) land=(130,822) err=143.1px  3.4t lane=ok depth=ok
+t= 77.7s CYCLE at 6.01 elixir -> Mini P.E.K.K.A (4) @(250, 900) elixir_before=6.01
+    [deploy] Mini P.E.K.K.A slot 3: played (hand advanced)
+    [clock] t=78s elixir_rate=1x elixir=3.68 conf=0.5 hand: Knig3*@0.0/156.3 Arro3*@0.0/178.6 Arch3*@0.0/89.0 Musk4*@0.0/187.5
+    [select] slot 3 x=540 selection_changed=True mad=n/a
+    [deploy] Minions slot 3 via tap @x=540 sat=75.5 val=90.5 elixir=6.01
+    [place] Minions        CYCLE   aim=(250, 900) land=(130,822) err=143.1px  3.4t lane=ok depth=ok
+t= 88.9s CYCLE at 6.01 elixir -> Minions (3) @(250, 900) elixir_before=6.01
+    [deploy] Minions slot 3: played (hand advanced)
+    [clock] t=89s elixir_rate=1x elixir=4.45 conf=0.58 hand: Musk4*@0.0/135.2 Arro3@71.2/181.5 Knig3@77.6/132.2 Mini4*@0.0/162.8
+    [select] slot 3 x=540 selection_changed=True mad=n/a
+    [deploy] Knight slot 3 via tap @x=540 sat=77.6 val=132.2 elixir=6.01
+    [place] Knight         CYCLE   aim=(250, 900) land=(130,822) err=143.1px  3.4t lane=ok depth=ok
+t= 97.0s CYCLE at 6.01 elixir -> Knight (3) @(250, 900) elixir_before=6.01
+    [deploy] Knight slot 3: played (hand advanced)
+    [clock] t=98s elixir_rate=1x elixir=4.45 conf=0.62 hand: Knig3*@0.0/130.9 Arro3@71.2/181.5 Arch3@95.8/106.9 Musk4*@0.0/160.5
+    [select] slot 3 x=540 selection_changed=True mad=n/a
+    [deploy] Archers slot 3 via tap @x=540 sat=95.8 val=106.9 elixir=6.01
+    [place] Archers        CYCLE   aim=(250, 900) land=(130,822) err=143.1px  3.4t lane=ok depth=ok
+t=106.0s CYCLE at 6.01 elixir -> Archers (3) @(250, 900) elixir_before=6.01
+    [deploy] Archers slot 3: played (hand advanced)
+    [clock] t=108s elixir_rate=1x elixir=5.25 conf=0.7 hand: Knig3*@0.0/126.7 Arro3@71.2/181.5 Musk4@54.0/129.7 Fire4@145.5/142.5
+    [select] slot 3 x=540 selection_changed=True mad=n/a
+    [deploy] Musketeer slot 3 via tap @x=540 sat=54.0 val=129.7 elixir=6.04
+    [place] Musketeer      CYCLE   aim=(250, 900) land=(130,822) err=143.1px  3.4t lane=ok depth=ok
+t=113.0s CYCLE at 6.04 elixir -> Musketeer (4) @(250, 900) elixir_before=6.04
+    [deploy] Musketeer slot 3: played (hand advanced)
+    [select] slot 3 x=540 selection_changed=True mad=n/a
+    [deploy] Mini P.E.K.K.A slot 3 via tap @x=540 sat=58.7 val=100.9 elixir=6.01
+    [place] Mini P.E.K.K.A CYCLE   aim=(250, 900) land=(130,822) err=143.1px  3.4t lane=ok depth=ok
+t=118.5s CYCLE at 6.01 elixir -> Mini P.E.K.K.A (4) @(250, 900) elixir_before=6.01
+    [deploy] Mini P.E.K.K.A slot 3: played (hand advanced)
+    [clock] t=119s elixir_rate=1x elixir=5.37 conf=0.7 hand: Knig3*@0.0/129.2 Arro3@71.2/181.5 Mini3@75.5/90.5 Fire4@150.9/148.5
+    [select] slot 3 x=540 selection_changed=True mad=n/a
+    [deploy] Minions slot 3 via tap @x=540 sat=75.5 val=90.5 elixir=6.01
+    [place] Minions        CYCLE   aim=(250, 900) land=(399,974) err=166.4px  4.0t lane=ok depth=ok
+t=123.9s CYCLE at 6.01 elixir -> Minions (3) @(250, 900) elixir_before=6.01
+    [deploy] Minions slot 3: played (hand advanced)
+    [select] slot 3 x=540 selection_changed=True mad=n/a
+    [deploy] Knight slot 3 via tap @x=540 sat=77.6 val=132.2 elixir=6.01
+    [place] Knight         CYCLE   aim=(250, 900) land=(242,946) err= 46.7px  1.1t lane=ok depth=ok
+t=128.3s CYCLE at 6.01 elixir -> Knight (3) @(250, 900) elixir_before=6.01
+    [deploy] Knight slot 3: played (hand advanced)
+    [clock] t=129s elixir_rate=1x elixir=6.17 conf=0.71 hand: Gian5@106.6/115.0 Arro3@71.2/181.5 Arch3@95.8/106.9 Fire4@145.5/142.5
+    [select] slot 3 x=540 selection_changed=True mad=n/a
+    [deploy] Archers slot 3 via tap @x=540 sat=95.8 val=106.9 elixir=6.17
+    [place] Archers        CYCLE   aim=(250, 900) land=(399,974) err=166.4px  4.0t lane=ok depth=ok
+t=131.7s CYCLE at 6.17 elixir -> Archers (3) @(250, 900) elixir_before=6.17
+    [deploy] Archers slot 3: played (hand advanced)
+    [select] slot 3 x=540 selection_changed=True mad=n/a
+    [deploy] Musketeer slot 3 via tap @x=540 sat=54.0 val=129.7 elixir=6.04
+    [place] Musketeer      CYCLE   aim=(250, 900) land=(399,974) err=166.4px  4.0t lane=ok depth=ok
+t=136.1s CYCLE at 6.04 elixir -> Musketeer (4) @(250, 900) elixir_before=6.04
+    [deploy] Musketeer slot 3: played (hand advanced)
+    [clock] t=138s elixir_rate=1x elixir=5.25 conf=0.7 hand: Knig3*@0.0/124.3 Arro3@71.2/181.5 Mini4@58.7/100.9 Fire4@145.5/142.5
+    [select] slot 3 x=540 selection_changed=True mad=n/a
+    [deploy] Mini P.E.K.K.A slot 3 via tap @x=540 sat=58.7 val=100.9 elixir=6.04
+    [place] Mini P.E.K.K.A CYCLE   aim=(250, 900) land=(399,974) err=166.4px  4.0t lane=ok depth=ok
+t=141.6s CYCLE at 6.04 elixir -> Mini P.E.K.K.A (4) @(250, 900) elixir_before=6.04
+    [deploy] Mini P.E.K.K.A slot 3: played (hand advanced)
+    [select] slot 3 x=540 selection_changed=True mad=n/a
+    [deploy] Minions slot 3 via tap @x=540 sat=75.5 val=90.5 elixir=6.01
+    [place] Minions        CYCLE   aim=(250, 900) land=(399,974) err=166.4px  4.0t lane=ok depth=ok
+t=148.3s CYCLE at 6.01 elixir -> Minions (3) @(250, 900) elixir_before=6.01
+    [deploy] Minions slot 3: played (hand advanced)
+    [clock] t=149s elixir_rate=1x elixir=6.04 conf=0.7 hand: Gian5@105.7/112.8 Arro3@71.2/181.5 Knig3@77.6/132.2 Fire4@145.5/142.5
+    [select] slot 3 x=540 selection_changed=True mad=n/a
+    [deploy] Knight slot 3 via tap @x=540 sat=77.6 val=132.2 elixir=6.04
+    [place] Knight         CYCLE   aim=(250, 900) land=(399,974) err=166.4px  4.0t lane=ok depth=ok
+t=151.6s CYCLE at 6.04 elixir -> Knight (3) @(250, 900) elixir_before=6.04
+    [deploy] Knight slot 3: played (hand advanced)
+    [select] slot 3 x=540 selection_changed=True mad=n/a
+    [deploy] Archers slot 3 via tap @x=540 sat=95.8 val=106.9 elixir=6.04
+    [place] Archers        CYCLE   aim=(250, 900) land=(400,984) err=171.9px  4.1t lane=WRONG depth=ok
+t=156.1s CYCLE at 6.04 elixir -> Archers (3) @(250, 900) elixir_before=6.04
+    [deploy] Archers slot 3: played (hand advanced)
+    [clock] t=158s elixir_rate=1x elixir=6.01 conf=0.7 hand: Gian5@105.7/112.8 Arro3@71.2/181.5 Musk4@54.0/129.7 Fire4@145.5/142.5
+    [select] slot 3 x=540 selection_changed=True mad=n/a
+    [deploy] Musketeer slot 3 via tap @x=540 sat=54.0 val=129.7 elixir=6.01
+    [place] Musketeer      CYCLE   aim=(250, 900) land=(399,982) err=170.1px  4.1t lane=ok depth=ok
+t=160.6s CYCLE at 6.01 elixir -> Musketeer (4) @(250, 900) elixir_before=6.01
+    [deploy] Musketeer slot 3: played (hand advanced)
+    [select] slot 3 x=540 selection_changed=True mad=n/a
+    [deploy] Mini P.E.K.K.A slot 3 via tap @x=540 sat=58.7 val=100.9 elixir=6.01
+    [place] Mini P.E.K.K.A CYCLE   aim=(250, 900) land=(399,982) err=170.1px  4.1t lane=ok depth=ok
+t=166.2s CYCLE at 6.01 elixir -> Mini P.E.K.K.A (4) @(250, 900) elixir_before=6.01
+    [deploy] Mini P.E.K.K.A slot 3: played (hand advanced)
+    [clock] t=167s elixir_rate=1x elixir=5.4 conf=0.7 hand: Knig3*@0.0/129.5 Arro3@71.2/181.5 Mini3@75.5/90.5 Fire4@151.4/148.9
+    [select] slot 3 x=540 selection_changed=True mad=n/a
+    [deploy] Minions slot 3 via tap @x=540 sat=75.5 val=90.5 elixir=6.01
+    [place] Minions        CYCLE   aim=(250, 900) land=(399,982) err=170.1px  4.1t lane=ok depth=ok
+t=171.5s CYCLE at 6.01 elixir -> Minions (3) @(250, 900) elixir_before=6.01
+    [deploy] Minions slot 3: played (hand advanced)
+    [select] slot 3 x=540 selection_changed=True mad=n/a
+    [deploy] Knight slot 3 via tap @x=540 sat=77.6 val=132.2 elixir=6.01
+    [place] Knight         CYCLE   aim=(250, 900) land=(399,982) err=170.1px  4.1t lane=ok depth=ok
+t=175.9s CYCLE at 6.01 elixir -> Knight (3) @(250, 900) elixir_before=6.01
+    [deploy] Knight slot 3: played (hand advanced)
+    [clock] t=176s elixir_rate=1x elixir=5.76 conf=0.7 hand: Gian5@106.1/113.7 Arro3@71.2/181.5 Arch3@95.8/106.9 Fire4@145.5/142.5
+    [select] slot 3 x=540 selection_changed=True mad=n/a
+    [deploy] Archers slot 3 via tap @x=540 sat=95.8 val=106.9 elixir=6.01
+    [place] Archers        CYCLE   aim=(250, 900) land=(399,982) err=170.1px  4.1t lane=ok depth=ok
+t=180.3s CYCLE at 6.01 elixir -> Archers (3) @(250, 900) elixir_before=6.01
+    [deploy] Archers slot 3: played (hand advanced)
+    [select] slot 3 x=540 selection_changed=True mad=n/a
+    [deploy] Musketeer slot 3 via tap @x=540 sat=54.0 val=129.7 elixir=6.04
+    [place] Musketeer      CYCLE   aim=(250, 900) land=(399,982) err=170.1px  4.1t lane=ok depth=ok
+t=183.8s CYCLE at 6.04 elixir -> Musketeer (4) @(250, 900) elixir_before=6.04
+    [deploy] Musketeer slot 3: played (hand advanced)
+    [select] slot 2 x=396 selection_changed=True mad=n/a
+    [deploy] Arrows slot 2 via tap @x=396 sat=71.2 val=181.5 elixir=4.45
+    [place] Arrows         CYCLE   aim=(250, 900) spell - no unit to audit
+t=185.6s CYCLE at 4.45 elixir -> Arrows (3) @(250, 900) elixir_before=4.45
+    [deploy] Arrows slot 2: played (hand advanced)
+    [clock] t=186s elixir_rate=2x elixir=2.91 conf=0.53 hand: Musk4*@0.0/165.8 Mini3@133.4/72.1 Knig3*@0.0/146.2 Arro3*@0.0/191.5
+  frame time: mean 664 ms over 116 frames
+  match over after 191s (4 unreadable frames)
+    screen at exit: runs/miss-195434.jpg tokens=['加時寶', '1:42', 'X2', 'VaNquard', 'X', '無部落', 'VS', '123456', '無部落']
+  deploys/min: 9.3
+  deploys: confirmed hand=30 elixir=0 | retried=0 gaveup=0 unknown=0 unaffordable=0
+  placement: 29 audited, median spawn err 143px (3.4 tiles) [raw 143px includes walk-off during the 0.7s frame], 1/29 within 1 tile, lane 28/29 correct, depth 29/29 within 120px, 0 unseen
+  RESULT: win  (banner_y=543, trophy +30)  deploys=30 defends=0  streak=1
+
+=== match 2 (strategy v6.3.0) ===
+    [not-battle] elixir=None hand_conf=[0.04, 0.0, 0.03, 0.04]
+    [clock] t=0s elixir_rate=1x elixir=9.93 conf=0.67 hand: Mini3@75.6/90.6 Musk4@53.7/130.5 Mini4@58.6/100.9 Gian5@103.7/113.4
+    [select] slot 1 x=256 selection_changed=True mad=n/a
+    [deploy] Minions slot 1 via tap @x=256 sat=75.6 val=90.6 elixir=9.93
+    [place] Minions        OPENING aim=(250, 900) land=(130,822) err=143.1px  3.4t lane=ok depth=ok
+t=  3.5s OPENING CYCLE at 9.93 elixir -> Minions (3) @(250, 900) elixir_before=9.93
+    [deploy] Minions slot 1: played (hand advanced)
+    [select] slot 1 x=256 selection_changed=True mad=n/a
+    [deploy] Archers slot 1 via tap @x=256 sat=95.8 val=106.9 elixir=7.59
+    [place] Archers        OPENING aim=(250, 900) land=(239,907) err= 13.0px  0.3t lane=ok depth=ok
+t=  6.8s OPENING CYCLE at 7.59 elixir -> Archers (3) @(250, 900) elixir_before=7.59
+    [deploy] Archers slot 1: played (hand advanced)
+    [select] slot 2 x=396 selection_changed=True mad=n/a
+    [deploy] Musketeer slot 2 via tap @x=396 sat=53.7 val=130.5 elixir=6.01
+    [place] Musketeer      OPENING aim=(250, 900) land=(398,982) err=169.2px  4.0t lane=ok depth=ok
+t= 10.1s OPENING CYCLE at 6.01 elixir -> Musketeer (4) @(250, 900) elixir_before=6.01
+    [clock] t=11s elixir_rate=1x elixir=3.68 conf=0.5 hand: Arro3*@0.0/186.4 Musk4*@0.0/144.2 Knig3*@0.0/133.5 Arch3*@0.0/160.8
+    [select] slot 2 x=396 selection_changed=True mad=n/a
+    [deploy] Knight slot 2 via tap @x=396 sat=77.4 val=132.4 elixir=4.43
+    [place] Knight         OPENING aim=(250, 900) land=(130,822) err=143.1px  3.4t lane=ok depth=ok
+t= 14.5s OPENING CYCLE at 4.43 elixir -> Knight (3) @(250, 900) elixir_before=4.43
+    [deploy] Knight slot 2: played (hand advanced)
+    [clock] t=19s elixir_rate=1x elixir=3.67 conf=0.54 hand: Mini4*@0.0/183.2 Arro3*@0.0/178.1 Knig3*@0.0/126.5 Musk4*@0.0/158.8
+    [select] slot 3 x=540 selection_changed=True mad=n/a
+    [deploy] Mini P.E.K.K.A slot 3 via tap @x=540 sat=58.7 val=100.9 elixir=6.01
+    [place] Mini P.E.K.K.A CYCLE   aim=(250, 900) land=(130,822) err=143.1px  3.4t lane=ok depth=ok
+t= 30.3s CYCLE at 6.01 elixir -> Mini P.E.K.K.A (4) @(250, 900) elixir_before=6.01
+    [deploy] Mini P.E.K.K.A slot 3: played (hand advanced)
+    [clock] t=31s elixir_rate=1x elixir=3.68 conf=0.5 hand: Musk4*@0.0/183.4 Arro3*@0.0/178.1 Arch3*@0.0/87.0 Knig3*@0.0/158.9
+    [select] slot 3 x=540 selection_changed=True mad=n/a
+    [deploy] Minions slot 3 via tap @x=540 sat=75.5 val=90.5 elixir=6.04
+    [place] Minions        CYCLE   aim=(250, 900) land=(130,822) err=143.1px  3.4t lane=ok depth=ok
+t= 40.6s CYCLE at 6.04 elixir -> Minions (3) @(250, 900) elixir_before=6.04
+    [deploy] Minions slot 3: played (hand advanced)
+    [clock] t=41s elixir_rate=1x elixir=4.45 conf=0.58 hand: Knig3*@0.0/166.6 Arro3@71.2/181.5 Arch3@95.8/106.9 Musk4*@0.0/144.9
+    [select] slot 3 x=540 selection_changed=True mad=n/a
+    [deploy] Archers slot 3 via tap @x=540 sat=95.8 val=106.9 elixir=6.01
+    [place] Archers        CYCLE   aim=(250, 900) land=(399,974) err=166.4px  4.0t lane=ok depth=ok
+t= 50.0s CYCLE at 6.01 elixir -> Archers (3) @(250, 900) elixir_before=6.01
+    [deploy] Archers slot 3: played (hand advanced)
+    [clock] t=50s elixir_rate=1x elixir=4.45 conf=0.58 hand: Mini4*@0.0/162.6 Arro3@71.2/181.5 Knig3*@0.0/127.2 Musk4*@0.0/135.0
+    [select] slot 3 x=540 selection_changed=True mad=n/a
+    [deploy] Musketeer slot 3 via tap @x=540 sat=54.0 val=129.7 elixir=6.01
+    [place] Musketeer      CYCLE   aim=(250, 900) land=(130,822) err=143.1px  3.4t lane=ok depth=ok
+t= 58.3s CYCLE at 6.01 elixir -> Musketeer (4) @(250, 900) elixir_before=6.01
+    [deploy] Musketeer slot 3: played (hand advanced)
+    [clock] t=59s elixir_rate=1x elixir=3.68 conf=0.5 hand: Mini4*@0.0/183.6 Arro3*@0.0/178.2 Knig3*@0.0/141.0 Musk4*@0.0/159.0
+    [select] slot 3 x=540 selection_changed=True mad=n/a
+    [deploy] Knight slot 3 via tap @x=540 sat=77.6 val=132.2 elixir=6.04
+    [place] Knight         CYCLE   aim=(250, 900) land=(130,822) err=143.1px  3.4t lane=ok depth=ok
+t= 69.0s CYCLE at 6.04 elixir -> Knight (3) @(250, 900) elixir_before=6.04
+    [deploy] Knight slot 3: played (hand advanced)
+    [clock] t=69s elixir_rate=1x elixir=4.45 conf=0.58 hand: Knig3*@0.0/165.4 Arro3@71.2/181.5 Arch3*@0.0/99.0 Musk4*@0.0/141.8
+    [select] slot 3 x=540 selection_changed=True mad=n/a
+    [deploy] Mini P.E.K.K.A slot 3 via tap @x=540 sat=58.7 val=100.9 elixir=6.04
+    [place] Mini P.E.K.K.A CYCLE   aim=(250, 900) land=(130,822) err=143.1px  3.4t lane=ok depth=ok
+t= 77.3s CYCLE at 6.04 elixir -> Mini P.E.K.K.A (4) @(250, 900) elixir_before=6.04
+    [deploy] Mini P.E.K.K.A slot 3: played (hand advanced)
+    [clock] t=78s elixir_rate=1x elixir=3.68 conf=0.5 hand: Musk4*@0.0/187.3 Arro3*@0.0/180.2 Arch3*@0.0/94.5 Knig3*@0.0/162.0
+    [select] slot 3 x=540 selection_changed=True mad=n/a
+    [deploy] Minions slot 3 via tap @x=540 sat=75.5 val=90.5 elixir=6.01
+    [place] Minions        CYCLE   aim=(250, 900) land=(130,822) err=143.1px  3.4t lane=ok depth=ok
+t= 88.9s CYCLE at 6.01 elixir -> Minions (3) @(250, 900) elixir_before=6.01
+    [deploy] Minions slot 3: played (hand advanced)
+    [clock] t=89s elixir_rate=1x elixir=4.45 conf=0.58 hand: Knig3*@0.0/164.8 Arro3@71.2/181.5 Arch3@95.8/106.9 Musk4*@0.0/140.3
+    [select] slot 3 x=540 selection_changed=True mad=n/a
+    [deploy] Archers slot 3 via tap @x=540 sat=95.8 val=106.9 elixir=6.04
+    [place] Archers        CYCLE   aim=(250, 900) land=(130,822) err=143.1px  3.4t lane=ok depth=ok
+t= 97.0s CYCLE at 6.04 elixir -> Archers (3) @(250, 900) elixir_before=6.04
+    [deploy] Archers slot 3: played (hand advanced)
+    [clock] t=97s elixir_rate=1x elixir=4.45 conf=0.58 hand: Mini4*@0.0/165.8 Arro3@71.2/181.5 Knig3*@0.0/131.3 Musk4*@0.0/142.8
+    [select] slot 3 x=540 selection_changed=True mad=n/a
+    [deploy] Musketeer slot 3 via tap @x=540 sat=54.0 val=129.7 elixir=6.02
+    [place] Musketeer      CYCLE   aim=(250, 900) land=(130,822) err=143.1px  3.4t lane=ok depth=ok
+t=105.4s CYCLE at 6.02 elixir -> Musketeer (4) @(250, 900) elixir_before=6.02
+    [deploy] Musketeer slot 3: played (hand advanced)
+    [clock] t=106s elixir_rate=1x elixir=3.68 conf=0.5 hand: Mini4*@0.0/187.4 Arro3*@0.0/180.4 Knig3*@0.0/146.7 Musk4*@0.0/162.1
+    [select] slot 3 x=540 selection_changed=True mad=n/a
+    [deploy] Knight slot 3 via tap @x=540 sat=77.6 val=132.2 elixir=6.01
+    [place] Knight         CYCLE   aim=(250, 900) land=(130,822) err=143.1px  3.4t lane=ok depth=ok
+t=114.9s CYCLE at 6.01 elixir -> Knight (3) @(250, 900) elixir_before=6.01
+    [deploy] Knight slot 3: played (hand advanced)
+    [clock] t=115s elixir_rate=1x elixir=6.01 conf=0.7 hand: Fire4@149.5/143.1 Arro3@71.2/181.5 Mini4@58.7/100.9 Gian5@103.7/113.5
+    [select] slot 3 x=540 selection_changed=True mad=n/a
+    [deploy] Mini P.E.K.K.A slot 3 via tap @x=540 sat=58.7 val=100.9 elixir=6.01
+    [place] Mini P.E.K.K.A CYCLE   aim=(250, 900) land=(130,822) err=143.1px  3.4t lane=ok depth=ok
+t=118.1s CYCLE at 6.01 elixir -> Mini P.E.K.K.A (4) @(250, 900) elixir_before=6.01
+    [deploy] Mini P.E.K.K.A slot 3: played (hand advanced)
+    [select] slot 3 x=540 selection_changed=True mad=n/a
+    [deploy] Minions slot 3 via tap @x=540 sat=75.5 val=90.5 elixir=6.04
+    [place] Minions        CYCLE   aim=(250, 900) land=(130,822) err=143.1px  3.4t lane=ok depth=ok
+t=123.5s CYCLE at 6.04 elixir -> Minions (3) @(250, 900) elixir_before=6.04
+    [deploy] Minions slot 3: played (hand advanced)
+    [clock] t=124s elixir_rate=1x elixir=5.23 conf=0.7 hand: Fire4@149.5/143.1 Arro3@71.2/181.5 Arch3@95.8/106.9 Knig3*@0.0/122.8
+    [select] slot 3 x=540 selection_changed=True mad=n/a
+    [deploy] Archers slot 3 via tap @x=540 sat=95.8 val=106.9 elixir=6.02
+    [place] Archers        CYCLE   aim=(250, 900) land=(130,822) err=143.1px  3.4t lane=ok depth=ok
+t=127.9s CYCLE at 6.02 elixir -> Archers (3) @(250, 900) elixir_before=6.02
+    [deploy] Archers slot 3: played (hand advanced)
+    [select] slot 3 x=540 selection_changed=True mad=n/a
+    [deploy] Musketeer slot 3 via tap @x=540 sat=54.0 val=129.7 elixir=6.02
+    [place] Musketeer      CYCLE   aim=(250, 900) land=(130,822) err=143.1px  3.4t lane=ok depth=ok
+t=132.2s CYCLE at 6.02 elixir -> Musketeer (4) @(250, 900) elixir_before=6.02
+    [deploy] Musketeer slot 3: played (hand advanced)
+    [clock] t=133s elixir_rate=1x elixir=4.45 conf=0.62 hand: Mini4*@0.0/162.3 Arro3@71.2/181.5 Knig3@77.6/132.2 Musk4*@0.0/134.1
+    [select] slot 3 x=540 selection_changed=True mad=n/a
+    [deploy] Knight slot 3 via tap @x=540 sat=77.6 val=132.2 elixir=6.04
+    [place] Knight         CYCLE   aim=(250, 900) land=(130,822) err=143.1px  3.4t lane=ok depth=ok
+t=137.7s CYCLE at 6.04 elixir -> Knight (3) @(250, 900) elixir_before=6.04
+    [deploy] Knight slot 3: played (hand advanced)
+    [select] slot 3 x=540 selection_changed=True mad=n/a
+    [deploy] Mini P.E.K.K.A slot 3 via tap @x=540 sat=58.7 val=100.9 elixir=6.01
+    [place] Mini P.E.K.K.A CYCLE   aim=(250, 900) land=(130,822) err=143.1px  3.4t lane=ok depth=ok
+t=142.2s CYCLE at 6.01 elixir -> Mini P.E.K.K.A (4) @(250, 900) elixir_before=6.01
+    [deploy] Mini P.E.K.K.A slot 3: played (hand advanced)
+    [clock] t=143s elixir_rate=1x elixir=4.45 conf=0.62 hand: Knig3*@0.0/161.1 Arro3@71.2/181.5 Mini3@75.5/90.5 Musk4*@0.0/131.7
+    [select] slot 3 x=540 selection_changed=True mad=n/a
+    [deploy] Minions slot 3 via tap @x=540 sat=75.5 val=90.5 elixir=6.01
+    [place] Minions        CYCLE   aim=(250, 900) land=(130,822) err=143.1px  3.4t lane=ok depth=ok
+t=147.5s CYCLE at 6.01 elixir -> Minions (3) @(250, 900) elixir_before=6.01
+    [deploy] Minions slot 3: played (hand advanced)
+    [select] slot 3 x=540 selection_changed=True mad=n/a
+    [deploy] Archers slot 3 via tap @x=540 sat=95.8 val=106.9 elixir=6.01
+    [place] Archers        CYCLE   aim=(250, 900) land=(130,822) err=143.1px  3.4t lane=ok depth=ok
+t=152.0s CYCLE at 6.01 elixir -> Archers (3) @(250, 900) elixir_before=6.01
+    [deploy] Archers slot 3: played (hand advanced)
+    [clock] t=152s elixir_rate=1x elixir=5.23 conf=0.7 hand: Fire4@149.5/143.1 Arro3@71.2/181.5 Musk4@54.0/129.7 Knig3*@0.0/120.7
+    [select] slot 3 x=540 selection_changed=True mad=n/a
+    [deploy] Musketeer slot 3 via tap @x=540 sat=54.0 val=129.7 elixir=6.01
+    [place] Musketeer      CYCLE   aim=(250, 900) land=(130,822) err=143.1px  3.4t lane=ok depth=ok
+t=156.4s CYCLE at 6.01 elixir -> Musketeer (4) @(250, 900) elixir_before=6.01
+    [deploy] Musketeer slot 3: played (hand advanced)
+    [select] slot 3 x=540 selection_changed=True mad=n/a
+    [deploy] Knight slot 3 via tap @x=540 sat=77.6 val=132.2 elixir=6.01
+    [place] Knight         CYCLE   aim=(250, 900) land=(130,822) err=143.1px  3.4t lane=ok depth=ok
+t=161.8s CYCLE at 6.01 elixir -> Knight (3) @(250, 900) elixir_before=6.01
+    [deploy] Knight slot 3: played (hand advanced)
+    [clock] t=162s elixir_rate=1x elixir=5.23 conf=0.7 hand: Fire4@149.5/143.1 Arro3@71.2/181.5 Mini4@58.7/100.9 Knig3*@0.0/120.2
+    [select] slot 3 x=540 selection_changed=True mad=n/a
+    [deploy] Mini P.E.K.K.A slot 3 via tap @x=540 sat=58.7 val=100.9 elixir=6.01
+    [place] Mini P.E.K.K.A CYCLE   aim=(250, 900) land=(130,822) err=143.1px  3.4t lane=ok depth=ok
+t=166.1s CYCLE at 6.01 elixir -> Mini P.E.K.K.A (4) @(250, 900) elixir_before=6.01
+    [deploy] Mini P.E.K.K.A slot 3: played (hand advanced)
+    [select] slot 3 x=540 selection_changed=True mad=n/a
+    [deploy] Minions slot 3 via tap @x=540 sat=75.5 val=90.5 elixir=6.01
+    [place] Minions        CYCLE   aim=(250, 900) land=(399,982) err=170.1px  4.1t lane=ok depth=ok
+t=171.8s CYCLE at 6.01 elixir -> Minions (3) @(250, 900) elixir_before=6.01
+    [deploy] Minions slot 3: played (hand advanced)
+    [clock] t=172s elixir_rate=1x elixir=6.07 conf=0.71 hand: Fire4@149.5/143.1 Arro3@71.2/181.5 Arch3@95.8/106.9 Gian5@106.8/116.9
+    [select] slot 3 x=540 selection_changed=True mad=n/a
+    [deploy] Archers slot 3 via tap @x=540 sat=95.8 val=106.9 elixir=6.07
+    [place] Archers        CYCLE   aim=(250, 900) land=(399,976) err=167.3px  4.0t lane=ok depth=ok
+t=175.2s CYCLE at 6.07 elixir -> Archers (3) @(250, 900) elixir_before=6.07
+    [deploy] Archers slot 3: played (hand advanced)
+  frame time: mean 687 ms over 104 frames
+  match over after 180s (4 unreadable frames)
+    screen at exit: runs/miss-195803.jpg tokens=['加時餐', '1:56', '2904', 'X2', '1071750.', 'StealtHYTONi', '無部落', 'VS', '獲勝者！', '123456', '7+30', '無部落']
+  deploys/min: 8.9
+  deploys: confirmed hand=26 elixir=0 | retried=0 gaveup=0 unknown=0 unaffordable=1
+  placement: 27 audited, median spawn err 143px (3.4 tiles) [raw 143px includes walk-off during the 0.7s frame], 1/27 within 1 tile, lane 27/27 correct, depth 27/27 within 120px, 0 unseen
+  RESULT: win  (banner_y=539, trophy None)  deploys=27 defends=0  streak=2
+
+=== match 3 (strategy v6.3.0) ===
+    [not-battle] elixir=None hand_conf=[0.04, 0.0, 0.0, 0.01]
+    [clock] t=0s elixir_rate=1x elixir=9.93 conf=0.68 hand: Fire4@149.4/143.0 Arch3@95.9/106.9 Arro3@71.2/181.3 Mini4@56.1/99.8
+    [select] slot 2 x=396 selection_changed=True mad=n/a
+    [deploy] Archers slot 2 via tap @x=396 sat=95.9 val=106.9 elixir=9.93
+    [place] Archers        OPENING aim=(250, 900) land=(273,824) err= 79.4px  1.9t lane=ok depth=ok
+t=  3.7s OPENING CYCLE at 9.93 elixir -> Archers (3) @(250, 900) elixir_before=9.93
+    [deploy] Archers slot 2: played (hand advanced)
+    [select] slot 2 x=396 selection_changed=True mad=n/a
+    [deploy] Minions slot 2 via tap @x=396 sat=75.2 val=90.3 elixir=7.59
+    [place] Minions        OPENING aim=(250, 900) land=(399,974) err=166.4px  4.0t lane=ok depth=ok
+t=  7.1s OPENING CYCLE at 7.59 elixir -> Minions (3) @(250, 900) elixir_before=7.59
+    [deploy] Minions slot 2: played (hand advanced)
+    [select] slot 4 x=676 selection_changed=True mad=n/a
+    [deploy] Mini P.E.K.K.A slot 4 via tap @x=676 sat=56.2 val=99.8 elixir=6.01
+    [place] Mini P.E.K.K.A OPENING aim=(250, 900) land=(399,974) err=166.4px  4.0t lane=ok depth=ok
+t= 10.3s OPENING CYCLE at 6.01 elixir -> Mini P.E.K.K.A (4) @(250, 900) elixir_before=6.01
+    [deploy] Mini P.E.K.K.A slot 4: played (hand advanced)
+    [clock] t=11s elixir_rate=1x elixir=3.68 conf=0.5 hand: Mini4*@0.0/186.2 Knig3*@0.0/160.5 Arro3*@0.0/179.0 Musk4*@0.0/164.3
+    [select] slot 3 x=540 selection_changed=True mad=n/a
+    [deploy] Arrows slot 3 via tap @x=540 sat=71.2 val=181.4 elixir=4.48
+    [place] Arrows         OPENING aim=(250, 900) spell - no unit to audit
+t= 13.3s OPENING CYCLE at 4.48 elixir -> Arrows (3) @(250, 900) elixir_before=4.48
+    [deploy] Arrows slot 3: played (hand advanced)
+    [clock] t=19s elixir_rate=1x elixir=3.67 conf=0.54 hand: Arro3*@0.0/186.8 Arch3*@0.0/161.0 Knig3*@0.0/144.6 Musk4*@0.0/165.2
+    [select] slot 3 x=540 selection_changed=True mad=n/a
+    [deploy] Knight slot 3 via tap @x=540 sat=77.6 val=132.2 elixir=6.01
+    [place] Knight         CYCLE   aim=(250, 900) land=(130,822) err=143.1px  3.4t lane=ok depth=ok
+t= 30.0s CYCLE at 6.01 elixir -> Knight (3) @(250, 900) elixir_before=6.01
+    [deploy] Knight slot 3: played (hand advanced)
+    [clock] t=30s elixir_rate=1x elixir=4.45 conf=0.58 hand: Arro3*@0.0/164.7 Musk4*@0.0/140.4 Arch3@95.8/106.9 Knig3*@0.0/129.6
+    [select] slot 3 x=540 selection_changed=True mad=n/a
+    [deploy] Archers slot 3 via tap @x=540 sat=95.8 val=106.9 elixir=6.04
+    [place] Archers        CYCLE   aim=(250, 900) land=(267,824) err= 77.9px  1.9t lane=ok depth=ok
+t= 38.1s CYCLE at 6.04 elixir -> Archers (3) @(250, 900) elixir_before=6.04
+    [deploy] Archers slot 3: played (hand advanced)
+    [clock] t=39s elixir_rate=1x elixir=4.45 conf=0.58 hand: Arro3*@0.0/165.4 Musk4*@0.0/142.1 Mini3@75.5/90.5 Knig3*@0.0/130.4
+    [select] slot 3 x=540 selection_changed=True mad=n/a
+    [deploy] Minions slot 3 via tap @x=540 sat=75.5 val=90.5 elixir=6.04
+    [place] Minions        CYCLE   aim=(250, 900) land=(130,822) err=143.1px  3.4t lane=ok depth=ok
+t= 46.4s CYCLE at 6.04 elixir -> Minions (3) @(250, 900) elixir_before=6.04
+    [deploy] Minions slot 3: played (hand advanced)
+    [clock] t=47s elixir_rate=1x elixir=4.45 conf=0.58 hand: Arro3*@0.0/166.3 Musk4*@0.0/144.4 Arch3*@0.0/100.1 Knig3*@0.0/131.5
+    [select] slot 3 x=540 selection_changed=True mad=n/a
+    [deploy] Mini P.E.K.K.A slot 3 via tap @x=540 sat=58.7 val=100.9 elixir=6.01
+    [place] Mini P.E.K.K.A CYCLE   aim=(250, 900) land=(130,822) err=143.1px  3.4t lane=ok depth=ok
+t= 55.5s CYCLE at 6.01 elixir -> Mini P.E.K.K.A (4) @(250, 900) elixir_before=6.01
+    [deploy] Mini P.E.K.K.A slot 3: played (hand advanced)
+    [clock] t=56s elixir_rate=1x elixir=3.68 conf=0.5 hand: Mini4*@0.0/184.3 Knig3*@0.0/159.4 Arro3*@0.0/178.4 Musk4*@0.0/161.4
+    [select] slot 4 x=676 selection_changed=True mad=n/a
+    [deploy] Musketeer slot 4 via tap @x=676 sat=52.0 val=129.0 elixir=6.04
+    [place] Musketeer      CYCLE   aim=(250, 900) land=(130,822) err=143.1px  3.4t lane=ok depth=ok
+t= 66.0s CYCLE at 6.04 elixir -> Musketeer (4) @(250, 900) elixir_before=6.04
+    [deploy] Musketeer slot 4: played (hand advanced)
+    [clock] t=66s elixir_rate=1x elixir=3.68 conf=0.5 hand: Mini4*@0.0/187.7 Musk4*@0.0/162.9 Arro3*@0.0/181.6 Knig3*@0.0/147.4
+    [select] slot 4 x=676 selection_changed=True mad=n/a
+    [deploy] Knight slot 4 via tap @x=676 sat=75.2 val=130.2 elixir=6.04
+    [place] Knight         CYCLE   aim=(250, 900) land=(130,822) err=143.1px  3.4t lane=ok depth=ok
+t= 77.5s CYCLE at 6.04 elixir -> Knight (3) @(250, 900) elixir_before=6.04
+    [deploy] Knight slot 4: played (hand advanced)
+    [clock] t=78s elixir_rate=1x elixir=4.45 conf=0.58 hand: Knig3*@0.0/165.5 Musk4*@0.0/142.4 Arro3@71.2/181.4 Arch3@94.1/106.1
+    [select] slot 4 x=676 selection_changed=True mad=n/a
+    [deploy] Archers slot 4 via tap @x=676 sat=94.1 val=106.1 elixir=6.04
+    [place] Archers        CYCLE   aim=(250, 900) land=(130,822) err=143.1px  3.4t lane=ok depth=ok
+t= 85.7s CYCLE at 6.04 elixir -> Archers (3) @(250, 900) elixir_before=6.04
+    [deploy] Archers slot 4: played (hand advanced)
+    [clock] t=86s elixir_rate=1x elixir=4.45 conf=0.58 hand: Knig3*@0.0/166.6 Musk4*@0.0/145.1 Arro3@71.2/181.4 Mini3@73.3/88.9
+    [select] slot 4 x=676 selection_changed=True mad=n/a
+    [deploy] Minions slot 4 via tap @x=676 sat=73.3 val=88.9 elixir=6.01
+    [place] Minions        CYCLE   aim=(250, 900) land=(130,822) err=143.1px  3.4t lane=ok depth=ok
+t= 94.6s CYCLE at 6.01 elixir -> Minions (3) @(250, 900) elixir_before=6.01
+    [deploy] Minions slot 4: played (hand advanced)
+    [clock] t=95s elixir_rate=1x elixir=4.45 conf=0.58 hand: Knig3*@0.0/165.1 Musk4*@0.0/141.5 Arro3@71.2/181.4 Arch3*@0.0/97.8
+    [select] slot 4 x=676 selection_changed=True mad=n/a
+    [deploy] Mini P.E.K.K.A slot 4 via tap @x=676 sat=56.2 val=99.8 elixir=6.05
+    [place] Mini P.E.K.K.A CYCLE   aim=(250, 900) land=(130,822) err=143.1px  3.4t lane=ok depth=ok
+t=102.2s CYCLE at 6.05 elixir -> Mini P.E.K.K.A (4) @(250, 900) elixir_before=6.05
+    [deploy] Mini P.E.K.K.A slot 4: played (hand advanced)
+    [clock] t=103s elixir_rate=1x elixir=3.67 conf=0.54 hand: Mini4*@0.0/186.4 Knig3*@0.0/160.6 Arro3*@0.0/179.1 Musk4*@0.0/164.6
+    [select] slot 4 x=676 selection_changed=True mad=n/a
+    [deploy] Musketeer slot 4 via tap @x=676 sat=52.0 val=129.0 elixir=6.04
+    [place] Musketeer      CYCLE   aim=(250, 900) land=(130,822) err=143.1px  3.4t lane=ok depth=ok
+t=113.0s CYCLE at 6.04 elixir -> Musketeer (4) @(250, 900) elixir_before=6.04
+    [deploy] Musketeer slot 4: played (hand advanced)
+    [clock] t=113s elixir_rate=1x elixir=5.22 conf=0.69 hand: Fire4@151.9/146.5 Musk4*@0.0/131.3 Arro3@71.2/181.4 Knig3@75.2/130.2
+    [select] slot 4 x=676 selection_changed=True mad=n/a
+    [deploy] Knight slot 4 via tap @x=676 sat=75.2 val=130.2 elixir=6.01
+    [place] Knight         CYCLE   aim=(250, 900) land=(130,822) err=143.1px  3.4t lane=ok depth=ok
+t=118.3s CYCLE at 6.01 elixir -> Knight (3) @(250, 900) elixir_before=6.01
+    [deploy] Knight slot 4: played (hand advanced)
+    [select] slot 4 x=676 selection_changed=True mad=n/a
+    [deploy] Archers slot 4 via tap @x=676 sat=94.1 val=106.1 elixir=6.01
+    [place] Archers        CYCLE   aim=(250, 900) land=(130,822) err=143.1px  3.4t lane=ok depth=ok
+t=122.4s CYCLE at 6.01 elixir -> Archers (3) @(250, 900) elixir_before=6.01
+    [deploy] Archers slot 4: played (hand advanced)
+    [clock] t=123s elixir_rate=1x elixir=5.23 conf=0.7 hand: Fire4@149.5/143.1 Knig3*@0.0/123.1 Arro3@71.2/181.4 Mini3@73.3/88.9
+    [select] slot 4 x=676 selection_changed=True mad=n/a
+    [deploy] Minions slot 4 via tap @x=676 sat=73.3 val=88.9 elixir=6.04
+    [place] Minions        CYCLE   aim=(250, 900) land=(130,822) err=143.1px  3.4t lane=ok depth=ok
+t=126.5s CYCLE at 6.04 elixir -> Minions (3) @(250, 900) elixir_before=6.04
+    [deploy] Minions slot 4: played (hand advanced)
+    [select] slot 4 x=676 selection_changed=True mad=n/a
+    [deploy] Mini P.E.K.K.A slot 4 via tap @x=676 sat=56.2 val=99.8 elixir=6.04
+    [place] Mini P.E.K.K.A CYCLE   aim=(250, 900) land=(130,822) err=143.1px  3.4t lane=ok depth=ok
+t=130.5s CYCLE at 6.04 elixir -> Mini P.E.K.K.A (4) @(250, 900) elixir_before=6.04
+    [deploy] Mini P.E.K.K.A slot 4: played (hand advanced)
+    [clock] t=131s elixir_rate=1x elixir=4.45 conf=0.61 hand: Mini4*@0.0/166.0 Musk4*@0.0/143.7 Arro3@71.2/181.4 Knig3*@0.0/131.2
+    [select] slot 4 x=676 selection_changed=True mad=n/a
+    [deploy] Musketeer slot 4 via tap @x=676 sat=52.0 val=129.0 elixir=6.01
+    [place] Musketeer      CYCLE   aim=(250, 900) land=(130,822) err=143.1px  3.4t lane=ok depth=ok
+t=137.0s CYCLE at 6.01 elixir -> Musketeer (4) @(250, 900) elixir_before=6.01
+    [deploy] Musketeer slot 4: played (hand advanced)
+    [clock] t=139s elixir_rate=1x elixir=6.01 conf=0.7 hand: Fire4@149.5/143.1 Gian5@106.5/114.1 Arro3@71.2/181.4 Knig3@75.2/130.2
+    [select] slot 4 x=676 selection_changed=True mad=n/a
+    [deploy] Knight slot 4 via tap @x=676 sat=75.2 val=130.2 elixir=6.01
+    [place] Knight         CYCLE   aim=(250, 900) land=(132,822) err=141.4px  3.4t lane=ok depth=ok
+t=142.0s CYCLE at 6.01 elixir -> Knight (3) @(250, 900) elixir_before=6.01
+    [deploy] Knight slot 4: played (hand advanced)
+    [select] slot 4 x=676 selection_changed=True mad=n/a
+    [deploy] Archers slot 4 via tap @x=676 sat=94.1 val=106.1 elixir=6.04
+    [place] Archers        CYCLE   aim=(250, 900) land=(399,982) err=170.1px  4.1t lane=ok depth=ok
+t=146.2s CYCLE at 6.04 elixir -> Archers (3) @(250, 900) elixir_before=6.04
+    [deploy] Archers slot 4: played (hand advanced)
+    [clock] t=147s elixir_rate=1x elixir=6.04 conf=0.7 hand: Fire4@149.5/143.1 Gian5@106.5/114.1 Arro3@71.2/181.4 Mini3@73.3/88.9
+    [select] slot 4 x=676 selection_changed=True mad=n/a
+    [deploy] Minions slot 4 via tap @x=676 sat=73.3 val=88.9 elixir=6.04
+    [place] Minions        CYCLE   aim=(250, 900) land=(399,982) err=170.1px  4.1t lane=ok depth=ok
+t=150.2s CYCLE at 6.04 elixir -> Minions (3) @(250, 900) elixir_before=6.04
+    [deploy] Minions slot 4: played (hand advanced)
+    [select] slot 4 x=676 selection_changed=True mad=n/a
+    [deploy] Mini P.E.K.K.A slot 4 via tap @x=676 sat=56.2 val=99.8 elixir=6.04
+    [place] Mini P.E.K.K.A CYCLE   aim=(250, 900) land=(132,822) err=141.4px  3.4t lane=ok depth=ok
+t=154.2s CYCLE at 6.04 elixir -> Mini P.E.K.K.A (4) @(250, 900) elixir_before=6.04
+    [deploy] Mini P.E.K.K.A slot 4: played (hand advanced)
+    [clock] t=156s elixir_rate=1x elixir=5.26 conf=0.7 hand: Fire4@149.5/143.1 Knig3*@0.0/128.6 Arro3@71.2/181.4 Musk4@52.0/129.0
+    [select] slot 4 x=676 selection_changed=True mad=n/a
+    [deploy] Musketeer slot 4 via tap @x=676 sat=52.0 val=129.0 elixir=6.01
+    [place] Musketeer      CYCLE   aim=(250, 900) land=(399,982) err=170.1px  4.1t lane=ok depth=ok
+t=160.7s CYCLE at 6.01 elixir -> Musketeer (4) @(250, 900) elixir_before=6.01
+    [deploy] Musketeer slot 4: played (hand advanced)
+    [select] slot 4 x=676 selection_changed=True mad=n/a
+    [deploy] Knight slot 4 via tap @x=676 sat=75.2 val=130.2 elixir=6.01
+    [place] Knight         CYCLE   aim=(250, 900) land=(272,824) err= 79.1px  1.9t lane=ok depth=ok
+t=165.8s CYCLE at 6.01 elixir -> Knight (3) @(250, 900) elixir_before=6.01
+    [deploy] Knight slot 4: played (hand advanced)
+    [clock] t=166s elixir_rate=1x elixir=5.23 conf=0.7 hand: Fire4@149.5/143.1 Knig3*@0.0/121.9 Arro3@71.2/181.4 Arch3@94.1/106.1
+    [select] slot 4 x=676 selection_changed=True mad=n/a
+    [deploy] Archers slot 4 via tap @x=676 sat=94.1 val=106.1 elixir=6.01
+    [place] Archers        CYCLE   aim=(250, 900) land=(397,983) err=168.8px  4.0t lane=ok depth=ok
+t=170.2s CYCLE at 6.01 elixir -> Archers (3) @(250, 900) elixir_before=6.01
+    [deploy] Archers slot 4: played (hand advanced)
+  frame time: mean 672 ms over 108 frames
+  match over after 175s (4 unreadable frames)
+    screen at exit: runs/miss-200127.jpg tokens=['图-2598-', '171750-', 'US', 'HBBO']
+  deploys/min: 8.9
+  deploys: confirmed hand=26 elixir=0 | retried=0 gaveup=0 unknown=0 unaffordable=0
+  placement: 25 audited, median spawn err 143px (3.4 tiles) [raw 143px includes walk-off during the 0.7s frame], 0/25 within 1 tile, lane 25/25 correct, depth 25/25 within 120px, 0 unseen
+  RESULT: win  (banner_y=538, trophy None)  deploys=26 defends=0  streak=3
+
+=== match 4 (strategy v6.3.0) ===
+    [not-battle] elixir=None hand_conf=[0.08, 0.23, 0.13, 0.09]
+    [not-battle] elixir=None hand_conf=[0.06, 0.12, 0.13, 0.14]
+    [clock] t=0s elixir_rate=1x elixir=9.15 conf=0.78 hand: Arro3@71.4/181.3 Fire4@149.1/143.3 Mini4@58.7/100.9 Knig3@75.2/130.2
+    [select] slot 4 x=676 selection_changed=True mad=n/a
+    [deploy] Knight slot 4 via tap @x=676 sat=75.2 val=130.2 elixir=9.15
+    [place] Knight         OPENING aim=(250, 900) land=(399,982) err=170.1px  4.1t lane=ok depth=ok
+t=  3.4s OPENING CYCLE at 9.15 elixir -> Knight (3) @(250, 900) elixir_before=9.15
+    [deploy] Knight slot 4: played (hand advanced)
+    [select] slot 4 x=676 selection_changed=True mad=n/a
+    [deploy] Archers slot 4 via tap @x=676 sat=94.1 val=106.1 elixir=7.59
+    [place] Archers        OPENING aim=(250, 900) land=(399,982) err=170.1px  4.1t lane=ok depth=ok
+t=  6.5s OPENING CYCLE at 7.59 elixir -> Archers (3) @(250, 900) elixir_before=7.59
+    [deploy] Archers slot 4: played (hand advanced)
+    [select] slot 3 x=540 selection_changed=True mad=n/a
+    [deploy] Mini P.E.K.K.A slot 3 via tap @x=540 sat=58.7 val=100.9 elixir=6.01
+    [place] Mini P.E.K.K.A OPENING aim=(250, 900) land=(383,846) err=143.5px  3.4t lane=ok depth=ok
+t=  9.7s OPENING CYCLE at 6.01 elixir -> Mini P.E.K.K.A (4) @(250, 900) elixir_before=6.01
+    [deploy] Mini P.E.K.K.A slot 3: played (hand advanced)
+    [clock] t=10s elixir_rate=1x elixir=3.68 conf=0.5 hand: Arro3*@0.0/180.4 Knig3*@0.0/190.1 Arch3*@0.0/95.9 Musk4*@0.0/162.4
+    [select] slot 3 x=540 selection_changed=True mad=n/a
+    [deploy] Minions slot 3 via tap @x=540 sat=75.5 val=90.5 elixir=4.46
+    [place] Minions        OPENING aim=(250, 900) land=(130,822) err=143.1px  3.4t lane=ok depth=ok
+t= 14.8s OPENING CYCLE at 4.46 elixir -> Minions (3) @(250, 900) elixir_before=4.46
+    [deploy] Minions slot 3: played (hand advanced)
+    [clock] t=18s elixir_rate=1x elixir=3.67 conf=0.54 hand: Arro3*@0.0/182.2 Mini4*@0.0/190.4 Knig3*@0.0/166.2 Musk4*@0.0/163.4
+    [select] slot 3 x=540 selection_changed=True mad=n/a
+    [deploy] Musketeer slot 3 via tap @x=540 sat=54.0 val=129.7 elixir=6.01
+    [place] Musketeer      CYCLE   aim=(250, 900) land=(130,822) err=143.1px  3.4t lane=ok depth=ok
+t= 29.7s CYCLE at 6.01 elixir -> Musketeer (4) @(250, 900) elixir_before=6.01
+    [deploy] Musketeer slot 3: played (hand advanced)
+    [clock] t=30s elixir_rate=1x elixir=3.68 conf=0.5 hand: Arro3*@0.0/179.3 Mini4*@0.0/189.6 Knig3*@0.0/145.0 Musk4*@0.0/161.4
+    [select] slot 3 x=540 selection_changed=True mad=n/a
+    [deploy] Knight slot 3 via tap @x=540 sat=77.6 val=132.2 elixir=6.01
+    [place] Knight         CYCLE   aim=(250, 900) land=(130,822) err=143.1px  3.4t lane=ok depth=ok
+t= 41.5s CYCLE at 6.01 elixir -> Knight (3) @(250, 900) elixir_before=6.01
+    [deploy] Knight slot 3: played (hand advanced)
+    [clock] t=42s elixir_rate=1x elixir=4.45 conf=0.58 hand: Arro3@71.4/181.3 Knig3*@0.0/163.0 Arch3@95.8/106.9 Musk4*@0.0/134.8
+    [select] slot 3 x=540 selection_changed=True mad=n/a
+    [deploy] Archers slot 3 via tap @x=540 sat=95.8 val=106.9 elixir=6.01
+    [place] Archers        CYCLE   aim=(250, 900) land=(194,837) err= 84.3px  2.0t lane=ok depth=ok
+t= 49.2s CYCLE at 6.01 elixir -> Archers (3) @(250, 900) elixir_before=6.01
+    [deploy] Archers slot 3: no spend - retry at x=558 (was 540)
+    [clock] t=50s elixir_rate=1x elixir=4.45 conf=0.58 hand: Arro3@71.4/181.3 Knig3*@0.0/166.2 Arch3*@0.0/99.4 Musk4*@0.0/142.8
+    [deploy] Archers slot 3: played (hand advanced)
+    [clock] t=59s elixir_rate=1x elixir=3.67 conf=0.54 hand: Arro3*@0.0/177.9 Knig3*@0.0/185.9 Arch3*@0.0/87.3 Musk4*@0.0/159.0
+    [select] slot 3 x=540 selection_changed=True mad=n/a
+    [deploy] Minions slot 3 via tap @x=540 sat=75.5 val=90.5 elixir=6.01
+    [place] Minions        CYCLE   aim=(250, 900) land=(194,837) err= 84.3px  2.0t lane=ok depth=ok
+t= 68.9s CYCLE at 6.01 elixir -> Minions (3) @(250, 900) elixir_before=6.01
+    [deploy] Minions slot 3: played (hand advanced)
+    [clock] t=69s elixir_rate=1x elixir=4.45 conf=0.58 hand: Arro3@71.4/181.3 Mini4*@0.0/166.0 Knig3*@0.0/131.1 Musk4*@0.0/142.5
+    [select] slot 3 x=540 selection_changed=True mad=n/a
+    [deploy] Musketeer slot 3 via tap @x=540 sat=54.0 val=129.7 elixir=6.01
+    [place] Musketeer      CYCLE   aim=(250, 900) land=(194,837) err= 84.3px  2.0t lane=ok depth=ok
+t= 77.4s CYCLE at 6.01 elixir -> Musketeer (4) @(250, 900) elixir_before=6.01
+    [deploy] Musketeer slot 3: played (hand advanced)
+    [clock] t=78s elixir_rate=1x elixir=3.68 conf=0.5 hand: Arro3*@0.0/179.3 Mini4*@0.0/189.6 Knig3*@0.0/145.0 Musk4*@0.0/161.4
+    [select] slot 3 x=540 selection_changed=True mad=n/a
+    [deploy] Knight slot 3 via tap @x=540 sat=77.6 val=132.2 elixir=6.01
+    [place] Knight         CYCLE   aim=(250, 900) land=(194,837) err= 84.3px  2.0t lane=ok depth=ok
+t= 88.4s CYCLE at 6.01 elixir -> Knight (3) @(250, 900) elixir_before=6.01
+    [deploy] Knight slot 3: played (hand advanced)
+    [clock] t=89s elixir_rate=1x elixir=4.45 conf=0.58 hand: Arro3@71.4/181.3 Knig3*@0.0/166.3 Arch3@95.8/106.9 Musk4*@0.0/143.2
+    [select] slot 3 x=540 selection_changed=True mad=n/a
+    [deploy] Archers slot 3 via tap @x=540 sat=95.8 val=106.9 elixir=6.04
+    [place] Archers        CYCLE   aim=(250, 900) land=(194,837) err= 84.3px  2.0t lane=ok depth=ok
+t= 96.5s CYCLE at 6.04 elixir -> Archers (3) @(250, 900) elixir_before=6.04
+    [deploy] Archers slot 3: played (hand advanced)
+    [clock] t=97s elixir_rate=1x elixir=4.45 conf=0.58 hand: Arro3@71.4/181.3 Mini4*@0.0/167.7 Knig3*@0.0/101.3 Musk4*@0.0/146.8
+    [select] slot 3 x=540 selection_changed=True mad=n/a
+    [deploy] Mini P.E.K.K.A slot 3 via tap @x=540 sat=58.7 val=100.9 elixir=6.04
+    [place] Mini P.E.K.K.A CYCLE   aim=(250, 900) land=(194,837) err= 84.3px  2.0t lane=ok depth=ok
+t=104.9s CYCLE at 6.04 elixir -> Mini P.E.K.K.A (4) @(250, 900) elixir_before=6.04
+    [deploy] Mini P.E.K.K.A slot 3: played (hand advanced)
+    [clock] t=105s elixir_rate=1x elixir=3.68 conf=0.5 hand: Arro3*@0.0/183.7 Knig3*@0.0/190.5 Arch3*@0.0/105.1 Musk4*@0.0/164.0
+    [select] slot 3 x=540 selection_changed=True mad=n/a
+    [deploy] Minions slot 3 via tap @x=540 sat=75.5 val=90.5 elixir=6.04
+    [place] Minions        CYCLE   aim=(250, 900) land=(194,837) err= 84.3px  2.0t lane=ok depth=ok
+t=114.4s CYCLE at 6.04 elixir -> Minions (3) @(250, 900) elixir_before=6.04
+    [deploy] Minions slot 3: played (hand advanced)
+    [clock] t=115s elixir_rate=1x elixir=5.24 conf=0.67 hand: Arro3@71.4/181.3 Fire4@149.1/143.3 Musk4@54.0/129.7 Knig3*@0.0/121.5
+    [select] slot 3 x=540 selection_changed=True mad=n/a
+    [deploy] Musketeer slot 3 via tap @x=540 sat=54.0 val=129.7 elixir=6.04
+    [place] Musketeer      CYCLE   aim=(250, 900) land=(194,837) err= 84.3px  2.0t lane=ok depth=ok
+t=118.1s CYCLE at 6.04 elixir -> Musketeer (4) @(250, 900) elixir_before=6.04
+    [deploy] Musketeer slot 3: played (hand advanced)
+    [select] slot 3 x=540 selection_changed=True mad=n/a
+    [deploy] Knight slot 3 via tap @x=540 sat=77.6 val=132.2 elixir=6.02
+    [place] Knight         CYCLE   aim=(250, 900) land=(194,837) err= 84.3px  2.0t lane=ok depth=ok
+t=124.4s CYCLE at 6.02 elixir -> Knight (3) @(250, 900) elixir_before=6.02
+    [deploy] Knight slot 3: played (hand advanced)
+    [clock] t=125s elixir_rate=1x elixir=5.23 conf=0.69 hand: Arro3@71.4/181.3 Fire4@149.1/143.3 Arch3@95.8/106.9 Knig3*@0.0/119.1
+    [select] slot 3 x=540 selection_changed=True mad=n/a
+    [deploy] Archers slot 3 via tap @x=540 sat=95.8 val=106.9 elixir=6.01
+    [place] Archers        CYCLE   aim=(250, 900) land=(194,837) err= 84.3px  2.0t lane=ok depth=ok
+t=128.4s CYCLE at 6.01 elixir -> Archers (3) @(250, 900) elixir_before=6.01
+    [deploy] Archers slot 3: played (hand advanced)
+    [select] slot 3 x=540 selection_changed=True mad=n/a
+    [deploy] Mini P.E.K.K.A slot 3 via tap @x=540 sat=58.7 val=100.9 elixir=6.01
+    [place] Mini P.E.K.K.A CYCLE   aim=(250, 900) land=(194,837) err= 84.3px  2.0t lane=ok depth=ok
+t=132.6s CYCLE at 6.01 elixir -> Mini P.E.K.K.A (4) @(250, 900) elixir_before=6.01
+    [deploy] Mini P.E.K.K.A slot 3: played (hand advanced)
+    [clock] t=133s elixir_rate=1x elixir=4.45 conf=0.61 hand: Arro3@71.4/181.3 Knig3*@0.0/164.0 Mini3@75.5/90.5 Musk4*@0.0/137.2
+    [select] slot 3 x=540 selection_changed=True mad=n/a
+    [deploy] Minions slot 3 via tap @x=540 sat=75.5 val=90.5 elixir=6.04
+    [place] Minions        CYCLE   aim=(250, 900) land=(167,906) err= 83.2px  2.0t lane=ok depth=ok
+t=137.6s CYCLE at 6.04 elixir -> Minions (3) @(250, 900) elixir_before=6.04
+    [deploy] Minions slot 3: played (hand advanced)
+    [select] slot 3 x=540 selection_changed=True mad=n/a
+    [deploy] Musketeer slot 3 via tap @x=540 sat=54.0 val=129.7 elixir=6.17
+    [place] Musketeer      CYCLE   aim=(250, 900) land=(194,837) err= 84.3px  2.0t lane=ok depth=ok
+t=141.6s CYCLE at 6.17 elixir -> Musketeer (4) @(250, 900) elixir_before=6.17
+    [deploy] Musketeer slot 3: played (hand advanced)
+    [clock] t=142s elixir_rate=1x elixir=4.48 conf=0.62 hand: Arro3@71.4/181.3 Mini4*@0.0/176.3 Knig3@77.6/132.2 Musk4*@0.0/154.4
+    [select] slot 3 x=540 selection_changed=True mad=n/a
+    [deploy] Knight slot 3 via tap @x=540 sat=77.6 val=132.2 elixir=6.04
+    [place] Knight         CYCLE   aim=(250, 900) land=(194,837) err= 84.3px  2.0t lane=ok depth=ok
+t=148.1s CYCLE at 6.04 elixir -> Knight (3) @(250, 900) elixir_before=6.04
+    [deploy] Knight slot 3: played (hand advanced)
+    [select] slot 3 x=540 selection_changed=True mad=n/a
+    [deploy] Archers slot 3 via tap @x=540 sat=95.8 val=106.9 elixir=6.01
+    [place] Archers        CYCLE   aim=(250, 900) land=(194,837) err= 84.3px  2.0t lane=ok depth=ok
+t=152.2s CYCLE at 6.01 elixir -> Archers (3) @(250, 900) elixir_before=6.01
+    [deploy] Archers slot 3: played (hand advanced)
+    [clock] t=153s elixir_rate=1x elixir=5.23 conf=0.7 hand: Arro3@71.4/181.3 Fire4@149.1/143.3 Mini4@58.7/100.9 Knig3*@0.0/120.8
+    [select] slot 3 x=540 selection_changed=True mad=n/a
+    [deploy] Mini P.E.K.K.A slot 3 via tap @x=540 sat=58.7 val=100.9 elixir=6.01
+    [place] Mini P.E.K.K.A CYCLE   aim=(250, 900) land=(194,837) err= 84.3px  2.0t lane=ok depth=ok
+t=156.4s CYCLE at 6.01 elixir -> Mini P.E.K.K.A (4) @(250, 900) elixir_before=6.01
+    [deploy] Mini P.E.K.K.A slot 3: played (hand advanced)
+    [select] slot 3 x=540 selection_changed=True mad=n/a
+    [deploy] Minions slot 3 via tap @x=540 sat=75.5 val=90.5 elixir=6.04
+    [place] Minions        CYCLE   aim=(250, 900) land=(194,837) err= 84.3px  2.0t lane=ok depth=ok
+t=161.6s CYCLE at 6.04 elixir -> Minions (3) @(250, 900) elixir_before=6.04
+    [deploy] Minions slot 3: played (hand advanced)
+    [clock] t=162s elixir_rate=1x elixir=5.23 conf=0.7 hand: Arro3@71.4/181.3 Fire4@149.1/143.3 Musk4@54.0/129.7 Knig3*@0.0/123.8
+    [select] slot 3 x=540 selection_changed=True mad=n/a
+    [deploy] Musketeer slot 3 via tap @x=540 sat=54.0 val=129.7 elixir=6.04
+    [place] Musketeer      CYCLE   aim=(250, 900) land=(194,837) err= 84.3px  2.0t lane=ok depth=ok
+t=165.6s CYCLE at 6.04 elixir -> Musketeer (4) @(250, 900) elixir_before=6.04
+    [deploy] Musketeer slot 3: played (hand advanced)
+    [select] slot 3 x=540 selection_changed=True mad=n/a
+    [deploy] Knight slot 3 via tap @x=540 sat=77.6 val=132.2 elixir=6.04
+    [place] Knight         CYCLE   aim=(250, 900) land=(307,888) err= 58.2px  1.4t lane=ok depth=ok
+t=172.3s CYCLE at 6.04 elixir -> Knight (3) @(250, 900) elixir_before=6.04
+    [deploy] Knight slot 3: played (hand advanced)
+    [clock] t=172s elixir_rate=1x elixir=6.01 conf=0.71 hand: Arro3@71.4/181.3 Fire4@149.1/143.3 Arch3@95.8/106.9 Gian5@106.8/116.9
+    [select] slot 3 x=540 selection_changed=True mad=n/a
+    [deploy] Archers slot 3 via tap @x=540 sat=95.8 val=106.9 elixir=6.01
+    [place] Archers        CYCLE   aim=(250, 900) land=(194,837) err= 84.3px  2.0t lane=ok depth=ok
+t=175.3s CYCLE at 6.01 elixir -> Archers (3) @(250, 900) elixir_before=6.01
+    [deploy] Archers slot 3: played (hand advanced)
+  frame time: mean 641 ms over 120 frames
+  match over after 180s (4 unreadable frames)
+    screen at exit: runs/miss-200504.jpg tokens=['WARRiOR62', '加時賽', '無部落', '4', '2904', '1:5B', '442', 'X2', 'ALAO', '對戰結束！', '2652']
+  deploys/min: 8.6
+  deploys: confirmed hand=26 elixir=0 | retried=1 gaveup=0 unknown=0 unaffordable=0
+  placement: 26 audited, median spawn err 84px (2.0 tiles) [raw 84px includes walk-off during the 0.7s frame], 0/26 within 1 tile, lane 26/26 correct, depth 26/26 within 120px, 0 unseen
+  RESULT: win  (banner_y=538, trophy None)  deploys=26 defends=0  streak=4
+
+*** 4 consecutive wins ***
+
+summary:
+  win   deploys=30  defends=0   gold ours=14232 theirs=4740
+  win   deploys=27  defends=0   gold ours=4630 theirs=0
+  win   deploys=26  defends=0   gold ours=4624 theirs=0
+  win   deploys=26  defends=0   gold ours=4623 theirs=14
