@@ -38,6 +38,20 @@ class Runner:
         self.defends = 0
 
     # --- io -----------------------------------------------------------------
+    def snap_raw(self):
+        """Frame via raw screencap: ~610 ms vs ~950 ms for PNG on this link, and no decode step.
+
+        Raw format is an int32 width/height header followed by w*h*4 bytes of RGBA.
+        """
+        d = subprocess.run(["adb", "-s", SERIAL, "exec-out", "screencap"],
+                           capture_output=True, timeout=90).stdout
+        if len(d) < 16:
+            raise RuntimeError("empty screencap")
+        import struct
+        w, h = struct.unpack("<II", d[:8])
+        px = np.frombuffer(d[16:16 + w * h * 4], dtype=np.uint8).reshape(h, w, 4)
+        return px[:, :, :3].copy()
+
     def snap(self, path=None, tries=4):
         """One frame. `adb exec-out screencap` occasionally returns a truncated PNG (USB hiccup), which used to
         kill the whole series with UnidentifiedImageError - retry before giving up."""
@@ -166,6 +180,40 @@ class Runner:
         return "unknown"
 
     # --- play ---------------------------------------------------------------
+    def _verify_pending(self, st):
+        """A played card leaves the hand; the next card slides into its slot.
+
+        Cheap check on a frame we already have: if the slot still shows the same card name, the tap did not
+        register, so re-issue it once - at the nominal slot x this time, because the calibrated x is what failed.
+        """
+        p = getattr(self, "_pending", None)
+        if not p or not st.get("hand"):
+            return
+        h = [x for x in st["hand"] if x.get("slot") == p["slot"]]
+        advanced = not h or h[0].get("name") != p["name"]
+        if advanced:
+            if os.environ.get("CRA_PROBE") == "1":
+                print(f"    [deploy] {p['name']} slot {p['slot']}: played (hand advanced)")
+            self._pending = None
+            return
+        if p["tries"] >= 2:
+            print(f"    [deploy] {p['name']} slot {p['slot']}: still in hand after retry - giving up")
+            self._pending = None
+            return
+        name = p["name"]
+        self._pending = None
+        nominal_x = SLOTS[p["slot"] - 1][0]
+        try:
+            self.ch.touch(0, nominal_x, 1190); time.sleep(0.05); self.ch.touch(1, nominal_x, 1190)
+            time.sleep(0.16)
+            self.ch.touch(0, p["target"][0], p["target"][1]); time.sleep(0.06)
+            self.ch.touch(1, p["target"][0], p["target"][1])
+            print(f"    [deploy] {name} slot {p['slot']}: no spend - retry at nominal x={nominal_x}")
+            self._pending = {"slot": p["slot"], "name": name, "target": p["target"],
+                             "x": nominal_x, "tries": p["tries"] + 1}
+        except Exception:
+            pass
+
     def _probe_deploy(self, card, target, wait=0.30, before=None, elixir_before=None):
         """Did the card actually land where we aimed? Measures the gesture, not the intention.
 
@@ -213,31 +261,19 @@ class Runner:
                 try:
                     # select the card, give the game time to raise it, then place it
                     self.ch.touch(0, sx, sy); time.sleep(0.05); self.ch.touch(1, sx, sy)
-                    time.sleep(0.28)
+                    time.sleep(0.16)
                     self.ch.touch(0, target[0], target[1]); time.sleep(0.06)
                     self.ch.touch(1, target[0], target[1])
                 except Exception:
                     self.ch.close(); time.sleep(0.4); self.ch.connect()
                     continue
-                # Verify with the HAND, not the elixir bar: a played card leaves the hand and the next card
-                # takes its place, which is a discrete, unambiguous signal. The elixir bar lags by hundreds of
-                # ms and refreshes fast, so "delta < cost" cannot tell a missed tap from a slow animation - and
-                # retrying on that signal double-deployed cards (measured: a 3-cost play reading as a 3.9 drop).
-                time.sleep(0.6)
-                try:
-                    after = self.sen.read(self.snap())
-                except Exception:
-                    after = None
-                still_there = False
-                if after and after.get("hand"):
-                    h = [x for x in after["hand"] if x.get("slot") == card["slot"]]
-                    still_there = bool(h) and h[0].get("name") == card["name"]
-                if os.environ.get("CRA_PROBE") == "1":
-                    print(f"    [deploy] {card['name']} slot {card['slot']} @x={card.get('x')} "
-                          f"conf={card.get('conf')}: "
-                          f"{'NOT PLAYED (card still in hand)' if still_there else 'played (hand advanced)'}")
-                    self._probe_deploy(card, target, elixir_before=self._pre_elixir)
-                return not still_there
+                # No blocking verification: the next frame of the main loop doubles as the check (see
+                # _verify_pending). Sleeping 0.6 s plus a second screencap here cost ~1.5 s per deploy and was
+                # the reason matches showed 8-11 deploys instead of 25-45.
+                self._pending = {"slot": card["slot"], "name": card["name"], "target": target,
+                                 "x": sx, "tries": 1}
+                return True
+            self._pending = None
             return False
         sx, sy = card.get("x", SLOTS[card["slot"] - 1][0]), card.get("y", SLOTS[card["slot"] - 1][1])
         pts = line(sx, sy, target[0], target[1], 18)
@@ -268,11 +304,17 @@ class Runner:
         log = []
         spends = []
         miss = 0
+        _frames = []
         search_off = False          # set when a searched cell has twice failed to actually deploy
         _no_spend = 0
         _last_elixir = None
         while time.time() - t0 < max_s:
-            st = self.sen.read(self.snap())
+            _t0 = time.time()
+            frame = self.snap_raw()
+            st = self.sen.read(frame)
+            _frame_ms = (time.time() - _t0) * 1000
+            _frames.append(_frame_ms)
+            self._verify_pending(st)
             if st["elixir"] is None:
                 # A single unreadable frame is not the end of a match: a deploy animation, a troop covering
                 # the bar or a transient overlay all hide the elixir row. Declaring the match over on the
@@ -282,6 +324,9 @@ class Runner:
                     time.sleep(0.4)
                     continue
                 if verbose:
+                    if _frames:
+                        print(f"  frame time: mean {sum(_frames)/len(_frames):.0f} ms "
+                              f"over {len(_frames)} frames")
                     print(f"  match over after {time.time()-t0:.0f}s ({miss} unreadable frames)")
                     # Diagnostic: what was actually on screen when the loop gave up?
                     try:
