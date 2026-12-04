@@ -352,40 +352,68 @@ class Runner:
             print(f"    [place] {card['name']:<14} {role:<7} aim={tuple(aim)} spell - no unit to audit")
             return
         try:
-            looks = []
-            new = []
-            for _ in range(3):                     # spawn takes 0.3-0.7 s; a third look catches slow spawns
-                time.sleep(0.25)
+            looks = []          # [(t, units_after_spawn_only, all_units)]
+            for _ in range(3):                     # spawn takes 0.3-0.7 s; three looks also give a velocity
+                time.sleep(0.22)
                 # Raw bar detection, no Senses state: the audit must not feed the main loop's
                 # static-suppression tracker (a real unit would start looking like scenery) and it must not
                 # depend on that suppression either, or a freshly spawned unit gets filtered as "static".
                 frame = self.snap()
                 units = [u for u in self.sen._bars(frame) if u["w"] <= 45 and u["y"] < 1080]   # unit bars, not towers
-                looks.append((time.time(), units))
-                new = [u for u in units
-                       if all(((u["x"] - b["x"]) ** 2 + (u["y"] - b["y"]) ** 2) ** 0.5 > 28 for b in before_units)]
-                if new:
+                fresh = [u for u in units
+                         if all(((u["x"] - b["x"]) ** 2 + (u["y"] - b["y"]) ** 2) ** 0.5 > 28 for b in before_units)]
+                looks.append((time.time(), fresh, units))
+                # keep looking after the first sighting: a single sample cannot be corrected for walk-off, and
+                # Archers/Minions arrive as three units whose centroid is the real placement
+                if fresh and len(looks) >= 2:
                     break
-            if not new:
+            if not looks[-1][1]:
                 self.place_unseen += 1
                 print(f"    [place] {card['name']:<14} {role:<7} aim={tuple(aim)} no new unit seen (unseen)")
                 return
-            u = min(new, key=lambda u: (u["x"] - aim[0]) ** 2 + (u["y"] - aim[1]) ** 2)
+
+            def _dist_to(target):
+                return lambda p: ((p["x"] - target["x"]) ** 2 + (p["y"] - target["y"]) ** 2) ** 0.5
+
+            def _dist(a, b):
+                return ((a["x"] - b["x"]) ** 2 + (a["y"] - b["y"]) ** 2) ** 0.5
+
+            # group the new units (a 3-unit card spawns a small cluster) and keep the cluster nearest the aim
+            t2, fresh, all_units = looks[-1]
+            groups = []
+            for u in fresh:
+                for g in groups:
+                    if _dist(u, g[0]) < 55:
+                        g.append(u)
+                        break
+                else:
+                    groups.append([u])
+
+            def _cx(g):
+                return sum(x["x"] for x in g) / len(g), sum(x["y"] for x in g) / len(g)
+
+            chosen = min(groups, key=lambda g: ((_cx(g)[0] - aim[0]) ** 2 + (_cx(g)[1] - aim[1]) ** 2))
+            u = min(chosen, key=lambda x: (x["x"] - aim[0]) ** 2 + (x["y"] - aim[1]) ** 2)
             d = ((u["x"] - aim[0]) ** 2 + (u["y"] - aim[1]) ** 2) ** 0.5
-            # Back-extrapolate the unit along its own velocity to the moment the gesture was issued.
-            t2, units2 = looks[-1]
+            # Back-extrapolate the whole cluster along its own velocity to the moment the gesture was issued.
             spawn = None
             if len(looks) >= 2 and t_deploy:
-                t1, units1 = looks[-2]
-                prev = [p for p in units1
-                        if ((p["x"] - u["x"]) ** 2 + (p["y"] - u["y"]) ** 2) ** 0.5 < 45]
-                if prev and t2 > t1:
-                    p1 = min(prev, key=lambda p: ((p["x"] - u["x"]) ** 2 + (p["y"] - u["y"]) ** 2))
-                    dt = t2 - t1
-                    vx = (u["x"] - p1["x"]) / dt
-                    vy = (u["y"] - p1["y"]) / dt
-                    back = max(0.0, min(t2 - t_deploy, 1.5))
-                    spawn = (u["x"] - vx * back, u["y"] - vy * back)
+                t1, _fresh1, units1 = looks[-2]
+                dt = t2 - t1
+                back = max(0.0, min(t2 - t_deploy, 1.5))
+                if dt > 0.05:
+                    corrected = []
+                    for x in chosen:
+                        prev = [p for p in units1 if _dist(p, x) < 45]
+                        if not prev:
+                            continue
+                        p1 = min(prev, key=_dist_to(x))
+                        vx = (x["x"] - p1["x"]) / dt
+                        vy = (x["y"] - p1["y"]) / dt
+                        corrected.append((x["x"] - vx * back, x["y"] - vy * back))
+                    if corrected:
+                        spawn = (sum(c[0] for c in corrected) / len(corrected),
+                                 sum(c[1] for c in corrected) / len(corrected))
             d_spawn = None
             if spawn:
                 d_spawn = ((spawn[0] - aim[0]) ** 2 + (spawn[1] - aim[1]) ** 2) ** 0.5
@@ -414,7 +442,11 @@ class Runner:
                     dr.line([(ax - 16, ay), (ax + 16, ay)], fill=(0, 255, 0), width=3)
                     dr.line([(ax, ay - 16), (ax, ay + 16)], fill=(0, 255, 0), width=3)
                     dr.ellipse([u["x"] - 9, u["y"] - 9, u["x"] + 9, u["y"] + 9], outline=(255, 60, 60), width=3)
-                    dr.text((10, 1090), f"{card['name']} err={d:.0f}px {d / 41.875:.1f}t "
+                    if spawn:      # blue = spawn point after removing walk-off, i.e. where the tap really landed
+                        dr.ellipse([spawn[0] - 7, spawn[1] - 7, spawn[0] + 7, spawn[1] + 7],
+                                   outline=(60, 160, 255), width=3)
+                    _e = f"spawn {d_spawn:.0f}px" if d_spawn is not None else "no spawn est"
+                    dr.text((10, 1090), f"{card['name']} raw {d:.0f}px {_e} "
                                         f"lane={'ok' if lane_ok else 'WRONG'}", fill=(255, 255, 0))
                     im.save(p, quality=72)
                 except Exception:

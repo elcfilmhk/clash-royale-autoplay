@@ -47,59 +47,76 @@ def main():
         print("no timestamps in this log - rerun the match through tools/ts.py")
         return 1
 
-    moves = []          # one per decision
+    moves = []          # one per deploy, built from the tap line outwards
     cur = None
     clocks = []
+    # Line order in a real log is: [select] -> [deploy] ... via tap -> t=... ->role card @(aim) -> played/place.
+    # So the tap starts a move and the decision line that follows it belongs to that same move.
+    last_sel = None
     for ts, txt in lines:
-        m = PAT_DECIDE.search(txt)
-        if m:
-            cur = {"t": float(m.group(1)), "role": m.group(2).split()[0], "card": m.group(3),
-                   "cost": int(m.group(4)), "aim": (int(m.group(5)), int(m.group(6))),
-                   "elixir": float(m.group(7)), "ts": ts}
+        if PAT_SELECT.search(txt):
+            last_sel = ts
+            continue
+        m_tap = PAT_TAP.search(txt)
+        if m_tap:
+            cur = {"card": m_tap.group(1), "slot": int(m_tap.group(2)), "t_tap": ts,
+                   "tap_x": int(m_tap.group(4))}
+            if last_sel is not None:
+                cur["t_select"] = last_sel
             moves.append(cur)
             continue
-        if not cur:
+        if cur is None:
             continue
-        if PAT_SELECT.search(txt):
-            cur.setdefault("t_select", ts)
-        m = PAT_TAP.search(txt)
-        if m:
-            cur["t_tap"] = ts
-            cur["tap_x"] = int(m.group(4))
+        m = PAT_DECIDE.search(txt)
+        if m and "t" not in cur:
+            cur["t"] = float(m.group(1))
+            cur["role"] = m.group(2).split()[0]
+            cur["cost"] = int(m.group(4))
+            cur["aim"] = (int(m.group(5)), int(m.group(6)))
+            cur["elixir"] = float(m.group(7))
+            continue
         m = PAT_PLAYED.search(txt)
         if m:
             cur.setdefault("verdict", "hand")
             cur.setdefault("t_verified", ts)
+            continue
         m = PAT_ELIXIR.search(txt)
         if m:
             cur.setdefault("verdict", "elixir")
             cur["drop"] = float(m.group(3))
             cur.setdefault("t_verified", ts)
+            continue
         m = PAT_RETRY.search(txt)
         if m:
             cur["retried"] = int(m.group(3))
+            continue
         if PAT_GIVEUP.search(txt):
             cur.setdefault("verdict", "gaveup")
             cur.setdefault("t_verified", ts)
+            continue
         if PAT_NOVERDICT.search(txt):
             cur.setdefault("verdict", "no-verdict")
             cur.setdefault("t_verified", ts)
+            continue
         m = PAT_PLACE.search(txt)
         if m:
             cur["err_px"] = float(m.group(4))
             lm = PAT_PLACE_LAND.search(txt)
             if lm:
                 cur["land"] = (int(lm.group(1)), int(lm.group(2)))
+            continue
         m = PAT_CLOCK.search(txt)
         if m:
             clocks.append((float(m.group(1)), m.group(3), float(m.group(4))))
+
+    moves = [m for m in moves if "t" in m and "aim" in m]
 
     print(f"{'t':>6} {'role':<8} {'card':<14} {'cost':>4} {'elix':>5} {'sel_ms':>6} {'tap_ms':>6} {'ver_ms':>6} "
           f"{'result':<10} {'err_px':>6}")
     lats_sel, lats_tap, lats_ver = [], [], []
     for m in moves:
-        sel = (m["t_select"] - m["ts"]) * 1000 if "t_select" in m else None
-        tap = (m["t_tap"] - m["t_select"]) * 1000 if ("t_tap" in m and "t_select" in m) else None
+        sel = (m["t_tap"] - m["t_select"]) * 1000 if ("t_select" in m and "t_tap" in m) else None
+        tap = None
         ver = (m["t_verified"] - m["t_tap"]) * 1000 if ("t_verified" in m and "t_tap" in m) else None
         for v, store in ((sel, lats_sel), (tap, lats_tap), (ver, lats_ver)):
             if v is not None:
@@ -116,7 +133,7 @@ def main():
     errs = [m["err_px"] for m in moves if "err_px" in m]
     print(f"\n  moves {n}: {played} confirmed, {retr} retried, {gave} gave up, "
           f"{sum(1 for m in moves if m.get('verdict') == 'no-verdict')} no verdict")
-    for name, arr in (("decision->select", lats_sel), ("select->tap", lats_tap), ("tap->verified", lats_ver)):
+    for name, arr in (("select->place tap", lats_sel), ("tap->verified", lats_ver)):
         if arr:
             print(f"  {name:<18} median {statistics.median(arr):5.0f} ms   p90 {sorted(arr)[int(.9*len(arr))-1]:5.0f} ms")
     if errs:
