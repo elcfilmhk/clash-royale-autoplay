@@ -281,3 +281,29 @@ t=253.6s DEFEND-AIR x=387 -> anti-air Minions -> Minions (3) @(387, 800) elixir_
     [deploy] Minions slot 1 via tap @x=170 sat=138.3 val=86.2 elixir=4.45
 t=258.6s DEFEND 1 threat(s) x=789 w=21 -> Minions (3) @(740, 800) elixir_before=4.45
     [deploy] Minions slot 1: played (hand advanced)
+    [select] slot 1 x=230 selection_changed=True mad=46.8
+    [deploy] Archers slot 1 via tap @x=230 sat=106.7 val=105.6 elixir=6.83
+t=261.3s CYCLE at 6.83 elixir (lane 1, y=1047 for cost 3) -> Archers (3) @(470, 1047) elixir_before=6.83
+    [deploy] Archers slot 1: played (hand advanced)
+    [clock] t=262s elixir_rate=3x elixir=6.83 conf=0.71 hand: Knig3@95.5/123.7 Knig3@87.3/122.2 Musk4@60.2/119.8 Gian5@99.7/114.0
+    [select] slot 1 x=230 selection_changed=True mad=47.3
+    [deploy] Knight slot 1 via tap @x=230 sat=95.5 val=123.7 elixir=6.83
+t=263.9s CYCLE at 6.83 elixir (lane 0, y=838 for cost 3) -> Knight (3) @(330, 838) elixir_before=6.83
+    [deploy] Knight slot 1: no spend - retry as drag from x=200
+    [select] slot 1 x=230 selection_changed=True mad=50.1
+    [deploy] Knight slot 1 via tap @x=230 sat=80.3 val=134.5 elixir=9.09
+t=268.9s CYCLE at 9.09 elixir (lane 1, y=838 for cost 3) -> Knight (3) @(470, 838) elixir_before=9.09
+    [deploy] Knight slot 1: played (hand advanced)
+    [select] slot 1 x=170 selection_changed=True mad=33.0
+    [deploy] Minions slot 1 via tap @x=170 sat=138.3 val=86.2 elixir=6.04
+t=271.3s CYCLE at 6.04 elixir (lane 0, y=796 for cost 3) -> Minions (3) @(330, 796) elixir_before=6.04
+    [deploy] Minions slot 1: no spend - retry as drag from x=200
+    [clock] t=274s elixir_rate=3x elixir=5.26 conf=0.69 hand: Mini3@138.3/86.2 Knig3@94.1/107.0 Musk4@61.7/111.1 Musk4@52.5/121.2
+    [select] slot 1 x=170 selection_changed=False mad=0.0
+    [select] slot 1 x=170 selection_changed=True mad=n/a
+    [deploy] Minions slot 1 via tap @x=170 sat=138.3 val=86.2 elixir=5.26
+t=276.7s CYCLE at 5.26 elixir (lane 1, y=796 for cost 3) -> Minions (3) @(470, 796) elixir_before=5.26
+    [deploy] Minions slot 1: played (hand advanced)
+    [select] slot 1 x=230 selection_changed=True mad=38.6
+    [deploy] Archers slot 1 via tap @x=230 sat=106.9 val=105.7 elixir=7.67
+t=279.3s CYCLE at 7.67 elixir (lane 0, y=1047 for cost 3) -> Archers (3) @(330, 1047) elixir_before=7.67

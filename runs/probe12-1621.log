@@ -431,3 +431,19 @@ t=256.4s DEFEND 1 threat(s) x=479 w=19 -> Minions (3) @(479, 800) elixir_before=
     [deploy] Arrows slot 3 via tap @x=510
 t=259.1s SPELL Arrows on 3 clustered units -> Arrows (3) @(390, 665) elixir_before=7.66
     [deploy] Arrows slot 3: played (hand advanced)
+    [select] slot 2 x=320 selection_changed=True mad=n/a
+    [deploy] Knight slot 2 via tap @x=320
+t=261.9s DEFEND 1 threat(s) x=787 w=25 -> Knight (3) @(740, 800) elixir_before=7.63
+    [deploy] Knight slot 2: played (hand advanced)
+    [select] slot 1 x=230 selection_changed=True mad=n/a
+    [deploy] Knight slot 1 via tap @x=230
+t=264.5s DEFEND 1 threat(s) x=789 w=22 -> Knight (3) @(740, 800) elixir_before=7.67
+    [deploy] Knight slot 1: no spend - retry as drag from x=200
+    [select] slot 1 x=230 selection_changed=True mad=57.7
+    [deploy] Knight slot 1 via tap @x=230
+t=270.1s DEFEND 1 threat(s) x=452 w=29 -> Knight (3) @(452, 773) elixir_before=8.42
+    [deploy] Knight slot 1: played (hand advanced)
+    [select] slot 1 x=230 selection_changed=True mad=n/a
+    [deploy] Minions slot 1 via tap @x=230
+t=275.2s DEFEND 2 threat(s) x=787 w=26 -> Minions (3) @(740, 800) elixir_before=6.08
+    [deploy] Minions slot 1: no spend - retry as drag from x=200
