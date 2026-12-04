@@ -478,7 +478,14 @@ class Runner:
         if self._card_rest.get(card["name"], 0) > now:
             return False
         e = self._pre_elixir
-        if e is not None and e < card["cost"] + 0.45:
+        # Opening window: use a smaller margin so the first card goes down while we still have elixir. The 0.45
+        # margin exists because the bar reads with ~0.5 error, but at 0-20 s the cost of not playing (conceding
+        # the first tower) is far worse than the cost of a refused tap.
+        _t0b = getattr(self, "_battle_t0", None)
+        _el = (time.time() - _t0b) if _t0b else 0.0
+        _open_s = getattr(self.strategy, "opening_seconds", 0.0) or 0.0
+        margin = (getattr(self.strategy, "opening_margin", 0.15) if _open_s and _el < _open_s else 0.45)
+        if e is not None and e < card["cost"] + margin:
             return False
         gap = (1.15 / self._mult) - (time.time() - self._slot_used.get(slot, 0.0))
         if gap > 0:

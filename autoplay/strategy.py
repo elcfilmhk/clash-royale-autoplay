@@ -29,6 +29,12 @@ class Strategy:
     # economy
     elixir_reserve: float = 2.0          # never go below this when defending
     cycle_at: float = 9.5                # dump a cheap card at this elixir
+    # Opening window. cycle_at is a "never leak elixir" rule for the mid-game, but at 0-20 s it reads as
+    # "stand still while the opponent pushes": measured series losses had 7 deploys and 0 damage while the
+    # wins had 16-65 deploys and 9.6k-13.8k damage. Inside this window the bot plays the cheapest card as
+    # soon as it is affordable instead of waiting for a full bar.
+    opening_seconds: float = 20.0
+    opening_margin: float = 0.15         # affordability margin used inside the opening window (see runner)
     cycle_target: tuple = (250, 900)     # where a cycle card goes
     # counterpush
     counterpush: bool = False

@@ -187,9 +187,18 @@ def decide(state, s) -> Optional[dict]:
     # Elixir arrives 1x/2x/3x as the match clock runs; the cycle threshold is a share of the bar, so scale it
     # with the rate or the bot keeps hoarding while the opponent doubles up.
     _m = state.get("elixir_mult", 1.0) or 1.0
-    if e >= (s.cycle_at / _m):
+    _thresh = s.cycle_at / _m
+    # Opening: inside the first opening_seconds the bot deploys as soon as the cheapest card is affordable.
+    # Waiting for a near-full bar at 0-20 s is what produced the 7-deploy, 0-damage losses: the opponent's
+    # first push lands while we are still holding elixir, and the match is decided before the cycle starts.
+    _elapsed = state.get("elapsed") or 0.0
+    _open_s = getattr(s, "opening_seconds", 0.0) or 0.0
+    _opening = bool(_open_s and _elapsed < _open_s)
+    if _opening:
+        _thresh = min(_thresh, float(cheapest["cost"]))
+    if e >= _thresh:
         target = getattr(s, "cycle_target", SAFE)
-        why = f"CYCLE at {e} elixir"
+        why = f"{'OPENING ' if _opening else ''}CYCLE at {e} elixir"
         # v6.9: placement by role instead of one constant. A tank is worth sending to the bridge; a
         # ranged troop wants to stand behind whatever is already walking; cheap cycle cards go to the back
         # of the lane we are least likely to get punished in.
@@ -208,7 +217,8 @@ def decide(state, s) -> Optional[dict]:
             y_by_cost = getattr(s, "cycle_y_by_cost", None) or {}
             y = y_by_name.get(cheapest["name"], y_by_cost.get(cheapest["cost"], getattr(s, "cycle_y", 900)))
             target = (lanes[lane], y)
-            why = f"CYCLE at {e} elixir (lane {lane}, y={y} for cost {cheapest['cost']})"
+            why = (f"{'OPENING ' if _opening else ''}CYCLE at {e} elixir "
+                   f"(lane {lane}, y={y} for cost {cheapest['cost']})")
         return {"card": cheapest, "target": target, "reason": why}
 
     return None
