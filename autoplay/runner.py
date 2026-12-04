@@ -43,6 +43,8 @@ class Runner:
         self.place_depth = 0
         self.place_err = []
         self.place_raw = []
+        # how each deploy was confirmed played (see _verify_pending)
+        self.played_by = {"hand": 0, "elixir": 0, "retried": 0, "gaveup": 0, "unknown": 0, "unaffordable": 0}
 
     # --- io -----------------------------------------------------------------
     def snap_raw(self):
@@ -209,10 +211,18 @@ class Runner:
 
     # --- play ---------------------------------------------------------------
     def _verify_pending(self, st):
-        """A played card leaves the hand; the next card slides into its slot.
+        """Did the card we tapped actually leave the hand?
 
-        Cheap check on a frame we already have: if the slot still shows the same card name, the tap did not
-        register, so re-issue it once - at the nominal slot x this time, because the calibrated x is what failed.
+        Evidence order, strongest first:
+          1. the slot shows a different card          -> played, done
+          2. elixir fell by the card's cost           -> played, done (name matching is unreliable at hand size)
+          3. elixir readable and did NOT fall         -> genuinely not played -> one retry, at a DIFFERENT x
+          4. elixir unreadable                        -> no verdict yet, do NOT retry blind
+
+        Case 4 used to fall through to a retry, and that is the expensive bug: a retry re-taps the same slot, so if
+        the first tap HAD played, the retry plays the next card in that slot and silently spends elixir twice.
+        The retry also used to re-issue the identical coordinate that had just failed (x=540 retried 21 times in
+        one series), so a genuine miss was retried with the gesture that already missed.
         """
         p = getattr(self, "_pending", None)
         if not p or not st.get("hand"):
@@ -220,42 +230,69 @@ class Runner:
         h = [x for x in st["hand"] if x.get("slot") == p["slot"]]
         advanced = not h or h[0].get("name") != p["name"]
         if advanced:
+            self.played_by["hand"] += 1
             if os.environ.get("CRA_PROBE") == "1":
                 print(f"    [deploy] {p['name']} slot {p['slot']}: played (hand advanced)")
             self._pending = None
             return
-        # Second opinion before calling it a miss: name matching can be wrong (two 3-cost troops in the same
-        # slot look alike at hand size), but a card that really played took its elixir with it.
         e_now = st.get("elixir")
         cost = self._pending_cost.get(p["name"])
-        if e_now is not None and self._pre_elixir is not None and cost:
+        if e_now is None or cost is None:
+            # No elixir reading: we have no evidence either way. Waiting one frame costs ~0.7 s; retrying blind
+            # can cost a whole card. Drop the pending after a few looks and count it as unknown.
+            p["blind"] = p.get("blind", 0) + 1
+            if p["blind"] >= 3:
+                self.played_by["unknown"] += 1
+                print(f"    [deploy] {p['name']} slot {p['slot']}: unreadable - no verdict, not retried")
+                self._pending = None
+            return
+        if self._pre_elixir is not None:
             drop = self._pre_elixir - e_now
             if drop >= 0.7 * cost:
+                self.played_by["elixir"] += 1
                 if os.environ.get("CRA_PROBE") == "1":
                     print(f"    [deploy] {p['name']} slot {p['slot']}: hand looks unchanged but elixir fell "
                           f"{drop:.1f} of {cost} - played")
                 self._pending = None
                 return
-        if p["tries"] >= 2:
+        # Genuinely not played. One retry, at a different x inside the same card (the card body is +-58 px, so
+        # +-18 stays well inside it), and only if the card is still affordable.
+        if p["tries"] >= 1:
             print(f"    [deploy] {p['name']} slot {p['slot']}: still in hand after retry - giving up")
             self._slot_failed[p["slot"]] = True
             self._card_rest[p["name"]] = time.time() + 4.0
+            self.played_by["gaveup"] += 1
+            self._pending = None
+            return
+        margin = self._open_margin()
+        if e_now < cost + margin:
+            self.played_by["unaffordable"] += 1
             self._pending = None
             return
         name = p["name"]
+        slot = p["slot"]
+        nominal_x = SLOTS[slot - 1][0]
+        alt_x = nominal_x + (18 if p.get("x", nominal_x) <= nominal_x else -18)
         self._pending = None
-        nominal_x = SLOTS[p["slot"] - 1][0]
         try:
-            self.ch.touch(0, nominal_x, 1190); time.sleep(0.05); self.ch.touch(1, nominal_x, 1190)
+            self.ch.touch(0, alt_x, 1190); time.sleep(0.05); self.ch.touch(1, alt_x, 1190)
             time.sleep(0.20)
             self.ch.touch(0, p["target"][0], p["target"][1]); time.sleep(0.06)
             self.ch.touch(1, p["target"][0], p["target"][1])
-            print(f"    [deploy] {name} slot {p['slot']}: no spend - retry as tap from x={nominal_x}")
-            self._slot_used[p["slot"]] = time.time()
-            self._pending = {"slot": p["slot"], "name": name, "target": p["target"],
-                             "x": nominal_x, "tries": p["tries"] + 1}
+            print(f"    [deploy] {name} slot {slot}: no spend - retry at x={alt_x} (was {nominal_x})")
+            self._slot_used[slot] = time.time()
+            self.played_by["retried"] += 1
+            self._pending = {"slot": slot, "name": name, "target": p["target"],
+                             "x": alt_x, "tries": p["tries"] + 1}
         except Exception:
             pass
+
+    def _open_margin(self):
+        """Affordability margin: relaxed inside the opening window (see Strategy.opening_margin)."""
+        _t0b = getattr(self, "_battle_t0", None)
+        el = (time.time() - _t0b) if _t0b else 0.0
+        open_s = getattr(self.strategy, "opening_seconds", 0.0) or 0.0
+        return getattr(self.strategy, "opening_margin", 0.15) if (open_s and el < open_s) else 0.45
 
     def _probe_deploy(self, card, target, wait=0.30, before=None, elixir_before=None):
         """Did the card actually land where we aimed? Measures the gesture, not the intention.
@@ -384,6 +421,13 @@ class Runner:
                     pass
         except Exception as e:
             print(f"    [place] audit failed: {e}")
+
+    def deploy_report(self):
+        b = self.played_by
+        if not any(b.values()):
+            return
+        print(f"  deploys: confirmed hand={b['hand']} elixir={b['elixir']} | retried={b['retried']} "
+              f"gaveup={b['gaveup']} unknown={b['unknown']} unaffordable={b['unaffordable']}")
 
     def placement_report(self):
         if not self.place_n:
@@ -682,6 +726,7 @@ class Runner:
                 time.sleep(0.25)
         if spends and verbose:
             print(f"  deploys/min: {len(spends) / ((time.time()-t0)/60):.1f}")
+        self.deploy_report()
         self.placement_report()
         return log
 
@@ -760,6 +805,7 @@ class Runner:
             self.place_n = self.place_unseen = self.place_lane = self.place_depth = 0
             self.place_err = []
             self.place_raw = []
+            self.played_by = {"hand": 0, "elixir": 0, "retried": 0, "gaveup": 0, "unknown": 0, "unaffordable": 0}
             if streak >= n:
                 print(f"\n*** {n} consecutive wins ***")
                 break
