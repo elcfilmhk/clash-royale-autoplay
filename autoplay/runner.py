@@ -43,6 +43,10 @@ class Runner:
         self.place_depth = 0
         self.place_err = []
         self.place_raw = []
+        # CRA_VERIFY_PLACEMENT=1: the game's own placement indicator vs the aim, in pixels
+        self.ind_n = 0
+        self.ind_miss = 0
+        self.ind_err = []
         # how each deploy was confirmed played (see _verify_pending)
         self.played_by = {"hand": 0, "elixir": 0, "retried": 0, "gaveup": 0, "unknown": 0, "unaffordable": 0}
 
@@ -465,6 +469,19 @@ class Runner:
         print(f"  deploys: confirmed hand={b['hand']} elixir={b['elixir']} | retried={b['retried']} "
               f"gaveup={b['gaveup']} unknown={b['unknown']} unaffordable={b['unaffordable']}")
 
+    def indicator_report(self):
+        if not self.ind_n:
+            return
+        if self.ind_err:
+            e = sorted(self.ind_err)
+            med = e[len(e) // 2]
+            within1 = sum(1 for x in e if x <= 41.875)
+            print(f"  control (game indicator): {len(e)}/{self.ind_n} measured, median {med:.1f}px "
+                  f"({med / 41.875:.2f} tiles), p90 {e[int(.9 * len(e)) - 1]:.1f}px, "
+                  f"{within1}/{len(e)} within 1 tile, {self.ind_miss} no indicator")
+        else:
+            print(f"  control (game indicator): 0/{self.ind_n} measured, {self.ind_miss} no indicator")
+
     def placement_report(self):
         if not self.place_n:
             return
@@ -502,6 +519,47 @@ class Runner:
         mad = float(abs(a - b).mean())
         return mad >= 5.0, mad
 
+    def _indicator(self, pre, held, aim):
+        """Where does the GAME think we are pointing?
+
+        Holding a card over the arena makes Clash Royale draw its placement indicator at the cell it will use.
+        Comparing a frame taken while the finger is down with the frame immediately before it isolates that
+        indicator (the arena is otherwise identical for 300 ms) without needing to know what colour it is.
+
+        Returns (cx, cy, size) of the changed blob nearest the aim, or None. This is ground truth for card
+        control: it is the game's own answer, not an inference from a unit detector that misses small bars.
+        """
+        try:
+            from scipy import ndimage
+            a = np.asarray(Image.fromarray(pre).convert("L"), dtype=np.int16)
+            b = np.asarray(Image.fromarray(held).convert("L"), dtype=np.int16)
+            if a.shape != b.shape:
+                return None
+            d = np.abs(b - a)
+            x0 = max(0, aim[0] - 150); x1 = min(d.shape[1], aim[0] + 150)
+            y0 = max(0, aim[1] - 150); y1 = min(d.shape[0], aim[1] + 150)
+            m = d[y0:y1, x0:x1] > 28
+            if m.sum() < 60:
+                return None
+            lab, n = ndimage.label(m)
+            if n == 0:
+                return None
+            best = None
+            for i in range(1, n + 1):
+                ys, xs = np.where(lab == i)
+                if len(ys) < 60:
+                    continue
+                cx = xs.mean() + x0
+                cy = ys.mean() + y0
+                dist = ((cx - aim[0]) ** 2 + (cy - aim[1]) ** 2) ** 0.5
+                if best is None or dist < best[0]:
+                    best = (dist, cx, cy, len(ys))
+            if best is None:
+                return None
+            return (best[1], best[2], best[3])
+        except Exception:
+            return None
+
     def _tap_place(self, x, y, target, frame0, slot):
         for k in range(2):
             try:
@@ -516,8 +574,27 @@ class Runner:
                       f"{'n/a' if mad is None else round(mad, 1)}")
             if ok:
                 try:
-                    self.ch.touch(0, target[0], target[1]); time.sleep(0.06)
-                    self.ch.touch(1, target[0], target[1])
+                    if os.environ.get("CRA_VERIFY_PLACEMENT") == "1":
+                        # press, hold long enough for the game to draw its placement indicator, look, then
+                        # release on the same point - so the card is placed exactly as before
+                        pre = self.snap()
+                        self.ch.touch(0, target[0], target[1])
+                        time.sleep(0.30)
+                        held = self.snap()
+                        self.ch.touch(1, target[0], target[1])
+                        ind = self._indicator(pre, held, target)
+                        self.ind_n += 1
+                        if ind is None:
+                            self.ind_miss += 1
+                            print(f"    [ind] aim=({target[0]},{target[1]}) no indicator seen")
+                        else:
+                            dx = ((ind[0] - target[0]) ** 2 + (ind[1] - target[1]) ** 2) ** 0.5
+                            self.ind_err.append(dx)
+                            print(f"    [ind] aim=({target[0]},{target[1]}) game=({int(ind[0])},{int(ind[1])}) "
+                                  f"d={dx:5.1f}px {dx/41.875:4.2f}t blob={ind[2]}")
+                    else:
+                        self.ch.touch(0, target[0], target[1]); time.sleep(0.06)
+                        self.ch.touch(1, target[0], target[1])
                 except Exception:
                     return False
                 return True
@@ -769,6 +846,7 @@ class Runner:
         if spends and verbose:
             print(f"  deploys/min: {len(spends) / ((time.time()-t0)/60):.1f}")
         self.deploy_report()
+        self.indicator_report()
         self.placement_report()
         return log
 
@@ -847,6 +925,8 @@ class Runner:
             self.place_n = self.place_unseen = self.place_lane = self.place_depth = 0
             self.place_err = []
             self.place_raw = []
+            self.ind_n = self.ind_miss = 0
+            self.ind_err = []
             self.played_by = {"hand": 0, "elixir": 0, "retried": 0, "gaveup": 0, "unknown": 0, "unaffordable": 0}
             if streak >= n:
                 print(f"\n*** {n} consecutive wins ***")
