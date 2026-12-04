@@ -2,3 +2,99 @@ strategy v7.3.0 (giant-first)
 deck current-ladder: Knight · Archers · Minions · Arrows · Fireball · Giant · Mini P.E.K.K.A · Musketeer
 
 === match 1 (strategy v7.3.0) ===
+    [not-battle] elixir=None hand_conf=[0.04, 0.02, 0.03, 0.01]
+t=  3.2s PUSH Giant (elixir 9.22, their units 0) -> Giant (5) @(400, 940) elixir_before=9.22
+t=  7.7s DEFEND 1 threat(s) x=100 w=18 -> Knight (3) @(100, 800) elixir_before=6.05
+t= 10.9s DEFEND 1 threat(s) x=317 w=52 tank -> Minions (3) @(317, 791) elixir_before=4.5
+t= 18.9s DEFEND 1 threat(s) x=129 w=24 -> Knight (3) @(129, 800) elixir_before=4.56
+t= 28.5s DEFEND 1 threat(s) x=131 w=19 -> Knight (3) @(130, 800) elixir_before=3.68
+t= 36.8s DEFEND 1 threat(s) x=308 w=25 -> Knight (3) @(308, 800) elixir_before=3.68
+t= 42.6s DEFEND 1 threat(s) x=586 w=18 -> Knight (3) @(525, 794) elixir_before=5.27
+t= 53.7s DEFEND 1 threat(s) x=527 w=18 -> Knight (3) @(525, 800) elixir_before=4.47
+t= 58.1s DEFEND 1 threat(s) x=451 w=25 -> Knight (3) @(451, 800) elixir_before=3.71
+t= 82.5s DEFEND 1 threat(s) x=662 w=23 -> Minions (3) @(695, 800) elixir_before=7.64
+t= 88.5s DEFEND 1 threat(s) x=192 w=20 -> Musketeer (4) @(130, 794) elixir_before=7.61
+t= 96.5s DEFEND 2 threat(s) x=130 w=26 -> Mini P.E.K.K.A (4) @(130, 800) elixir_before=6.05
+t=102.3s DEFEND 3 threat(s) x=130 w=26 -> Knight (3) @(130, 800) elixir_before=4.83
+t=112.1s DEFEND 2 threat(s) x=131 w=19 -> Knight (3) @(130, 800) elixir_before=3.71
+t=118.1s DEFEND 1 threat(s) x=130 w=26 -> Knight (3) @(130, 800) elixir_before=4.47
+t=126.0s DEFEND 1 threat(s) x=131 w=19 -> Knight (3) @(130, 800) elixir_before=5.57
+t=129.2s SPELL Arrows on 3 clustered units -> Arrows (3) @(252, 670) elixir_before=5.3
+t=132.4s DEFEND 2 threat(s) x=130 w=26 -> Knight (3) @(130, 800) elixir_before=4.5
+t=135.6s DEFEND 1 threat(s) x=643 w=18 -> Knight (3) @(695, 776) elixir_before=3.89
+t=140.0s DEFEND 4 threat(s) x=493 w=19 -> Knight (3) @(493, 800) elixir_before=3.71
+t=146.2s DEFEND 3 threat(s) x=471 w=19 -> Knight (3) @(471, 800) elixir_before=3.68
+  match over after 152s (4 unreadable frames)
+    screen at exit: runs/miss-153943.jpg tokens=['獲勝者！', 'OGdestROYeR60', '無部落', 'VS', '123456', '2-15', '無部落', '再來一場', '確定']
+  deploys/min: 8.2
+  RESULT: loss  (banner_y=148, trophy -15)  deploys=21 defends=19  streak=0
+
+=== match 2 (strategy v7.3.0) ===
+    [not-battle] elixir=None hand_conf=[0.05, 0.03, 0.02, 0.02]
+t=  3.1s DEFEND 1 threat(s) x=274 w=33 tank -> Knight (3) @(300, 800) elixir_before=9.22
+t= 11.3s CYCLE at 8.42 elixir (lane 0, y=1047 for cost 3) -> Archers (3) @(330, 1047) elixir_before=8.42
+t= 14.3s DEFEND 1 threat(s) x=308 w=25 -> Archers (3) @(308, 800) elixir_before=9.22
+t= 17.4s DEFEND 1 threat(s) x=167 w=29 -> Minions (3) @(130, 800) elixir_before=7.66
+t= 23.6s DEFEND 2 threat(s) x=130 w=26 -> Musketeer (4) @(130, 800) elixir_before=6.05
+t= 27.2s SPELL Arrows on 3 clustered units -> Arrows (3) @(185, 525) elixir_before=4.5
+t= 36.6s DEFEND 1 threat(s) x=527 w=18 -> Knight (3) @(525, 800) elixir_before=4.5
+t= 51.0s CYCLE at 8.42 elixir (lane 1, y=838 for cost 3) -> Knight (3) @(470, 838) elixir_before=8.42
+t= 55.6s DEFEND 1 threat(s) x=490 w=26 -> Archers (3) @(490, 800) elixir_before=7.64
+t= 58.6s DEFEND 1 threat(s) x=708 w=19 -> Minions (3) @(708, 800) elixir_before=6.08
+t= 63.1s DEFEND 1 threat(s) x=151 w=23 -> Knight (3) @(130, 800) elixir_before=4.47
+t= 72.8s DEFEND 1 threat(s) x=131 w=19 -> Knight (3) @(130, 800) elixir_before=3.71
+t= 94.6s DEFEND 1 threat(s) x=213 w=20 -> Knight (3) @(130, 794) elixir_before=7.13
+t= 97.6s DEFEND 1 threat(s) x=260 w=25 -> Minions (3) @(300, 782) elixir_before=6.08
+t=102.1s DEFEND 3 threat(s) x=131 w=19 -> Knight (3) @(130, 800) elixir_before=4.47
+t=108.3s DEFEND 2 threat(s) x=130 w=26 -> Knight (3) @(130, 800) elixir_before=3.78
+t=114.2s DEFEND 2 threat(s) x=130 w=26 -> Knight (3) @(130, 800) elixir_before=3.87
+t=122.2s DEFEND 1 threat(s) x=571 w=19 -> Knight (3) @(525, 791) elixir_before=5.3
+t=130.1s DEFEND 1 threat(s) x=572 w=18 -> Archers (3) @(525, 791) elixir_before=7.15
+t=134.6s DEFEND 2 threat(s) x=248 w=21 -> Mini P.E.K.K.A (4) @(300, 800) elixir_before=7.64
+t=138.9s DEFEND 1 threat(s) x=608 w=18 -> Minions (3) @(525, 795) elixir_before=6.85
+t=143.5s SPELL Arrows on 3 clustered units -> Arrows (3) @(304, 620) elixir_before=6.85
+t=148.0s DEFEND 1 threat(s) x=393 w=18 -> Knight (3) @(393, 800) elixir_before=6.85
+t=154.1s SPELL Fireball on 2 clustered units -> Fireball (4) @(242, 569) elixir_before=8.53
+t=161.8s CYCLE at 8.44 elixir (lane 0, y=1047 for cost 3) -> Archers (3) @(330, 1047) elixir_before=8.44
+t=164.8s CYCLE at 10.0 elixir (lane 1, y=1047 for cost 3) -> Archers (3) @(470, 1047) elixir_before=10.0
+t=168.1s DEFEND 1 threat(s) x=249 w=22 -> Archers (3) @(300, 773) elixir_before=10.0
+  match over after 176s (4 unreadable frames)
+    screen at exit: runs/miss-154306.jpg tokens=['Ladyi', '無部落', 'VS', '3T', '3', '123456', '12-14', '無部落', '奬勵', '2398ー', 'XX2', '3/10']
+  deploys/min: 9.1
+  RESULT: loss  (banner_y=145, trophy -14)  deploys=27 defends=20  streak=0
+
+=== match 3 (strategy v7.3.0) ===
+    [not-battle] elixir=None hand_conf=[0.04, 0.02, 0.03, 0.01]
+t=  3.4s CYCLE at 9.22 elixir (lane 0, y=796 for cost 3) -> Minions (3) @(330, 796) elixir_before=9.22
+t=  9.5s DEFEND 1 threat(s) x=377 w=25 -> Mini P.E.K.K.A (4) @(377, 800) elixir_before=7.64
+t= 15.5s DEFEND 1 threat(s) x=382 w=34 tank -> Knight (3) @(382, 800) elixir_before=6.05
+t= 23.7s DEFEND 1 threat(s) x=587 w=20 -> Archers (3) @(525, 794) elixir_before=6.05
+t= 37.6s DEFEND 1 threat(s) x=309 w=35 tank -> Musketeer (4) @(309, 800) elixir_before=7.64
+t= 45.6s SPELL Arrows on 3 clustered units -> Arrows (3) @(214, 600) elixir_before=6.85
+t= 48.7s DEFEND 1 threat(s) x=523 w=35 tank -> Minions (3) @(523, 800) elixir_before=5.29
+t= 53.2s DEFEND 2 threat(s) x=448 w=19 -> Knight (3) @(448, 800) elixir_before=3.68
+t= 56.1s DEFEND 1 threat(s) x=370 w=30 tank -> Minions (3) @(370, 800) elixir_before=4.47
+t= 60.6s DEFEND 1 threat(s) x=274 w=19 -> Knight (3) @(300, 800) elixir_before=3.69
+t= 79.1s DEFEND 1 threat(s) x=663 w=25 -> Knight (3) @(695, 800) elixir_before=8.42
+t= 82.2s DEFEND 1 threat(s) x=452 w=38 tank -> Minions (3) @(452, 800) elixir_before=6.88
+t= 88.4s DEFEND 1 threat(s) x=452 w=38 tank -> Knight (3) @(452, 800) elixir_before=5.27
+t=112.8s SPELL Arrows on 3 clustered units -> Arrows (3) @(345, 591) elixir_before=8.42
+t=118.9s SPELL Fireball on 2 clustered units -> Fireball (4) @(608, 669) elixir_before=8.42
+t=126.8s CYCLE at 8.42 elixir (lane 1, y=796 for cost 3) -> Minions (3) @(470, 796) elixir_before=8.42
+t=133.0s DEFEND 1 threat(s) x=169 w=33 tank -> Mini P.E.K.K.A (4) @(130, 800) elixir_before=8.42
+t=139.2s DEFEND 2 threat(s) x=130 w=26 -> Knight (3) @(130, 800) elixir_before=7.64
+t=145.1s DEFEND 1 threat(s) x=130 w=25 -> Archers (3) @(130, 800) elixir_before=8.42
+t=149.7s DEFEND 1 threat(s) x=544 w=16 -> Musketeer (4) @(525, 792) elixir_before=7.64
+t=152.8s SPELL Arrows on 3 clustered units -> Arrows (3) @(163, 804) elixir_before=6.08
+t=158.8s DEFEND 1 threat(s) x=192 w=18 -> Minions (3) @(130, 795) elixir_before=6.85
+t=162.1s DEFEND 1 threat(s) x=393 w=18 -> Minions (3) @(393, 800) elixir_before=6.08
+t=165.3s DEFEND 1 threat(s) x=131 w=19 -> Minions (3) @(130, 800) elixir_before=6.08
+t=171.5s DEFEND 1 threat(s) x=130 w=26 -> Musketeer (4) @(130, 800) elixir_before=6.85
+  match over after 178s (4 unreadable frames)
+    screen at exit: runs/miss-154630.jpg tokens=['獲勝者！', 'P491750-', 'SHadow-ECHO', '無部落', 'VS', '123456', '¥-14', '無部落', '獎勵', '1X2', '32', '10']
+  deploys/min: 8.4
+  RESULT: loss  (banner_y=145, trophy -14)  deploys=25 defends=19  streak=0
+
+=== match 4 (strategy v7.3.0) ===
+    [not-battle] elixir=None hand_conf=[0.04, 0.02, 0.02, 0.01]
+t=  3.2s CYCLE at 9.22 elixir (lane 0, y=796 for cost 3) -> Minions (3) @(330, 796) elixir_before=9.22

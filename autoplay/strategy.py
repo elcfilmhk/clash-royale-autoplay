@@ -675,6 +675,38 @@ V73 = Strategy(
 )
 REGISTRY["7.3"] = V73
 
+V74 = Strategy(
+    version="7.4.0",
+    name="giant-race-no-defence",
+    notes=("v7.3 with defence switched OFF. In the v7.3 runs defence swallowed 19-24 of 21-27 deploys and four "
+           "straight matches dealt 0 damage: every elixir went into answering pushes that our level-1-3 troops "
+           "lose anyway. v7.4 races instead - Giant at 9 elixir, cycle at 8, corpus placement, no defence. This "
+           "isolates defence as the variable, since v6.3 (also no defence) is still the best live policy at 40%."),
+    win_condition="cycle",
+    defence_enabled=False,
+    spells_enabled=True,
+    elixir_reserve=2.0,
+    air_aware=False,
+    giant_min_elixir=9.0,
+    giant_max_enemy_units=0,
+    push_clears="field",
+    giant_target=(400, 754),
+    giant_target_y=754,
+    cycle_at=8.0,
+    cycle_target=(355, 754),
+    cycle_split=True,
+    cycle_lanes=(330, 470),
+    cycle_y=838,
+    cycle_y_by_name={"Giant": 754, "Mini P.E.K.K.A": 754, "Knight": 838, "Minions": 796,
+                     "Archers": 1047, "Musketeer": 1047, "Fireball": 420, "Arrows": 460},
+    counterpush=False,
+    lane_targeting=True,
+    layered_defence=False,
+    spell_finish_below=0,
+    bridge_push_at=0.0,
+)
+REGISTRY["7.4"] = V74
+
 
 def get(version: str) -> Strategy:
     key = version.lstrip("v")
