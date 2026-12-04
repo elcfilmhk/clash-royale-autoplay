@@ -538,3 +538,282 @@ t=296.2s DEFEND 1 threat(s) x=664 w=29 -> Musketeer (4) @(695, 792) elixir_befor
   RESULT: win  (banner_y=538, trophy None)  deploys=65 defends=46  streak=1
 
 === match 4 (strategy v7.3.0) ===
+    [not-battle] elixir=7.57 hand_conf=[0.14, 0.13, 0.2, 0.17]
+    [clock] t=0s elixir_rate=1x elixir=9.92 conf=0.79 hand: Mini4@58.9/100.9 Gian5@106.5/114.1 Arch3@96.0/106.9 Mini3@73.2/88.9
+    [select] slot 2 x=396 selection_changed=True mad=n/a
+    [deploy] Giant slot 2 via tap @x=396 sat=106.5 val=114.1 elixir=9.92
+t=  2.0s PUSH Giant (elixir 9.92, their units 0) -> Giant (5) @(400, 940) elixir_before=9.92
+    [deploy] Giant slot 2: hand looks unchanged but elixir fell 3.9 of 5 - played
+    [select] slot 4 x=676 selection_changed=True mad=n/a
+    [deploy] Minions slot 4 via tap @x=676 sat=73.3 val=88.9 elixir=6.04
+t=  3.7s DEFEND 1 threat(s) x=302 w=24 -> Minions (3) @(302, 792) elixir_before=6.04
+    [deploy] Minions slot 4: hand looks unchanged but elixir fell 2.3 of 3 - played
+    [select] slot 4 x=676 selection_changed=True mad=94.9
+    [deploy] Minions slot 4 via tap @x=676 sat=135.5 val=73.7 elixir=3.7
+t=  6.4s DEFEND 1 threat(s) x=576 w=20 -> Minions (3) @(525, 797) elixir_before=3.7
+    [deploy] Minions slot 4: no spend - retry as tap from x=676
+    [deploy] Minions slot 4: played (hand advanced)
+    [clock] t=9s elixir_rate=1x elixir=3.7 conf=0.55 hand: Knig3*@0.0/144.0 Arro3*@0.0/195.3 Arch3*@0.0/139.9 Musk4*@0.0/169.7
+    [select] slot 4 x=676 selection_changed=True mad=n/a
+    [deploy] Knight slot 4 via tap @x=676 sat=75.2 val=130.2 elixir=4.45
+t= 12.3s DEFEND 1 threat(s) x=576 w=20 -> Knight (3) @(525, 797) elixir_before=4.45
+    [deploy] Knight slot 4: played (hand advanced)
+    [select] slot 3 x=540 selection_changed=True mad=n/a
+    [deploy] Archers slot 3 via tap @x=540 sat=95.8 val=106.9 elixir=5.26
+t= 17.4s DEFEND 1 threat(s) x=576 w=20 -> Archers (3) @(525, 797) elixir_before=5.26
+    [deploy] Archers slot 3: played (hand advanced)
+    [clock] t=18s elixir_rate=1x elixir=3.69 conf=0.54 hand: Knig3*@0.0/135.8 Arro3*@0.0/180.4 Mini3@134.1/72.7 Musk4*@0.0/166.5
+    [select] slot 2 x=396 selection_changed=True mad=n/a
+    [deploy] Arrows slot 2 via tap @x=396 sat=71.2 val=181.5 elixir=4.45
+t= 21.0s DEFEND 1 threat(s) x=576 w=20 -> Arrows (3) @(525, 797) elixir_before=4.45
+    [deploy] Arrows slot 2: played (hand advanced)
+    [select] slot 2 x=396 selection_changed=True mad=58.1
+    [deploy] Minions slot 2 via tap @x=396 sat=133.4 val=72.1 elixir=3.7
+t= 23.7s DEFEND 1 threat(s) x=428 w=21 -> Minions (3) @(428, 800) elixir_before=3.7
+    [deploy] Minions slot 2: no spend - retry as tap from x=396
+    [deploy] Minions slot 2: played (hand advanced)
+    [clock] t=26s elixir_rate=1x elixir=3.69 conf=0.54 hand: Knig3*@0.0/138.6 Arro3*@0.0/190.5 Musk4*@0.0/161.9 Arch3*@0.0/168.5
+    [clock] t=34s elixir_rate=1x elixir=8.37 conf=0.77 hand: Mini4@58.8/100.9 Fire4@149.1/143.3 Gian5@105.9/113.2 Musk4@52.0/129.0
+    [select] slot 1 x=256 selection_changed=True mad=n/a
+    [deploy] Mini P.E.K.K.A slot 1 via tap @x=256 sat=58.8 val=100.9 elixir=8.37
+t= 36.2s CYCLE at 8.37 elixir (lane 1, y=754 for cost 4) -> Mini P.E.K.K.A (4) @(470, 754) elixir_before=8.37
+    [deploy] Mini P.E.K.K.A slot 1: played (hand advanced)
+    [select] slot 1 x=256 selection_changed=True mad=n/a
+    [deploy] Knight slot 1 via tap @x=256 sat=77.6 val=132.2 elixir=6.8
+t= 40.1s DEFEND 1 threat(s) x=456 w=39 tank -> Knight (3) @(456, 800) elixir_before=6.8
+    [deploy] Knight slot 1: played (hand advanced)
+    [select] slot 1 x=256 selection_changed=True mad=67.7
+    [deploy] Archers slot 1 via tap @x=256 sat=95.2 val=107.0 elixir=6.01
+t= 43.3s DEFEND 1 threat(s) x=452 w=39 tank -> Archers (3) @(452, 800) elixir_before=6.01
+    [deploy] Archers slot 1: played (hand advanced)
+    [clock] t=44s elixir_rate=1x elixir=5.25 conf=0.7 hand: Mini3@133.6/72.3 Fire4@149.1/143.3 Knig3*@0.0/122.8 Musk4@52.0/129.0
+    [select] slot 1 x=256 selection_changed=True mad=114.8
+    [deploy] Minions slot 1 via tap @x=256 sat=133.6 val=72.3 elixir=5.25
+t= 46.0s DEFEND 1 threat(s) x=411 w=18 -> Minions (3) @(411, 800) elixir_before=5.25
+    [deploy] Minions slot 1: no spend - retry as tap from x=256
+    [deploy] Minions slot 1: still in hand after retry - giving up
+t= 48.9s DEFEND 1 threat(s) x=388 w=22 -> Minions (3) @(388, 792) elixir_before=5.23
+t= 51.0s DEFEND 1 threat(s) x=131 w=19 -> Minions (3) @(130, 800) elixir_before=6.83
+    [clock] t=52s elixir_rate=1x elixir=7.58 conf=0.77 hand: Mini3@75.6/90.6 Fire4@149.1/143.3 Gian5@105.9/113.2 Musk4@52.0/129.0
+    [select] slot 2 x=396 selection_changed=True mad=n/a
+    [deploy] Fireball slot 2 via tap @x=396 sat=149.1 val=143.3 elixir=8.36
+t= 55.5s SPELL Fireball on 3 clustered units -> Fireball (4) @(250, 670) elixir_before=8.36
+    [deploy] Fireball slot 2: played (hand advanced)
+    [select] slot 1 x=256 selection_changed=True mad=53.1
+    [deploy] Minions slot 1 via tap @x=256 sat=75.6 val=90.6 elixir=6.83
+t= 58.0s DEFEND 1 threat(s) x=251 w=32 tank -> Minions (3) @(300, 799) elixir_before=6.83
+    [deploy] Minions slot 1: no spend - retry as tap from x=256
+    [select] slot 1 x=256 selection_changed=True mad=84.9
+    [deploy] Minions slot 1 via tap @x=256 sat=133.6 val=72.3 elixir=5.25
+t= 62.6s DEFEND 2 threat(s) x=281 w=24 -> Minions (3) @(300, 800) elixir_before=5.25
+    [deploy] Minions slot 1: played (hand advanced)
+    [clock] t=63s elixir_rate=1x elixir=None conf=0.0 hand: Arch3@68.0/70.4 Gian5@72.5/104.4 Musk4@36.8/94.9 Knig3@58.4/101.1
+  frame time: mean 683 ms over 44 frames
+  match over after 67s (4 unreadable frames)
+    screen at exit: runs/miss-184456.jpg tokens=['121-2216', 'NoRtH', 'VS', 'H1512', '123456', '無部落']
+  deploys/min: 14.0
+  RESULT: win  (banner_y=537, trophy +31)  deploys=16 defends=13  streak=2
+
+=== match 5 (strategy v7.3.0) ===
+    [not-battle] elixir=None hand_conf=[0.03, 0.04, 0.04, 0.01]
+    [clock] t=0s elixir_rate=1x elixir=9.92 conf=0.78 hand: Fire4@149.5/143.1 Arro3@71.2/181.5 Arch3@95.9/106.9 Knig3@75.3/130.2
+    [select] slot 3 x=540 selection_changed=True mad=n/a
+    [deploy] Archers slot 3 via tap @x=540 sat=95.9 val=106.9 elixir=9.92
+t=  2.1s CYCLE at 9.92 elixir (lane 0, y=1047 for cost 3) -> Archers (3) @(330, 1047) elixir_before=9.92
+    [deploy] Archers slot 3: no spend - retry as tap from x=540
+    [select] slot 3 x=540 selection_changed=False mad=3.8
+    [select] slot 3 x=540 selection_changed=True mad=n/a
+    [deploy] Archers slot 3 via tap @x=540 sat=83.6 val=98.7 elixir=9.92
+t=  7.0s CYCLE at 9.92 elixir (lane 1, y=1047 for cost 3) -> Archers (3) @(470, 1047) elixir_before=9.92
+    [deploy] Archers slot 3: no spend - retry as tap from x=540
+    [clock] t=8s elixir_rate=1x elixir=9.92 conf=0.78 hand: Fire4@149.5/143.1 Arro3@71.2/181.5 Arch3@83.5/98.8 Knig3@75.3/130.2
+    [select] slot 4 x=676 selection_changed=True mad=n/a
+    [deploy] Knight slot 4 via tap @x=676 sat=75.3 val=130.2 elixir=9.92
+t=  9.6s DEFEND 1 threat(s) x=192 w=20 -> Knight (3) @(130, 794) elixir_before=9.92
+    [deploy] Knight slot 4: played (hand advanced)
+    [select] slot 4 x=676 selection_changed=True mad=n/a
+    [deploy] Minions slot 4 via tap @x=676 sat=73.3 val=88.9 elixir=7.58
+t= 13.5s DEFEND 1 threat(s) x=302 w=24 -> Minions (3) @(302, 792) elixir_before=7.58
+    [deploy] Minions slot 4: no spend - retry as tap from x=676
+    [deploy] Minions slot 4: played (hand advanced)
+    [select] slot 3 x=540 selection_changed=True mad=n/a
+    [deploy] Archers slot 3 via tap @x=540 sat=95.8 val=106.8 elixir=6.01
+t= 16.9s DEFEND 2 threat(s) x=132 w=20 -> Archers (3) @(130, 800) elixir_before=6.01
+    [deploy] Archers slot 3: played (hand advanced)
+    [clock] t=17s elixir_rate=1x elixir=4.48 conf=0.62 hand: Musk4*@0.0/169.4 Arro3@71.2/181.5 Mini3@134.1/72.7 Knig3*@0.0/103.0
+    [select] slot 2 x=396 selection_changed=True mad=n/a
+    [deploy] Arrows slot 2 via tap @x=396 sat=71.2 val=181.5 elixir=4.45
+t= 19.7s DEFEND 1 threat(s) x=151 w=23 -> Arrows (3) @(130, 791) elixir_before=4.45
+    [deploy] Arrows slot 2: played (hand advanced)
+    [clock] t=25s elixir_rate=1x elixir=4.45 conf=0.62 hand: Arro3*@0.0/170.0 Musk4*@0.0/151.1 Knig3*@0.0/136.4 Arch3*@0.0/103.7
+    [select] slot 3 x=540 selection_changed=True mad=n/a
+    [deploy] Musketeer slot 3 via tap @x=540 sat=54.0 val=129.7 elixir=5.23
+t= 31.7s DEFEND 1 threat(s) x=131 w=19 -> Musketeer (4) @(130, 800) elixir_before=5.23
+    [deploy] Musketeer slot 3: played (hand advanced)
+    [clock] t=34s elixir_rate=1x elixir=3.67 conf=0.54 hand: Arro3*@0.0/188.0 Arch3*@0.0/164.9 Musk4*@0.0/156.1 Knig3*@0.0/141.5
+    [select] slot 3 x=540 selection_changed=True mad=n/a
+    [deploy] Knight slot 3 via tap @x=540 sat=78.9 val=132.2 elixir=4.54
+t= 37.9s DEFEND 1 threat(s) x=131 w=19 -> Knight (3) @(130, 800) elixir_before=4.54
+    [deploy] Knight slot 3: played (hand advanced)
+    [clock] t=43s elixir_rate=1x elixir=3.67 conf=0.54 hand: Arro3*@0.0/187.6 Musk4*@0.0/162.6 Arch3*@0.0/97.7 Knig3*@0.0/138.8
+    [select] slot 3 x=540 selection_changed=True mad=n/a
+    [deploy] Minions slot 3 via tap @x=540 sat=75.5 val=90.5 elixir=4.48
+t= 46.9s DEFEND 1 threat(s) x=268 w=21 -> Minions (3) @(300, 800) elixir_before=4.48
+    [deploy] Minions slot 3: no spend - retry as tap from x=540
+    [deploy] Minions slot 3: played (hand advanced)
+    [clock] t=51s elixir_rate=1x elixir=3.67 conf=0.54 hand: Arro3*@0.0/187.9 Musk4*@0.0/163.9 Arch3*@0.0/118.6 Knig3*@0.0/140.3
+    [clock] t=60s elixir_rate=1x elixir=6.01 conf=0.7 hand: Fire4@149.5/143.1 Gian5@106.5/114.1 Arch3@95.8/106.9 Mini4@56.2/99.8
+    [clock] t=68s elixir_rate=1x elixir=8.36 conf=0.77 hand: Fire4@149.5/143.1 Gian5@106.5/114.1 Arch3@95.8/106.9 Mini4@56.2/99.8
+    [select] slot 3 x=540 selection_changed=True mad=n/a
+    [deploy] Archers slot 3 via tap @x=540 sat=95.8 val=106.9 elixir=8.36
+t= 69.8s CYCLE at 8.36 elixir (lane 0, y=1047 for cost 3) -> Archers (3) @(330, 1047) elixir_before=8.36
+    [deploy] Archers slot 3: no spend - retry as tap from x=540
+    [select] slot 1 x=256 selection_changed=True mad=n/a
+    [deploy] Fireball slot 1 via tap @x=256 sat=149.5 val=143.1 elixir=9.15
+t= 72.5s SPELL Fireball on 2 clustered units -> Fireball (4) @(213, 657) elixir_before=9.15
+    [deploy] Fireball slot 1: played (hand advanced)
+    [select] slot 1 x=256 selection_changed=True mad=114.8
+    [deploy] Minions slot 1 via tap @x=256 sat=133.6 val=72.3 elixir=6.83
+t= 75.1s DEFEND 1 threat(s) x=119 w=26 -> Minions (3) @(119, 800) elixir_before=6.83
+    [deploy] Minions slot 1: hand looks unchanged but elixir fell 2.3 of 3 - played
+    [select] slot 1 x=256 selection_changed=True mad=81.1
+    [deploy] Minions slot 1 via tap @x=256 sat=133.6 val=72.3 elixir=4.48
+t= 77.8s DEFEND 2 threat(s) x=174 w=22 -> Minions (3) @(130, 800) elixir_before=4.48
+    [deploy] Minions slot 1: played (hand advanced)
+    [clock] t=78s elixir_rate=1x elixir=5.23 conf=0.7 hand: Musk4@54.1/129.4 Knig3*@0.0/124.1 Arch3@95.8/106.8 Mini4@56.2/99.8
+    [select] slot 3 x=540 selection_changed=True mad=n/a
+    [deploy] Archers slot 3 via tap @x=540 sat=95.8 val=106.8 elixir=5.23
+t= 79.7s DEFEND 1 threat(s) x=326 w=21 -> Archers (3) @(326, 800) elixir_before=5.23
+    [deploy] Archers slot 3: played (hand advanced)
+    [select] slot 3 x=540 selection_changed=True mad=87.4
+    [deploy] Minions slot 3 via tap @x=540 sat=134.1 val=72.7 elixir=3.69
+t= 82.4s DEFEND 2 threat(s) x=130 w=26 -> Minions (3) @(130, 800) elixir_before=3.69
+    [deploy] Minions slot 3: no spend - retry as tap from x=540
+    [deploy] Minions slot 3: played (hand advanced)
+    [clock] t=87s elixir_rate=1x elixir=2.9 conf=0.54 hand: Musk4*@0.0/171.5 Arro3*@0.0/170.9 Arch3*@0.0/140.3 Knig3*@0.0/150.4
+    [clock] t=96s elixir_rate=1x elixir=5.23 conf=0.7 hand: Musk4@54.1/129.4 Knig3*@0.0/121.3 Mini3@75.5/90.5 Mini4@56.2/99.8
+    [select] slot 3 x=540 selection_changed=True mad=n/a
+    [deploy] Minions slot 3 via tap @x=540 sat=75.5 val=90.5 elixir=6.01
+t= 98.8s DEFEND 1 threat(s) x=396 w=18 -> Minions (3) @(396, 800) elixir_before=6.01
+    [deploy] Minions slot 3: no spend - retry as tap from x=540
+    [select] slot 3 x=540 selection_changed=True mad=116.0
+    [deploy] Minions slot 3 via tap @x=540 sat=134.1 val=72.7 elixir=4.48
+t=103.2s DEFEND 2 threat(s) x=382 w=32 tank -> Minions (3) @(382, 800) elixir_before=4.48
+    [deploy] Minions slot 3: no spend - retry as tap from x=540
+    [clock] t=104s elixir_rate=1x elixir=None conf=0.0 hand: Musk4*@0.0/197.5 Arro3*@0.0/199.3 Mini3@134.1/72.7 Knig3*@0.0/179.9
+    [deploy] Minions slot 3: played (hand advanced)
+    [select] slot 1 x=256 selection_changed=True mad=n/a
+    [deploy] Musketeer slot 1 via tap @x=256 sat=54.1 val=129.4 elixir=5.99
+t=114.0s DEFEND 1 threat(s) x=262 w=25 -> Musketeer (4) @(300, 800) elixir_before=5.99
+    [deploy] Musketeer slot 1: played (hand advanced)
+    [clock] t=114s elixir_rate=1x elixir=3.69 conf=0.54 hand: Mini3@133.6/72.3 Musk4*@0.0/158.6 Arro3*@0.0/177.9 Knig3*@0.0/127.3
+    [select] slot 1 x=256 selection_changed=True mad=84.9
+    [deploy] Minions slot 1 via tap @x=256 sat=133.6 val=72.3 elixir=3.69
+t=116.7s DEFEND 1 threat(s) x=320 w=21 -> Minions (3) @(320, 800) elixir_before=3.69
+    [deploy] Minions slot 1: no spend - retry as tap from x=256
+    [deploy] Minions slot 1: played (hand advanced)
+    [select] slot 1 x=256 selection_changed=True mad=64.5
+    [deploy] Knight slot 1 via tap @x=256 sat=77.6 val=132.2 elixir=4.45
+t=121.9s DEFEND 1 threat(s) x=395 w=19 -> Knight (3) @(395, 800) elixir_before=4.45
+    [deploy] Knight slot 1: played (hand advanced)
+    [clock] t=123s elixir_rate=1x elixir=4.48 conf=0.58 hand: Mini3@75.6/90.6 Musk4*@0.0/153.2 Arro3@71.2/181.4 Knig3*@0.0/107.6
+    [select] slot 1 x=256 selection_changed=True mad=53.1
+    [deploy] Minions slot 1 via tap @x=256 sat=75.6 val=90.6 elixir=4.48
+t=125.5s DEFEND 1 threat(s) x=367 w=38 tank -> Minions (3) @(367, 800) elixir_before=4.48
+    [deploy] Minions slot 1: no spend - retry as tap from x=256
+    [select] slot 1 x=256 selection_changed=True mad=115.6
+    [deploy] Minions slot 1 via tap @x=256 sat=133.6 val=72.3 elixir=3.87
+t=129.9s DEFEND 2 threat(s) x=269 w=24 -> Minions (3) @(300, 779) elixir_before=3.87
+    [deploy] Minions slot 1: no spend - retry as tap from x=256
+    [deploy] Minions slot 1: played (hand advanced)
+    [clock] t=132s elixir_rate=1x elixir=3.67 conf=0.54 hand: Musk4*@0.0/165.3 Arch3*@0.0/163.2 Arro3*@0.0/182.1 Knig3*@0.0/139.5
+    [select] slot 3 x=540 selection_changed=True mad=n/a
+    [deploy] Arrows slot 3 via tap @x=540 sat=71.2 val=181.4 elixir=4.48
+t=134.6s DEFEND 3 threat(s) x=130 w=26 -> Arrows (3) @(130, 800) elixir_before=4.48
+    [deploy] Arrows slot 3: played (hand advanced)
+    [select] slot 3 x=540 selection_changed=True mad=n/a
+    [deploy] Archers slot 3 via tap @x=540 sat=95.8 val=106.9 elixir=4.45
+t=139.7s DEFEND 1 threat(s) x=130 w=26 -> Archers (3) @(130, 800) elixir_before=4.45
+    [deploy] Archers slot 3: played (hand advanced)
+    [clock] t=141s elixir_rate=1x elixir=3.68 conf=0.5 hand: Musk4*@0.0/153.1 Arro3*@0.0/157.4 Arch3*@0.0/139.3 Knig3*@0.0/122.9
+    [select] slot 3 x=540 selection_changed=True mad=n/a
+    [deploy] Knight slot 3 via tap @x=540 sat=77.6 val=132.2 elixir=5.25
+t=144.7s DEFEND 1 threat(s) x=130 w=26 -> Knight (3) @(130, 800) elixir_before=5.25
+    [deploy] Knight slot 3: played (hand advanced)
+    [select] slot 3 x=540 selection_changed=True mad=59.3
+    [deploy] Minions slot 3 via tap @x=540 sat=134.1 val=72.7 elixir=3.69
+t=147.3s DEFEND 1 threat(s) x=397 w=41 tank -> Minions (3) @(397, 800) elixir_before=3.69
+    [deploy] Minions slot 3: no spend - retry as tap from x=540
+    [deploy] Minions slot 3: played (hand advanced)
+    [clock] t=149s elixir_rate=1x elixir=3.67 conf=0.54 hand: Musk4*@0.0/154.8 Arch3*@0.0/157.8 Arro3*@0.0/182.8 Knig3*@0.0/124.6
+    [select] slot 1 x=256 selection_changed=True mad=n/a
+    [deploy] Musketeer slot 1 via tap @x=256 sat=54.1 val=129.4 elixir=5.25
+t=152.7s DEFEND 1 threat(s) x=387 w=21 -> Musketeer (4) @(387, 779) elixir_before=5.25
+    [deploy] Musketeer slot 1: played (hand advanced)
+    [clock] t=158s elixir_rate=1x elixir=6.04 conf=0.7 hand: Arro3@71.4/181.3 Gian5@106.5/114.1 Fire4@149.4/143.2 Mini4@56.2/99.8
+    [select] slot 4 x=676 selection_changed=True mad=n/a
+    [deploy] Mini P.E.K.K.A slot 4 via tap @x=676 sat=56.2 val=99.8 elixir=8.32
+t=164.6s CYCLE at 8.32 elixir (lane 1, y=754 for cost 4) -> Mini P.E.K.K.A (4) @(470, 754) elixir_before=8.32
+    [deploy] Mini P.E.K.K.A slot 4: played (hand advanced)
+    [select] slot 4 x=676 selection_changed=True mad=82.6
+    [deploy] Minions slot 4 via tap @x=676 sat=135.5 val=73.7 elixir=6.04
+t=167.3s DEFEND 1 threat(s) x=382 w=34 tank -> Minions (3) @(382, 791) elixir_before=6.04
+    [deploy] Minions slot 4: no spend - retry as tap from x=676
+    [clock] t=169s elixir_rate=1x elixir=5.25 conf=0.7 hand: Arro3@71.4/181.3 Knig3*@0.0/124.9 Fire4@149.4/143.2 Mini3@135.5/73.7
+    [deploy] Minions slot 4: played (hand advanced)
+  frame time: mean 689 ms over 118 frames
+  match over after 174s (4 unreadable frames)
+    screen at exit: runs/miss-184821.jpg tokens=['popppolo', 'tHe beast', 'VS', '123456', '-15', '無部落']
+  deploys/min: 9.9
+  RESULT: loss  (banner_y=147, trophy -15)  deploys=29 defends=24  streak=0
+
+=== match 6 (strategy v7.3.0) ===
+    [not-battle] elixir=None hand_conf=[0.08, 0.11, 0.07, 0.13]
+    [clock] t=0s elixir_rate=1x elixir=9.15 conf=0.78 hand: Mini4@58.8/100.9 Arro3@71.2/181.5 Gian5@105.9/113.2 Mini3@73.3/88.9
+    [select] slot 3 x=540 selection_changed=True mad=n/a
+    [deploy] Giant slot 3 via tap @x=540 sat=105.9 val=113.2 elixir=9.15
+t=  2.0s PUSH Giant (elixir 9.15, their units 0) -> Giant (5) @(400, 940) elixir_before=9.15
+    [deploy] Giant slot 3: no spend - retry as tap from x=540
+    [deploy] Giant slot 3: played (hand advanced)
+    [select] slot 1 x=256 selection_changed=True mad=n/a
+    [deploy] Mini P.E.K.K.A slot 1 via tap @x=256 sat=58.8 val=100.9 elixir=6.01
+t=  6.4s DEFEND 2 threat(s) x=309 w=31 tank -> Mini P.E.K.K.A (4) @(309, 800) elixir_before=6.01
+    [deploy] Mini P.E.K.K.A slot 1: played (hand advanced)
+    [clock] t=9s elixir_rate=1x elixir=4.43 conf=0.61 hand: Arch3@96.4/107.5 Arro3@71.2/181.5 Knig3@78.4/132.3 Mini3@74.7/90.2
+    [select] slot 3 x=540 selection_changed=True mad=n/a
+    [deploy] Knight slot 3 via tap @x=540 sat=78.4 val=132.3 elixir=4.43
+t= 10.3s DEFEND 2 threat(s) x=130 w=26 -> Knight (3) @(130, 800) elixir_before=4.43
+    [deploy] Knight slot 3: played (hand advanced)
+    [clock] t=17s elixir_rate=1x elixir=4.48 conf=0.63 hand: Arch3@96.4/107.5 Arro3@71.2/181.5 Knig3*@0.0/149.3 Mini3@74.7/90.2
+    [select] slot 4 x=676 selection_changed=True mad=n/a
+    [deploy] Minions slot 4 via tap @x=676 sat=73.3 val=88.9 elixir=5.23
+t= 23.5s DEFEND 1 threat(s) x=447 w=21 -> Minions (3) @(447, 795) elixir_before=5.23
+    [deploy] Minions slot 4: no spend - retry as tap from x=676
+    [select] slot 4 x=676 selection_changed=True mad=94.5
+    [deploy] Minions slot 4 via tap @x=676 sat=135.5 val=73.7 elixir=3.69
+t= 27.8s DEFEND 1 threat(s) x=482 w=18 -> Minions (3) @(482, 800) elixir_before=3.69
+    [deploy] Minions slot 4: no spend - retry as tap from x=676
+    [clock] t=29s elixir_rate=1x elixir=4.45 conf=0.62 hand: Arch3@95.8/106.9 Arro3@71.2/181.5 Knig3*@0.0/126.1 Mini3@135.5/73.7
+    [select] slot 4 x=676 selection_changed=True mad=115.4
+    [deploy] Minions slot 4 via tap @x=676 sat=135.5 val=73.7 elixir=4.45
+t= 32.2s DEFEND 1 threat(s) x=387 w=21 -> Minions (3) @(387, 774) elixir_before=4.45
+    [deploy] Minions slot 4: played (hand advanced)
+    [clock] t=38s elixir_rate=1x elixir=4.45 conf=0.62 hand: Arch3@95.8/106.9 Arro3@71.2/181.5 Knig3*@0.0/138.5 Musk4*@0.0/128.2
+    [select] slot 2 x=396 selection_changed=True mad=n/a
+    [deploy] Arrows slot 2 via tap @x=396 sat=71.2 val=181.5 elixir=4.45
+t= 39.7s SPELL Arrows on 4 clustered units -> Arrows (3) @(268, 821) elixir_before=4.45
+    [deploy] Arrows slot 2: played (hand advanced)
+    [clock] t=46s elixir_rate=1x elixir=None conf=0.0 hand: Gian5@72.2/80.9 Arch3@76.6/106.5 Musk4@33.9/100.3 Knig3@53.5/105.4
+  frame time: mean 651 ms over 35 frames
+  match over after 49s (4 unreadable frames)
+    screen at exit: runs/miss-184947.jpg tokens=['17-750', '1a7170g', 'fRaa', '無部落', 'VS', '123456', '無部落']
+  deploys/min: 8.3
+  RESULT: loss  (banner_y=145, trophy -14)  deploys=7 defends=5  streak=0
+
+summary:
+  loss  deploys=7   defends=5   gold ours=0 theirs=14475
+  loss  deploys=37  defends=25  gold ours=0 theirs=4782
+  win   deploys=65  defends=46  gold ours=13848 theirs=4746
+  win   deploys=16  defends=13  gold ours=9607 theirs=4746
+  loss  deploys=29  defends=24  gold ours=0 theirs=5382
+  loss  deploys=7   defends=5   gold ours=0 theirs=14686

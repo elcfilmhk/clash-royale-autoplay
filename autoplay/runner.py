@@ -42,6 +42,7 @@ class Runner:
         self.place_lane = 0
         self.place_depth = 0
         self.place_err = []
+        self.place_raw = []
 
     # --- io -----------------------------------------------------------------
     def snap_raw(self):
@@ -298,8 +299,14 @@ class Runner:
     # report "unseen" rather than inventing a number.
     SPELLS = {"Fireball", "Arrows", "Zap", "Log"}
 
-    def _audit_placement(self, act, before_units, elixir_before):
-        """aim (what the strategy chose) vs land (where a new unit appeared), with role checks."""
+    def _audit_placement(self, act, before_units, elixir_before, t_deploy=None):
+        """aim (what the strategy chose) vs land (where a new unit appeared), with role checks.
+
+        The raw distance overstates the error: frames cost ~0.7 s, so a unit that was placed exactly on the
+        aim has already walked 50-80 px by the time it is seen. Two consecutive looks give a velocity, and
+        extrapolating that back to the gesture time recovers the spawn point - that extrapolated error is the
+        number that actually describes the tap.
+        """
         if os.environ.get("CRA_PROBE") != "1":
             return
         card, aim = act["card"], act["target"]
@@ -308,14 +315,16 @@ class Runner:
             print(f"    [place] {card['name']:<14} {role:<7} aim={tuple(aim)} spell - no unit to audit")
             return
         try:
+            looks = []
             new = []
-            for _ in range(4):                     # spawn takes 0.3-0.7 s plus ~0.7 s frame time
-                time.sleep(0.2)
+            for _ in range(3):                     # spawn takes 0.3-0.7 s; a third look catches slow spawns
+                time.sleep(0.25)
                 # Raw bar detection, no Senses state: the audit must not feed the main loop's
                 # static-suppression tracker (a real unit would start looking like scenery) and it must not
                 # depend on that suppression either, or a freshly spawned unit gets filtered as "static".
                 frame = self.snap()
                 units = [u for u in self.sen._bars(frame) if u["w"] <= 45 and u["y"] < 1080]   # unit bars, not towers
+                looks.append((time.time(), units))
                 new = [u for u in units
                        if all(((u["x"] - b["x"]) ** 2 + (u["y"] - b["y"]) ** 2) ** 0.5 > 28 for b in before_units)]
                 if new:
@@ -326,15 +335,53 @@ class Runner:
                 return
             u = min(new, key=lambda u: (u["x"] - aim[0]) ** 2 + (u["y"] - aim[1]) ** 2)
             d = ((u["x"] - aim[0]) ** 2 + (u["y"] - aim[1]) ** 2) ** 0.5
-            lane_ok = (aim[0] < 400) == (u["x"] < 400)
-            depth_ok = abs(u["y"] - aim[1]) <= 120
-            self.place_err.append(d)
+            # Back-extrapolate the unit along its own velocity to the moment the gesture was issued.
+            t2, units2 = looks[-1]
+            spawn = None
+            if len(looks) >= 2 and t_deploy:
+                t1, units1 = looks[-2]
+                prev = [p for p in units1
+                        if ((p["x"] - u["x"]) ** 2 + (p["y"] - u["y"]) ** 2) ** 0.5 < 45]
+                if prev and t2 > t1:
+                    p1 = min(prev, key=lambda p: ((p["x"] - u["x"]) ** 2 + (p["y"] - u["y"]) ** 2))
+                    dt = t2 - t1
+                    vx = (u["x"] - p1["x"]) / dt
+                    vy = (u["y"] - p1["y"]) / dt
+                    back = max(0.0, min(t2 - t_deploy, 1.5))
+                    spawn = (u["x"] - vx * back, u["y"] - vy * back)
+            d_spawn = None
+            if spawn:
+                d_spawn = ((spawn[0] - aim[0]) ** 2 + (spawn[1] - aim[1]) ** 2) ** 0.5
+            lane_ok = (aim[0] < 400) == (u["x"] < 400)     # lane test on the extrapolated spawn point when we
+            if spawn:                                     # have one: a unit crossing the river is not a bad tap
+                lane_ok = (aim[0] < 400) == (spawn[0] < 400)
+            depth_ok = abs((spawn[1] if spawn else u["y"]) - aim[1]) <= 120
+            self.place_err.append(d_spawn if d_spawn is not None else d)
+            self.place_raw.append(d)
             self.place_n += 1
             self.place_lane += lane_ok
             self.place_depth += depth_ok
+            extra = f" spawn_err={d_spawn:.0f}px {d_spawn / 41.875:.1f}t" if d_spawn is not None else ""
             print(f"    [place] {card['name']:<14} {role:<7} aim={tuple(aim)} land=({int(u['x'])},{int(u['y'])}) "
-                  f"err={d:5.1f}px {d / 41.875:4.1f}t lane={'ok' if lane_ok else 'WRONG'} "
+                  f"err={d:5.1f}px {d / 41.875:4.1f}t{extra} lane={'ok' if lane_ok else 'WRONG'} "
                   f"depth={'ok' if depth_ok else 'off'}")
+            # Annotate the frame the bot just saw so a recording built from the dumps shows, per deploy,
+            # where it aimed and where the unit actually appeared.
+            if os.environ.get("CRA_DUMP") == "1" and getattr(self, "_dump_n", 0) > 0:
+                try:
+                    from PIL import Image as _Im, ImageDraw as _Dr
+                    p = os.path.join(self._dump_dir, f"{self._dump_n - 1:05d}.jpg")
+                    im = _Im.open(p).convert("RGB")
+                    dr = _Dr.Draw(im)
+                    ax, ay = aim
+                    dr.line([(ax - 16, ay), (ax + 16, ay)], fill=(0, 255, 0), width=3)
+                    dr.line([(ax, ay - 16), (ax, ay + 16)], fill=(0, 255, 0), width=3)
+                    dr.ellipse([u["x"] - 9, u["y"] - 9, u["x"] + 9, u["y"] + 9], outline=(255, 60, 60), width=3)
+                    dr.text((10, 1090), f"{card['name']} err={d:.0f}px {d / 41.875:.1f}t "
+                                        f"lane={'ok' if lane_ok else 'WRONG'}", fill=(255, 255, 0))
+                    im.save(p, quality=72)
+                except Exception:
+                    pass
         except Exception as e:
             print(f"    [place] audit failed: {e}")
 
@@ -344,7 +391,9 @@ class Runner:
         e = sorted(self.place_err)
         med = e[len(e) // 2]
         within1 = sum(1 for x in e if x <= 41.875)
-        print(f"  placement: {self.place_n} audited, median err {med:.0f}px ({med / 41.875:.1f} tiles), "
+        raw = sorted(self.place_raw); medr = raw[len(raw) // 2]
+        print(f"  placement: {self.place_n} audited, median spawn err {med:.0f}px ({med / 41.875:.1f} tiles) "
+              f"[raw {medr:.0f}px includes walk-off during the 0.7s frame], "
               f"{within1}/{self.place_n} within 1 tile, lane {self.place_lane}/{self.place_n} correct, "
               f"depth {self.place_depth}/{self.place_n} within 120px, {self.place_unseen} unseen")
 
@@ -480,6 +529,11 @@ class Runner:
         spends = []
         miss = 0
         _frames = []
+        if os.environ.get("CRA_DUMP") == "1":
+            import datetime
+            self._dump_dir = os.path.join("runs", "frames", f"{datetime.datetime.now():%H%M%S}")
+            os.makedirs(self._dump_dir, exist_ok=True)
+            self._dump_n = 0
         self._slot_used = getattr(self, '_slot_used', {})
         self._slot_failed = getattr(self, '_slot_failed', {})
         self._card_rest = getattr(self, '_card_rest', {})
@@ -492,6 +546,17 @@ class Runner:
             _t0 = time.time()
             frame = self.snap_raw()
             st = self.sen.read(frame)
+            # CRA_DUMP=1 writes every frame the bot actually saw. Recording the device with screenrecord
+            # instead is not an option: on this tablet it makes screencap return black frames, so the bot
+            # loses the elixir row, declares the match over after 11 s and books a loss that never happened.
+            if os.environ.get("CRA_DUMP") == "1":
+                try:
+                    from PIL import Image as _Im
+                    _Im.fromarray(frame).save(os.path.join(self._dump_dir, f"{self._dump_n:05d}.jpg"),
+                                              quality=70)
+                    self._dump_n += 1
+                except Exception:
+                    pass
             _frame_ms = (time.time() - _t0) * 1000
             _frames.append(_frame_ms)
             self._frame = frame
@@ -592,10 +657,11 @@ class Runner:
                 self._pre_units = st.get("all_units") or []
                 self._pre_elixir = st.get("elixir")
                 self._pre_elixir_conf = st.get("elixir_conf")
+                _t_dep = time.time()
                 self.deploy(act["card"], act["target"])
                 self.deploys += 1
                 if os.environ.get("CRA_PROBE") == "1":
-                    self._audit_placement(act, self._pre_units, before)
+                    self._audit_placement(act, self._pre_units, before, _t_dep)
                 if act["reason"].startswith("DEFEND"):
                     self.defends += 1
                 msg = (f"t={time.time()-t0:5.1f}s {act['reason']} -> {act['card']['name']} "
@@ -686,6 +752,7 @@ class Runner:
             self.deploys = self.defends = 0
             self.place_n = self.place_unseen = self.place_lane = self.place_depth = 0
             self.place_err = []
+            self.place_raw = []
             if streak >= n:
                 print(f"\n*** {n} consecutive wins ***")
                 break
