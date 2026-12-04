@@ -475,7 +475,18 @@ class Runner:
                     else:
                         _no_spend = 0
                 _last_elixir = before
-                self._pre_units = st.get("all_units") or []
+                # A hand read is only trustworthy when every slot names a different card: a Clash Royale deck holds
+            # one copy of each card, so duplicates mean the crop is misaligned or the bar is dimmed mid-select
+            # (measured: while a card is lifted the other slots dim and all four read as the same card). Acting
+            # on such a frame is how the bot played a card it never chose.
+            names = [h.get("name") for h in (st.get("hand") or [])]
+            if len(names) == 4 and len(set(names)) < 4:
+                if os.environ.get("CRA_PROBE") == "1":
+                    print(f"    [skip] hand read not unique: {names} - frame dropped")
+                time.sleep(0.05)
+                continue
+
+            self._pre_units = st.get("all_units") or []
                 self._pre_elixir = st.get("elixir")
                 self._pre_elixir_conf = st.get("elixir_conf")
                 self.deploy(act["card"], act["target"])

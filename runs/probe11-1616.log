@@ -369,3 +369,51 @@ t=197.1s DEFEND 1 threat(s) x=787 w=25 -> Arrows (3) @(740, 800) elixir_before=5
     [deploy] Giant slot 2 via tap @x=370
 t=200.7s DEFEND 1 threat(s) x=385 w=26 -> Giant (5) @(385, 800) elixir_before=6.05
     [deploy] Giant slot 2: played (hand advanced)
+    [select] slot 2 x=370 selection_changed=True mad=n/a
+    [deploy] Knight slot 2 via tap @x=370
+t=208.1s DEFEND 1 threat(s) x=452 w=39 tank -> Knight (3) @(452, 800) elixir_before=3.68
+    [deploy] Knight slot 2: no spend - retry as drag from x=340
+    [select] slot 2 x=370 selection_changed=True mad=61.3
+    [deploy] Knight slot 2 via tap @x=370
+t=213.9s DEFEND 1 threat(s) x=788 w=23 -> Knight (3) @(740, 800) elixir_before=5.27
+    [deploy] Knight slot 2: played (hand advanced)
+    [select] slot 1 x=170 selection_changed=True mad=n/a
+    [deploy] Knight slot 1 via tap @x=170
+t=215.7s DEFEND 3 threat(s) x=11 w=22 -> Knight (3) @(60, 800) elixir_before=3.71
+    [deploy] Knight slot 1: played (hand advanced)
+    [select] slot 3 x=510 selection_changed=True mad=n/a
+    [deploy] Knight slot 3 via tap @x=510
+t=217.5s DEFEND 2 threat(s) x=415 w=27 -> Knight (3) @(415, 800) elixir_before=5.3
+    [deploy] Knight slot 3: no spend - retry as drag from x=480
+    [deploy] Knight slot 3: played (hand advanced)
+    [select] slot 1 x=170 selection_changed=True mad=n/a
+    [deploy] Knight slot 1 via tap @x=170
+t=223.2s DEFEND 4 threat(s) x=788 w=24 -> Knight (3) @(740, 800) elixir_before=5.24
+    [deploy] Knight slot 1: played (hand advanced)
+    [select] slot 2 x=370 selection_changed=True mad=n/a
+    [deploy] Minions slot 2 via tap @x=370
+t=232.4s DEFEND 1 threat(s) x=393 w=18 -> Minions (3) @(393, 800) elixir_before=6.08
+    [deploy] Minions slot 2: played (hand advanced)
+    [select] slot 1 x=230 selection_changed=True mad=n/a
+    [deploy] Musketeer slot 1 via tap @x=230
+t=234.2s DEFEND 2 threat(s) x=789 w=21 -> Musketeer (4) @(740, 800) elixir_before=5.27
+    [deploy] Musketeer slot 1: played (hand advanced)
+    [select] slot 1 x=170 selection_changed=True mad=n/a
+    [deploy] Minions slot 1 via tap @x=170
+t=238.4s DEFEND 1 threat(s) x=387 w=21 -> Minions (3) @(387, 779) elixir_before=6.08
+    [deploy] Minions slot 1: no spend - retry as drag from x=200
+    [select] slot 1 x=170 selection_changed=True mad=43.5
+    [deploy] Minions slot 1 via tap @x=170
+t=244.1s DEFEND 2 threat(s) x=789 w=22 -> Minions (3) @(740, 800) elixir_before=5.3
+    [deploy] Minions slot 1: no spend - retry as drag from x=200
+    [deploy] Minions slot 1: played (hand advanced)
+  frame time: mean 711 ms over 145 frames
+  match over after 253s (4 unreadable frames)
+    screen at exit: runs/miss-162555.jpg tokens=['瓜時賽', '0:44', '7ROS', 'Good game！', 'X3', '995', 'SANtiN', '無部落', 'VS', '123456', '-15', '無部落']
+  deploys/min: 11.8
+  RESULT: loss  (banner_y=144, trophy -15)  deploys=50 defends=48  streak=0
+
+summary:
+  loss  deploys=0   defends=0   gold ours=0 theirs=4810
+  win   deploys=46  defends=43  gold ours=9610 theirs=4743
+  loss  deploys=50  defends=48  gold ours=4643 theirs=14700
