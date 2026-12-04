@@ -36,6 +36,12 @@ class Runner:
         self.sen = Senses(deck_png=os.path.join(os.path.dirname(__file__), "deck1.png"))
         self.deploys = 0
         self.defends = 0
+        # placement audit (CRA_PROBE=1): aim vs land, per deployed unit
+        self.place_n = 0
+        self.place_unseen = 0
+        self.place_lane = 0
+        self.place_depth = 0
+        self.place_err = []
 
     # --- io -----------------------------------------------------------------
     def snap_raw(self):
@@ -283,6 +289,65 @@ class Runner:
         except Exception as e:
             print(f"    [probe] failed: {e}")
 
+    # ---- placement audit --------------------------------------------------------------------------
+    # Measures what actually happened to the card we asked for, against what the strategy asked for.
+    # The old probe could not do this: it compared against a unit list captured up to a second earlier and
+    # fell back to "nearest unit of any age", so a card that never spawned reported the distance to some
+    # unrelated unit (257 px "off" was an enemy tank that had been walking for ten seconds).
+    # The fix is to require a unit that is genuinely NEW after the gesture and to wait for the spawn, and to
+    # report "unseen" rather than inventing a number.
+    SPELLS = {"Fireball", "Arrows", "Zap", "Log"}
+
+    def _audit_placement(self, act, before_units, elixir_before):
+        """aim (what the strategy chose) vs land (where a new unit appeared), with role checks."""
+        if os.environ.get("CRA_PROBE") != "1":
+            return
+        card, aim = act["card"], act["target"]
+        role = (act.get("reason") or "").split()[0]
+        if card["name"] in self.SPELLS:
+            print(f"    [place] {card['name']:<14} {role:<7} aim={tuple(aim)} spell - no unit to audit")
+            return
+        try:
+            new = []
+            for _ in range(4):                     # spawn takes 0.3-0.7 s plus ~0.7 s frame time
+                time.sleep(0.2)
+                # Raw bar detection, no Senses state: the audit must not feed the main loop's
+                # static-suppression tracker (a real unit would start looking like scenery) and it must not
+                # depend on that suppression either, or a freshly spawned unit gets filtered as "static".
+                frame = self.snap()
+                units = [u for u in self.sen._bars(frame) if u["w"] <= 45 and u["y"] < 1080]   # unit bars, not towers
+                new = [u for u in units
+                       if all(((u["x"] - b["x"]) ** 2 + (u["y"] - b["y"]) ** 2) ** 0.5 > 28 for b in before_units)]
+                if new:
+                    break
+            if not new:
+                self.place_unseen += 1
+                print(f"    [place] {card['name']:<14} {role:<7} aim={tuple(aim)} no new unit seen (unseen)")
+                return
+            u = min(new, key=lambda u: (u["x"] - aim[0]) ** 2 + (u["y"] - aim[1]) ** 2)
+            d = ((u["x"] - aim[0]) ** 2 + (u["y"] - aim[1]) ** 2) ** 0.5
+            lane_ok = (aim[0] < 400) == (u["x"] < 400)
+            depth_ok = abs(u["y"] - aim[1]) <= 120
+            self.place_err.append(d)
+            self.place_n += 1
+            self.place_lane += lane_ok
+            self.place_depth += depth_ok
+            print(f"    [place] {card['name']:<14} {role:<7} aim={tuple(aim)} land=({int(u['x'])},{int(u['y'])}) "
+                  f"err={d:5.1f}px {d / 41.875:4.1f}t lane={'ok' if lane_ok else 'WRONG'} "
+                  f"depth={'ok' if depth_ok else 'off'}")
+        except Exception as e:
+            print(f"    [place] audit failed: {e}")
+
+    def placement_report(self):
+        if not self.place_n:
+            return
+        e = sorted(self.place_err)
+        med = e[len(e) // 2]
+        within1 = sum(1 for x in e if x <= 41.875)
+        print(f"  placement: {self.place_n} audited, median err {med:.0f}px ({med / 41.875:.1f} tiles), "
+              f"{within1}/{self.place_n} within 1 tile, lane {self.place_lane}/{self.place_n} correct, "
+              f"depth {self.place_depth}/{self.place_n} within 120px, {self.place_unseen} unseen")
+
     # ---- deploy -----------------------------------------------------------------------------------
     def _slot_crop(self, frame, slot):
         x = SLOTS[slot - 1][0]
@@ -529,6 +594,8 @@ class Runner:
                 self._pre_elixir_conf = st.get("elixir_conf")
                 self.deploy(act["card"], act["target"])
                 self.deploys += 1
+                if os.environ.get("CRA_PROBE") == "1":
+                    self._audit_placement(act, self._pre_units, before)
                 if act["reason"].startswith("DEFEND"):
                     self.defends += 1
                 msg = (f"t={time.time()-t0:5.1f}s {act['reason']} -> {act['card']['name']} "
@@ -542,6 +609,7 @@ class Runner:
                 time.sleep(0.25)
         if spends and verbose:
             print(f"  deploys/min: {len(spends) / ((time.time()-t0)/60):.1f}")
+        self.placement_report()
         return log
 
     def _record_start(self, tag):
@@ -616,6 +684,8 @@ class Runner:
                   f"  deploys={res['deploys']} defends={res['defends']}  streak={streak}")
             _append_jsonl(RESULT_LOG, {k: v for k, v in res.items() if k != "log"})
             self.deploys = self.defends = 0
+            self.place_n = self.place_unseen = self.place_lane = self.place_depth = 0
+            self.place_err = []
             if streak >= n:
                 print(f"\n*** {n} consecutive wins ***")
                 break
