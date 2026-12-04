@@ -1,0 +1,25 @@
+strategy v7.3.0 (giant-first)
+deck current-ladder: Knight · Archers · Minions · Arrows · Fireball · Giant · Mini P.E.K.K.A · Musketeer
+
+=== match 1 (strategy v7.3.0) ===
+    [probe] Archers aimed (330,1047) nearest unit (553,1078) off by 225px = 5.4 tiles
+t=  3.6s CYCLE at 10.0 elixir (lane 0, y=1047 for cost 3) -> Archers (3) @(330, 1047) elixir_before=10.0
+    [probe] Archers aimed (470,1047) nearest unit (422,725) off by 326px = 7.8 tiles
+t=  7.7s CYCLE at 10.0 elixir (lane 1, y=1047 for cost 3) -> Archers (3) @(470, 1047) elixir_before=10.0
+  match over after 14s (4 unreadable frames)
+    screen at exit: runs/miss-150117.jpg tokens=['獲勝者！', '471750', 'SigMaHackeR', '無部落', 'VS', '123456', '-4', '無部落', '獎勵', 'HX2', '34', '9/10']
+  deploys/min: 7.8
+  RESULT: loss  (banner_y=145, trophy -4)  deploys=2 defends=0  streak=0
+
+=== match 2 (strategy v7.3.0) ===
+    [not-battle] elixir=None hand_conf=[0.04, 0.03, 0.02, 0.02]
+    [probe] Giant aimed (400,940) nearest unit (406,1077) off by 137px = 3.3 tiles
+t=  4.4s PUSH Giant (elixir 9.22, their units 0) -> Giant (5) @(400, 940) elixir_before=9.22
+    [probe] Minions aimed (344,800) nearest unit (259,768) off by 91px = 2.2 tiles
+t= 10.9s DEFEND 1 threat(s) x=344 w=64 tank -> Minions (3) @(344, 800) elixir_before=6.82
+    [probe] Knight aimed (308,790) nearest unit (131,800) off by 177px = 4.2 tiles
+t= 15.1s DEFEND 1 threat(s) x=308 w=36 tank -> Knight (3) @(308, 790) elixir_before=5.27
+    [probe] Knight aimed (695,775) nearest unit (649,778) off by 46px = 1.1 tiles
+t= 19.1s DEFEND 1 threat(s) x=645 w=22 -> Knight (3) @(695, 775) elixir_before=4.47
+    [probe] Knight aimed (525,796) nearest unit (116,1033) off by 473px = 11.3 tiles
+t= 28.6s DEFEND 3 threat(s) x=531 w=58 tank -> Knight (3) @(525, 796) elixir_before=3.68

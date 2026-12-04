@@ -71,8 +71,16 @@ class Senses:
         pil = Image.fromarray(img)
         hand = []
         for i, (cx, cy) in enumerate(SLOTS):
-            b, s = match(pil, self.tpl, cx, cy, 68, 78)
-            hand.append({"slot": i + 1, "name": b[1], "cost": int(b[2]),
+            # Per-slot calibration. Fixed slot centres drift with the UI (measured: best match for the
+            # third card sat ~30 px left of the constant), and a mis-aimed tap plays the neighbouring card
+            # or nothing at all - the deploy probe caught deploys whose elixir drop did not match the card.
+            best = None
+            for dx in (-45, -30, -15, 0, 15, 30, 45):
+                b, s = match(pil, self.tpl, cx + dx, cy, 68, 78)
+                if best is None or b[0] > best[0][0]:
+                    best = (b, s, cx + dx)
+            b, s, used_x = best
+            hand.append({"slot": i + 1, "name": b[1], "cost": int(b[2]), "x": used_x, "y": cy,
                          "conf": round(b[0], 2), "margin": round(b[0] - s[0], 2)})
 
         # bars

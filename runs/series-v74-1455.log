@@ -1,0 +1,43 @@
+strategy v7.4.0 (giant-race-no-defence)
+deck current-ladder: Knight · Archers · Minions · Arrows · Fireball · Giant · Mini P.E.K.K.A · Musketeer
+
+=== match 1 (strategy v7.4.0) ===
+t=  3.0s CYCLE at 10.0 elixir (lane 0, y=796 for cost 3) -> Minions (3) @(330, 796) elixir_before=10.0
+t= 14.7s CYCLE at 8.42 elixir (lane 1, y=1047 for cost 4) -> Musketeer (4) @(470, 1047) elixir_before=8.42
+t= 18.2s CYCLE at 9.22 elixir (lane 0, y=1047 for cost 4) -> Musketeer (4) @(330, 1047) elixir_before=9.22
+t= 21.7s CYCLE at 10.0 elixir (lane 1, y=1047 for cost 4) -> Musketeer (4) @(470, 1047) elixir_before=10.0
+t= 25.0s SPELL Fireball on 2 clustered units -> Fireball (4) @(200, 481) elixir_before=10.0
+t= 31.6s SPELL Arrows on 3 clustered units -> Arrows (3) @(207, 605) elixir_before=7.64
+t= 38.2s CYCLE at 8.42 elixir (lane 0, y=1047 for cost 3) -> Archers (3) @(330, 1047) elixir_before=8.42
+t= 41.4s CYCLE at 10.0 elixir (lane 1, y=1047 for cost 3) -> Archers (3) @(470, 1047) elixir_before=10.0
+t= 44.8s CYCLE at 10.0 elixir (lane 0, y=1047 for cost 3) -> Archers (3) @(330, 1047) elixir_before=10.0
+t= 48.1s CYCLE at 10.0 elixir (lane 1, y=1047 for cost 3) -> Archers (3) @(470, 1047) elixir_before=10.0
+t= 51.6s CYCLE at 10.0 elixir (lane 0, y=1047 for cost 3) -> Archers (3) @(330, 1047) elixir_before=10.0
+t= 55.0s CYCLE at 10.0 elixir (lane 1, y=1047 for cost 3) -> Archers (3) @(470, 1047) elixir_before=10.0
+t= 58.2s CYCLE at 10.0 elixir (lane 0, y=1047 for cost 3) -> Archers (3) @(330, 1047) elixir_before=10.0
+t= 61.4s CYCLE at 10.0 elixir (lane 1, y=1047 for cost 3) -> Archers (3) @(470, 1047) elixir_before=10.0
+t= 64.8s PUSH Giant (elixir 10.0, their units 0) -> Giant (5) @(400, 754) elixir_before=10.0
+t= 75.0s CYCLE at 8.42 elixir (lane 0, y=796 for cost 3) -> Minions (3) @(330, 796) elixir_before=8.42
+t= 81.6s CYCLE at 8.42 elixir (lane 1, y=1047 for cost 3) -> Archers (3) @(470, 1047) elixir_before=8.42
+  match over after 88s (4 unreadable frames)
+    screen at exit: runs/miss-145642.jpg tokens=['獲勝者！', 'diogol0', '無部落', 'VS', '123456', '2-15', '無部落', '獎勵', '額外獎勵！', 'ッ+7', '34）2/10', '再來一場']
+  deploys/min: 11.4
+  RESULT: loss  (banner_y=145, trophy -15)  deploys=17 defends=0  streak=0
+
+=== match 2 (strategy v7.4.0) ===
+    [not-battle] elixir=None hand_conf=[0.04, 0.03, 0.02, 0.02]
+t=  3.6s PUSH Giant (elixir 9.22, their units 0) -> Giant (5) @(400, 754) elixir_before=9.22
+t= 17.2s CYCLE at 8.44 elixir (lane 0, y=1047 for cost 3) -> Archers (3) @(330, 1047) elixir_before=8.44
+t= 20.6s CYCLE at 9.22 elixir (lane 1, y=1047 for cost 3) -> Archers (3) @(470, 1047) elixir_before=9.22
+t= 24.0s CYCLE at 10.0 elixir (lane 0, y=1047 for cost 3) -> Archers (3) @(330, 1047) elixir_before=10.0
+t= 27.5s CYCLE at 10.0 elixir (lane 1, y=1047 for cost 3) -> Archers (3) @(470, 1047) elixir_before=10.0
+t= 30.9s CYCLE at 10.0 elixir (lane 0, y=1047 for cost 3) -> Archers (3) @(330, 1047) elixir_before=10.0
+t= 34.1s CYCLE at 10.0 elixir (lane 1, y=1047 for cost 3) -> Archers (3) @(470, 1047) elixir_before=10.0
+t= 37.4s CYCLE at 10.0 elixir (lane 0, y=1047 for cost 3) -> Archers (3) @(330, 1047) elixir_before=10.0
+  match over after 44s (4 unreadable frames)
+    screen at exit: runs/miss-145753.jpg tokens=['厲害！', 'WildCeNtuRioN$', '無部落', 'VS', '123456', '-14', '無部落']
+  deploys/min: 10.6
+  RESULT: loss  (banner_y=144, trophy -14)  deploys=8 defends=0  streak=0
+
+=== match 3 (strategy v7.4.0) ===
+    [not-battle] elixir=None hand_conf=[0.04, 0.03, 0.05, 0.01]

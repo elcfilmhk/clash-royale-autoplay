@@ -166,8 +166,61 @@ class Runner:
         return "unknown"
 
     # --- play ---------------------------------------------------------------
+    def _probe_deploy(self, card, target, wait=0.30, before=None, elixir_before=None):
+        """Did the card actually land where we aimed? Measures the gesture, not the intention.
+
+        The user's report was "you cannot drop cards correctly", and nothing in the log could confirm or
+        refute it: the log prints the target we asked for, never where the unit appeared. This grabs a frame
+        shortly after the drag and reports the distance from the aimed cell to the nearest detected unit.
+        """
+        try:
+            time.sleep(wait)
+            st = self.sen.read(self.snap())
+            tx, ty = target
+            if elixir_before is not None and st.get("elixir") is not None:
+                dropped = elixir_before - st["elixir"]
+                flag = "PLAYED" if dropped >= card["cost"] - 0.9 else "NOT PLAYED (elixir unchanged)"
+                print(f"    [probe] {card['name']} cost {card['cost']}: elixir "
+                      f"{elixir_before:.1f} -> {st['elixir']:.1f}  => {flag}")
+            after = (st.get("all_units") or []) + (st.get("enemy_units") or [])
+            before = before if before is not None else getattr(self, "_pre_units", [])
+            # only units that were NOT on screen before the gesture count as "the card we just played"
+            cands = [u for u in after
+                     if not any(abs(u["x"] - b["x"]) < 45 and abs(u["y"] - b["y"]) < 45 for b in before)]
+            if not cands:
+                cands = after
+            if not cands:
+                print(f"    [probe] {card['name']} -> ({tx},{ty}): no unit detected after deploy")
+                return
+            best = min(cands, key=lambda u: (u["x"] - tx) ** 2 + (u["y"] - ty) ** 2)
+            d = ((best["x"] - tx) ** 2 + (best["y"] - ty) ** 2) ** 0.5
+            print(f"    [probe] {card['name']} aimed ({tx},{ty}) nearest unit "
+                  f"({int(best['x'])},{int(best['y'])}) off by {d:.0f}px = {d/41.875:.1f} tiles")
+        except Exception as e:
+            print(f"    [probe] failed: {e}")
+
     def deploy(self, card, target):
-        sx, sy = SLOTS[card["slot"] - 1]
+        """Play a card. Two modes, because a drag is not the only way and may not be the reliable one.
+
+        tap  (default): tap the card to select, tap the field to place. Two discrete events, no velocity, no
+             path - if a drag ends a few pixels off the game still places exactly where the second tap lands.
+        drag: the original press-move-release gesture (CRA_DEPLOY=drag).
+        """
+        if os.environ.get("CRA_DEPLOY", "tap") == "tap":
+            sx, sy = card.get("x", SLOTS[card["slot"] - 1][0]), card.get("y", SLOTS[card["slot"] - 1][1])
+            for _ in range(2):
+                try:
+                    self.ch.touch(0, sx, sy); time.sleep(0.04); self.ch.touch(1, sx, sy)
+                    time.sleep(0.12)
+                    self.ch.touch(0, target[0], target[1]); time.sleep(0.04)
+                    self.ch.touch(1, target[0], target[1])
+                    if os.environ.get("CRA_PROBE") == "1":
+                        self._probe_deploy(card, target, elixir_before=self._pre_elixir)
+                    return True
+                except Exception:
+                    self.ch.close(); time.sleep(0.4); self.ch.connect()
+            return False
+        sx, sy = card.get("x", SLOTS[card["slot"] - 1][0]), card.get("y", SLOTS[card["slot"] - 1][1])
         pts = line(sx, sy, target[0], target[1], 18)
         for _ in range(2):
             try:
@@ -176,6 +229,8 @@ class Runner:
                     self.ch.touch(2, *p); time.sleep(0.008)
                 time.sleep(0.12)
                 self.ch.touch(1, *pts[-1])
+                if os.environ.get("CRA_PROBE") == "1":
+                    self._probe_deploy(card, target, elixir_before=self._pre_elixir)
                 return True
             except Exception:
                 self.ch.close(); time.sleep(0.4); self.ch.connect()
@@ -250,6 +305,8 @@ class Runner:
                     else:
                         _no_spend = 0
                 _last_elixir = before
+                self._pre_units = st.get("all_units") or []
+                self._pre_elixir = st.get("elixir")
                 self.deploy(act["card"], act["target"])
                 self.deploys += 1
                 if act["reason"].startswith("DEFEND"):
