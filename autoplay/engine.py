@@ -1,3 +1,4 @@
+import os
 """Decision engine: interprets a Strategy against a Senses state."""
 from typing import Optional
 
@@ -128,10 +129,15 @@ def decide(state, s) -> Optional[dict]:
     # upper bound (see OpponentModel.elixir_now), so this only fires when even the optimistic number is low.
     _opp = state.get("opp") or {}
     _his_max = _opp.get("elixir_max")
+    if (os.environ.get("CRA_RUSH_DEBUG") == "1" and _his_max is not None
+            and _his_max <= getattr(s, "rush_when_their_elixir_below", 3.0) and e >= getattr(s, "rush_min_elixir", 6.0)):
+        _d = sum(u.get("w", 0) for u in threats)
+        print(f"    [rush-dbg] e={e:.1f} his<={_his_max} threats={len(threats)} danger={_d} "
+              f"rush_enabled={getattr(s, 'rush_enabled', None)}")
     if (_his_max is not None and getattr(s, "rush_enabled", False)
             and _his_max <= getattr(s, "rush_when_their_elixir_below", 3.0)
             and e >= getattr(s, "rush_min_elixir", 6.0)
-            and sum(u.get("w", 0) for u in threats) < getattr(s, "minor_threat_width", 45)):
+            and sum(u.get("w", 0) for u in threats) < getattr(s, "rush_max_threat_width", 120)):
         _towers = [b for b in (state.get("enemy_towers") or []) if b.get("w")]
         _lane_x = 260
         if _towers:

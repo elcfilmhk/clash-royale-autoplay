@@ -47,6 +47,7 @@ class Strategy:
     rush_enabled: bool = False            # attack hard when the opponent is provably out of elixir
     rush_when_their_elixir_below: float = 3.0
     rush_min_elixir: float = 6.0
+    rush_max_threat_width: int = 120     # incoming bar width below which a rush may still go (about 1.5 units)
     combo_over_minor_defence: bool = True  # support a live push instead of answering one small unit
     minor_threat_width: int = 45          # total enemy bar width below which a threat is "minor"
     measured: str = ""                   # ladder record, so a reverted variant states why

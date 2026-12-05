@@ -851,18 +851,6 @@ class Runner:
             _t0 = time.time()
             frame = self.snap_raw()
             st = self.sen.read(frame)
-            # Opponent model: every enemy unit first sighted is one card he played, so the model can say what
-            # archetype he is running and how much elixir he has already committed (a floor, not an estimate).
-            try:
-                self.opp.observe(st.get("new_enemy"), float(st.get("elapsed") or 0.0))
-                st["opp"] = self.opp.summary_at(float(st.get("elapsed") or 0.0),
-                                                float(st.get("elixir_mult") or 1.0))
-                if verbose and time.time() - self._opp_t > 30:
-                    self._opp_t = time.time()
-                    print(f"    [opp] {self.opp.line()}")
-            except Exception as e:
-                if verbose:
-                    print(f"    [opp] model failed: {e}")
             # CRA_DUMP=1 writes every frame the bot actually saw. Recording the device with screenrecord
             # instead is not an option: on this tablet it makes screencap return black frames, so the bot
             # loses the elixir row, declares the match over after 11 s and books a loss that never happened.
@@ -883,6 +871,18 @@ class Runner:
             mult = 1.0 if elapsed < 120 else (2.0 if elapsed < 180 else 3.0)
             st["elapsed"] = elapsed
             st["elixir_mult"] = mult
+            # Opponent model: every enemy unit first sighted is one card he played, so the model can say what
+            # archetype he is running and how much elixir he has already committed (a floor, not an estimate).
+            try:
+                self.opp.observe(st.get("new_enemy"), float(st.get("elapsed") or 0.0))
+                st["opp"] = self.opp.summary_at(float(st.get("elapsed") or 0.0),
+                                                float(st.get("elixir_mult") or 1.0))
+                if verbose and time.time() - self._opp_t > 30:
+                    self._opp_t = time.time()
+                    print(f"    [opp] {self.opp.line()}")
+            except Exception as e:
+                if verbose:
+                    print(f"    [opp] model failed: {e}")
             # Elixir accounting per match. 1x generation is one elixir per 2.8 s; anything sitting at the cap is
             # thrown away. Both numbers are derived from the SAME frames the bot decides on, so "waste" here is
             # measured, not estimated from decisions.
@@ -1036,8 +1036,15 @@ class Runner:
         recording = os.environ.get("CRA_RECORD") == "1"
         if recording:
             self._record_start(tag)
+        _t_start = time.time()
         log = self.play_match(max_s, verbose)
+        self._last_match_s = time.time() - _t_start
         videos = self._record_stop(tag) if recording else []
+        if self.deploys == 0 and getattr(self, "_last_match_s", 99) < 20:
+            print(f"  [stale] {self._last_match_s:.0f}s with 0 deploys - started on a result screen, "
+                  f"not a match; discarding (this is not a loss)")
+            self._clear_result_screen()
+            return None
         for _ in range(12):
             time.sleep(2.5)
             res, img = self.read_result()
@@ -1050,6 +1057,23 @@ class Runner:
                     res["videos"] = videos
                 return res
         return None
+
+    def _clear_result_screen(self):
+        """Press 確定 / 再來一場 until we are back in the lobby. A stale result screen is what produced the
+        1-deploy and 5-deploy "losses": the bot read the previous match's verdict as its own."""
+        try:
+            p = self.snap("runs/stale.png")
+            toks = ocr(p)
+            for t in toks:
+                if t["text"] in ("確定", "再來一場"):
+                    x = int((t["x0"] + t["x1"]) / 2)
+                    y = int((t["y0"] + t["y1"]) / 2)
+                    self.tap(x, y)
+                    time.sleep(2.5)
+                    return True
+        except Exception as e:
+            print(f"  [stale] could not clear: {e}")
+        return False
 
     def run_series(self, n=3, max_s=200, max_matches=None):
         results = []
