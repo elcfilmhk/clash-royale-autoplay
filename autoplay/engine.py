@@ -245,6 +245,21 @@ def decide(state, s) -> Optional[dict]:
                                                               t["y"] + s.defend_intercept_dy))
                 return {"card": pick, "target": (tx, ty),
                         "reason": f"DEFEND-AIR x={t['x']} -> anti-air {pick['name']}"}
+        # GROUND-ONLY melee (Mini P.E.K.K.A, Prince, Knight, Valkyrie, Giant, Hog, Barbarians) cannot hit air.
+        # Jerry's replay: a single Mini P.E.K.K.A walked in and sat in our half on 182 of 200 frames chipping the
+        # tower. Minions are immune to it and out-damage it, so against that class the air card is the answer -
+        # not a ground card that trades evenly and dies.
+        _nm = (t.get("name") or "").lower().replace(" ", "_")
+        _GROUND_ONLY = ("minipekka", "mini_p.e.k.k.a", "prince", "knight", "valkyrie", "giant", "hog_rider",
+                        "barbarian", "pekka", "skeleton", "goblin", "brawler", "bomber")
+        if _nm in _GROUND_ONLY:
+            _air = _pick(hand, "Minions", e)
+            if _air:
+                _tx = clear_of_towers(int(t["x"]))
+                _ty = max(getattr(s, "defend_y_min", 800),
+                          min(getattr(s, "defend_y_max", 1010), t["y"] + getattr(s, "defend_intercept_dy", 0)))
+                return {"card": _air, "target": (_tx, _ty),
+                        "reason": f"DEFEND-AIR-COUNTER x={t['x']} -> Minions vs ground-only {_nm}"}
         if tanky:
             candidates += [_pick(hand, "Mini", e), _pick(hand, "Valkyrie", e)]
         candidates += [_pick(hand, "Knight", e), _pick(hand, "Firecracker", e),

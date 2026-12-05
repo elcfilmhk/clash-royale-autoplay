@@ -1248,3 +1248,24 @@ def get(version: str) -> Strategy:
     if minor:
         return max(minor, key=lambda s: tuple(int(x) for x in s.version.split(".")))
     raise KeyError(f"unknown strategy version: {version}")
+
+
+# --- v7.20: answer a single ground-only melee unit with air, and meet it in front of the tower -------------
+V720 = Strategy(
+    version="7.20.0",
+    name="air-counter",
+    notes=("v7.9 + Jerry's report: a single Mini P.E.K.K.A walked in and sat in our half for 182 of 200 frames "
+           "chipping a tower. Two changes: (1) against ground-only melee (Mini P.E.K.K.A, Prince, Knight, "
+           "Valkyrie, Giant, Hog, Barbarians, skeletons, goblins) the engine now answers with Minions - air, "
+           "immune to them, and out-damages them; (2) the defender is placed 50 px TOWARD our tower from the "
+           "threat, so it body-blocks on the approach instead of spawning under a unit already at the tower."),
+    defence_enabled=True,
+    air_aware=True,
+    elixir_reserve=1.5,
+    defend_intercept_dy=50,
+    spells_enabled=True,
+    spell_finish_below=20,
+    spell_finish_min_elixir=4,
+    fireball_min_elixir=4.0,
+)
+REGISTRY["7.20"] = V720
