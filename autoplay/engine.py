@@ -123,6 +123,13 @@ def decide(state, s) -> Optional[dict]:
                        _pick(hand, "Minions", e)]
         if e > s.elixir_reserve:
             candidates.append(cheapest)
+        # Never answer a push with the win condition or a spell. A Giant spent defending is the
+        # win condition thrown away: measured 24 of 661 DEFEND decisions (3.6%) used the Giant and
+        # 32 (4.8%) used a spell, on a deck whose whole plan is Giant + support.
+        _SPELLS = ("Arrows", "Fireball", "Rocket", "Zap", "Lightning", "Poison")
+        _maxc = getattr(s, "defence_max_cost", 4)
+        candidates = [c for c in candidates
+                      if c and c.get("name") not in _SPELLS and c.get("cost", 99) <= _maxc]
         # layered defence: a high-HP threat gets two answers, not one
         if getattr(s, "layered_defence", False) and t["w"] >= 40 and e >= s.layer_min_elixir:
             pick = next((c for c in [_pick(hand, "Mini", e), _pick(hand, "Valkyrie", e)] if c), None)
