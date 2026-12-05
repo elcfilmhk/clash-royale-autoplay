@@ -855,7 +855,8 @@ class Runner:
             # archetype he is running and how much elixir he has already committed (a floor, not an estimate).
             try:
                 self.opp.observe(st.get("new_enemy"))
-                st["opp"] = self.opp.summary()
+                st["opp"] = self.opp.summary_at(float(st.get("elapsed") or 0.0),
+                                                float(st.get("elixir_mult") or 1.0))
                 if verbose and time.time() - self._opp_t > 30:
                     self._opp_t = time.time()
                     print(f"    [opp] {self.opp.line()}")

@@ -44,6 +44,9 @@ class Strategy:
     support_gap: int = 90               # how far behind an advancing unit the support is placed
     defensive_posture: bool = False      # opt-in: suppress attack modes when a tower is below 75%
     defence_max_cost: int = 4            # never spend a 5+ elixir card (the win condition) on defence
+    rush_enabled: bool = False            # attack hard when the opponent is provably out of elixir
+    rush_when_their_elixir_below: float = 3.0
+    rush_min_elixir: float = 6.0
     combo_over_minor_defence: bool = True  # support a live push instead of answering one small unit
     minor_threat_width: int = 45          # total enemy bar width below which a threat is "minor"
     measured: str = ""                   # ladder record, so a reverted variant states why
@@ -877,6 +880,54 @@ V716 = Strategy(
     bridge_push_at=0.0,
 )
 REGISTRY["7.16"] = V716
+
+V717 = Strategy(
+    version="7.17.0",
+    name="archetype-plus-rush",
+    notes=("v7.16 + rush. Jerry: 'if he is out of elixir and we have elixir, spend all and rush - he cannot defend'. "
+           "The opponent model already counts what he spent; elixir_now() turns that into an UPPER BOUND on what he "
+           "still holds (regen 1/2.8s capped at 10x, minus spend). RUSH fires only when even that optimistic bound is "
+           "<= 3 and we hold >= 6, aiming at his weakest tower's lane - and never while a threat is already in our "
+           "half, because that is a rush counter-push waiting to happen."),
+    win_condition="giant",
+    hold_for_wincon=True,
+    wincon_min_elixir=9.0,
+    defence_enabled=True,
+    spells_enabled=True,
+    arrows_min_targets=3,
+    fireball_min_targets=2,
+    fireball_min_elixir=4.0,
+    spell_allow_enemy_side=True,
+    cluster_px=120,
+    rush_enabled=True,
+    rush_when_their_elixir_below=3.0,
+    rush_min_elixir=6.0,
+    elixir_reserve=1.5,
+    air_aware=True,
+    giant_min_elixir=9.0,
+    giant_max_enemy_units=1,
+    push_clears="our_half",
+    giant_target=(400, 950),
+    giant_target_y=950,
+    counterpush=True,
+    counterpush_unit_y=800,
+    counterpush_min_elixir=4.0,
+    combo_min_elixir=3.0,
+    support_gap=90,
+    support_join_y=700,
+    river_y=520,
+    cycle_at=6.0,
+    cycle_target=(250, 900),
+    cycle_y=900,
+    defend_intercept_dy=0,
+    defend_y_min=800,
+    defend_y_max=1010,
+    defence_max_cost=4,
+    lane_targeting=True,
+    layered_defence=False,
+    bridge_push_at=0.0,
+)
+REGISTRY["7.17"] = V717
 
 V710 = Strategy(
     version="7.10.0",

@@ -193,6 +193,27 @@ def decide(state, s) -> Optional[dict]:
                     "reason": f"DEFEND {len(threats)} threat(s) x={t['x']} w={t['w']}"
                               f"{' tank' if tanky else ''}"}
 
+    # --- 2b. RUSH: he is out of elixir, so spend everything now -----------------
+    # Jerry: "if we have elixir and he is out, spend all to rush - he cannot defend". The elixir read is an
+    # upper bound (see OpponentModel.elixir_now), so this only fires when even the optimistic number is low.
+    _opp = state.get("opp") or {}
+    _his_max = _opp.get("elixir_max")
+    if (_his_max is not None and getattr(s, "rush_enabled", False)
+            and _his_max <= getattr(s, "rush_when_their_elixir_below", 3.0)
+            and e >= getattr(s, "rush_min_elixir", 6.0)
+            and not threats):
+        _towers = [b for b in (state.get("enemy_towers") or []) if b.get("w")]
+        _lane_x = 260
+        if _towers:
+            _weak = min(_towers, key=lambda b: b["w"])
+            _lane_x = int(_weak["x"])
+        # the win condition first if it is affordable, else the strongest damage card we hold
+        _rush = (_pick(hand, "Giant", e) or _pick(hand, "Mini", e) or _pick(hand, "Musketeer", e)
+                 or _pick(hand, "Knight", e) or cheapest)
+        if _rush and _rush["cost"] <= e:
+            return {"card": _rush, "target": (clear_of_towers(_lane_x), int(getattr(s, "giant_target_y", 950))),
+                    "reason": f"RUSH {_rush['name']} - his elixir <= {_his_max} (bound)"}
+
     # --- 3. SUPPORT / COUNTERPUSH: put damage behind whatever is already walking ---
     # This is the behaviour the deck is built for and the bot has never done: in 271 logged deploys, 1 landed
     # within 3 s of another, so every tank and every defender walked alone. Beatdown guides are unanimous that

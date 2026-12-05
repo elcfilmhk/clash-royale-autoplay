@@ -65,10 +65,28 @@ class OpponentModel:
             return "beatdown"
         return "cycle"
 
+    def elixir_now(self, elapsed: float, mult: float = 1.0) -> float:
+        """UPPER BOUND on the elixir he holds right now.
+
+        He regenerates one point per 2.8 s (faster at 2x/3x), capped at 10 per point of the multiplier.
+        What he spent is a FLOOR (we only see units that reached a frame), so subtracting it OVER-estimates
+        what is left. That is the safe direction for a rush: we only claim "he is out" when even the
+        optimistic bound is low, so a rush is never launched on an unproven read.
+        """
+        if elapsed <= 0:
+            return 10.0 * mult
+        regen = (elapsed / 2.8) * max(1.0, mult)
+        return max(0.0, min(10.0 * max(1.0, mult), regen) - self.elixir_spent)
+
     def summary(self) -> dict:
         return {"archetype": self.archetype(), "units": self.total_units,
                 "elixir_floor": self.elixir_spent,
                 "cards": dict(self.seen.most_common(6))}
+
+    def summary_at(self, elapsed: float, mult: float = 1.0) -> dict:
+        d = self.summary()
+        d["elixir_max"] = round(self.elixir_now(elapsed, mult), 1)
+        return d
 
     def line(self) -> str:
         s = self.summary()
