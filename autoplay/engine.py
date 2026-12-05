@@ -142,17 +142,29 @@ def decide(state, s) -> Optional[dict]:
     # within 3 s of another, so every tank and every defender walked alone. Beatdown guides are unanimous that
     # the tank alone is the mistake - the tank absorbs, the support does the damage.
     if getattr(s, "counterpush", False) and not _hurt:
-        lead = [u for u in our_units if u["y"] < s.counterpush_unit_y]
-        if lead and e >= s.counterpush_min_elixir:
+        river = getattr(s, "river_y", 520)
+        # Units already ACROSS the river are worth more than units walking towards it: the push is live, the
+        # tower is taking damage, and one more body converts it. Previously the support target was clamped to
+        # y >= 700 (our own half), so a card sent to help a unit at y=430 landed 270 px behind it and arrived
+        # alone - which is why "support" never turned into a grouped push.
+        across = [u for u in our_units if u["y"] < river]
+        lead = across or [u for u in our_units if u["y"] < s.counterpush_unit_y]
+        min_e = getattr(s, "combo_min_elixir", 3.0) if across else s.counterpush_min_elixir
+        if lead and e >= min_e:
             # ranged-first support: Musketeer and Archers out-range the tower, Minions fly over ground troops
             support = (_pick(hand, "Musketeer", e) or _pick(hand, "Archers", e)
                        or _pick(hand, "Minions", e) or _pick(hand, "Mini", e))
             if support:
-                # behind the lead unit, close enough to arrive before it dies
                 fx = int(sum(u["x"] for u in lead) / len(lead))
                 fy = int(sum(u["y"] for u in lead) / len(lead))
                 x = clear_of_towers(fx)
-                y = max(700, min(1010, fy + getattr(s, "support_gap", 90)))
+                pad = getattr(s, "support_gap", 90)
+                if across:
+                    # land just behind the river-crossing troops so it walks straight into the fight
+                    y = max(river - 40, min(getattr(s, "support_join_y", 700), fy + pad))
+                    return {"card": support, "target": (x, y),
+                            "reason": f"COMBO {support['name']} joins {len(across)} unit(s) across the river at y={y}"}
+                y = max(700, min(1010, fy + pad))
                 return {"card": support, "target": (x, y),
                         "reason": f"SUPPORT {support['name']} behind {len(lead)} advancing unit(s) at y={y}"}
 

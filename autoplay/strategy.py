@@ -43,6 +43,9 @@ class Strategy:
     counterpush: bool = False
     support_gap: int = 90               # how far behind an advancing unit the support is placed
     defensive_posture: bool = False      # opt-in: suppress attack modes when a tower is below 75%
+    river_y: int = 520                   # y of the river; units above it are across, on their side
+    combo_min_elixir: float = 3.0         # elixir needed to reinforce troops already across the river
+    support_join_y: int = 700            # furthest back a river-crossing reinforcement may be placed
     counterpush_min_elixir: float = 4.0
     counterpush_unit_y: int = 620        # our unit above this y = it is attacking
     # v4: tower-aware play
@@ -946,6 +949,51 @@ V712 = Strategy(
     bridge_push_at=0.0,
 )
 REGISTRY["7.12"] = V712
+
+V713 = Strategy(
+    version="7.13.0",
+    name="combo-when-across",
+    notes=("v7.12 plus grouping: when troops of ours are already across the river, reinforcing them outranks "
+           "everything except finishing a tower and answering a threat, at 3 elixir instead of 4. The bug this "
+           "fixes is geometric - the support target was clamped to y >= 700 (our own half), so a card meant to help "
+           "a unit standing at y=430 landed 270 px behind it, arrived late and fought alone. Cross-river "
+           "reinforcements now land at the river's edge (y ~ 480-700) and walk into the fight."),
+    win_condition="giant",
+    hold_for_wincon=True,
+    wincon_min_elixir=9.0,
+    defence_enabled=True,
+    spells_enabled=True,
+    arrows_min_targets=3,
+    fireball_min_targets=4,
+    spell_allow_enemy_side=True,
+    cluster_px=120,
+    spell_finish_below=20,
+    spell_finish_min_elixir=4.0,
+    elixir_reserve=1.5,
+    air_aware=True,
+    giant_min_elixir=9.0,
+    giant_max_enemy_units=1,
+    push_clears="our_half",
+    giant_target=(400, 950),
+    giant_target_y=950,
+    counterpush=True,
+    counterpush_unit_y=800,
+    counterpush_min_elixir=4.0,
+    combo_min_elixir=3.0,
+    support_gap=90,
+    support_join_y=700,
+    river_y=520,
+    cycle_at=6.0,
+    cycle_target=(250, 900),
+    cycle_y=900,
+    defend_intercept_dy=0,
+    defend_y_min=800,
+    defend_y_max=1010,
+    lane_targeting=True,
+    layered_defence=False,
+    bridge_push_at=0.0,
+)
+REGISTRY["7.13"] = V713
 
 V74 = Strategy(
     version="7.4.0",
