@@ -76,7 +76,12 @@ def decide(state, s) -> Optional[dict]:
     _ours = state.get("our_towers") or []
     _our_hp = sum(b.get("w", 0) for b in _ours) if _ours else None
     _full = getattr(s, "tower_bar_full", 83) * 2
-    _hurt = bool(_our_hp is not None and _our_hp < 0.75 * _full)
+    # Opt-in per strategy. This shipped as an unconditional engine rule, which silently contaminated the v7.9
+    # baseline it was supposed to be tested against: v7.9's two recorded losses logged SUPPORT=0 because the
+    # posture suppressed its attack modes whenever a tower was hurt. Measured lesson: an experiment belongs behind
+    # a flag, or it rewrites the thing it is measured against.
+    _hurt = bool(getattr(s, "defensive_posture", False)
+                 and _our_hp is not None and _our_hp < 0.75 * _full)
     state["_hurt"] = _hurt
 
     # --- 1. spells on a cluster (v6.3 can disable both spell and defence rules) (only worth it on >= N targets) -----------------

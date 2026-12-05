@@ -42,6 +42,7 @@ class Strategy:
     # counterpush
     counterpush: bool = False
     support_gap: int = 90               # how far behind an advancing unit the support is placed
+    defensive_posture: bool = False      # opt-in: suppress attack modes when a tower is below 75%
     counterpush_min_elixir: float = 4.0
     counterpush_unit_y: int = 620        # our unit above this y = it is attacking
     # v4: tower-aware play
@@ -828,6 +829,7 @@ REGISTRY["7.9"] = V79
 V710 = Strategy(
     version="7.10.0",
     name="adaptive-plus-defensive-posture",
+    defensive_posture=True,
     notes=("v7.9 with one added rule, from its own series: both losses were 3-CROWN losses while the bot was pushing "
            "(one spent 103 elixir attacking and still lost three towers). When a princess tower is already below "
            "75% the attack modes are suppressed - no Giant push, no support - and the bot only defends and cycles, "
