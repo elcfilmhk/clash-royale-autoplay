@@ -164,7 +164,7 @@ def decide(state, s) -> Optional[dict]:
             for name in ("Fireball", "Arrows"):
                 c = _pick(hand, name, e)
                 if c:
-                    return {"card": c, "target": (int(target["x"]), 210),
+                    return {"card": c, "target": (int(target["x"]), int(target.get("y", 210))),
                             "reason": f"FINISH {name} on tower w={target['w']}"}
 
     # --- 4. Giant push (lane chosen from the enemy towers' HP bars) ------------

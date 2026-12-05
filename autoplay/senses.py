@@ -184,7 +184,10 @@ class Senses:
                 pass
 
         threats = [u for u in enemies if u["y"] > OUR_HALF_Y]
-        enemy_towers = [b for b in raw if b["side"] == "enemy" and b["y"] < 300 and b["w"] >= 40]
+        # A damaged tower has a SHORTER bar, so a "w >= 40" filter deletes exactly the towers worth finishing:
+        # at 83 px full, 40 px is already half health and 25 px is a tower one spell from falling. Keep any bar
+        # wide enough to be a bar (>=6 px) and let the strategy decide what is damaged.
+        enemy_towers = [b for b in raw if b["side"] == "enemy" and b["y"] < 300 and b["w"] >= 6]
         our_towers = [b for b in raw if b["side"] == "ours" and 780 < b["y"] < 900]
         return {"elixir": elix, "elixir_conf": elix_conf, "hand": hand, "enemy_units": enemies,
                 "threats": threats, "towers": towers, "all_units": units,

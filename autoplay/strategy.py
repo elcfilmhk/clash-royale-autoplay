@@ -905,6 +905,48 @@ V711 = Strategy(
 )
 REGISTRY["7.11"] = V711
 
+V712 = Strategy(
+    version="7.12.0",
+    name="adaptive-plus-spells-plus-finish",
+    notes=("v7.11 plus finishing kills: Fireball/Arrows straight at an enemy tower whose bar is nearly gone (<=20 px "
+           "of the 83 px full bar) once 4 elixir is available, before any other decision. This was unreachable "
+           "before: senses threw away enemy towers with w < 40, i.e. every damaged tower, so the finish branch had "
+           "nothing to fire at even when spell_finish_below was set. The bar filter is now >=6 px, and the spell is "
+           "aimed at the tower's own y instead of a hardcoded 210."),
+    win_condition="giant",
+    hold_for_wincon=True,
+    wincon_min_elixir=9.0,
+    defence_enabled=True,
+    spells_enabled=True,
+    arrows_min_targets=3,
+    fireball_min_targets=4,
+    spell_allow_enemy_side=True,
+    cluster_px=120,
+    spell_finish_below=20,
+    spell_finish_min_elixir=4.0,
+    elixir_reserve=1.5,
+    air_aware=True,
+    giant_min_elixir=9.0,
+    giant_max_enemy_units=1,
+    push_clears="our_half",
+    giant_target=(400, 950),
+    giant_target_y=950,
+    counterpush=True,
+    counterpush_unit_y=800,
+    counterpush_min_elixir=4.0,
+    support_gap=90,
+    cycle_at=6.0,
+    cycle_target=(250, 900),
+    cycle_y=900,
+    defend_intercept_dy=0,
+    defend_y_min=800,
+    defend_y_max=1010,
+    lane_targeting=True,
+    layered_defence=False,
+    bridge_push_at=0.0,
+)
+REGISTRY["7.12"] = V712
+
 V74 = Strategy(
     version="7.4.0",
     name="giant-race-no-defence",
