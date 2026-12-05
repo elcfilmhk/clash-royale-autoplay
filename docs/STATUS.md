@@ -327,3 +327,14 @@ attempt and it needs one manual tap in game (收藏 -> 牌組 -> empty slot -> p
 Also learned: the card picker rendered a completely blank list until the app was force-stopped and relaunched, so a
 blank picker is a rendering bug, not an empty collection. Even after the restart the picker's thumbnails are ~70 px,
 too small for the ORB matcher (best template score 0.51) - deck editing needs a dedicated capture at native scale.
+
+### 10-match v7.9 series with the restored deck: 5W-5L (games 3-5 were a 3-win streak)
+
+Crowns per match (gold ours/theirs, ~4800/crown): 0/1, 0/1, 2/1, 3/2, 1/0, 0/1, 2/1, 0/3, 0/3, 2/1.
+Every loss again scored ZERO crowns; every win scored 1-3. Aggregate v7.9 is now 22W-18L over 40 = 55% [40,70].
+
+Mode mix separated the losses from the wins: the two opening losses had ZERO Giant pushes (24 and 22 deploys, all
+defence and cycling), while every win contained at least one push or a heavy defensive match. Game 8 lost 0-3 with
+only 14 deploys and game 9 collapsed at 4 deploys - a stall, not a strategy loss.
+
+P(5 straight wins) at 55% = 5.0% per 5 games, so the streak requirement is a lottery until the win rate moves.
