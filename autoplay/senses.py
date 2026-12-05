@@ -8,16 +8,20 @@ import numpy as np
 from PIL import Image
 from scipy import ndimage
 
-from .cards_hist import build as build_tpl, match
+from .cards_hist import build as build_tpl, match, score_matrix, assign
 
 Y0, Y1 = 120, 1080     # includes the enemy tower bars (~y150-200); HUD (>1080) excluded
 UNIT_Y0 = 260          # a *unit* bar must be below this (above it are enemy tower bars)
 OUR_HALF_Y = 770          # below this = our side of the river (tower bars sit at y~838)
 BAR_ROW = 1312
-# Measured in a live battle by tools/calibrate_hand.py (tap sweep): the four hands sit 140 px apart at
-# x = 200, 340, 480, 620. The old constants (272/414/556/698) were ~75 px right of every card, which is
-# why taps landed on the gap or the neighbouring card and silently did nothing.
-SLOTS = [(200, 1190), (340, 1190), (480, 1190), (620, 1190)]
+# Measured from the recorded battle frames, not from a tap sweep. Averaging 12 frames and profiling the
+# card-body band (y 1150-1260) shows four bright plateaus separated by dark gaps at x = 320, 472, 616:
+#   card 1 body x 200-312 (centre 256)   card 2 x 328-464 (centre 396)
+#   card 3 body x 480-608 (centre 540)   card 4 x 624-716 (centre 676)
+# and the card's vertical span is y 1112-1268. The earlier constants (200/340/480/620) were the cards' LEFT
+# EDGES, so every crop and every tap sat half a card to the left - the reason hand reads were garbage.
+# A tap sweep cannot find centres: any tap inside the card plays it, so it only tells you a card is there.
+SLOTS = [(256, 1190), (396, 1190), (540, 1190), (676, 1190)]
 
 
 def quant(x, y):
@@ -78,15 +82,26 @@ class Senses:
 
         # hand
         pil = Image.fromarray(img)
+        # Identity by ASSIGNMENT, not per-slot argmax. A deck holds one copy of each card, so a real hand can
+        # never show the same card twice - but reading slots independently produces exactly that
+        # ('Knight, Knight, Knight, Knight' in the probe logs), because a mis-scored slot collapses onto a
+        # neighbour's card. Scoring every slot against every card and taking the best injective assignment
+        # makes duplicates impossible by construction and keeps the whole deck's cost as a cross-check.
+        centres = [cx for cx, _ in SLOTS]
+        S = score_matrix(pil, self.tpl, centres, SLOTS[0][1], 68, 78)
+        idx, total, second = assign(S)
+        # How committed is the decoder to THIS hand? The gap between the best and second-best injective
+        # assignment. Per-slot margins were meaningless (they ignored the injectivity constraint and came out
+        # negative in 11 of 48 slots); this one is measured against a genuinely different hand.
+        _gap = None if second != second else round(float(total - second), 3)   # NaN-safe
+        self.hand_score = round(float(total), 2)
+        self.hand_gap = _gap
+        self.hand_amb = bool(_gap is not None and _gap < 0.15)
         hand = []
         for i, (cx, cy) in enumerate(SLOTS):
-            # Per-slot calibration. Fixed slot centres drift with the UI (measured: best match for the
-            # third card sat ~30 px left of the constant), and a mis-aimed tap plays the neighbouring card
-            # or nothing at all - the deploy probe caught deploys whose elixir drop did not match the card.
-            # Fixed centres (measured by tapping, see tools/calibrate_hand.py). A per-slot sweep for the best
-            # match was tried and REMOVED: each slot drifted independently, two slots could converge on the same
-            # card and the hand then read 'Archers, Archers, Knight, Minions' - a hand no deck can hold.
-            b, s = match(pil, self.tpl, cx, cy, 68, 78)
+            j = idx[i]
+            name, cost, _h = self.tpl[j]
+            other = max((S[i, k] for k in range(len(self.tpl)) if k != j), default=0.0)   # informational only
             used_x = cx
             # Playability, straight from the pixels. Clash Royale greys a card out when the player cannot
             # afford it and leaves the slot blank for a few frames while the next card slides in. Tapping
@@ -95,8 +110,12 @@ class Senses:
             sat = float((crop.max(axis=2) - crop.min(axis=2)).mean())
             val = float(crop.mean())
             ready = (sat >= 26.0) and (val >= 55.0)
-            hand.append({"slot": i + 1, "name": b[1], "cost": int(b[2]), "x": used_x, "y": cy,
-                         "conf": round(b[0], 2), "margin": round(b[0] - s[0], 2),
+            # Per-slot ambiguity: how much this slot's chosen card beats the best OTHER card for that slot.
+            # The frame-global flag made the engine's "prefer confident cards" filter inert.
+            _slot_margin = float(S[i, j] - other)
+            hand.append({"slot": i + 1, "name": name, "cost": int(cost), "x": used_x, "y": cy,
+                         "conf": round(float(S[i, j]), 2), "margin": round(_slot_margin, 3),
+                         "amb": bool(_slot_margin < 0.12),
                          "sat": round(sat, 1), "val": round(val, 1), "ready": ready})
 
         # bars

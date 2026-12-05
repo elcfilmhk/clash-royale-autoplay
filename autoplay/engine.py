@@ -57,6 +57,12 @@ def decide(state, s) -> Optional[dict]:
     playable = [h for h in hand if h.get("ready", True) and h["cost"] <= e]
     if not playable:
         return None
+    # Prefer cards from a hand the decoder actually committed to. `amb` means the best and second-best injective
+    # assignments were within 0.15 of each other, i.e. the identity is a coin flip; the card is still playable,
+    # it just should not be the first choice when a confident alternative exists.
+    sure = [h for h in playable if not h.get("amb")]
+    if sure:
+        playable = sure
     hand = playable
 
     threats = sorted(state["threats"], key=lambda b: -b["y"])
@@ -151,11 +157,19 @@ def decide(state, s) -> Optional[dict]:
             weakest = min(b["w"] for b in towers)
             ahead = weakest <= s.tower_bar_full - s.ahead_tower_bar_delta
         # no tower bars visible = no evidence we are ahead = do not push
+    # Double/triple elixir: the same push costs a smaller share of the bar, so the requirement drops. Holding
+    # for 9 elixir at 2x is the "waste power" behaviour - the bar caps while the Giant waits.
+    _m2 = state.get("elixir_mult", 1.0) or 1.0
+    _giant_min = max(6.0, float(getattr(s, "giant_min_elixir", 9.0)) - (_m2 - 1.0))
     push_ok = (not getattr(s, "giant_only_when_ahead", False)) or ahead
     gate_units = (threats if getattr(s, "push_clears", "field") == "our_half" else enemy_units)
-    if (giant and push_ok and e >= s.giant_min_elixir
+    if (giant and push_ok and e >= _giant_min
             and len(gate_units) <= s.giant_max_enemy_units):
-        target = s.giant_target
+        # Apply the corpus depth unconditionally. It used to sit inside the lane_targeting branch, which only
+        # runs when both enemy towers are visible AND unequal, so in practice every push used the dataclass
+        # default (400, 940) - our own back wall, three tiles behind the princess tower.
+        _gy = getattr(s, "giant_target_y", None)
+        target = (s.giant_target[0], _gy) if _gy else s.giant_target
         if getattr(s, "lane_targeting", False):
             tw = state.get("enemy_towers") or []
             left = [b for b in tw if b["x"] < 400]
@@ -187,9 +201,36 @@ def decide(state, s) -> Optional[dict]:
     # Elixir arrives 1x/2x/3x as the match clock runs; the cycle threshold is a share of the bar, so scale it
     # with the rate or the bot keeps hoarding while the opponent doubles up.
     _m = state.get("elixir_mult", 1.0) or 1.0
-    if e >= (s.cycle_at / _m):
+    _thresh = s.cycle_at / _m
+    # Opening: inside the first opening_seconds the bot deploys as soon as the cheapest card is affordable.
+    # Waiting for a near-full bar at 0-20 s is what produced the 7-deploy, 0-damage losses: the opponent's
+    # first push lands while we are still holding elixir, and the match is decided before the cycle starts.
+    _elapsed = state.get("elapsed") or 0.0
+    _open_s = getattr(s, "opening_seconds", 0.0) or 0.0
+    _opening = bool(_open_s and _elapsed < _open_s)
+    if _opening:
+        _thresh = min(_thresh, float(cheapest["cost"]))
+    if e >= _thresh:
+        # Hold for the win condition. Measured: cycle_at 8.0 is BELOW giant_min_elixir 9.0, so the bot dumped a
+        # cheap card at 8 and never reached 9 - the Giant was in hand all match and PUSH Giant fired 0 times in
+        # back-to-back matches, while the deck dealt 0 tower damage. Cycling is only correct when the elixir
+        # cannot be spent on the card the strategy is actually built around.
+        # win_condition is a MODE ("giant" = push to win, "cycle" = chip), not a card name; map it to the card
+        # that elixir should be saved for. Before this, hold-for-wincon compared "giant" against hand names
+        # like "Giant" and therefore never fired at all.
+        _wc_mode = str(getattr(s, "win_condition", "")).lower()
+        _wc = "Giant" if _wc_mode == "giant" else str(getattr(s, "hold_card", "") or "")
+        if getattr(s, "hold_for_wincon", True) and _wc and not _opening:
+            _wc_in_hand = any(h["name"] == _wc for h in hand)
+            _wc_need = max(float(getattr(s, "wincon_min_elixir", 9.0)) - (_m2 - 1.0),
+                           float(next((h["cost"] for h in hand if h["name"] == _wc), 0)))
+            # Hold only when the Giant is within reach of the current bar. Holding from 3 elixir froze the bot
+            # for 12-40 s at a time (86% of all idle time in 11 recorded matches); holding from 6.5 costs a
+            # couple of seconds and still banks the push.
+            if _wc_in_hand and e >= (_wc_need - 2.5) and e < _wc_need and e < (9.4 if _m2 < 2 else 9.9):
+                return None
         target = getattr(s, "cycle_target", SAFE)
-        why = f"CYCLE at {e} elixir"
+        why = f"{'OPENING ' if _opening else ''}CYCLE at {e} elixir"
         # v6.9: placement by role instead of one constant. A tank is worth sending to the bridge; a
         # ranged troop wants to stand behind whatever is already walking; cheap cycle cards go to the back
         # of the lane we are least likely to get punished in.
@@ -208,7 +249,8 @@ def decide(state, s) -> Optional[dict]:
             y_by_cost = getattr(s, "cycle_y_by_cost", None) or {}
             y = y_by_name.get(cheapest["name"], y_by_cost.get(cheapest["cost"], getattr(s, "cycle_y", 900)))
             target = (lanes[lane], y)
-            why = f"CYCLE at {e} elixir (lane {lane}, y={y} for cost {cheapest['cost']})"
+            why = (f"{'OPENING ' if _opening else ''}CYCLE at {e} elixir "
+                   f"(lane {lane}, y={y} for cost {cheapest['cost']})")
         return {"card": cheapest, "target": target, "reason": why}
 
     return None

@@ -29,6 +29,15 @@ class Strategy:
     # economy
     elixir_reserve: float = 2.0          # never go below this when defending
     cycle_at: float = 9.5                # dump a cheap card at this elixir
+    # Opening window. cycle_at is a "never leak elixir" rule for the mid-game, but at 0-20 s it reads as
+    # "stand still while the opponent pushes": measured series losses had 7 deploys and 0 damage while the
+    # wins had 16-65 deploys and 9.6k-13.8k damage. Inside this window the bot plays the cheapest card as
+    # soon as it is affordable instead of waiting for a full bar.
+    opening_seconds: float = 20.0
+    opening_margin: float = 0.15         # affordability margin used inside the opening window (see runner)
+    win_condition: str = "Giant"    # the card the strategy is built around (drives hold-for-wincon below)
+    hold_for_wincon: bool = True    # do not cycle away elixir that the win condition needs
+    wincon_min_elixir: float = 9.0  # elixir the win condition needs before it may be played
     cycle_target: tuple = (250, 900)     # where a cycle card goes
     # counterpush
     counterpush: bool = False
@@ -674,6 +683,108 @@ V73 = Strategy(
     bridge_push_at=0.0,
 )
 REGISTRY["7.3"] = V73
+
+V75 = Strategy(
+    version="7.5.0",
+    name="ranged-cycle-reaches-the-river",
+    notes=("Same strategy as v7.3 with one placement change. Measured on the frames the bot itself saw: our "
+           "units were on the enemy half of the board in 1 of 102 frames (match 1) and 2 of 117 (match 2), and "
+           "both matches dealt 0 tower damage. Cause: the cycle placed Archers and Musketeer at y=1047, our own "
+           "back line, so they had ~700 px to walk and died on the way - the cycle could never chip. v7.5 keeps "
+           "everything else identical (cycle_at 8.0, Giant gate untouched) and moves the two ranged cards to "
+           "y=760, just behind the bridge, so a cycle card can actually reach a tower."),
+    win_condition="cycle",
+    defence_enabled=True,
+    spells_enabled=True,
+    elixir_reserve=2.0,
+    air_aware=True,
+    giant_min_elixir=9.0,
+    giant_max_enemy_units=0,
+    push_clears="field",
+    giant_target_y=754,
+    cycle_at=8.0,
+    cycle_target=(355, 754),
+    cycle_split=True,
+    cycle_lanes=(330, 470),
+    cycle_y=838,
+    cycle_y_by_name={"Giant": 754, "Mini P.E.K.K.A": 754, "Knight": 838, "Minions": 760,
+                     "Archers": 760, "Musketeer": 760, "Fireball": 420, "Arrows": 460},
+    defend_intercept_dy=0,
+    counterpush=False,
+    lane_targeting=True,
+    layered_defence=False,
+    spell_finish_below=0,
+    bridge_push_at=0.0,
+)
+REGISTRY["7.5"] = V75
+
+V76 = Strategy(
+    version="7.6.0",
+    name="giant-enabled-cycle",
+    notes=("v6.3's churn, but with the deck's only win condition actually playable. Measured reason: in 12 recent "
+           "matches PUSH Giant fired 0 times, every loss dealt exactly 0 tower damage, and two of eight deck slots "
+           "(Giant 5, Fireball 4) were never played because the cycle always takes the cheapest card - 34 of 40 "
+           "deploys came from one slot in one match. v7.6 keeps cycle_at 6.0, no defence, no spells and the same "
+           "cycle placement, but sets giant_min_elixir to 9.0, allows the push when OUR half is clear "
+           "(push_clears='our_half', at most one enemy unit) instead of demanding an empty field, and holds elixir "
+           "for the Giant instead of dumping it at 6."),
+    win_condition="giant",
+    hold_for_wincon=True,
+    wincon_min_elixir=9.0,
+    defence_enabled=False,
+    spells_enabled=False,
+    elixir_reserve=2.0,
+    air_aware=False,
+    giant_min_elixir=9.0,
+    giant_max_enemy_units=1,
+    push_clears="our_half",
+    giant_target_y=754,
+    cycle_at=6.0,
+    cycle_target=(250, 900),
+    cycle_y=900,
+    defend_intercept_dy=0,
+    counterpush=False,
+    lane_targeting=True,
+    layered_defence=False,
+    spell_finish_below=0,
+    bridge_push_at=0.0,
+)
+REGISTRY["7.6"] = V76
+
+V78 = Strategy(
+    version="7.8.0",
+    name="giant-cycle-plus-defence",
+    notes=("v7.6 with defence switched on, which is the one thing every measurement points at. Evidence: after "
+           "fixing Giant depth (16/16 pushes at the river instead of behind our tower), the 43% idle freeze and "
+           "elixir waste (100% of generated elixir spent, 3% leaked), the record was still 1W-4L and 3 of the 4 "
+           "losses scored ZERO crowns while conceding 1-3. Every loss logs defends=0 because defence_enabled was "
+           "False - not because sensing failed. This variant answers threats in our half with a cheap card and "
+           "keeps the Giant push otherwise."),
+    win_condition="giant",
+    hold_for_wincon=True,
+    wincon_min_elixir=9.0,
+    defence_enabled=True,
+    spells_enabled=False,
+    elixir_reserve=1.5,
+    air_aware=True,
+    giant_min_elixir=9.0,
+    giant_max_enemy_units=1,
+    push_clears="our_half",
+    giant_target=(400, 754),
+    giant_target_y=754,
+    cycle_at=6.0,
+    cycle_target=(250, 900),
+    cycle_y=900,
+    defend_intercept_dy=0,
+    defend_y_min=800,
+    defend_y_max=1010,
+    counterpush=False,
+    lane_targeting=True,
+    layered_defence=False,
+    spell_finish_below=0,
+    bridge_push_at=0.0,
+)
+REGISTRY["7.8"] = V78
 
 V74 = Strategy(
     version="7.4.0",
