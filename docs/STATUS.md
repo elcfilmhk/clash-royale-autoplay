@@ -199,3 +199,30 @@ worse: one match, 13 deploys, 0 frames across the river, 14,691 conceded (three 
 **Re-measured with the fixed actuator: v6.3 (cycle-only, no defence) wins again** - 25 deploys, 0 defends, 4,616
 dealt and 0 conceded, lane 25/25. That is consistent with the whole session's evidence: every defence-heavy
 variant loses, and the churn policy is the only one that has ever produced a live streak.
+
+## 2026-12-05 — defence was the lever; placement, elixir and idle time were not
+
+Five-match ladder series, one change at a time, with the same deck and the verified actuator.
+
+**v7.6 with the review fixes — 1W-4L, and the fixes all worked.** Giant depth 16/16 pushes at (400,754) instead of
+(400,940) behind our tower; idle reduced to a single 13.5 s gap (was 12-40 s silences covering 43% of every match);
+elixir 80 generated / 80 spent (100%), 3% leaked. Three of the four losses still scored **zero crowns** and every
+loss logged `defends=0` — not because sensing failed, but because `defence_enabled=False` in the strategy.
+
+**v7.8 (defence on, one change) — 3W-2L, defence firing 8-21 times per match.**
+
+| # | result | defends | crowns ours / theirs |
+|---|---|---|---|
+| 1 | win | 21 | 2 / 1 |
+| 2 | loss | 11 | 0 / 1 |
+| 3 | loss | 14 | 1 / 2 |
+| 4 | win | 8 | 2 / 1 |
+| 5 | win | 10 | 1 / 0 |
+
+Zero-crown losses went from 3 of 5 to 1 of 5. n=5, so this is a promising single series, not proof — but it is the
+first change this session that moved the outcome after four that did not (placement depth, hand geometry,
+elixir accounting, idle/wincon hold).
+
+**Retractions carried forward:** `gold ours/theirs` is a crown-PIXEL count (~4,800 per crown), not damage; the
+simulator is not a usable gate at level 11 versus the account's levels 1-3 (it produces 0/60 zero-damage matches
+where live produces 8/13).
