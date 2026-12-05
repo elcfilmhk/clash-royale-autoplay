@@ -1271,3 +1271,22 @@ V720 = Strategy(
     fireball_min_elixir=4.0,
 )
 REGISTRY["7.20"] = V720
+
+
+# --- v7.21: v7.9 exactly, plus the defence fixes. v7.20 was a trap -------------------------------
+# v7.20 was constructed as a fresh Strategy(), so every field I did not name quietly took the CLASS DEFAULTS
+# rather than v7.9's values: cycle_at 9.5 instead of 6.0, giant_min_elixir 8.0 instead of 9.0, giant_target
+# y=940 instead of 950. Block 29 (1W-4L) therefore tested "v7.9 + defence fix" only in name. v7.21 clones
+# v7.9 attribute-for-attribute and then changes ONLY the defence targeting.
+V721 = Strategy(**{k: v for k, v in vars(REGISTRY["7.9"]).items() if not k.startswith("_")})
+V721.version = "7.21.0"
+V721.name = "v79-defence-fixed"
+V721.notes = ("v7.9 (adaptive-modes) with nothing changed except the three defence defects Jerry's replay exposed: "
+              "(1) defenders land BETWEEN the threat and our tower instead of behind it [floor threat.y+20, window "
+              "780-1060, intercept +50]; (2) ground-only melee (Mini P.E.K.K.A/Prince/Knight/Valkyrie/Giant/Hog) is "
+              "answered with Minions, which they cannot hit; (3) every other v7.9 number is preserved exactly, so a "
+              "result change is attributable to the defence fix and not to silently inherited defaults.")
+V721.defend_intercept_dy = 50
+V721.defend_y_min = 780
+V721.defend_y_max = 1060
+REGISTRY["7.21"] = V721
