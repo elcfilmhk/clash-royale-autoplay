@@ -953,6 +953,7 @@ REGISTRY["7.12"] = V712
 V713 = Strategy(
     version="7.13.0",
     name="combo-when-across",
+    measured="1W-5L over 6 ladder matches",
     notes=("v7.12 plus grouping: when troops of ours are already across the river, reinforcing them outranks "
            "everything except finishing a tower and answering a threat, at 3 elixir instead of 4. The bug this "
            "fixes is geometric - the support target was clamped to y >= 700 (our own half), so a card meant to help "
@@ -998,6 +999,7 @@ REGISTRY["7.13"] = V713
 V714 = Strategy(
     version="7.14.0",
     name="combo-with-real-tower-bars",
+    measured="0W-6L over 6 ladder matches",
     notes=("v7.13 with the tower detector fixed. v7.13's six-match series was 1W-5L even though every new behaviour "
            "fired (SPELL 1-3, COMBO 0-3, FINISH 1-4 per match), and match 4 fired four FINISH spells and scored zero "
            "crowns. Cause: the enemy-tower detector reported FOUR bars on a board with three - (556,165,33), "

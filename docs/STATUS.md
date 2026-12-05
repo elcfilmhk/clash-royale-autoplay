@@ -252,3 +252,29 @@ in the registry as a documented negative result and v7.9 is the default again.
 
 Sequence for the adaptive line, all measured: v7.9 3W-2L -> v7.10 0W-5L. Neither is a 5-win streak; v7.9 remains the
 best adaptive config and needs replication with recordings.
+
+### Three additions from replay review measured WORSE, and the reason is the account, not the policy
+
+Jerry reviewed three replays and asked for: Arrows on swarms, spells to finish a low tower, and grouping the push
+when troops are already across the river. Each exposed a genuine perception bug and each was implemented:
+
+  Arrows on swarms   -> spells were off only by inheritance from v6.3; ONNX finds 17-20 units on single frames
+  finish spells      -> senses discarded every tower with a bar < 40 px, i.e. every tower worth finishing
+  combo across river -> support target was clamped to y >= 700, so reinforcements landed 270 px behind the push
+  (found later)      -> the tower detector reported FOUR bars on a three-tower board, incl. an 88 px bar
+
+Measured, six matches each, recording on:
+
+  v7.9  (modes + support)          3W-3L   (and 3W-2L, 3W-2L earlier)  = 9W-7L = 56%
+  v7.13 (+ spells + finish + combo) 1W-5L
+  v7.14 (v7.13, real tower bars)    0W-6L
+
+So the behaviours Jerry correctly identified as missing made the bot worse when enabled. Reverted to v7.9.
+
+**Why: the account owns 10 of 123 cards, at levels 1-3** (data/collection.json, observed 2026-12-04). The deck runs
+Archers 1, Minions 1, Arrows 1, Knight 2, Giant 3, Musketeer 3, Fireball 3, Mini P.E.K.K.A 3. A level-1 Arrows does
+not clear a level-9 swarm, and a level-1 Minions dies to any tower shot. At ~2,900 trophies the opposition is far
+past this.
+
+The loss signature has never changed across seven configurations: **0 crowns, one tower conceded.** The bot defends
+to roughly par and cannot convert, which is what a 3-6 level gap does. No decision-layer change fixes it.
