@@ -15,9 +15,10 @@ UNIT_Y0 = 260          # a *unit* bar must be below this (above it are enemy tow
 UNIT_Y1 = 1030         # and above this: the king tower bar sits at y~1077 and was being read as a unit,
                        # which produced an impossible "land" point (397,1077) on card after card and made
                        # the placement audit look like 7 tiles of error when the cards were fine
-OUR_HALF_Y = 600          # an enemy past y=600 has crossed the bridge area and is a threat.
-                          # 770 was far too deep: a massed push was ignored until it was almost on
-                          # the tower, which is why "many opponents coming" produced no defence.
+OUR_HALF_Y = 700          # Compromise, measured. 770 ignored a massed push until it was nearly on the tower;
+                          # 600 made "our half is clear" almost never true, which silently disabled the Giant
+                          # push and took the record from 42% (blocks 1-6) to 24% (blocks 7-14). 700 keeps the
+                          # extra warning without starving the attack.
 BAR_ROW = 1312
 # Measured from the recorded battle frames, not from a tap sweep. Averaging 12 frames and profiling the
 # card-body band (y 1150-1260) shows four bright plateaus separated by dark gaps at x = 320, 472, 616:
