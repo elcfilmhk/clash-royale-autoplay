@@ -38,6 +38,7 @@ class Runner:
         self.sen = Senses(deck_png=os.path.join(os.path.dirname(__file__), "deck1.png"))
         self.deploys = 0
         self.deploy_attempts = 0
+        self._fails = {}          # consecutive deploy failures per card name (drives the escalating rest)
         self.elix_gen = self.elix_spent = self.elix_leak = 0.0
         self._elix_last = None
         self._elix_t = None
@@ -295,7 +296,11 @@ class Runner:
         if p["tries"] >= 1:
             print(f"    [deploy] {p['name']} slot {p['slot']}: still in hand after retry - giving up")
             self._slot_failed[p["slot"]] = True
-            self._card_rest[p["name"]] = time.time() + 4.0
+            # Escalate the rest. Block 21 logged 31 failed deploys, 21 on ONE card ("Minions"), each wasting
+            # a 2-3 s select-tap-retry cycle; a flat 4 s rest let it come straight back and fail again.
+            _fails = self._fails.get(p["name"], 0) + 1
+            self._fails[p["name"]] = _fails
+            self._card_rest[p["name"]] = time.time() + (4.0 if _fails == 1 else (10.0 if _fails == 2 else 20.0))
             self.played_by["gaveup"] += 1
             self._pending = None
             return
@@ -810,6 +815,7 @@ class Runner:
             self._slot_used[slot] = time.time()
             self._slot_failed[slot] = False
             self._card_rest.pop(card["name"], None)
+            self._fails.pop(card["name"], None)
             self._pending_cost = getattr(self, '_pending_cost', {})
             self._pending_cost[card["name"]] = card["cost"]
             self._pending = {"slot": slot, "name": card["name"], "target": target, "x": ax, "tries": 0}
@@ -1141,6 +1147,7 @@ class Runner:
             self._slot_used = {}
             self._slot_failed = {}
             self._card_rest = {}
+            self._fails = {}
             if streak >= n:
                 print(f"\n*** {n} consecutive wins ***")
                 break
