@@ -294,3 +294,20 @@ unspent** - the control loop spends frames refining a gesture while the elixir b
 not help if the bot cannot afford to act often enough.
 
 Reverted to open-loop v7.9: 12W-10L = 55% [34,75] over 22 matches, the best measured configuration.
+
+### Deck swap attempt failed and left the deck one card short - manual fix needed
+
+Goal was Arrows (level 1) -> Goblin Hut (level 3) to test the only remaining lever with a mechanism behind it.
+
+What worked: reading the deck grid by ORB against official art (tools/match_cards.py named all 8 slots, 42-117
+matches, margins 12-82), locating the Arrows slot and opening its detail panel.
+
+What did not: the card picker. It exposes no text (art only), its tiles are cut off at the bottom edge (126x113
+visible) so ORB matching scores below threshold, and OCR reads only tab labels. Tapping blind added nothing and
+removed the card instead: the deck is now SEVEN cards and the game silently refuses to start a battle - tapping
+對戰 does nothing, no warning. The bot reports "could not start a battle".
+
+Lesson for the tooling: deck editing needs its own capture path (scroll the picker fully into view, then match), not
+blind taps. Do not tap positions inside the picker without first identifying the card.
+
+Restore by hand in-game (收藏 -> 牌組 -> the empty slot -> pick any owned card), or say which card to slot in.
