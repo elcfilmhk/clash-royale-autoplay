@@ -147,7 +147,10 @@ def decide(state, s) -> Optional[dict]:
         _rush = (_pick(hand, "Giant", e) or _pick(hand, "Mini", e) or _pick(hand, "Musketeer", e)
                  or _pick(hand, "Knight", e) or cheapest)
         if _rush and _rush["cost"] <= e:
-            return {"card": _rush, "target": (clear_of_towers(_lane_x), int(getattr(s, "giant_target_y", 950))),
+            # A rush is quick pressure: place at the BRIDGE, not at our own back. It was using giant_target_y
+            # (950, our half), so the "rush" walked the whole field before arriving - measured in a block-14
+            # match: 'RUSH Musketeer @(409,950)'.
+            return {"card": _rush, "target": (clear_of_towers(_lane_x), int(getattr(s, "rush_target_y", 700))),
                     "reason": f"RUSH {_rush['name']} - his elixir <= {_his_max} (bound)"}
 
     # --- 1c. ATTACK FLOOR: stop defending forever ---------------------------------

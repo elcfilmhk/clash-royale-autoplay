@@ -47,6 +47,7 @@ class Strategy:
     rush_enabled: bool = False            # attack hard when the opponent is provably out of elixir
     rush_when_their_elixir_below: float = 3.0
     rush_min_elixir: float = 6.0
+    rush_target_y: int = 700             # rush lands at the bridge, never at our own back
     attack_floor_enabled: bool = False    # push when the bar is full even if we are still defending
     attack_floor_elixir: float = 9.0
     attack_floor_max_danger: int = 150
