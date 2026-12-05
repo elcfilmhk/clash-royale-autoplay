@@ -165,7 +165,11 @@ def decide(state, s) -> Optional[dict]:
     gate_units = (threats if getattr(s, "push_clears", "field") == "our_half" else enemy_units)
     if (giant and push_ok and e >= _giant_min
             and len(gate_units) <= s.giant_max_enemy_units):
-        target = s.giant_target
+        # Apply the corpus depth unconditionally. It used to sit inside the lane_targeting branch, which only
+        # runs when both enemy towers are visible AND unequal, so in practice every push used the dataclass
+        # default (400, 940) - our own back wall, three tiles behind the princess tower.
+        _gy = getattr(s, "giant_target_y", None)
+        target = (s.giant_target[0], _gy) if _gy else s.giant_target
         if getattr(s, "lane_targeting", False):
             tw = state.get("enemy_towers") or []
             left = [b for b in tw if b["x"] < 400]
@@ -220,7 +224,10 @@ def decide(state, s) -> Optional[dict]:
             _wc_in_hand = any(h["name"] == _wc for h in hand)
             _wc_need = max(float(getattr(s, "wincon_min_elixir", 9.0)) - (_m2 - 1.0),
                            float(next((h["cost"] for h in hand if h["name"] == _wc), 0)))
-            if _wc_in_hand and e < _wc_need and e < (9.4 if _m2 < 2 else 9.9):
+            # Hold only when the Giant is within reach of the current bar. Holding from 3 elixir froze the bot
+            # for 12-40 s at a time (86% of all idle time in 11 recorded matches); holding from 6.5 costs a
+            # couple of seconds and still banks the push.
+            if _wc_in_hand and e >= (_wc_need - 2.5) and e < _wc_need and e < (9.4 if _m2 < 2 else 9.9):
                 return None
         target = getattr(s, "cycle_target", SAFE)
         why = f"{'OPENING ' if _opening else ''}CYCLE at {e} elixir"

@@ -110,9 +110,12 @@ class Senses:
             sat = float((crop.max(axis=2) - crop.min(axis=2)).mean())
             val = float(crop.mean())
             ready = (sat >= 26.0) and (val >= 55.0)
+            # Per-slot ambiguity: how much this slot's chosen card beats the best OTHER card for that slot.
+            # The frame-global flag made the engine's "prefer confident cards" filter inert.
+            _slot_margin = float(S[i, j] - other)
             hand.append({"slot": i + 1, "name": name, "cost": int(cost), "x": used_x, "y": cy,
-                         "conf": round(float(S[i, j]), 2), "margin": _gap,
-                         "amb": self.hand_amb,
+                         "conf": round(float(S[i, j]), 2), "margin": round(_slot_margin, 3),
+                         "amb": bool(_slot_margin < 0.12),
                          "sat": round(sat, 1), "val": round(val, 1), "ready": ready})
 
         # bars

@@ -1049,7 +1049,13 @@ class Runner:
             streak = streak + 1 if res["verdict"] == "win" else 0
             print(f"  RESULT: {res['verdict']}  ({res.get('basis')}, trophy {res.get('trophy_delta')})"
                   f"  deploys={res['deploys']} defends={res['defends']}  streak={streak}")
-            _append_jsonl(RESULT_LOG, {k: v for k, v in res.items() if k != "log"})
+            _row = {k: v for k, v in res.items() if k != "log"}
+            # crowns are the honest damage measure; "gold ours/theirs" is a crown-pixel count, not damage
+            try:
+                _row["crowns_ours"] = self.crowns(res.get("banner_y"))[0] if hasattr(self, "crowns") else None
+            except Exception:
+                pass
+            _append_jsonl(RESULT_LOG, _row)
             self.deploys = self.defends = 0
             self.place_n = self.place_unseen = self.place_lane = self.place_depth = 0
             self.place_err = []
