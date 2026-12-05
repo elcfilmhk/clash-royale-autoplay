@@ -226,3 +226,17 @@ elixir accounting, idle/wincon hold).
 **Retractions carried forward:** `gold ours/theirs` is a crown-PIXEL count (~4,800 per crown), not damage; the
 simulator is not a usable gate at level 11 versus the account's levels 1-3 (it produces 0/60 zero-damage matches
 where live produces 8/13).
+
+### Retraction: defence is NOT confirmed as the lever
+
+The 5-match v7.8 series (3W-2L) did not replicate. A 10-match confirmation run of the same config came back
+**3W-7L**, so the combined record is **6W-9L = 40%, 95% CI [15%, 65%]** — statistically indistinguishable from
+v6.3's ~50%, and the interval is wide enough that neither "defence helps" nor "defence hurts" is supported.
+
+Defence did fire throughout (6-21 per match in every series), so this is not the earlier `defends=0` config bug.
+What persisted is the real signature: **6 of the 7 losses in the confirmation run scored ZERO crowns** while
+conceding one to three towers.
+
+Standing conclusion after five changes this session: hand geometry, placement accuracy, elixir accounting, idle
+time and defence have each been fixed or enabled and verified, and none of them moved the win rate beyond noise.
+The constant across every loss is that the bot's units die before reaching a tower.
