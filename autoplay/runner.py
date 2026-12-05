@@ -1029,6 +1029,7 @@ class Runner:
             self.ind_err = []
             self.ind_before = []
             self.ind_shift = []
+            self.deploy_attempts = 0      # per-match: the summary was reporting a cumulative count (20,41,80,102,130)
             self.played_by = {"hand": 0, "elixir": 0, "retried": 0, "gaveup": 0, "unknown": 0, "unaffordable": 0}
             # A new match must not inherit the previous one's pending deploy: the first frame of the next match
             # used to be able to "verify" the last match's card, counting a play that never happened.
