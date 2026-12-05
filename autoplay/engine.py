@@ -72,6 +72,13 @@ def decide(state, s) -> Optional[dict]:
     troops = [h for h in hand if h["name"] not in SPELLS] or hand
     cheapest = min(troops, key=lambda h: h["cost"])
 
+    # Defensive posture: how hurt are we? (sum of the princess-tower bars, each ~83 px at full)
+    _ours = state.get("our_towers") or []
+    _our_hp = sum(b.get("w", 0) for b in _ours) if _ours else None
+    _full = getattr(s, "tower_bar_full", 83) * 2
+    _hurt = bool(_our_hp is not None and _our_hp < 0.75 * _full)
+    state["_hurt"] = _hurt
+
     # --- 1. spells on a cluster (v6.3 can disable both spell and defence rules) (only worth it on >= N targets) -----------------
     if enemy_units and getattr(s, "spells_enabled", True):
         for cx, cy, n in sorted(_cluster(enemy_units, s.cluster_px), key=lambda g: -g[2]):
@@ -129,7 +136,7 @@ def decide(state, s) -> Optional[dict]:
     # This is the behaviour the deck is built for and the bot has never done: in 271 logged deploys, 1 landed
     # within 3 s of another, so every tank and every defender walked alone. Beatdown guides are unanimous that
     # the tank alone is the mistake - the tank absorbs, the support does the damage.
-    if getattr(s, "counterpush", False):
+    if getattr(s, "counterpush", False) and not _hurt:
         lead = [u for u in our_units if u["y"] < s.counterpush_unit_y]
         if lead and e >= s.counterpush_min_elixir:
             # ranged-first support: Musketeer and Archers out-range the tower, Minions fly over ground troops
@@ -168,7 +175,8 @@ def decide(state, s) -> Optional[dict]:
     # for 9 elixir at 2x is the "waste power" behaviour - the bar caps while the Giant waits.
     _m2 = state.get("elixir_mult", 1.0) or 1.0
     _giant_min = max(6.0, float(getattr(s, "giant_min_elixir", 9.0)) - (_m2 - 1.0))
-    push_ok = (not getattr(s, "giant_only_when_ahead", False)) or ahead
+    # A push with a damaged tower is how both v7.9 losses became 3-crown losses: build first, attack second.
+    push_ok = ((not getattr(s, "giant_only_when_ahead", False)) or ahead) and not _hurt
     gate_units = (threats if getattr(s, "push_clears", "field") == "our_half" else enemy_units)
     if (giant and push_ok and e >= _giant_min
             and len(gate_units) <= s.giant_max_enemy_units):
