@@ -157,9 +157,13 @@ def decide(state, s) -> Optional[dict]:
             weakest = min(b["w"] for b in towers)
             ahead = weakest <= s.tower_bar_full - s.ahead_tower_bar_delta
         # no tower bars visible = no evidence we are ahead = do not push
+    # Double/triple elixir: the same push costs a smaller share of the bar, so the requirement drops. Holding
+    # for 9 elixir at 2x is the "waste power" behaviour - the bar caps while the Giant waits.
+    _m2 = state.get("elixir_mult", 1.0) or 1.0
+    _giant_min = max(6.0, float(getattr(s, "giant_min_elixir", 9.0)) - (_m2 - 1.0))
     push_ok = (not getattr(s, "giant_only_when_ahead", False)) or ahead
     gate_units = (threats if getattr(s, "push_clears", "field") == "our_half" else enemy_units)
-    if (giant and push_ok and e >= s.giant_min_elixir
+    if (giant and push_ok and e >= _giant_min
             and len(gate_units) <= s.giant_max_enemy_units):
         target = s.giant_target
         if getattr(s, "lane_targeting", False):
@@ -214,9 +218,9 @@ def decide(state, s) -> Optional[dict]:
         _wc = "Giant" if _wc_mode == "giant" else str(getattr(s, "hold_card", "") or "")
         if getattr(s, "hold_for_wincon", True) and _wc and not _opening:
             _wc_in_hand = any(h["name"] == _wc for h in hand)
-            _wc_need = max(float(getattr(s, "wincon_min_elixir", 9.0)),
+            _wc_need = max(float(getattr(s, "wincon_min_elixir", 9.0)) - (_m2 - 1.0),
                            float(next((h["cost"] for h in hand if h["name"] == _wc), 0)))
-            if _wc_in_hand and e < _wc_need and e < 9.4:
+            if _wc_in_hand and e < _wc_need and e < (9.4 if _m2 < 2 else 9.9):
                 return None
         target = getattr(s, "cycle_target", SAFE)
         why = f"{'OPENING ' if _opening else ''}CYCLE at {e} elixir"

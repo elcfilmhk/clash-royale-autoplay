@@ -37,6 +37,9 @@ class Runner:
         self.sen = Senses(deck_png=os.path.join(os.path.dirname(__file__), "deck1.png"))
         self.deploys = 0
         self.deploy_attempts = 0
+        self.elix_gen = self.elix_spent = self.elix_leak = 0.0
+        self._elix_last = None
+        self._elix_t = None
         self.defends = 0
         # placement audit (CRA_PROBE=1): aim vs land, per deployed unit
         self.place_n = 0
@@ -497,6 +500,14 @@ class Runner:
         print(f"  deploys: confirmed hand={b['hand']} elixir={b['elixir']} | retried={b['retried']} "
               f"gaveup={b['gaveup']} unknown={b['unknown']} unaffordable={b['unaffordable']}")
 
+    def elixir_report(self):
+        if not self.elix_gen:
+            return
+        waste = 100.0 * self.elix_leak / self.elix_gen if self.elix_gen else 0.0
+        unspent = 100.0 * (self.elix_gen - self.elix_spent) / self.elix_gen if self.elix_gen else 0.0
+        print(f"  elixir: generated {self.elix_gen:.0f}, spent {self.elix_spent:.0f} ({100.0*self.elix_spent/max(self.elix_gen,1e-9):.0f}%), "
+              f"leaked at cap {self.elix_leak:.0f} ({waste:.0f}%), unspent {unspent:.0f}%")
+
     def indicator_report(self):
         if not self.ind_n:
             return
@@ -850,9 +861,26 @@ class Runner:
             # death. The bot has to know which clock it is on, otherwise it cycles at a 1x cadence while the
             # opponent is generating double, which is how a 4,700-conceded loss still shows 0 damage dealt.
             elapsed = 0.0 if self._battle_t0 is None else time.time() - self._battle_t0
-            mult = 1.0 if elapsed < 180 else (2.0 if elapsed < 240 else 3.0)
+            # Clash Royale doubles elixir for the last minute of regular time (120 s elapsed of a 3-minute
+            # match), then triples in overtime. The old thresholds (180/240) meant the bot never recognised
+            # double elixir in a normal match - every game ended before 180 s - so it always played the 1x
+            # cadence while the opponent was on 2x.
+            mult = 1.0 if elapsed < 120 else (2.0 if elapsed < 180 else 3.0)
             st["elapsed"] = elapsed
             st["elixir_mult"] = mult
+            # Elixir accounting per match. 1x generation is one elixir per 2.8 s; anything sitting at the cap is
+            # thrown away. Both numbers are derived from the SAME frames the bot decides on, so "waste" here is
+            # measured, not estimated from decisions.
+            _dt = 0.0 if self._elix_t is None else max(0.0, time.time() - self._elix_t)
+            if _dt > 0 and st.get("elixir") is not None and self._elix_last is not None:
+                _gen = _dt * mult / 2.8
+                self.elix_gen += _gen
+                if self._elix_last >= 9.9 or st["elixir"] >= 9.9:
+                    self.elix_leak += _gen
+                # (elixir deltas are not used for spend: deploys hidden behind unreadable frames vanish)
+            if st.get("elixir") is not None:
+                self._elix_last = st["elixir"]
+                self._elix_t = time.time()
             self._mult = mult
             _now = time.time()
             if os.environ.get("CRA_PROBE") == "1" and _now - getattr(self, "_last_status", 0) >= 8.0:
@@ -922,7 +950,7 @@ class Runner:
                 self._pre_elixir_conf = st.get("elixir_conf")
                 _t_dep = time.time()
                 if self.deploy(act["card"], act["target"]):
-                    pass          # counted on verdict, not on attempt: see deploy_report
+                    self.elix_spent += float(act["card"]["cost"])     # definitive: the card was consumed
                 self.deploy_attempts += 1
                 if os.environ.get("CRA_PROBE") == "1":
                     # before-list from the SAME detector the audit uses, on the decision frame. Using the
@@ -946,6 +974,7 @@ class Runner:
         if spends and verbose:
             print(f"  deploys/min: {len(spends) / ((time.time()-t0)/60):.1f}")
         self.deploy_report()
+        self.elixir_report()
         self.indicator_report()
         # self.placement_report()   # unit-spawn audit: cannot see ~half the spawns, kept for reference only
         return log
@@ -1030,6 +1059,9 @@ class Runner:
             self.ind_before = []
             self.ind_shift = []
             self.deploy_attempts = 0      # per-match: the summary was reporting a cumulative count (20,41,80,102,130)
+            self.elix_gen = self.elix_spent = self.elix_leak = 0.0
+            self._elix_last = None
+            self._elix_t = None
             self.played_by = {"hand": 0, "elixir": 0, "retried": 0, "gaveup": 0, "unknown": 0, "unaffordable": 0}
             # A new match must not inherit the previous one's pending deploy: the first frame of the next match
             # used to be able to "verify" the last match's card, counting a play that never happened.
