@@ -39,6 +39,7 @@ class Runner:
         self.deploys = 0
         self.deploy_attempts = 0
         self._fails = {}          # consecutive deploy failures per card name (drives the escalating rest)
+        self._slot_need = {}      # per-slot elixir floor below which the game refused a play (learned)
         self.elix_gen = self.elix_spent = self.elix_leak = 0.0
         self._elix_last = None
         self._elix_t = None
@@ -299,6 +300,12 @@ class Runner:
             # Escalate the rest. Block 21 logged 31 failed deploys, 21 on ONE card ("Minions"), each wasting
             # a 2-3 s select-tap-retry cycle; a flat 4 s rest let it come straight back and fail again.
             _fails = self._fails.get(p["name"], 0) + 1
+            try:
+                _e = float(self._pre_elixir or 0.0)
+                if _e:
+                    self._slot_need[p["slot"]] = max(self._slot_need.get(p["slot"], 0.0), _e + 0.8)
+            except Exception:
+                pass
             self._fails[p["name"]] = _fails
             self._card_rest[p["name"]] = time.time() + (4.0 if _fails == 1 else (10.0 if _fails == 2 else 20.0))
             self.played_by["gaveup"] += 1
@@ -778,6 +785,13 @@ class Runner:
         now = time.time()
         if self._card_rest.get(card["name"], 0) > now:
             return False
+        # LEARNED COST FLOOR. A "no spend" means the game refused the play, and the usual cause is that the card
+        # costs MORE than the hand reader believes (measured: every failure was labelled "Minions" 3 at ~3.7
+        # elixir - a 5-cost card misread as a 3-cost one). Remember the elixir at which that slot was refused and
+        # refuse to tap it again below that, instead of burning another select-tap-retry cycle.
+        _need = self._slot_need.get(slot, 0.0)
+        if _need and e is not None and e < _need:
+            return False
         e = self._pre_elixir
         # Opening window: use a smaller margin so the first card goes down while we still have elixir. The 0.45
         # margin exists because the bar reads with ~0.5 error, but at 0-20 s the cost of not playing (conceding
@@ -1148,6 +1162,7 @@ class Runner:
             self._slot_failed = {}
             self._card_rest = {}
             self._fails = {}
+            self._slot_need = {}
             if streak >= n:
                 print(f"\n*** {n} consecutive wins ***")
                 break
