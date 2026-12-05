@@ -15,7 +15,11 @@ from PIL import Image
 import os
 
 COST = {"Giant": 5, "Knight": 3, "Musketeer": 4, "Mini P.E.K.K.A": 4, "Goblin Hut": 5, "Fireball": 4,
-        "Archers": 3, "Goblins": 2, "Minions": 3, "Arrows": 3}
+        "Archers": 3, "Goblins": 2, "Spear Goblins": 2, "Minions": 3, "Arrows": 3}
+# A missing cost here does NOT fail loudly - load_deck() falls back to a hardcoded 8-card list where every cost
+# is 3, and the bot then plays with wrong costs and wrong names. Measured consequence: an entire session ran on
+# the fallback deck ("Goblins" instead of "Spear Goblins", every card cost 3), which produced 21 failed deploys
+# in one block. Any new deck card MUST be added here.
 DECKS_JSON = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data", "decks.json")
 
 
@@ -30,7 +34,12 @@ def load_deck(name=None):
     try:
         import json
         d = json.load(open(DECKS_JSON))
-        cards = d["decks"][name]["cards"]
+        # decks.json stores a combo as a LIST of names; an older shape used {"cards": [...]}. Reading only the
+        # dict form raised KeyError on every deck this project actually ships, so load_deck() silently returned
+        # the hardcoded fallback (names "Goblins"/"Arrows", every cost 3) and the bot played a deck it was not
+        # using. That is where the "Goblins" deploys that spent nothing came from.
+        _v = d["decks"][name]
+        cards = _v["cards"] if isinstance(_v, dict) else _v
         return [(c, COST[c], i % 4, i // 4) for i, c in enumerate(cards)], name
     except Exception:
         return [(c, 3, i % 4, i // 4) for i, c in enumerate(

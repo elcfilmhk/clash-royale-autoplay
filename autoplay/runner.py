@@ -855,6 +855,28 @@ class Runner:
             _t0 = time.time()
             frame = self.snap_raw()
             st = self.sen.read(frame)
+            # Hand identity sanity: a name that is NOT in the equipped deck cannot be right. Block 20 logged
+            # 21 failed deploys, every one of them "Goblins" - not in this deck (it runs Spear Goblins) - so
+            # each tap aimed at a card the slot did not hold and spent nothing. Map an off-deck name onto the
+            # single deck card it is a substring of, and take costs from the deck list.
+            try:
+                from .cards import DECK as _DECK
+                _names = [d[0] for d in _DECK]
+                _costs = {d[0]: d[1] for d in _DECK}
+                for _h in (st.get("hand") or []):
+                    _n = (_h.get("name") or "")
+                    if not _n:
+                        continue
+                    if _n in _names:
+                        _h["cost"] = _costs.get(_n, _h.get("cost"))
+                        continue
+                    _cand = [d for d in _names if _n.lower() in d.lower() or d.lower() in _n.lower()]
+                    if len(_cand) == 1:
+                        _h["name_raw"] = _n
+                        _h["name"] = _cand[0]
+                        _h["cost"] = _costs.get(_cand[0], _h.get("cost"))
+            except Exception:
+                pass
             # CRA_DUMP=1 writes every frame the bot actually saw. Recording the device with screenrecord
             # instead is not an option: on this tablet it makes screencap return black frames, so the bot
             # loses the elixir row, declares the match over after 11 s and books a loss that never happened.
