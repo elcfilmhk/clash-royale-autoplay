@@ -149,6 +149,7 @@ class Senses:
         units = [u for u in units if UNIT_Y0 <= u["y"] <= UNIT_Y1]
         # --- track units across frames; a river crossing away from a bridge means AIR ---
         BRIDGES = (215, 610)
+        new_enemy = []
         for u in units:
             best = None
             for t in self.tracks:
@@ -167,9 +168,14 @@ class Senses:
                 u["air"] = t.get("air")
             else:
                 self.tracks.append({"id": self._next_id, "x": u["x"], "y": u["y"], "side": u["side"],
-                                    "air": None, "crossed": False, "seen": 1})
+                                    "air": None, "crossed": False, "seen": 1,
+                                    "name": u.get("name")})
                 self._next_id += 1
                 u["air"] = None
+                # a NEW enemy track = one card he played: hand this to the opponent model, which counts
+                # each unit once (frames would otherwise count the same body dozens of times).
+                if u["side"] == "enemy":
+                    new_enemy.append(dict(u))
         self.tracks = [t for t in self.tracks if abs(t["y"] - 800) < 400][-40:]
 
         enemies = [u for u in units if u["side"] == "enemy"]
@@ -206,5 +212,6 @@ class Senses:
             enemy_towers.append(b)
         our_towers = [b for b in raw if b["side"] == "ours" and 780 < b["y"] < 900]
         return {"elixir": elix, "elixir_conf": elix_conf, "hand": hand, "enemy_units": enemies,
+                "new_enemy": new_enemy,
                 "threats": threats, "towers": towers, "all_units": units,
                 "enemy_towers": enemy_towers, "our_towers": our_towers}

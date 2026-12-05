@@ -86,21 +86,39 @@ def decide(state, s) -> Optional[dict]:
 
     # --- 1. spells on a cluster (v6.3 can disable both spell and defence rules) (only worth it on >= N targets) -----------------
     if enemy_units and getattr(s, "spells_enabled", True):
-        for cx, cy, n in sorted(_cluster(enemy_units, s.cluster_px), key=lambda g: -g[2]):
+        # Read his archetype off the opponent model and adapt the spell. A swarm deck is exactly where
+        # Jerry's advice applies ("use fireball to hit the dense troop"): his replay showed 15 units inside
+        # 120 px, which no single high-damage card can answer, and Fireball at 4 elixir trades for far more
+        # than a troop card can. Against beatdown the reverse holds, so the bar goes UP and elixir is saved.
+        _arch = (state.get("opp") or {}).get("archetype")
+        _px = int(s.cluster_px * (1.35 if _arch == "swarm" else 1.0))
+        _fb_min = max(2, s.fireball_min_targets - (1 if _arch == "swarm" else 0))
+        _ar_min = max(2, s.arrows_min_targets - (1 if _arch == "swarm" else 0))
+        if _arch == "beatdown":
+            _fb_min += 1
+            _ar_min += 1
+        for cx, cy, n in sorted(_cluster(enemy_units, _px), key=lambda g: -g[2]):
             if cy < 480 and not getattr(s, "spell_allow_enemy_side", False):
                 continue            # their side: not worth a spell, save the elixir
             # v6: the 5,000-battle corpus says forward spells win more than defensive ones
             # (Fireball 53.7-56.0% on their side vs 42.7% on our back), so v6 casts forward.
-            if n >= s.arrows_min_targets:
+            # Dense cluster -> Fireball first (it does not matter that Arrows is cheaper when the point is
+            # to delete the max damage per elixir); thin cluster -> Arrows, which is the better trade.
+            if n >= 4:
+                fb = _pick(hand, "Fireball", e)
+                if fb and e >= s.fireball_min_elixir:
+                    return {"card": fb, "target": (int(cx), int(cy)),
+                            "reason": f"SPELL Fireball on {n} dense units ({_arch})"}
+            if n >= _ar_min:
                 arrows = _pick(hand, "Arrows", e)
                 if arrows:
                     return {"card": arrows, "target": (int(cx), int(cy)),
-                            "reason": f"SPELL Arrows on {n} clustered units"}
-            if n >= s.fireball_min_targets and e >= s.fireball_min_elixir:
+                            "reason": f"SPELL Arrows on {n} clustered units ({_arch})"}
+            if n >= _fb_min and e >= s.fireball_min_elixir:
                 fb = _pick(hand, "Fireball", e)
                 if fb:
                     return {"card": fb, "target": (int(cx), int(cy)),
-                            "reason": f"SPELL Fireball on {n} clustered units"}
+                            "reason": f"SPELL Fireball on {n} clustered units ({_arch})"}
 
     # --- 2. defence ------------------------------------------------------------
     # ...unless we already have troops across the river and the threat is MINOR. Jerry's observation:

@@ -833,6 +833,51 @@ V79 = Strategy(
 )
 REGISTRY["7.9"] = V79
 
+V716 = Strategy(
+    version="7.16.0",
+    name="adaptive-archetype",
+    notes=("v7.9 + spells that read the opponent. Jerry's replay: densest cluster 15 units inside 120 px, and the "
+           "opponent's pool was a swarm deck (136 skeletons, 132 goblins, 80 minions). No single high-damage card "
+           "answers that - Fireball at 4 elixir does. So spells are on, Fireball is preferred on dense clusters "
+           "(n>=4) regardless of price, and the cluster radius/thresholds adapt to the archetype the opponent model "
+           "infers: swarm widens the radius and lowers the bar, beatdown raises it and keeps elixir home."),
+    win_condition="giant",
+    hold_for_wincon=True,
+    wincon_min_elixir=9.0,
+    defence_enabled=True,
+    spells_enabled=True,
+    arrows_min_targets=3,
+    fireball_min_targets=2,
+    fireball_min_elixir=4.0,
+    spell_allow_enemy_side=True,
+    cluster_px=120,
+    elixir_reserve=1.5,
+    air_aware=True,
+    giant_min_elixir=9.0,
+    giant_max_enemy_units=1,
+    push_clears="our_half",
+    giant_target=(400, 950),
+    giant_target_y=950,
+    counterpush=True,
+    counterpush_unit_y=800,
+    counterpush_min_elixir=4.0,
+    combo_min_elixir=3.0,
+    support_gap=90,
+    support_join_y=700,
+    river_y=520,
+    cycle_at=6.0,
+    cycle_target=(250, 900),
+    cycle_y=900,
+    defend_intercept_dy=0,
+    defend_y_min=800,
+    defend_y_max=1010,
+    defence_max_cost=4,
+    lane_targeting=True,
+    layered_defence=False,
+    bridge_push_at=0.0,
+)
+REGISTRY["7.16"] = V716
+
 V710 = Strategy(
     version="7.10.0",
     name="adaptive-plus-defensive-posture",

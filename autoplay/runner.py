@@ -11,6 +11,7 @@ from PIL import Image
 import uiautomator2 as u2
 
 from . import engine, strategy as strat_mod
+from .opponent import OpponentModel
 from .senses import Senses, SLOTS
 from .fasttouch import FastChannel, line
 from .nav import ocr, find
@@ -844,10 +845,23 @@ class Runner:
         search_off = False          # set when a searched cell has twice failed to actually deploy
         _no_spend = 0
         _last_elixir = None
+        self.opp = OpponentModel()
+        self._opp_t = time.time()
         while time.time() - t0 < max_s:
             _t0 = time.time()
             frame = self.snap_raw()
             st = self.sen.read(frame)
+            # Opponent model: every enemy unit first sighted is one card he played, so the model can say what
+            # archetype he is running and how much elixir he has already committed (a floor, not an estimate).
+            try:
+                self.opp.observe(st.get("new_enemy"))
+                st["opp"] = self.opp.summary()
+                if verbose and time.time() - self._opp_t > 30:
+                    self._opp_t = time.time()
+                    print(f"    [opp] {self.opp.line()}")
+            except Exception as e:
+                if verbose:
+                    print(f"    [opp] model failed: {e}")
             # CRA_DUMP=1 writes every frame the bot actually saw. Recording the device with screenrecord
             # instead is not an option: on this tablet it makes screencap return black frames, so the bot
             # loses the elixir row, declares the match over after 11 s and books a loss that never happened.
