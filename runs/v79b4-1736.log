@@ -536,3 +536,89 @@
 1796464209.988     [deploy] Goblins slot 2: no spend - retry at x=414 (was 396)
 1796464210.932     [deploy] Goblins slot 2: still in hand after retry - giving up
 1796464210.932     [clock] t=59s elixir_rate=1x elixir=2.91 conf=0.52 hand: Knig3*@0.0/199.2 Gobl3@133.4/72.1 Mini3*@0.0/189.1 Fire3*@0.0/186.0
+1796464219.895     [clock] t=68s elixir_rate=1x elixir=5.25 conf=0.7 hand: Arro3@149.5/143.1 Knig3@77.4/132.4 Mini3*@0.0/127.1 Fire3@52.0/129.0
+1796464223.436     [select] slot 2 x=396 selection_changed=True mad=64.6
+1796464223.668     [deploy] Knight slot 2 via tap @x=396 sat=77.4 val=132.4 elixir=5.23
+1796464227.721     [place] Knight         DEFEND  aim=(393, 874) no new unit seen (unseen)
+1796464227.721 t= 76.7s DEFEND 1 threat(s) x=393 w=18 -> Knight (3) @(393, 874) elixir_before=5.23
+1796464228.610     [deploy] Knight slot 2: played (hand advanced, elixir inconclusive)
+1796464228.610     [clock] t=77s elixir_rate=1x elixir=5.23 conf=0.7 hand: Arro3@149.5/143.1 Arch3@96.0/107.0 Knig3*@0.0/125.7 Fire3@52.0/129.0
+1796464230.568     [select] slot 2 x=396 selection_changed=True mad=n/a
+1796464230.700     [deploy] Archers slot 2 via tap @x=396 sat=96.0 val=107.0 elixir=5.23
+1796464233.542     [place] Archers        DEFEND  aim=(450, 851) land=(591,837) err=141.7px  3.4t lane=ok depth=ok
+1796464233.547 t= 82.6s DEFEND 1 threat(s) x=450 w=23 -> Archers (3) @(450, 851) elixir_before=5.23
+1796464235.216     [deploy] Archers slot 2: no spend - retry at x=414 (was 396)
+1796464236.253     [deploy] Archers slot 2: played (hand advanced, elixir inconclusive)
+1796464237.354     [clock] t=86s elixir_rate=1x elixir=None conf=0.0 hand: Knig3*@0.0/216.2 Gobl3@133.4/72.1 Mini3*@0.0/202.6 Fire3*@0.0/198.9
+1796464246.384     [select] slot 2 x=396 selection_changed=True mad=n/a
+1796464246.660     [deploy] Goblins slot 2 via tap @x=396 sat=75.2 val=90.3 elixir=4.46
+1796464251.199     [place] Goblins        DEFEND  aim=(130, 800) no new unit seen (unseen)
+1796464251.199 t=100.2s DEFEND 1 threat(s) x=131 w=19 -> Goblins (3) @(130, 800) elixir_before=4.46
+1796464253.779     [deploy] Goblins slot 2: no spend - retry at x=414 (was 396)
+1796464253.779     [clock] t=102s elixir_rate=1x elixir=3.67 conf=0.54 hand: Mini3*@0.0/185.3 Gobl3@84.6/99.9 Knig3*@0.0/157.7 Fire3*@0.0/163.1
+1796464254.840     [deploy] Goblins slot 2: still in hand after retry - giving up
+1796464262.218     [clock] t=111s elixir_rate=1x elixir=6.05 conf=0.71 hand: Arro3@149.5/143.1 Knig3@77.4/132.4 Gian3@106.7/115.1 Fire3@52.0/129.0
+1796464264.014     [select] slot 2 x=396 selection_changed=True mad=64.6
+1796464264.241     [deploy] Knight slot 2 via tap @x=396 sat=77.4 val=132.4 elixir=6.05
+1796464268.810     [place] Knight         CYCLE   aim=(250, 900) no new unit seen (unseen)
+1796464268.810 t=117.8s CYCLE at 6.05 elixir -> Knight (3) @(250, 900) elixir_before=6.05
+1796464269.909     [deploy] Knight slot 2: played (hand advanced, elixir inconclusive)
+1796464271.064     [select] slot 2 x=396 selection_changed=True mad=n/a
+1796464271.223     [deploy] Archers slot 2 via tap @x=396 sat=96.0 val=107.0 elixir=7.58
+1796464274.186     [place] Archers        SUPPORT aim=(300, 715) land=(387,1078) err=373.3px  8.9t lane=ok depth=off
+1796464274.192 t=123.2s SUPPORT Archers behind 1 advancing unit(s) at y=715 -> Archers (3) @(300, 715) elixir_before=7.58
+1796464275.119     [deploy] Archers slot 2: played (hand advanced, elixir inconclusive)
+1796464275.119     [clock] t=123s elixir_rate=2x elixir=8.37 conf=0.77 hand: Arro3@149.5/143.1 Musk3@58.4/101.1 Gian3@105.9/113.2 Fire3@52.0/129.0
+1796464275.568     [select] slot 2 x=396 selection_changed=True mad=n/a
+1796464275.719     [deploy] Musketeer slot 2 via tap @x=396 sat=58.4 val=101.1 elixir=8.37
+1796464278.823     [place] Musketeer      DEFEND  aim=(130, 800) land=(387,1078) err=378.6px  9.0t spawn_err=409px 9.8t lane=WRONG depth=off
+1796464278.829 t=127.8s DEFEND 1 threat(s) x=191 w=18 -> Musketeer (3) @(130, 800) elixir_before=8.37
+1796464279.750     [deploy] Musketeer slot 2: played (hand advanced, elixir inconclusive)
+1796464282.010     [select] slot 3 x=540 selection_changed=True mad=n/a
+1796464282.218     [deploy] Giant slot 3 via tap @x=540 sat=105.9 val=113.2 elixir=8.37
+1796464286.725     [place] Giant          PUSH    aim=(400, 950) land=(261,469) err=500.7px 12.0t lane=WRONG depth=off
+1796464286.731 t=135.7s PUSH Giant (elixir 8.37, their units 0) -> Giant (3) @(400, 950) elixir_before=8.37
+1796464287.835     [deploy] Giant slot 3: played (hand advanced, elixir inconclusive)
+1796464287.835     [clock] t=136s elixir_rate=2x elixir=7.58 conf=0.77 hand: Arro3@149.5/143.1 Gobl3@75.2/90.3 Knig3@84.2/98.8 Fire3@52.0/129.0
+1796464289.001     [select] slot 2 x=396 selection_changed=True mad=n/a
+1796464289.270     [deploy] Goblins slot 2 via tap @x=396 sat=75.2 val=90.3 elixir=7.58
+1796464293.784     [place] Goblins        CYCLE   aim=(250, 900) no new unit seen (unseen)
+1796464293.784 t=142.8s CYCLE at 7.58 elixir -> Goblins (3) @(250, 900) elixir_before=7.58
+1796464294.835     [deploy] Goblins slot 2: played (hand advanced, elixir inconclusive)
+1796464295.974     [select] slot 2 x=396 selection_changed=True mad=n/a
+1796464296.216     [deploy] Knight slot 2 via tap @x=396 sat=77.4 val=132.4 elixir=9.15
+1796464300.637     [place] Knight         CYCLE   aim=(250, 900) no new unit seen (unseen)
+1796464300.637 t=149.6s CYCLE at 9.15 elixir -> Knight (3) @(250, 900) elixir_before=9.15
+1796464301.553     [deploy] Knight slot 2: played (hand advanced, elixir inconclusive)
+1796464301.553     [clock] t=150s elixir_rate=2x elixir=9.15 conf=0.78 hand: Arro3@149.5/143.1 Arch3@96.0/107.0 Knig3@84.2/98.8 Fire3@52.0/129.0
+1796464302.652     [select] slot 2 x=396 selection_changed=True mad=n/a
+1796464302.881     [deploy] Archers slot 2 via tap @x=396 sat=96.0 val=107.0 elixir=9.15
+1796464307.509     [place] Archers        DEFEND  aim=(494, 863) land=(510,873) err= 18.9px  0.5t lane=ok depth=ok
+1796464307.515 t=156.5s DEFEND 4 threat(s) x=494 w=22 -> Archers (3) @(494, 863) elixir_before=9.15
+1796464308.622     [deploy] Archers slot 2: played (hand advanced, elixir inconclusive)
+1796464309.788     [select] slot 2 x=396 selection_changed=True mad=n/a
+1796464310.045     [deploy] Musketeer slot 2 via tap @x=396 sat=58.4 val=101.1 elixir=9.15
+1796464314.628     [place] Musketeer      DEFEND  aim=(300, 800) no new unit seen (unseen)
+1796464314.628 t=163.6s DEFEND 1 threat(s) x=228 w=18 -> Musketeer (3) @(300, 800) elixir_before=9.15
+1796464315.702     [deploy] Musketeer slot 2: played (hand advanced, elixir inconclusive)
+1796464315.702     [clock] t=164s elixir_rate=2x elixir=8.36 conf=0.77 hand: Arro3@149.5/143.1 Gian3@106.5/114.1 Knig3@84.2/98.8 Fire3@52.0/129.0
+1796464316.800     [select] slot 2 x=396 selection_changed=True mad=n/a
+1796464317.029     [deploy] Giant slot 2 via tap @x=396 sat=106.5 val=114.1 elixir=8.36
+1796464321.557     [place] Giant          PUSH    aim=(400, 950) no new unit seen (unseen)
+1796464321.557 t=170.6s PUSH Giant (elixir 8.36, their units 0) -> Giant (3) @(400, 950) elixir_before=8.36
+1796464322.662     [deploy] Giant slot 2: played (hand advanced, elixir inconclusive)
+1796464323.952     [clock] t=172s elixir_rate=2x elixir=None conf=0.0 hand: Gian3@70.6/76.7 Arch3@75.3/105.4 Fire3@34.9/98.8 Knig3@54.6/103.8
+1796464326.437   frame time: mean 664 ms over 72 frames
+1796464326.437   match over after 175s (4 unreadable frames)
+1796464327.597     screen at exit: runs/miss-175206.jpg tokens=['加時寶', '-2904', '1:58', 'X2', 'VS']
+1796464327.597   deploys/min: 6.5
+1796464327.597   deploys: confirmed hand=15 elixir=1 | retried=4 gaveup=2 unknown=0 unaffordable=1
+1796464327.597   elixir: generated 75, spent 57 (76%), leaked at cap 2 (3%), unspent 24%
+1796464331.442   RESULT: loss  (banner_y=145, trophy -14)  deploys=19 defends=10  streak=0
+1796464331.442 
+1796464331.442 summary:
+1796464331.442   loss  deploys=27  defends=12  gold ours=0 theirs=4808
+1796464331.442   win   deploys=7   defends=4   gold ours=14249 theirs=4745
+1796464331.442   loss  deploys=21  defends=10  gold ours=4637 theirs=9905
+1796464331.442   loss  deploys=23  defends=13  gold ours=1 theirs=4796
+1796464331.442   loss  deploys=19  defends=10  gold ours=4643 theirs=9933
