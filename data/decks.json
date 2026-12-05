@@ -1,5 +1,5 @@
 {
- "note": "Deck library, built only from cards the account owns (data/collection.json, 10/123). Switch with --deck <id> or CRA_DECK=<id>. Costs are the in-game elixir costs.",
+ "note": "Deck library, built only from cards the account owns (data/collection.json, 10/123). Switch with --deck <id> or CRA_DECK=<id>. Costs are the in-game elixir costs. | 2026-12-05: Arrows removed by an automated swap attempt that failed; deck restored to 8 by adding Spear Goblins (ORB match 143, margin 80). Giant now level 5.",
  "owned": [
   "Giant",
   "Knight",
@@ -13,7 +13,7 @@
   "Arrows"
  ],
  "levels": {
-  "Giant": 3,
+  "Giant": 5,
   "Knight": 2,
   "Musketeer": 3,
   "Mini P.E.K.K.A": 3,
@@ -22,7 +22,8 @@
   "Archers": 1,
   "Goblins": 1,
   "Minions": 1,
-  "Arrows": 1
+  "Arrows": 1,
+  "Spear Goblins": 1
  },
  "decks": {
   "giant-beatdown": {
@@ -89,21 +90,15 @@
     "Goblins"
    ]
   },
-  "current-ladder": {
-   "title": "Equipped in game (captured 2026-12-04)",
-   "purpose": "This is the deck actually set on the account, read off the deck screen and named by art matching (tools/capture_deck.py). It is the bot's default because the card templates are cropped from this deck's screenshot — any other combo requires a re-capture.",
-   "when": "Always, unless the deck is deliberately changed in game and re-captured.",
-   "weak_vs": "Unknown; no series has been run with correct card identity yet.",
-   "cards": [
-    "Knight",
-    "Archers",
-    "Minions",
-    "Arrows",
-    "Fireball",
-    "Giant",
-    "Mini P.E.K.K.A",
-    "Musketeer"
-   ]
-  }
+  "current-ladder": [
+   "Knight",
+   "Archers",
+   "Minions",
+   "Spear Goblins",
+   "Fireball",
+   "Giant",
+   "Mini P.E.K.K.A",
+   "Musketeer"
+  ]
  }
 }
