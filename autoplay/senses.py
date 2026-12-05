@@ -147,6 +147,21 @@ class Senses:
         self.prev = raw
 
         units = [u for u in units if UNIT_Y0 <= u["y"] <= UNIT_Y1]
+        enemies = [u for u in units if u["side"] == "enemy"]
+        # Second opinion on enemy troops: the HP-bar detector is blind during real pushes (measured
+        # 0-1 enemy units on frames containing a P.E.K.K.A), so an ONNX unit detector can add the ones
+        # it missed. Opt-in: CRA_ONNX_UNITS=1.
+        if os.environ.get("CRA_ONNX_UNITS") == "1":
+            try:
+                from . import onnx_units
+                for e in onnx_units.enemy_units(img):
+                    if any(abs(u["x"] - e["x"]) < 60 and abs(u["y"] - e["y"]) < 60 for u in enemies):
+                        continue
+                    enemies.append(e)
+                    units.append(e)
+            except Exception:
+                pass
+
         # --- track units across frames; a river crossing away from a bridge means AIR ---
         BRIDGES = (215, 610)
         new_enemy = []
@@ -179,20 +194,6 @@ class Senses:
         self.tracks = [t for t in self.tracks if abs(t["y"] - 800) < 400][-40:]
 
         enemies = [u for u in units if u["side"] == "enemy"]
-
-        # Second opinion on enemy troops: the HP-bar detector is blind during real pushes (measured
-        # 0-1 enemy units on frames containing a P.E.K.K.A), so an ONNX unit detector can add the ones
-        # it missed. Opt-in: CRA_ONNX_UNITS=1.
-        if os.environ.get("CRA_ONNX_UNITS") == "1":
-            try:
-                from . import onnx_units
-                for e in onnx_units.enemy_units(img):
-                    if any(abs(u["x"] - e["x"]) < 60 and abs(u["y"] - e["y"]) < 60 for u in enemies):
-                        continue
-                    enemies.append(e)
-                    units.append(e)
-            except Exception:
-                pass
 
         threats = [u for u in enemies if u["y"] > OUR_HALF_Y]
         # A damaged tower has a SHORTER bar, so a "w >= 40" filter deletes exactly the towers worth finishing:
