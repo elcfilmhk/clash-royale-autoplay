@@ -240,3 +240,15 @@ conceding one to three towers.
 Standing conclusion after five changes this session: hand geometry, placement accuracy, elixir accounting, idle
 time and defence have each been fixed or enabled and verified, and none of them moved the win rate beyond noise.
 The constant across every loss is that the bot's units die before reaching a tower.
+
+### v7.10 was a regression: 0W-5L, zero crowns in every match
+
+The defensive-posture rule (suppress attack when a princess tower is below 75%) was added because both v7.9 losses
+were 3-crown losses while pushing. It went **0W-5L** and scored **ZERO crowns in all five matches** (conceded 1-3
+each): with the attack modes suppressed the bot still lost the tower trades, it just stopped contesting anything.
+
+That is a clean falsification: for this deck at these levels, defending-only does not hold a tower. The rule is kept
+in the registry as a documented negative result and v7.9 is the default again.
+
+Sequence for the adaptive line, all measured: v7.9 3W-2L -> v7.10 0W-5L. Neither is a 5-win streak; v7.9 remains the
+best adaptive config and needs replication with recordings.
