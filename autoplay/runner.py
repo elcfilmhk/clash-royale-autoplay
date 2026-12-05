@@ -780,7 +780,11 @@ class Runner:
         _t0b = getattr(self, "_battle_t0", None)
         _el = (time.time() - _t0b) if _t0b else 0.0
         _open_s = getattr(self.strategy, "opening_seconds", 0.0) or 0.0
-        margin = (getattr(self.strategy, "opening_margin", 0.15) if _open_s and _el < _open_s else 0.45)
+        # The 0.45 margin covers the bar's ~0.5 reading error at 1x. At 2x/3x a refused tap costs far less,
+        # because the bar refills in ~0.9 s - and the block-18 log showed 8 'unaffordable' attempts in a single
+        # 3x match, i.e. real plays declined. Scale the margin down with the multiplier.
+        _base_margin = getattr(self.strategy, "opening_margin", 0.15) if _open_s and _el < _open_s else 0.45
+        margin = _base_margin if getattr(self, "_mult", 1.0) <= 1.0 else 0.28
         if e is not None and e < card["cost"] + margin:
             return False
         gap = (1.15 / self._mult) - (time.time() - self._slot_used.get(slot, 0.0))

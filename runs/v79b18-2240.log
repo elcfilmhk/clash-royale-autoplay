@@ -1,0 +1,293 @@
+1796481644.196 strategy v7.9.0 (adaptive-modes)
+1796481644.196 deck fallback: Knight · Archers · Goblins · Minions · Arrows · Giant · Musketeer · Fireball
+1796481644.196 
+1796481644.196 === match 1 (strategy v7.9.0) ===
+1796481670.323 t=  2.0s OPENING CYCLE at 8.36 elixir -> Knight (3) @(250, 900) elixir_before=8.36
+1796481672.188 t=  3.8s OPENING CYCLE at 6.83 elixir -> Musketeer (3) @(250, 900) elixir_before=6.83
+1796481674.973 t=  6.6s DEFEND 1 threat(s) x=238 w=39 tank -> Goblins (3) @(300, 870) elixir_before=4.48
+1796481676.722     [deploy] Goblins slot 4: no spend - retry at x=694 (was 676)
+1796481679.504 t= 11.2s DEFEND 1 threat(s) x=382 w=34 tank -> Goblins (3) @(382, 800) elixir_before=3.7
+1796481688.803 t= 20.5s OPENING CYCLE at 4.46 elixir -> Goblins (3) @(250, 900) elixir_before=4.46
+1796481699.147     [opp] opp: swarm | units=7 elixir>=24 | minionx4 knightx1 giantx1 musketeerx1
+1796481700.600 t= 32.3s DEFEND 1 threat(s) x=267 w=19 -> Knight (3) @(300, 822) elixir_before=5.23
+1796481703.299 t= 34.9s DEFEND 1 threat(s) x=315 w=36 tank -> Goblins (3) @(315, 800) elixir_before=3.69
+1796481711.645 t= 43.3s DEFEND 1 threat(s) x=586 w=18 -> Giant (3) @(525, 800) elixir_before=6.01
+1796481716.460 t= 48.1s DEFEND 1 threat(s) x=550 w=57 tank -> Goblins (3) @(525, 800) elixir_before=3.67
+1796481727.127 t= 58.8s DEFEND 2 threat(s) x=586 w=19 -> Archers (3) @(525, 800) elixir_before=4.45
+1796481730.162     [opp] opp: swarm | units=14 elixir>=47 | minionx4 brawlerx3 knightx2 giantx2 musketeerx2 goblinx1
+1796481736.806 t= 68.5s COMBO Musketeer joins 2 unit(s) across the river at y=491 -> Musketeer (3) @(695, 491) elixir_before=5.23
+1796481750.453 t= 82.1s DEFEND 1 threat(s) x=589 w=40 tank -> Knight (3) @(525, 800) elixir_before=6.04
+1796481753.219 t= 84.9s DEFEND 3 threat(s) x=527 w=33 tank -> Goblins (3) @(525, 800) elixir_before=3.69
+1796481755.002 t= 86.7s DEFEND 1 threat(s) x=414 w=20 -> Goblins (3) @(414, 800) elixir_before=4.45
+1796481760.936     [opp] opp: swarm | units=19 elixir>=66 | musketeerx4 minionx4 knightx3 brawlerx3 giantx2 minipekkax2
+1796481767.483 t= 99.1s CYCLE at 6.04 elixir -> Giant (3) @(250, 900) elixir_before=6.04
+1796481774.914 t=106.6s DEFEND 1 threat(s) x=266 w=55 tank -> Goblins (3) @(300, 800) elixir_before=3.67
+1796481785.211 t=116.9s CYCLE at 6.04 elixir -> Musketeer (3) @(250, 900) elixir_before=6.04
+1796481786.961 t=118.6s DEFEND 1 threat(s) x=390 w=48 tank -> Archers (3) @(390, 1001) elixir_before=3.67
+1796481791.054     [opp] opp: swarm | units=28 elixir>=95 | minionx8 giantx4 musketeerx4 brawlerx4 knightx3 minipekkax2
+1796481791.892 t=123.5s CYCLE at 4.46 elixir -> Knight (3) @(250, 900) elixir_before=4.46
+1796481795.673 t=127.3s CYCLE at 4.48 elixir -> Goblins (3) @(250, 900) elixir_before=4.48
+1796481799.042 t=130.7s DEFEND 1 threat(s) x=131 w=19 -> Goblins (3) @(130, 800) elixir_before=3.66
+1796481802.207 t=133.9s DEFEND 1 threat(s) x=347 w=28 -> Goblins (3) @(347, 802) elixir_before=3.69
+1796481803.940     [deploy] Goblins slot 4: no spend - retry at x=694 (was 676)
+1796481806.071 t=137.7s DEFEND 2 threat(s) x=129 w=26 -> Goblins (3) @(129, 800) elixir_before=5.26
+1796481807.888     [deploy] Goblins slot 4: no spend - retry at x=694 (was 676)
+1796481810.023 t=141.7s CYCLE at 3.67 elixir -> Goblins (3) @(250, 900) elixir_before=3.67
+1796481811.772     [deploy] Goblins slot 4: no spend - retry at x=694 (was 676)
+1796481813.885 t=145.5s DEFEND 1 threat(s) x=388 w=22 -> Goblins (3) @(388, 800) elixir_before=3.67
+1796481817.683 t=149.3s CYCLE at 4.43 elixir -> Goblins (3) @(250, 900) elixir_before=4.43
+1796481819.503     [deploy] Goblins slot 4: no spend - retry at x=694 (was 676)
+1796481821.635 t=153.3s DEFEND 2 threat(s) x=236 w=43 tank -> Goblins (3) @(300, 869) elixir_before=3.7
+1796481823.417     [deploy] Goblins slot 4: no spend - retry at x=694 (was 676)
+1796481823.418     [opp] opp: swarm | units=31 elixir>=103 | minionx8 giantx4 musketeerx4 brawlerx4 knightx3 goblinx3
+1796481825.499 t=157.1s DEFEND 1 threat(s) x=382 w=34 tank -> Goblins (3) @(382, 800) elixir_before=3.69
+1796481829.266 t=160.9s CYCLE at 4.45 elixir -> Archers (3) @(250, 900) elixir_before=4.45
+1796481833.914 t=165.6s CYCLE at 4.45 elixir -> Knight (3) @(250, 900) elixir_before=4.45
+1796481837.698 t=169.3s CYCLE at 4.46 elixir -> Goblins (3) @(250, 900) elixir_before=4.46
+1796481840.963 t=172.6s DEFEND 3 threat(s) x=130 w=26 -> Goblins (3) @(130, 822) elixir_before=3.69
+1796481845.308   frame time: mean 657 ms over 126 frames
+1796481845.308   match over after 177s (4 unreadable frames)
+1796481846.598     screen at exit: runs/miss-224405.jpg tokens=['SaNgSURatMa', '無部落', '473', '1049', '国 2058']
+1796481846.598   deploys/min: 10.8
+1796481846.598   deploys: confirmed hand=13 elixir=6 | retried=6 gaveup=0 unknown=0 unaffordable=7
+1796481846.598   elixir: generated 79, spent 96 (121%), leaked at cap 0 (0%), unspent -21%
+1796481850.342   RESULT: loss  (gold-fallback, trophy -16)  deploys=32 defends=19  streak=0
+1796481850.342 
+1796481850.342 === match 2 (strategy v7.9.0) ===
+1796481869.292     [not-battle] elixir=None hand_conf=[0.04, 0.0, 0.0, 0.01]
+1796481877.155 t=  2.0s DEFEND 1 threat(s) x=309 w=35 tank -> Knight (3) @(309, 800) elixir_before=9.92
+1796481878.888 t=  3.8s DEFEND 1 threat(s) x=313 w=35 tank -> Musketeer (3) @(313, 800) elixir_before=7.6
+1796481880.603 t=  5.5s OPENING CYCLE at 4.48 elixir -> Archers (3) @(250, 900) elixir_before=4.48
+1796481885.636 t= 10.5s OPENING CYCLE at 3.69 elixir -> Goblins (3) @(250, 900) elixir_before=3.69
+1796481894.315 t= 19.2s OPENING CYCLE at 4.48 elixir -> Goblins (3) @(250, 900) elixir_before=4.48
+1796481905.730 t= 30.6s DEFEND 1 threat(s) x=451 w=25 -> Knight (3) @(451, 851) elixir_before=5.26
+1796481906.682     [opp] opp: unknown | units=1 elixir>=2 | spear_goblinx1
+1796481914.980 t= 39.9s COMBO Musketeer joins 2 unit(s) across the river at y=570 -> Musketeer (3) @(130, 570) elixir_before=5.23
+1796481928.490 t= 53.4s CYCLE at 6.04 elixir -> Giant (3) @(250, 900) elixir_before=6.04
+1796481933.524 t= 58.4s DEFEND 1 threat(s) x=666 w=32 tank -> Goblins (3) @(695, 800) elixir_before=3.69
+1796481936.989     [opp] opp: unknown | units=2 elixir>=5 | spear_goblinx1 minionx1
+1796481943.354 t= 68.2s SUPPORT Archers behind 1 advancing unit(s) at y=700 -> Archers (3) @(695, 700) elixir_before=4.45
+1796481956.867 t= 81.8s CYCLE at 6.01 elixir -> Goblins (3) @(250, 900) elixir_before=6.01
+1796481958.751     [deploy] Goblins slot 1: no spend - retry at x=274 (was 256)
+1796481959.533 t= 84.4s DEFEND 2 threat(s) x=232 w=37 tank -> Knight (3) @(300, 868) elixir_before=4.48
+1796481967.712     [opp] opp: swarm | units=5 elixir>=12 | spear_goblinx1 minionx1 goblinx1 valkyriex1 skeletonx1
+1796481972.813 t= 97.7s CYCLE at 6.01 elixir -> Musketeer (3) @(250, 900) elixir_before=6.01
+1796481976.164 t=101.1s DEFEND 1 threat(s) x=131 w=19 -> Goblins (3) @(130, 800) elixir_before=3.69
+1796481988.010 t=112.9s CYCLE at 6.01 elixir -> Archers (3) @(250, 900) elixir_before=6.01
+1796481991.291 t=116.2s DEFEND 1 threat(s) x=131 w=19 -> Goblins (3) @(130, 800) elixir_before=5.24
+1796481992.959     [deploy] Goblins slot 1: no spend - retry at x=274 (was 256)
+1796481995.691 t=120.6s DEFEND 2 threat(s) x=93 w=32 tank -> Goblins (3) @(93, 800) elixir_before=4.48
+1796481997.507     [deploy] Goblins slot 1: no spend - retry at x=274 (was 256)
+1796481999.725 t=124.6s CYCLE at 4.48 elixir -> Goblins (3) @(250, 900) elixir_before=4.48
+1796482001.491     [deploy] Goblins slot 1: no spend - retry at x=274 (was 256)
+1796482001.491     [opp] opp: swarm | units=9 elixir>=21 | goblinx4 spear_goblinx1 minionx1 valkyriex1 skeletonx1 brawlerx1
+1796482003.588 t=128.5s DEFEND 1 threat(s) x=239 w=34 tank -> Goblins (3) @(300, 857) elixir_before=3.69
+1796482005.540     [deploy] Goblins slot 1: no spend - retry at x=274 (was 256)
+1796482007.755 t=132.7s DEFEND 2 threat(s) x=131 w=19 -> Goblins (3) @(130, 800) elixir_before=4.48
+1796482009.569     [deploy] Goblins slot 1: no spend - retry at x=274 (was 256)
+1796482011.786 t=136.7s DEFEND 1 threat(s) x=194 w=22 -> Goblins (3) @(130, 800) elixir_before=4.48
+1796482013.618     [deploy] Goblins slot 1: no spend - retry at x=274 (was 256)
+1796482015.650 t=140.5s DEFEND 2 threat(s) x=387 w=21 -> Goblins (3) @(387, 800) elixir_before=4.48
+1796482017.500     [deploy] Goblins slot 1: no spend - retry at x=274 (was 256)
+1796482019.567 t=144.5s CYCLE at 4.48 elixir -> Goblins (3) @(250, 900) elixir_before=4.48
+1796482023.050 t=147.9s CYCLE at 3.68 elixir -> Goblins (3) @(250, 900) elixir_before=3.68
+1796482024.852     [deploy] Goblins slot 1: no spend - retry at x=274 (was 256)
+1796482026.817 t=151.7s CYCLE at 3.69 elixir -> Goblins (3) @(250, 900) elixir_before=3.69
+1796482028.762     [deploy] Goblins slot 1: no spend - retry at x=274 (was 256)
+1796482030.930 t=155.8s DEFEND 1 threat(s) x=381 w=35 tank -> Goblins (3) @(381, 835) elixir_before=3.85
+1796482031.958     [opp] opp: swarm | units=10 elixir>=24 | goblinx4 minionx2 spear_goblinx1 valkyriex1 skeletonx1 brawlerx1
+1796482034.614 t=159.5s CYCLE at 4.46 elixir -> Knight (3) @(250, 900) elixir_before=4.46
+1796482040.215 t=165.1s CYCLE at 5.25 elixir -> Musketeer (3) @(250, 900) elixir_before=5.25
+1796482043.663 t=168.6s CYCLE at 3.69 elixir -> Goblins (3) @(250, 900) elixir_before=3.69
+1796482048.264   frame time: mean 661 ms over 120 frames
+1796482048.264   match over after 173s (4 unreadable frames)
+1796482049.428     screen at exit: runs/miss-224728.jpg tokens=['400', 'IS7189', 'GLACIeRHISOKa', '無部落', 'VS', '1374', '123456', '+30', '無部落']
+1796482049.428   deploys/min: 10.0
+1796482049.428   deploys: confirmed hand=10 elixir=7 | retried=10 gaveup=0 unknown=0 unaffordable=2
+1796482049.428   elixir: generated 77, spent 87 (113%), leaked at cap 1 (1%), unspent -13%
+1796482053.165   RESULT: win  (banner_y=538, trophy None)  deploys=29 defends=13  streak=1
+1796482053.165 
+1796482053.165 === match 3 (strategy v7.9.0) ===
+1796482072.122     [not-battle] elixir=None hand_conf=[0.04, 0.0, 0.0, 0.01]
+1796482079.800 t=  2.1s PUSH Giant (elixir 9.93, their units 0) -> Giant (3) @(400, 950) elixir_before=9.93
+1796482081.554 t=  3.8s OPENING CYCLE at 6.04 elixir -> Goblins (3) @(250, 900) elixir_before=6.04
+1796482084.120 t=  6.4s DEFEND 1 threat(s) x=237 w=42 tank -> Goblins (3) @(300, 881) elixir_before=3.69
+1796482091.683 t= 13.9s DEFEND 1 threat(s) x=597 w=15 -> Archers (3) @(525, 800) elixir_before=4.48
+1796482100.166 t= 22.4s DEFEND 1 threat(s) x=559 w=22 -> Knight (3) @(525, 800) elixir_before=4.48
+1796482108.242     [opp] opp: swarm | units=6 elixir>=10 | skeletonx3 archerx1 spear_goblinx1 goblinx1
+1796482111.695 t= 34.0s DEFEND 2 threat(s) x=131 w=18 -> Musketeer (3) @(130, 800) elixir_before=5.23
+1796482123.427 t= 45.7s DEFEND 1 threat(s) x=707 w=20 -> Goblins (3) @(707, 805) elixir_before=5.23
+1796482125.043     [deploy] Goblins slot 2: no spend - retry at x=414 (was 396)
+1796482127.756 t= 50.0s DEFEND 1 threat(s) x=665 w=32 tank -> Goblins (3) @(695, 800) elixir_before=3.69
+1796482137.139 t= 59.4s COMBO Archers joins 1 unit(s) across the river at y=537 -> Archers (3) @(695, 537) elixir_before=5.23
+1796482139.133     [opp] opp: swarm | units=10 elixir>=17 | skeletonx4 spear_goblinx3 goblinx2 archerx1
+1796482148.154 t= 70.4s CYCLE at 6.01 elixir -> Knight (3) @(250, 900) elixir_before=6.01
+1796482150.803 t= 73.1s DEFEND 1 threat(s) x=246 w=33 tank -> Goblins (3) @(300, 820) elixir_before=4.48
+1796482153.419 t= 75.7s DEFEND 3 threat(s) x=130 w=26 -> Musketeer (3) @(130, 822) elixir_before=5.22
+1796482164.083 t= 86.3s DEFEND 1 threat(s) x=455 w=18 -> Goblins (3) @(455, 850) elixir_before=4.45
+1796482167.531 t= 89.8s DEFEND 1 threat(s) x=430 w=26 -> Goblins (3) @(430, 800) elixir_before=3.71
+1796482169.630     [opp] opp: swarm | units=12 elixir>=23 | skeletonx4 spear_goblinx3 archerx2 goblinx2 brawlerx1
+1796482176.330 t= 98.6s DEFEND 2 threat(s) x=422 w=18 -> Archers (3) @(422, 842) elixir_before=4.45
+1796482180.865   frame time: mean 657 ms over 79 frames
+1796482180.865   match over after 103s (4 unreadable frames)
+1796482182.022     screen at exit: runs/miss-224940.jpg tokens=['1451', 'Miguel', '無邰落', 'US', '123456', '-14', '無部落']
+1796482182.022   deploys/min: 8.6
+1796482182.022   deploys: confirmed hand=8 elixir=3 | retried=1 gaveup=0 unknown=0 unaffordable=3
+1796482182.022   elixir: generated 34, spent 45 (130%), leaked at cap 1 (3%), unspent -30%
+1796482185.833   RESULT: loss  (banner_y=144, trophy -14)  deploys=15 defends=11  streak=0
+1796482185.833 
+1796482185.833 === match 4 (strategy v7.9.0) ===
+1796482204.473     [not-battle] elixir=None hand_conf=[0.04, 0.0, 0.0, 0.02]
+1796482211.922 t=  1.9s OPENING CYCLE at 9.91 elixir -> Goblins (3) @(250, 900) elixir_before=9.91
+1796482213.636 t=  3.6s DEFEND 1 threat(s) x=237 w=44 tank -> Knight (3) @(300, 878) elixir_before=7.6
+1796482215.289 t=  5.3s DEFEND 1 threat(s) x=312 w=35 tank -> Musketeer (3) @(312, 818) elixir_before=5.26
+1796482220.400 t= 10.4s OPENING CYCLE at 3.7 elixir -> Goblins (3) @(250, 900) elixir_before=3.7
+1796482229.699 t= 19.7s DEFEND 4 threat(s) x=496 w=28 -> Archers (3) @(496, 853) elixir_before=4.45
+1796482238.145 t= 28.1s DEFEND 2 threat(s) x=477 w=53 tank -> Goblins (3) @(477, 838) elixir_before=4.45
+1796482240.432     [opp] opp: swarm | units=7 elixir>=14 | skeletonx3 minionx3 goblinx1
+1796482242.754   frame time: mean 657 ms over 26 frames
+1796482242.754   match over after 33s (4 unreadable frames)
+1796482243.914     screen at exit: runs/miss-225042.jpg tokens=['3096', '4890', 'FTILTI', 'FTL', 'DBZHotdey91', '無部落', 'VS', '123456', '-14', '無部落']
+1796482243.914   deploys/min: 10.6
+1796482243.914   deploys: confirmed hand=4 elixir=2 | retried=0 gaveup=0 unknown=0 unaffordable=0
+1796482243.914   elixir: generated 9, spent 18 (191%), leaked at cap 1 (9%), unspent -91%
+1796482247.685   RESULT: loss  (banner_y=144, trophy -14)  deploys=6 defends=4  streak=0
+1796482247.685 
+1796482247.685 === match 5 (strategy v7.9.0) ===
+1796482266.522     [not-battle] elixir=None hand_conf=[0.04, 0.0, 0.01, 0.05]
+1796482274.072 t=  2.0s COMBO Archers over minor threat (danger 18) -> Archers (3) @(130, 578) elixir_before=9.92
+1796482275.905 t=  3.9s OPENING CYCLE at 7.6 elixir -> Knight (3) @(250, 900) elixir_before=7.6
+1796482277.553 t=  5.5s DEFEND 1 threat(s) x=242 w=35 tank -> Goblins (3) @(300, 841) elixir_before=5.25
+1796482279.504     [deploy] Goblins slot 2: no spend - retry at x=414 (was 396)
+1796482282.185 t= 10.1s DEFEND 1 threat(s) x=308 w=40 tank -> Goblins (3) @(308, 805) elixir_before=3.23
+1796482283.986 t= 11.9s DEFEND 1 threat(s) x=200 w=38 tank -> Goblins (3) @(130, 800) elixir_before=4.45
+1796482285.935     [deploy] Goblins slot 3: no spend - retry at x=558 (was 540)
+1796482288.617 t= 16.6s OPENING CYCLE at 3.69 elixir -> Goblins (3) @(250, 900) elixir_before=3.69
+1796482290.417     [deploy] Goblins slot 3: no spend - retry at x=558 (was 540)
+1796482293.151 t= 21.1s DEFEND 3 threat(s) x=130 w=26 -> Goblins (3) @(130, 822) elixir_before=4.45
+1796482302.238     [opp] opp: unknown | units=2 elixir>=3 | skeletonx1 spear_goblinx1
+1796482305.730 t= 33.7s CYCLE at 6.04 elixir -> Giant (3) @(250, 900) elixir_before=6.04
+1796482313.644 t= 41.6s DEFEND 1 threat(s) x=259 w=52 tank -> Knight (3) @(300, 800) elixir_before=3.67
+1796482322.159 t= 50.1s DEFEND 1 threat(s) x=191 w=18 -> Goblins (3) @(130, 800) elixir_before=4.45
+1796482330.639 t= 58.6s DEFEND 1 threat(s) x=452 w=38 tank -> Archers (3) @(452, 846) elixir_before=3.67
+1796482332.679     [opp] opp: swarm | units=5 elixir>=11 | skeletonx2 spear_goblinx1 minipekkax1 minionx1
+1796482343.170 t= 71.1s DEFEND 1 threat(s) x=94 w=19 -> Musketeer (3) @(94, 831) elixir_before=5.23
+1796482347.017 t= 75.0s DEFEND 1 threat(s) x=116 w=42 tank -> Goblins (3) @(116, 803) elixir_before=3.7
+1796482360.817 t= 88.8s DEFEND 2 threat(s) x=604 w=39 tank -> Knight (3) @(525, 800) elixir_before=5.23
+1796482363.599 t= 91.6s DEFEND 2 threat(s) x=526 w=32 tank -> Goblins (3) @(525, 800) elixir_before=3.69
+1796482364.640     [opp] opp: swarm | units=7 elixir>=17 | skeletonx2 minionx2 spear_goblinx1 minipekkax1 archerx1
+1796482373.061 t=101.0s DEFEND 2 threat(s) x=204 w=61 tank -> Archers (3) @(130, 802) elixir_before=4.48
+1796482383.343 t=111.3s DEFEND 2 threat(s) x=97 w=21 -> Musketeer (3) @(97, 967) elixir_before=5.25
+1796482385.792 t=113.8s DEFEND 2 threat(s) x=94 w=33 tank -> Goblins (3) @(94, 898) elixir_before=3.85
+1796482387.643     [deploy] Goblins slot 2: no spend - retry at x=414 (was 396)
+1796482390.259 t=118.2s DEFEND 1 threat(s) x=388 w=22 -> Goblins (3) @(388, 891) elixir_before=4.45
+1796482392.691 t=120.7s DEFEND 4 threat(s) x=123 w=27 -> Knight (3) @(123, 840) elixir_before=5.23
+1796482395.225 t=123.2s CYCLE at 4.48 elixir -> Goblins (3) @(250, 900) elixir_before=4.48
+1796482396.959     [deploy] Goblins slot 2: no spend - retry at x=414 (was 396)
+1796482396.959     [opp] opp: beatdown | units=12 elixir>=36 | minipekkax5 minionx3 skeletonx2 spear_goblinx1 archerx1
+1796482399.039 t=127.0s DEFEND 1 threat(s) x=388 w=22 -> Goblins (3) @(388, 892) elixir_before=6.01
+1796482401.420 t=129.4s DEFEND 2 threat(s) x=130 w=26 -> Archers (3) @(130, 822) elixir_before=6.04
+1796482403.673 t=131.6s DEFEND 1 threat(s) x=92 w=24 -> Goblins (3) @(92, 800) elixir_before=4.48
+1796482406.987 t=134.9s DEFEND 1 threat(s) x=130 w=26 -> Musketeer (3) @(130, 822) elixir_before=6.83
+1796482409.434 t=137.4s DEFEND 2 threat(s) x=523 w=31 tank -> Goblins (3) @(523, 800) elixir_before=4.48
+1796482411.221 t=139.2s DEFEND 1 threat(s) x=556 w=25 -> Giant (3) @(525, 994) elixir_before=6.01
+1796482413.900 t=141.9s DEFEND 1 threat(s) x=525 w=58 tank -> Goblins (3) @(525, 942) elixir_before=3.68
+1796482417.535 t=145.5s DEFEND 1 threat(s) x=559 w=20 -> Knight (3) @(525, 835) elixir_before=4.48
+1796482422.270 t=150.2s COMBO Archers joins 1 unit(s) across the river at y=546 -> Archers (3) @(300, 546) elixir_before=4.45
+1796482426.065 t=154.0s CYCLE at 4.48 elixir -> Goblins (3) @(250, 900) elixir_before=4.48
+1796482427.108     [opp] opp: swarm | units=18 elixir>=53 | minionx7 minipekkax5 skeletonx2 spear_goblinx1 archerx1 goblinx1
+1796482432.347 t=160.3s CYCLE at 5.25 elixir -> Musketeer (3) @(250, 900) elixir_before=5.25
+1796482434.811 t=162.8s CYCLE at 3.72 elixir -> Goblins (3) @(250, 900) elixir_before=3.72
+1796482436.434     [deploy] Goblins slot 3: no spend - retry at x=558 (was 540)
+1796482438.379 t=166.3s CYCLE at 4.45 elixir -> Goblins (3) @(250, 900) elixir_before=4.45
+1796482440.810 t=168.8s CYCLE at 5.25 elixir -> Knight (3) @(250, 900) elixir_before=5.25
+1796482445.203   frame time: mean 658 ms over 117 frames
+1796482445.203   match over after 173s (4 unreadable frames)
+1796482446.335     screen at exit: runs/miss-225405.jpg tokens=['15/-2032', 'AltaiR17', '無部落', 'VS', '123456', '-14', '無部落']
+1796482446.335   deploys/min: 12.0
+1796482446.335   deploys: confirmed hand=22 elixir=5 | retried=6 gaveup=0 unknown=0 unaffordable=2
+1796482446.335   elixir: generated 77, spent 105 (137%), leaked at cap 1 (1%), unspent -37%
+1796482450.231   RESULT: loss  (banner_y=146, trophy -2032)  deploys=35 defends=24  streak=0
+1796482450.232 
+1796482450.232 === match 6 (strategy v7.9.0) ===
+1796482469.028     [not-battle] elixir=None hand_conf=[0.04, 0.0, 0.0, 0.01]
+1796482476.620 t=  1.9s PUSH Giant (elixir 9.93, their units 0) -> Giant (3) @(400, 950) elixir_before=9.93
+1796482478.470 t=  3.8s OPENING CYCLE at 6.04 elixir -> Knight (3) @(250, 900) elixir_before=6.04
+1796482480.252 t=  5.6s DEFEND 2 threat(s) x=383 w=66 tank -> Knight (3) @(383, 974) elixir_before=3.69
+1796482483.003 t=  8.3s DEFEND 1 threat(s) x=342 w=21 -> Goblins (3) @(342, 897) elixir_before=3.23
+1796482487.635 t= 12.9s DEFEND 1 threat(s) x=131 w=19 -> Archers (3) @(130, 800) elixir_before=4.43
+1796482497.148 t= 22.5s DEFEND 1 threat(s) x=600 w=62 tank -> Goblins (3) @(525, 800) elixir_before=4.45
+1796482505.345     [opp] opp: beatdown | units=4 elixir>=18 | giantx2 musketeerx1 minipekkax1
+1796482507.629 t= 32.9s DEFEND 3 threat(s) x=486 w=31 tank -> Musketeer (3) @(486, 886) elixir_before=5.4
+1796482516.129 t= 41.4s DEFEND 1 threat(s) x=130 w=26 -> Knight (3) @(130, 822) elixir_before=4.48
+1796482521.210 t= 46.5s DEFEND 1 threat(s) x=130 w=26 -> Goblins (3) @(130, 822) elixir_before=3.84
+1796482535.290 t= 60.6s DEFEND 1 threat(s) x=558 w=38 tank -> Archers (3) @(525, 800) elixir_before=5.23
+1796482536.324     [opp] opp: beatdown | units=11 elixir>=40 | knightx3 giantx2 musketeerx1 minipekkax1 hungry_dragonx1 valkyriex1
+1796482537.888 t= 63.2s DEFEND 1 threat(s) x=461 w=20 -> Goblins (3) @(461, 800) elixir_before=3.69
+1796482539.587     [deploy] Goblins slot 2: no spend - retry at x=414 (was 396)
+1796482542.304 t= 67.6s DEFEND 1 threat(s) x=570 w=26 -> Goblins (3) @(525, 800) elixir_before=4.45
+1796482550.669 t= 76.0s DEFEND 1 threat(s) x=393 w=18 -> Musketeer (3) @(393, 887) elixir_before=5.22
+1796482564.297 t= 89.6s DEFEND 2 threat(s) x=130 w=26 -> Knight (3) @(130, 822) elixir_before=6.04
+1796482566.866 t= 92.2s DEFEND 2 threat(s) x=92 w=24 -> Goblins (3) @(92, 800) elixir_before=3.69
+1796482568.514     [deploy] Goblins slot 2: no spend - retry at x=414 (was 396)
+1796482568.514     [opp] opp: beatdown | units=14 elixir>=49 | knightx3 bomberx3 giantx2 musketeerx1 minipekkax1 hungry_dragonx1
+1796482569.574     [deploy] Goblins slot 2: still in hand after retry - giving up
+1796482573.026 t= 98.3s DEFEND 1 threat(s) x=121 w=32 tank -> Archers (3) @(121, 800) elixir_before=4.45
+1796482586.494 t=111.8s CYCLE at 6.01 elixir -> Goblins (3) @(250, 900) elixir_before=6.01
+1796482588.410     [deploy] Goblins slot 2: no spend - retry at x=414 (was 396)
+1796482591.022 t=116.3s CYCLE at 6.01 elixir -> Musketeer (3) @(250, 900) elixir_before=6.01
+1796482593.608 t=118.9s DEFEND 1 threat(s) x=239 w=34 tank -> Goblins (3) @(300, 858) elixir_before=4.48
+1796482596.308 t=121.6s CYCLE at 6.04 elixir -> Knight (3) @(250, 900) elixir_before=6.04
+1796482598.124 t=123.4s CYCLE at 5.25 elixir -> Fireball (3) @(250, 900) elixir_before=5.25
+1796482599.121     [opp] opp: beatdown | units=16 elixir>=57 | minipekkax3 knightx3 bomberx3 giantx2 musketeerx1 hungry_dragonx1
+1796482600.788 t=126.1s CYCLE at 3.69 elixir -> Goblins (3) @(250, 900) elixir_before=3.69
+1796482605.738 t=131.0s CYCLE at 4.45 elixir -> Archers (3) @(250, 900) elixir_before=4.45
+1796482608.185 t=133.5s DEFEND 1 threat(s) x=246 w=30 tank -> Goblins (3) @(300, 867) elixir_before=3.79
+1796482610.020 t=135.3s DEFEND 1 threat(s) x=388 w=22 -> Goblins (3) @(388, 859) elixir_before=4.45
+1796482611.842     [deploy] Goblins slot 2: no spend - retry at x=414 (was 396)
+1796482613.969 t=139.3s DEFEND 1 threat(s) x=414 w=25 -> Goblins (3) @(414, 802) elixir_before=3.67
+1796482619.534 t=144.8s CYCLE at 5.23 elixir -> Musketeer (3) @(250, 900) elixir_before=5.23
+1796482623.052 t=148.4s CYCLE at 3.68 elixir -> Goblins (3) @(250, 900) elixir_before=3.68
+1796482624.851     [deploy] Goblins slot 1: no spend - retry at x=274 (was 256)
+1796482627.031 t=152.3s DEFEND 2 threat(s) x=167 w=29 -> Goblins (3) @(130, 906) elixir_before=3.69
+1796482628.817     [deploy] Goblins slot 1: no spend - retry at x=274 (was 256)
+1796482630.849 t=156.2s CYCLE at 3.69 elixir -> Goblins (3) @(250, 900) elixir_before=3.69
+1796482631.941     [opp] opp: swarm | units=20 elixir>=68 | minipekkax3 knightx3 spear_goblinx3 bomberx3 giantx2 valkyriex2
+1796482631.941 t=157.2s CYCLE at 3.42 elixir -> Goblins (3) @(250, 900) elixir_before=3.42
+1796482634.629 t=159.9s DEFEND 1 threat(s) x=151 w=25 -> Knight (3) @(130, 800) elixir_before=4.45
+1796482641.213 t=166.5s DEFEND 1 threat(s) x=167 w=29 -> Musketeer (3) @(130, 906) elixir_before=5.23
+1796482643.694 t=169.0s DEFEND 1 threat(s) x=239 w=34 tank -> Goblins (3) @(300, 907) elixir_before=3.69
+1796482645.546     [deploy] Goblins slot 1: no spend - retry at x=274 (was 256)
+1796482646.328 t=171.6s CYCLE at 5.26 elixir -> Fireball (3) @(250, 900) elixir_before=5.26
+1796482653.009 t=178.3s CYCLE at 4.48 elixir -> Archers (3) @(250, 900) elixir_before=4.48
+1796482656.876 t=182.2s CYCLE at 4.48 elixir -> Knight (3) @(250, 900) elixir_before=4.48
+1796482660.841 t=186.1s CYCLE at 4.48 elixir -> Goblins (3) @(250, 900) elixir_before=4.48
+1796482662.898     [opp] opp: swarm | units=24 elixir>=79 | minipekkax3 valkyriex3 knightx3 spear_goblinx3 bomberx3 giantx2
+1796482664.272 t=189.6s DEFEND 1 threat(s) x=131 w=19 -> Goblins (3) @(130, 800) elixir_before=3.69
+1796482669.321 t=194.6s DEFEND 2 threat(s) x=130 w=26 -> Musketeer (3) @(130, 822) elixir_before=5.2
+1796482673.205 t=198.5s DEFEND 1 threat(s) x=145 w=34 tank -> Archers (3) @(130, 800) elixir_before=3.67
+1796482678.089 t=203.4s DEFEND 1 threat(s) x=130 w=26 -> Knight (3) @(130, 822) elixir_before=4.45
+1796482682.018 t=207.3s DEFEND 1 threat(s) x=10 w=20 -> Goblins (3) @(60, 800) elixir_before=4.48
+1796482685.368 t=210.7s DEFEND 1 threat(s) x=101 w=33 tank -> Goblins (3) @(101, 847) elixir_before=3.71
+1796482690.366 t=215.7s DEFEND 2 threat(s) x=130 w=26 -> Musketeer (3) @(130, 822) elixir_before=5.26
+1796482693.332     [opp] opp: swarm | units=28 elixir>=92 | valkyriex4 knightx4 minipekkax3 spear_goblinx3 bomberx3 giantx2
+1796482695.116 t=220.4s DEFEND 3 threat(s) x=393 w=18 -> Archers (3) @(393, 887) elixir_before=4.45
+1796482698.766 t=224.1s CYCLE at 4.48 elixir -> Knight (3) @(250, 900) elixir_before=4.48
+1796482703.398 t=228.7s DEFEND 1 threat(s) x=250 w=20 -> Goblins (3) @(300, 859) elixir_before=4.45
+1796482705.279     [deploy] Goblins slot 1: no spend - retry at x=274 (was 256)
+1796482707.167 t=232.5s CYCLE at 3.66 elixir -> Goblins (3) @(250, 900) elixir_before=3.66
+1796482711.497   frame time: mean 662 ms over 168 frames
+1796482711.497   match over after 237s (4 unreadable frames)
+1796482712.650     screen at exit: runs/miss-225831.jpg tokens=['加時賚', '0:57', 'X3', 'ELeCtRIcGoNa', '無部落', 'VS', '123456', '+30', '無部落']
+1796482712.650   deploys/min: 12.4
+1796482712.650   deploys: confirmed hand=25 elixir=8 | retried=8 gaveup=1 unknown=0 unaffordable=8
+1796482712.650   elixir: generated 140, spent 144 (103%), leaked at cap 1 (1%), unspent -3%
+1796482716.375   RESULT: win  (banner_y=538, trophy +30)  deploys=49 defends=31  streak=1
+1796482716.375 
+1796482716.375 summary:
+1796482716.375   loss  deploys=32  defends=19  gold ours=0 theirs=9813
+1796482716.375   win   deploys=29  defends=13  gold ours=4625 theirs=0
+1796482716.375   loss  deploys=15  defends=11  gold ours=4639 theirs=14708
+1796482716.375   loss  deploys=6   defends=4   gold ours=4642 theirs=14700
+1796482716.375   loss  deploys=35  defends=24  gold ours=4639 theirs=9959
+1796482716.375   win   deploys=49  defends=31  gold ours=14241 theirs=4748
