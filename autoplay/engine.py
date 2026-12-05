@@ -241,8 +241,9 @@ def decide(state, s) -> Optional[dict]:
             pick = next((c for c in air_c if c), None)
             if pick:
                 tx = clear_of_towers(int(t["x"]))
-                ty = max(getattr(s, "defend_y_min", 700), min(getattr(s, "defend_y_max", 800),
-                                                              t["y"] + s.defend_intercept_dy))
+                _lo = max(getattr(s, "defend_y_min", 800), int(t["y"]) + 20)   # never BEHIND the threat
+                _hi = getattr(s, "defend_y_max", 1060)
+                ty = max(_lo, min(_hi, int(t["y"]) + s.defend_intercept_dy))
                 return {"card": pick, "target": (tx, ty),
                         "reason": f"DEFEND-AIR x={t['x']} -> anti-air {pick['name']}"}
         # GROUND-ONLY melee (Mini P.E.K.K.A, Prince, Knight, Valkyrie, Giant, Hog, Barbarians) cannot hit air.
@@ -256,8 +257,9 @@ def decide(state, s) -> Optional[dict]:
             _air = _pick(hand, "Minions", e)
             if _air:
                 _tx = clear_of_towers(int(t["x"]))
-                _ty = max(getattr(s, "defend_y_min", 800),
-                          min(getattr(s, "defend_y_max", 1010), t["y"] + getattr(s, "defend_intercept_dy", 0)))
+                _lo = max(getattr(s, "defend_y_min", 800), int(t["y"]) + 20)   # never BEHIND the threat
+                _hi = getattr(s, "defend_y_max", 1060)
+                _ty = max(_lo, min(_hi, int(t["y"]) + getattr(s, "defend_intercept_dy", 0)))
                 return {"card": _air, "target": (_tx, _ty),
                         "reason": f"DEFEND-AIR-COUNTER x={t['x']} -> Minions vs ground-only {_nm}"}
         if tanky:
@@ -280,9 +282,12 @@ def decide(state, s) -> Optional[dict]:
             pick = next((c for c in candidates if c and c["cost"] <= e), None)
         if pick:
             tx = clear_of_towers(int(t["x"]))
-            lo = getattr(s, "defend_y_min", 800)
-            hi = getattr(s, "defend_y_max", 1010)
-            ty = max(lo, min(hi, t["y"] + s.defend_intercept_dy))
+            # The defender must land BETWEEN the threat and our tower, never behind it. With the old window
+            # (700..800) a threat already at y=880 got a defender at y=800 - i.e. spawned behind it - so the unit
+            # walked on and chipped the tower untouched. That is the single-unit leak Jerry reported.
+            lo = max(getattr(s, "defend_y_min", 800), int(t["y"]) + 20)
+            hi = getattr(s, "defend_y_max", 1060)
+            ty = max(lo, min(hi, int(t["y"]) + s.defend_intercept_dy))
             return {"card": pick, "target": (tx, ty),
                     "reason": f"DEFEND {len(threats)} threat(s) x={t['x']} w={t['w']}"
                               f"{' tank' if tanky else ''}"}
