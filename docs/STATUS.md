@@ -311,3 +311,19 @@ Lesson for the tooling: deck editing needs its own capture path (scroll the pick
 blind taps. Do not tap positions inside the picker without first identifying the card.
 
 Restore by hand in-game (收藏 -> 牌組 -> the empty slot -> pick any owned card), or say which card to slot in.
+
+### Upgrade pass (partial) and the deck blocker, 2026-12-05
+
+Upgrades applied through tools/upgrade_deck.py: **2 cards**, gold 61,436 -> 61,236 (reward gold from the 皇室分紅
+claim made the spend possible). Verified only what is verifiable - the gold delta and the deck-grid badges (one slot
+now reads 5級). The tool's per-card report is NOT trustworthy: it printed "level 4 -> 4 UNVERIFIED" and
+"level 1 -> 5 OK", which cannot both be right; its verification path misreads the screen and needs fixing before the
+next card upgrade.
+
+Deck is still SEVEN cards, so the game refuses to start any battle: tapping 對戰 raises
+`你的出戰牌組中需要有8張卡牌！` and the bot logs "could not start a battle". This is my error from the earlier swap
+attempt and it needs one manual tap in game (收藏 -> 牌組 -> empty slot -> pick any card).
+
+Also learned: the card picker rendered a completely blank list until the app was force-stopped and relaunched, so a
+blank picker is a rendering bug, not an empty collection. Even after the restart the picker's thumbnails are ~70 px,
+too small for the ORB matcher (best template score 0.51) - deck editing needs a dedicated capture at native scale.
