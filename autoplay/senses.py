@@ -12,6 +12,9 @@ from .cards_hist import build as build_tpl, match, score_matrix, assign
 
 Y0, Y1 = 120, 1080     # includes the enemy tower bars (~y150-200); HUD (>1080) excluded
 UNIT_Y0 = 260          # a *unit* bar must be below this (above it are enemy tower bars)
+UNIT_Y1 = 1030         # and above this: the king tower bar sits at y~1077 and was being read as a unit,
+                       # which produced an impossible "land" point (397,1077) on card after card and made
+                       # the placement audit look like 7 tiles of error when the cards were fine
 OUR_HALF_Y = 770          # below this = our side of the river (tower bars sit at y~838)
 BAR_ROW = 1312
 # Measured from the recorded battle frames, not from a tap sweep. Averaging 12 frames and profiling the
@@ -141,7 +144,7 @@ class Senses:
                 units.append(b)
         self.prev = raw
 
-        units = [u for u in units if u["y"] >= UNIT_Y0]
+        units = [u for u in units if UNIT_Y0 <= u["y"] <= UNIT_Y1]
         # --- track units across frames; a river crossing away from a bridge means AIR ---
         BRIDGES = (215, 610)
         for u in units:

@@ -278,3 +278,19 @@ past this.
 
 The loss signature has never changed across seven configurations: **0 crowns, one tower conceded.** The bot defends
 to roughly par and cannot convert, which is what a 3-6 level gap does. No decision-layer change fixes it.
+
+### Closed-loop control measured as a loss, and the placement alarm was a phantom
+
+The placement audit reported median 292 px (7 tiles) and 51% lane=WRONG across 135 deploys, which looked like the
+explanation for seven configurations failing to score. It is not - the audit's "land" reading was detecting the
+KING TOWER BAR at (397,1077) as a freshly spawned unit, on card after card, and comparing it with the aim point.
+Two different cards reported landing at exactly the same coordinates, which is impossible for a real spawn.
+
+Root cause fixed: unit detections are now bounded to 260 <= y <= 1030. The king tower bar sits at y~1077.
+
+Closed-loop control (CRA_CLOSED_LOOP=1), which previously measured 0.24 tiles of placement error, ran six matches
+under the same strategy: **0W-6L**, with deploys down to 9-13 per match and **45-50% of generated elixir left
+unspent** - the control loop spends frames refining a gesture while the elixir bar caps. So accurate placement does
+not help if the bot cannot afford to act often enough.
+
+Reverted to open-loop v7.9: 12W-10L = 55% [34,75] over 22 matches, the best measured configuration.

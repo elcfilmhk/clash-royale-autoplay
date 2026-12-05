@@ -43,6 +43,7 @@ class Strategy:
     counterpush: bool = False
     support_gap: int = 90               # how far behind an advancing unit the support is placed
     defensive_posture: bool = False      # opt-in: suppress attack modes when a tower is below 75%
+    measured: str = ""                   # ladder record, so a reverted variant states why
     river_y: int = 520                   # y of the river; units above it are across, on their side
     combo_min_elixir: float = 3.0         # elixir needed to reinforce troops already across the river
     support_join_y: int = 700            # furthest back a river-crossing reinforcement may be placed
