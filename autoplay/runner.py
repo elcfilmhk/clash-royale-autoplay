@@ -39,7 +39,7 @@ class Runner:
         self.deploys = 0
         self.deploy_attempts = 0
         self._fails = {}          # consecutive deploy failures per card name (drives the escalating rest)
-        self._slot_need = {}      # per-slot elixir floor below which the game refused a play (learned)
+        self._name_need = {}      # per-CARD elixir floor below which the game refused a play (learned)
         self.elix_gen = self.elix_spent = self.elix_leak = 0.0
         self._elix_last = None
         self._elix_t = None
@@ -303,7 +303,7 @@ class Runner:
             try:
                 _e = float(self._pre_elixir or 0.0)
                 if _e:
-                    self._slot_need[p["slot"]] = max(self._slot_need.get(p["slot"], 0.0), _e + 0.8)
+                    self._name_need[p["name"]] = max(self._name_need.get(p["name"], 0.0), _e + 0.8)
             except Exception:
                 pass
             self._fails[p["name"]] = _fails
@@ -789,7 +789,7 @@ class Runner:
         # costs MORE than the hand reader believes (measured: every failure was labelled "Minions" 3 at ~3.7
         # elixir - a 5-cost card misread as a 3-cost one). Remember the elixir at which that slot was refused and
         # refuse to tap it again below that, instead of burning another select-tap-retry cycle.
-        _need = self._slot_need.get(slot, 0.0)
+        _need = self._name_need.get(card["name"], 0.0)
         if _need and e is not None and e < _need:
             return False
         e = self._pre_elixir
@@ -1165,7 +1165,8 @@ class Runner:
             self._slot_failed = {}
             self._card_rest = {}
             self._fails = {}
-            self._slot_need = {}
+            # _name_need is deliberately NOT reset: a card's real cost does not change between matches, so
+            # what one game learned about a refused slot stays useful in the next.
             if streak >= n:
                 print(f"\n*** {n} consecutive wins ***")
                 break
