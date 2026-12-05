@@ -103,8 +103,39 @@ def decide(state, s) -> Optional[dict]:
                             "reason": f"SPELL Fireball on {n} clustered units"}
 
     # --- 2. defence ------------------------------------------------------------
+    # ...unless we already have troops across the river and the threat is MINOR. Jerry's observation:
+    # "why you not support your troop in combo?" - defence was unconditional, so a live push on their
+    # side was abandoned the moment any single enemy unit appeared in our half. A push that is already
+    # hitting a tower is worth more than answering one damaged unit.
+    _across_now = [u for u in (state.get("all_units") or [])
+                   if u.get("side") == "ours" and u["y"] < getattr(s, "river_y", 520)]
+    _danger = sum(u.get("w", 0) for u in threats)
+    if (_across_now and threats
+            and getattr(s, "combo_over_minor_defence", True)
+            and _danger < getattr(s, "minor_threat_width", 45)
+            and e >= getattr(s, "combo_min_elixir", 3.0)):
+        _sup = (_pick(hand, "Musketeer", e) or _pick(hand, "Archers", e)
+                or _pick(hand, "Minions", e) or _pick(hand, "Mini", e))
+        if _sup:
+            _fx = int(sum(u["x"] for u in _across_now) / len(_across_now))
+            _fy = int(sum(u["y"] for u in _across_now) / len(_across_now))
+            return {"card": _sup,
+                    "target": (clear_of_towers(_fx), max(getattr(s, "river_y", 520) - 40, min(700, _fy + 90))),
+                    "reason": f"COMBO {_sup['name']} over minor threat (danger {_danger})"}
+
     if threats and getattr(s, "defence_enabled", True):
-        t = threats[0]
+        # Pick the DANGEROUS lane, not the first unit in the list. With seven units massing on one
+        # side and one poke on the other, threats[0] could be the single poke, so the bot answered
+        # the wrong lane while the real push walked in - observed in a recorded match (8 enemy units,
+        # 7 of them right of centre). Danger = total HP-bar width per lane.
+        _lanes = {}
+        for u in threats:
+            _k = 0 if u["x"] < 400 else 1
+            _lanes.setdefault(_k, []).append(u)
+        _lane_key = max(_lanes, key=lambda k: sum(u.get("w", 0) for u in _lanes[k]))
+        _lane = sorted(_lanes[_lane_key], key=lambda u: -u["y"])       # nearest our tower first
+        t = _lane[0]
+        state["_defend_lane"] = _lane_key
         tanky = t["w"] >= s.tank_bar_width
         candidates = []
         if getattr(s, "air_aware", False) and t.get("air") is True:
