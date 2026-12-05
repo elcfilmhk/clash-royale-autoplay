@@ -863,6 +863,48 @@ V710 = Strategy(
 )
 REGISTRY["7.10"] = V710
 
+V711 = Strategy(
+    version="7.11.0",
+    name="adaptive-plus-spells",
+    notes=("v7.9 with spells switched on, because the only reason they were off was inherited from the v6.3 cycle "
+           "baseline and justified by a simulator that cannot gate anything (it models level 11 against an account "
+           "at levels 1-3 and produces 0/60 zero-damage matches where live produces 8/13). Replay evidence says the "
+           "opponent actually plays swarm decks: the ONNX detector finds 17-20 units on single frames of a recorded "
+           "ladder loss (skeletons, goblins, spear goblins, minions, a brawler and a bomber), which is exactly what "
+           "Arrows at 3 elixir is for. Fires on >=3 clustered units within 120 px, on either side of the river."),
+    win_condition="giant",
+    hold_for_wincon=True,
+    wincon_min_elixir=9.0,
+    defence_enabled=True,
+    spells_enabled=True,
+    arrows_min_targets=3,
+    fireball_min_targets=4,
+    spell_allow_enemy_side=True,
+    cluster_px=120,
+    elixir_reserve=1.5,
+    air_aware=True,
+    giant_min_elixir=9.0,
+    giant_max_enemy_units=1,
+    push_clears="our_half",
+    giant_target=(400, 950),
+    giant_target_y=950,
+    counterpush=True,
+    counterpush_unit_y=800,
+    counterpush_min_elixir=4.0,
+    support_gap=90,
+    cycle_at=6.0,
+    cycle_target=(250, 900),
+    cycle_y=900,
+    defend_intercept_dy=0,
+    defend_y_min=800,
+    defend_y_max=1010,
+    lane_targeting=True,
+    layered_defence=False,
+    spell_finish_below=0,
+    bridge_push_at=0.0,
+)
+REGISTRY["7.11"] = V711
+
 V74 = Strategy(
     version="7.4.0",
     name="giant-race-no-defence",
