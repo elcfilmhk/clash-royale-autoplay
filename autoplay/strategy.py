@@ -995,6 +995,52 @@ V713 = Strategy(
 )
 REGISTRY["7.13"] = V713
 
+V714 = Strategy(
+    version="7.14.0",
+    name="combo-with-real-tower-bars",
+    notes=("v7.13 with the tower detector fixed. v7.13's six-match series was 1W-5L even though every new behaviour "
+           "fired (SPELL 1-3, COMBO 0-3, FINISH 1-4 per match), and match 4 fired four FINISH spells and scored zero "
+           "crowns. Cause: the enemy-tower detector reported FOUR bars on a board with three - (556,165,33), "
+           "(612,184,88), (215,188,83), (595,252,37) on one recorded frame - including an 88 px bar against an 83 px "
+           "full-health reference. FINISH was aiming at phantom wounded towers. Bars are now held to <= 1.1x full "
+           "and detections within 70 px are merged, which leaves the two real princess towers."),
+    win_condition="giant",
+    hold_for_wincon=True,
+    wincon_min_elixir=9.0,
+    defence_enabled=True,
+    spells_enabled=True,
+    arrows_min_targets=3,
+    fireball_min_targets=4,
+    spell_allow_enemy_side=True,
+    cluster_px=120,
+    spell_finish_below=20,
+    spell_finish_min_elixir=4.0,
+    elixir_reserve=1.5,
+    air_aware=True,
+    giant_min_elixir=9.0,
+    giant_max_enemy_units=1,
+    push_clears="our_half",
+    giant_target=(400, 950),
+    giant_target_y=950,
+    counterpush=True,
+    counterpush_unit_y=800,
+    counterpush_min_elixir=4.0,
+    combo_min_elixir=3.0,
+    support_gap=90,
+    support_join_y=700,
+    river_y=520,
+    cycle_at=6.0,
+    cycle_target=(250, 900),
+    cycle_y=900,
+    defend_intercept_dy=0,
+    defend_y_min=800,
+    defend_y_max=1010,
+    lane_targeting=True,
+    layered_defence=False,
+    bridge_push_at=0.0,
+)
+REGISTRY["7.14"] = V714
+
 V74 = Strategy(
     version="7.4.0",
     name="giant-race-no-defence",

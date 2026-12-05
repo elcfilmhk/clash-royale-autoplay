@@ -187,7 +187,18 @@ class Senses:
         # A damaged tower has a SHORTER bar, so a "w >= 40" filter deletes exactly the towers worth finishing:
         # at 83 px full, 40 px is already half health and 25 px is a tower one spell from falling. Keep any bar
         # wide enough to be a bar (>=6 px) and let the strategy decide what is damaged.
-        enemy_towers = [b for b in raw if b["side"] == "enemy" and b["y"] < 300 and b["w"] >= 6]
+        # A princess tower produces several bar-like detections (bar, body edge, and sometimes a stray), so the
+        # raw list can hold four "towers" when the board has three - measured on a recorded frame: (556,165,33),
+        # (612,184,88), (215,188,83), (595,252,37), where 88 px exceeds the 83 px full bar. That made FINISH spells
+        # fire four times in one match and score zero crowns, because it aimed at a phantom "wounded" tower.
+        # Keep plausible bars only, then merge detections whose centres are close, preferring the wider (truer) bar.
+        _cand = [b for b in raw if b["side"] == "enemy" and b["y"] < 300
+                 and 6 <= b["w"] <= int(getattr(self, "tower_bar_full", 83) * 1.1)]
+        enemy_towers = []
+        for b in sorted(_cand, key=lambda b: -b["w"]):
+            if any(abs(b["x"] - t["x"]) < 70 and abs(b["y"] - t["y"]) < 70 for t in enemy_towers):
+                continue
+            enemy_towers.append(b)
         our_towers = [b for b in raw if b["side"] == "ours" and 780 < b["y"] < 900]
         return {"elixir": elix, "elixir_conf": elix_conf, "hand": hand, "enemy_units": enemies,
                 "threats": threats, "towers": towers, "all_units": units,
