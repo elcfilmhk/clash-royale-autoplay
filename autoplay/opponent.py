@@ -33,15 +33,24 @@ class OpponentModel:
     def __init__(self):
         self.seen = Counter()          # card -> how many units of it were first sighted
         self.unknown = Counter()
+        self.last_spend_t = None       # match-elapsed seconds of the most recent observed play
+        self.last_spend_cost = 0
 
-    def observe(self, new_units):
-        """new_units: enemy unit dicts seen for the first time this frame (track just created)."""
+    def observe(self, new_units, elapsed=None):
+        """new_units: enemy unit dicts seen for the first time this frame (track just created).
+
+        `elapsed` (match seconds) anchors the "when did he last spend" clock, which is what actually tells us
+        whether he is empty right now.
+        """
         for u in new_units or []:
             n = (u.get("name") or "").lower().replace(" ", "_")
             if not n:
                 continue
             if n in COST:
                 self.seen[n] += 1
+                if elapsed is not None:
+                    self.last_spend_t = float(elapsed)
+                    self.last_spend_cost = COST[n]
             else:
                 self.unknown[n] += 1
 
@@ -75,8 +84,14 @@ class OpponentModel:
         """
         if elapsed <= 0:
             return 10.0 * mult
-        regen = (elapsed / 2.8) * max(1.0, mult)
-        return max(0.0, min(10.0 * max(1.0, mult), regen) - self.elixir_spent)
+        cap = 10.0 * max(1.0, mult)
+        # What matters is how long since he LAST PLAYED: his bar refills at 1 per 2.8 s from whatever he
+        # spent, and he cannot bank more than the cap. "regen - total spend" was wrong: we never see every
+        # spend, so that number grows without limit and can never be small (RUSH fired 0 times).
+        if self.last_spend_t is None:
+            return min(cap, (elapsed / 2.8) * max(1.0, mult))
+        since = max(0.0, elapsed - self.last_spend_t)
+        return min(cap, (since / 2.8) * max(1.0, mult))
 
     def summary(self) -> dict:
         return {"archetype": self.archetype(), "units": self.total_units,

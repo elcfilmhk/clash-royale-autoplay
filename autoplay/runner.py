@@ -854,7 +854,7 @@ class Runner:
             # Opponent model: every enemy unit first sighted is one card he played, so the model can say what
             # archetype he is running and how much elixir he has already committed (a floor, not an estimate).
             try:
-                self.opp.observe(st.get("new_enemy"))
+                self.opp.observe(st.get("new_enemy"), float(st.get("elapsed") or 0.0))
                 st["opp"] = self.opp.summary_at(float(st.get("elapsed") or 0.0),
                                                 float(st.get("elixir_mult") or 1.0))
                 if verbose and time.time() - self._opp_t > 30:
