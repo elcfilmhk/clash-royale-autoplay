@@ -96,6 +96,9 @@ class OpponentModel:
     def summary(self) -> dict:
         return {"archetype": self.archetype(), "units": self.total_units,
                 "elixir_floor": self.elixir_spent,
+                # has_spend: we only know he is EMPTY if we have actually seen him spend. Without this, an
+                # untouched bar at kick-off (both players on 5) read as "he has 0" and rush fired at t=6 s.
+                "has_spend": self.last_spend_t is not None,
                 "cards": dict(self.seen.most_common(6))}
 
     def summary_at(self, elapsed: float, mult: float = 1.0) -> dict:

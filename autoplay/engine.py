@@ -134,7 +134,7 @@ def decide(state, s) -> Optional[dict]:
         _d = sum(u.get("w", 0) for u in threats)
         print(f"    [rush-dbg] e={e:.1f} his<={_his_max} threats={len(threats)} danger={_d} "
               f"rush_enabled={getattr(s, 'rush_enabled', None)}")
-    if (_his_max is not None and getattr(s, "rush_enabled", False)
+    if (_his_max is not None and _opp.get("has_spend") and getattr(s, "rush_enabled", False)
             and _his_max <= getattr(s, "rush_when_their_elixir_below", 3.0)
             and e >= getattr(s, "rush_min_elixir", 6.0)
             and sum(u.get("w", 0) for u in threats) < getattr(s, "rush_max_threat_width", 120)):
