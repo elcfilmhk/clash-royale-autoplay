@@ -57,6 +57,26 @@ def main():
         print(f"  placement: {n} audited, median {med}px ({tiles}t); lane {lane}/{lane_n}; depth {depth}/{depth_n}")
     print(f"  opening-window deploys: {len(re.findall(r'OPENING CYCLE', txt))}")
 
+    # Mode mix and PUSH PAIRING. A deploy is "paired" if another deploy follows it within one decision cycle
+    # (~12 s at the measured 6-8 s per deploy), which is what a supported push looks like in a log; the old
+    # 3-second window measured nothing, because a single deploy including verification takes 5-6 s.
+    modes = {"DEFEND": 0, "SUPPORT": 0, "PUSH": 0, "CYCLE": 0, "SPELL": 0}
+    for line in txt.splitlines():
+        for k in modes:
+            if re.search(rf"t=\s*[\d.]+s\s+{k}", line):
+                modes[k] += 1
+    print(f"  modes: " + ", ".join(f"{k}={v}" for k, v in modes.items() if v))
+    stamps = []
+    for line in txt.splitlines():
+        m = re.match(r"^(\d{10}\.\d{3})", line)
+        if m and re.search(r"t=\s*[\d.]+s\s.*->", line):
+            stamps.append(float(m.group(1)))
+    if len(stamps) > 1:
+        gaps = [b - a for a, b in zip(stamps, stamps[1:])]
+        paired = sum(1 for g in gaps if g <= 12)
+        print(f"  pairing: {paired}/{len(stamps)} deploys within 12 s of the previous one "
+              f"(median gap {statistics.median(gaps):.1f} s)")
+
     errs = [float(x) for x in re.findall(r"\[place\].*?err=\s*([\d.]+)px", txt)]
     if len(errs) > 3:
         q = statistics.quantiles(errs, n=4)
