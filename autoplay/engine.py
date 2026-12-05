@@ -125,17 +125,24 @@ def decide(state, s) -> Optional[dict]:
                     "reason": f"DEFEND {len(threats)} threat(s) x={t['x']} w={t['w']}"
                               f"{' tank' if tanky else ''}"}
 
-    # --- 3. counterpush: our unit is already attacking --------------------------
-    if s.counterpush:
+    # --- 3. SUPPORT / COUNTERPUSH: put damage behind whatever is already walking ---
+    # This is the behaviour the deck is built for and the bot has never done: in 271 logged deploys, 1 landed
+    # within 3 s of another, so every tank and every defender walked alone. Beatdown guides are unanimous that
+    # the tank alone is the mistake - the tank absorbs, the support does the damage.
+    if getattr(s, "counterpush", False):
         lead = [u for u in our_units if u["y"] < s.counterpush_unit_y]
         if lead and e >= s.counterpush_min_elixir:
-            support = (_pick(hand, "Firecracker", e) or _pick(hand, "Minions", e)
-                       or _pick(hand, "Archers", e))
+            # ranged-first support: Musketeer and Archers out-range the tower, Minions fly over ground troops
+            support = (_pick(hand, "Musketeer", e) or _pick(hand, "Archers", e)
+                       or _pick(hand, "Minions", e) or _pick(hand, "Mini", e))
             if support:
-                x = clear_of_towers(int(sum(u["x"] for u in lead) / len(lead)))
-                y = min(930, int(sum(u["y"] for u in lead) / len(lead)) + 60)   # behind the lead unit
+                # behind the lead unit, close enough to arrive before it dies
+                fx = int(sum(u["x"] for u in lead) / len(lead))
+                fy = int(sum(u["y"] for u in lead) / len(lead))
+                x = clear_of_towers(fx)
+                y = max(700, min(1010, fy + getattr(s, "support_gap", 90)))
                 return {"card": support, "target": (x, y),
-                        "reason": f"COUNTERPUSH support {len(lead)} advancing unit(s)"}
+                        "reason": f"SUPPORT {support['name']} behind {len(lead)} advancing unit(s) at y={y}"}
 
     # --- 3b. finish a wounded tower with a spell ---------------------------------
     if getattr(s, "spell_finish_below", 0):

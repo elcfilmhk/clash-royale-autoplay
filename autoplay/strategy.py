@@ -41,6 +41,7 @@ class Strategy:
     cycle_target: tuple = (250, 900)     # where a cycle card goes
     # counterpush
     counterpush: bool = False
+    support_gap: int = 90               # how far behind an advancing unit the support is placed
     counterpush_min_elixir: float = 4.0
     counterpush_unit_y: int = 620        # our unit above this y = it is attacking
     # v4: tower-aware play
@@ -785,6 +786,44 @@ V78 = Strategy(
     bridge_push_at=0.0,
 )
 REGISTRY["7.8"] = V78
+
+V79 = Strategy(
+    version="7.9.0",
+    name="adaptive-modes",
+    notes=("Switches mode inside the match instead of running one policy. Research (beatdown and counterpush "
+           "guides) plus the project's own logs agree on two things the bot has never done: it never pairs cards "
+           "(1 of 271 deploys within 3 s of another) and it sends the tank alone. v7.9 keeps v7.8's defence, adds "
+           "SUPPORT behind whatever is already walking, and moves the Giant to our own back (y=950) so support "
+           "can join it instead of the Giant arriving at the river alone. Modes, in ladder order: DEFEND a threat "
+           "in our half -> SUPPORT an advancing unit -> PUSH the Giant -> CYCLE the cheapest card."),
+    win_condition="giant",
+    hold_for_wincon=True,
+    wincon_min_elixir=9.0,
+    defence_enabled=True,
+    spells_enabled=False,
+    elixir_reserve=1.5,
+    air_aware=True,
+    giant_min_elixir=9.0,
+    giant_max_enemy_units=1,
+    push_clears="our_half",
+    giant_target=(400, 950),
+    giant_target_y=950,
+    counterpush=True,
+    counterpush_unit_y=800,
+    counterpush_min_elixir=4.0,
+    support_gap=90,
+    cycle_at=6.0,
+    cycle_target=(250, 900),
+    cycle_y=900,
+    defend_intercept_dy=0,
+    defend_y_min=800,
+    defend_y_max=1010,
+    lane_targeting=True,
+    layered_defence=False,
+    spell_finish_below=0,
+    bridge_push_at=0.0,
+)
+REGISTRY["7.9"] = V79
 
 V74 = Strategy(
     version="7.4.0",
