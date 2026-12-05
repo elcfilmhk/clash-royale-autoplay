@@ -1086,7 +1086,10 @@ class Runner:
         log = self.play_match(max_s, verbose)
         self._last_match_s = time.time() - _t_start
         videos = self._record_stop(tag) if recording else []
-        if self.deploys == 0 and getattr(self, "_last_match_s", 99) < 20:
+        # A real match cannot end in under 30 s; and if it ended that fast with almost no plays, the "match" was
+        # the PREVIOUS result screen being read as a game. Block 24 recorded a 21 s / 4-deploy loss that way, which
+        # the old guard (exactly 0 deploys, under 20 s) let through.
+        if getattr(self, "_last_match_s", 99) < 30 and self.deploys <= 6:
             print(f"  [stale] {self._last_match_s:.0f}s with 0 deploys - started on a result screen, "
                   f"not a match; discarding (this is not a loss)")
             self._clear_result_screen()
