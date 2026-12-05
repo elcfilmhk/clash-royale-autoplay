@@ -1,5 +1,5 @@
 {
- "note": "Deck library, built only from cards the account owns (data/collection.json, 10/123). Switch with --deck <id> or CRA_DECK=<id>. Costs are the in-game elixir costs. | 2026-12-05: Arrows removed by an automated swap attempt that failed; deck restored to 8 by adding Spear Goblins (ORB match 143, margin 80). Giant now level 5.",
+ "note": "Deck library, built only from cards the account owns (data/collection.json, 10/123). Switch with --deck <id> or CRA_DECK=<id>. Costs are the in-game elixir costs. | 2026-12-05: Arrows removed by an automated swap attempt that failed; deck restored to 8 by adding Spear Goblins (ORB match 143, margin 80). Giant now level 5. | 2026-12-05 later: Minions 1->2, Musketeer 3->4 applied (upgrade tool's per-card report said UNVERIFIED for both; deck badges confirm them).",
  "owned": [
   "Giant",
   "Knight",
@@ -14,14 +14,14 @@
  ],
  "levels": {
   "Giant": 5,
-  "Knight": 2,
-  "Musketeer": 3,
+  "Knight": 5,
+  "Musketeer": 4,
   "Mini P.E.K.K.A": 3,
   "Goblin Hut": 3,
   "Fireball": 3,
-  "Archers": 1,
+  "Archers": 3,
   "Goblins": 1,
-  "Minions": 1,
+  "Minions": 2,
   "Arrows": 1,
   "Spear Goblins": 1
  },
