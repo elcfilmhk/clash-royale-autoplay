@@ -751,6 +751,41 @@ V76 = Strategy(
 )
 REGISTRY["7.6"] = V76
 
+V78 = Strategy(
+    version="7.8.0",
+    name="giant-cycle-plus-defence",
+    notes=("v7.6 with defence switched on, which is the one thing every measurement points at. Evidence: after "
+           "fixing Giant depth (16/16 pushes at the river instead of behind our tower), the 43% idle freeze and "
+           "elixir waste (100% of generated elixir spent, 3% leaked), the record was still 1W-4L and 3 of the 4 "
+           "losses scored ZERO crowns while conceding 1-3. Every loss logs defends=0 because defence_enabled was "
+           "False - not because sensing failed. This variant answers threats in our half with a cheap card and "
+           "keeps the Giant push otherwise."),
+    win_condition="giant",
+    hold_for_wincon=True,
+    wincon_min_elixir=9.0,
+    defence_enabled=True,
+    spells_enabled=False,
+    elixir_reserve=1.5,
+    air_aware=True,
+    giant_min_elixir=9.0,
+    giant_max_enemy_units=1,
+    push_clears="our_half",
+    giant_target=(400, 754),
+    giant_target_y=754,
+    cycle_at=6.0,
+    cycle_target=(250, 900),
+    cycle_y=900,
+    defend_intercept_dy=0,
+    defend_y_min=800,
+    defend_y_max=1010,
+    counterpush=False,
+    lane_targeting=True,
+    layered_defence=False,
+    spell_finish_below=0,
+    bridge_push_at=0.0,
+)
+REGISTRY["7.8"] = V78
+
 V74 = Strategy(
     version="7.4.0",
     name="giant-race-no-defence",
