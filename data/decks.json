@@ -15,7 +15,7 @@
  "levels": {
   "Giant": 3,
   "Knight": 5,
-  "Musketeer": 4,
+  "Musketeer": 5,
   "Mini P.E.K.K.A": 5,
   "Goblin Hut": 3,
   "Fireball": 4,
@@ -23,7 +23,7 @@
   "Goblins": 1,
   "Minions": 3,
   "Arrows": 1,
-  "Spear Goblins": 2
+  "Spear Goblins": 4
  },
  "decks": {
   "giant-beatdown": {
