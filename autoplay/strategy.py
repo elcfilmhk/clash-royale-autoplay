@@ -47,6 +47,9 @@ class Strategy:
     rush_enabled: bool = False            # attack hard when the opponent is provably out of elixir
     rush_when_their_elixir_below: float = 3.0
     rush_min_elixir: float = 6.0
+    attack_floor_enabled: bool = False    # push when the bar is full even if we are still defending
+    attack_floor_elixir: float = 9.0
+    attack_floor_max_danger: int = 150
     rush_max_threat_width: int = 120     # incoming bar width below which a rush may still go (about 1.5 units)
     combo_over_minor_defence: bool = True  # support a live push instead of answering one small unit
     minor_threat_width: int = 45          # total enemy bar width below which a threat is "minor"
@@ -929,6 +932,28 @@ V717 = Strategy(
     bridge_push_at=0.0,
 )
 REGISTRY["7.17"] = V717
+
+V718 = Strategy(
+    version="7.18.0",
+    name="attack-floor",
+    notes=("v7.17 + an attack floor, because blocks 5-12 measured 0-4 pushes against 62-109 defences and won 31%. The "
+           "threat-visible-at-600 fix made 'our half is clear' effectively never true, so the Giant was never spent "
+           "and every loss scored zero crowns. When the bar reaches 9 elixir and the incoming force is under 150 px "
+           "of bar width, the bot now pushes anyway - full elixir spent on defence is elixir spent on nothing."),
+    win_condition="giant", hold_for_wincon=True, wincon_min_elixir=9.0,
+    defence_enabled=True, spells_enabled=True, arrows_min_targets=3, fireball_min_targets=2,
+    fireball_min_elixir=4.0, spell_allow_enemy_side=True, cluster_px=120,
+    rush_enabled=True, rush_when_their_elixir_below=3.0, rush_min_elixir=6.0,
+    attack_floor_enabled=True, attack_floor_elixir=9.0, attack_floor_max_danger=150,
+    elixir_reserve=1.5, air_aware=True, giant_min_elixir=9.0, giant_max_enemy_units=1,
+    push_clears="our_half", giant_target=(400, 950), giant_target_y=950,
+    counterpush=True, counterpush_unit_y=800, counterpush_min_elixir=4.0, combo_min_elixir=3.0,
+    support_gap=90, support_join_y=700, river_y=520,
+    cycle_at=6.0, cycle_target=(250, 900), cycle_y=900,
+    defend_intercept_dy=0, defend_y_min=800, defend_y_max=1010, defence_max_cost=4,
+    lane_targeting=True, layered_defence=False, bridge_push_at=0.0,
+)
+REGISTRY["7.18"] = V718
 
 V710 = Strategy(
     version="7.10.0",

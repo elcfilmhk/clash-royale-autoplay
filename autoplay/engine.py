@@ -150,6 +150,21 @@ def decide(state, s) -> Optional[dict]:
             return {"card": _rush, "target": (clear_of_towers(_lane_x), int(getattr(s, "giant_target_y", 950))),
                     "reason": f"RUSH {_rush['name']} - his elixir <= {_his_max} (bound)"}
 
+    # --- 1c. ATTACK FLOOR: stop defending forever ---------------------------------
+    # Measured over blocks 5-12: 62-109 DEFEND decisions per block against 0-4 PUSHES, and 13W-29L (31%). The
+    # threats-visible-at-600 fix made "our half is clear" almost never true, so the win condition was never spent
+    # and every loss scored zero crowns. If the elixir bar is nearly full while we are only defending, that is
+    # elixir turning into nothing: push anyway, as long as the incoming force is not a full second push.
+    _danger_all = sum(u.get("w", 0) for u in threats)
+    if (getattr(s, "attack_floor_enabled", False)
+            and e >= getattr(s, "attack_floor_elixir", 9.0)
+            and _danger_all < getattr(s, "attack_floor_max_danger", 150)):
+        _af = (_pick(hand, "Giant", e) or _pick(hand, "Mini", e) or _pick(hand, "Musketeer", e))
+        if _af:
+            _tx = int(getattr(s, "giant_target", (400, 950))[0])
+            return {"card": _af, "target": (clear_of_towers(_tx), int(getattr(s, "giant_target_y", 950))),
+                    "reason": f"ATTACK-FLOOR {_af['name']} at {e:.1f} elixir (danger {_danger_all})"}
+
     # --- 2. defence ------------------------------------------------------------
     # ...unless we already have troops across the river and the threat is MINOR. Jerry's observation:
     # "why you not support your troop in combo?" - defence was unconditional, so a live push on their
