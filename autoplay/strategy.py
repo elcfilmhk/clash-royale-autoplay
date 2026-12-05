@@ -48,6 +48,13 @@ class Strategy:
     rush_when_their_elixir_below: float = 3.0
     rush_min_elixir: float = 6.0
     rush_target_y: int = 700             # rush lands at the bridge, never at our own back
+    spell_lead_px: int = 25               # aim this far past the median enemy unit (they walk toward our tower)
+    tower_hp_max: int = 2400              # princess tower HP, for the "how many spells left" count
+    fireball_damage: int = 300
+    arrows_damage: int = 120
+    spell_finish_urgent: bool = False     # late game: hit a low tower even if its bar is not tiny yet
+    spell_finish_after: float = 150.0     # match seconds after which finishing counts as urgent
+    spell_finish_below_urgent: int = 40
     attack_floor_enabled: bool = False    # push when the bar is full even if we are still defending
     attack_floor_elixir: float = 9.0
     attack_floor_max_danger: int = 150
@@ -955,6 +962,32 @@ V718 = Strategy(
     lane_targeting=True, layered_defence=False, bridge_push_at=0.0,
 )
 REGISTRY["7.18"] = V718
+
+V719 = Strategy(
+    version="7.19.0",
+    name="spell-aim-and-finish",
+    notes=("v7.18 + the two things Jerry saw in his replay: spells aimed at the CENTROID could land in the gap "
+           "between units (they now aim at the median MEMBER plus a 25 px lead, because troops walk toward our "
+           "tower), and nothing counted how many spells a dying tower still needs. Bar width is proportional to "
+           "remaining HP, so the FINISH branch now reports 'needs~N' and engages URGENT late in the match when a "
+           "tower is under 40 px even if it is not yet tiny."),
+    win_condition="giant", hold_for_wincon=True, wincon_min_elixir=9.0,
+    defence_enabled=True, spells_enabled=True, arrows_min_targets=3, fireball_min_targets=2,
+    fireball_min_elixir=4.0, spell_allow_enemy_side=True, cluster_px=120,
+    spell_lead_px=25, tower_hp_max=2400, fireball_damage=300, arrows_damage=120,
+    spell_finish_below=20, spell_finish_min_elixir=4.0,
+    spell_finish_urgent=True, spell_finish_after=150.0, spell_finish_below_urgent=40,
+    rush_enabled=True, rush_when_their_elixir_below=3.0, rush_min_elixir=6.0, rush_target_y=700,
+    attack_floor_enabled=True, attack_floor_elixir=9.0, attack_floor_max_danger=150,
+    elixir_reserve=1.5, air_aware=True, giant_min_elixir=9.0, giant_max_enemy_units=1,
+    push_clears="our_half", giant_target=(400, 950), giant_target_y=950,
+    counterpush=True, counterpush_unit_y=800, counterpush_min_elixir=4.0, combo_min_elixir=3.0,
+    support_gap=90, support_join_y=700, river_y=520,
+    cycle_at=6.0, cycle_target=(250, 900), cycle_y=900,
+    defend_intercept_dy=0, defend_y_min=800, defend_y_max=1010, defence_max_cost=4,
+    lane_targeting=True, layered_defence=False, bridge_push_at=0.0,
+)
+REGISTRY["7.19"] = V719
 
 V710 = Strategy(
     version="7.10.0",

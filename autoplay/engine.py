@@ -21,6 +21,31 @@ def _pick(hand, name_part, max_cost=None):
     return None
 
 
+def _cluster_members(points, radius):
+    """Like _cluster but keeps the member list, so a spell can aim at a UNIT rather than the centroid
+    between units. Jerry: 'why all fireball fired missed the target' - a centroid can sit in the gap
+    between two skeletons and hit neither."""
+    pts = list(points)
+    groups = []
+    while pts:
+        seed = pts.pop()
+        members = [seed]
+        changed = True
+        while changed:
+            changed = False
+            for p in list(pts):
+                cx = sum(m["x"] for m in members) / len(members)
+                cy = sum(m["y"] for m in members) / len(members)
+                if ((p["x"] - cx) ** 2 + (p["y"] - cy) ** 2) ** 0.5 <= radius:
+                    members.append(p)
+                    pts.remove(p)
+                    changed = True
+        mx = sorted(m["x"] for m in members)[len(members) // 2]
+        my = sorted(m["y"] for m in members)[len(members) // 2]
+        groups.append((mx, my, len(members), members))
+    return groups
+
+
 def _cluster(points, radius):
     """Greedy clustering; returns list of (centroid, members)."""
     pts = list(points)
@@ -98,7 +123,13 @@ def decide(state, s) -> Optional[dict]:
         if _arch == "beatdown":
             _fb_min += 1
             _ar_min += 1
-        for cx, cy, n in sorted(_cluster(enemy_units, _px), key=lambda g: -g[2]):
+        for cx, cy, n, _mem in sorted(_cluster_members(enemy_units, _px), key=lambda g: -g[2]):
+            # Lead the target: enemy troops walk toward our tower (increasing y), so aim a little past the
+            # median unit's position - the spell takes ~0.5 s to land. Median of the MEMBERS, not the
+            # centroid, so the point sits on a body instead of in the gap between two.
+            _lead = int(getattr(s, "spell_lead_px", 25))
+            cx = int(cx)
+            cy = int(min(1230, cy + _lead))
             if cy < 480 and not getattr(s, "spell_allow_enemy_side", False):
                 continue            # their side: not worth a spell, save the elixir
             # v6: the 5,000-battle corpus says forward spells win more than defensive ones
@@ -273,15 +304,30 @@ def decide(state, s) -> Optional[dict]:
                         "reason": f"SUPPORT {support['name']} behind {len(lead)} advancing unit(s) at y={y}"}
 
     # --- 3b. finish a wounded tower with a spell ---------------------------------
-    if getattr(s, "spell_finish_below", 0):
-        wounded = [b for b in (state.get("enemy_towers") or []) if b["w"] <= s.spell_finish_below]
+    # FINISH the tower - and COUNT what it needs. Jerry: "the tower is almost out, hit it directly, and count how
+    # many fireballs are needed". Bar width is proportional to remaining HP, so spells needed = ceil(hp / dmg).
+    # Urgent mode also engages late (time short) even while the bar is still wide-ish, because a tower that takes
+    # one more spell is worth more than a cluster that dies to a Knight anyway.
+    if getattr(s, "spell_finish_below", 0) or getattr(s, "spell_finish_urgent", False):
+        _tw = [b for b in (state.get("enemy_towers") or []) if b.get("w")]
+        _el = float(state.get("elapsed") or 0.0)
+        _urgent = (_el >= getattr(s, "spell_finish_after", 150.0)
+                   and any(b["w"] <= getattr(s, "spell_finish_below_urgent", 40) for b in _tw))
+        wounded = [b for b in _tw if b["w"] <= s.spell_finish_below or _urgent and
+                   b["w"] <= getattr(s, "spell_finish_below_urgent", 40)]
         if wounded and e >= s.spell_finish_min_elixir:
             target = sorted(wounded, key=lambda b: b["w"])[0]
             for name in ("Fireball", "Arrows"):
                 c = _pick(hand, name, e)
                 if c:
+                    # how many of THIS spell the tower still needs (bar width ~ remaining HP)
+                    _frac = min(1.0, target["w"] / float(getattr(s, "tower_bar_full", 83)))
+                    _dmg = (getattr(s, "fireball_damage", 300) if name == "Fireball"
+                            else getattr(s, "arrows_damage", 120))
+                    _need = max(1, int(-(-(_frac * getattr(s, "tower_hp_max", 2400)) // _dmg)))
                     return {"card": c, "target": (int(target["x"]), int(target.get("y", 210))),
-                            "reason": f"FINISH {name} on tower w={target['w']}"}
+                            "reason": (f"FINISH {name} on tower w={target['w']} "
+                                       f"needs~{_need} {name}{' URGENT' if _urgent else ''}")}
 
     # --- 4. Giant push (lane chosen from the enemy towers' HP bars) ------------
     giant = _pick(hand, "Giant", e)
