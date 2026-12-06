@@ -262,3 +262,20 @@ Credited claims happened at **tiers 13, 15, 40, 38** — all in the low band, co
 (`X25 / 750 / 1000 / 700 / 660 / 625` + `獎盃數達到…`). The recovery that works is one tap on `確定` (400,1290),
 then `400,950` to clear the hint bubble, then `578,221` to reopen the pass — in that order. Recovery loops that
 skip the `確定` step stall indefinitely.
+
+### 13. CORRECTION — the crown badge is a claim counter, and it pays
+
+An earlier entry in this file claimed the left `領取` is "inert above tier ~56". **That was wrong.** Verified later
+the same day at **tier 85**: tapping the left `領取` took the badge **33 → 32** and credited **+1,600 gold**
+(76,444 → 78,044).
+
+**The correct model:**
+
+- **1 crown = 1 tier claim.** The badge is the number of claims still available, not leftover currency.
+- Claims pay at every tier tested (13, 15, 38, 40, 85) — gold and cards, sometimes via a chest sequence.
+- The `傳奇魔法外卡` / `獲取通行券！` banner that appears mid-sequence is the **premium preview** for that tier, not a
+  paywall on the claim — the free reward is still credited.
+- Earlier "inert" readings were failed resolutions: the chest sequence never completed, so no delta appeared. The
+  fix is to keep tapping the chest body until the pass screen returns, then read gold.
+
+**Consequence:** a badge of 33 means **33 claims left to collect**. Working the track tier by tier is the whole job.
