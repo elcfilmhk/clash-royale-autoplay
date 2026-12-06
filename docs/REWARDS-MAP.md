@@ -279,3 +279,23 @@ the same day at **tier 85**: tapping the left `領取` took the badge **33 → 3
   fix is to keep tapping the chest body until the pass screen returns, then read gold.
 
 **Consequence:** a badge of 33 means **33 claims left to collect**. Working the track tier by tier is the whole job.
+
+### 14. Badge grind, verified numbers (2026-12-06 late)
+
+Running the "tap the left `領取`, resolve the chest, re-read the layout" loop in batches:
+
+| milestone | badge | gold | gems |
+|---|---|---|---|
+| start | 30 | 78,576 | 320 |
+| after 4 claims | 27 | 79,378 | 320 |
+| after 9 more | 21 | 80,217 | 330 |
+| after 12 more | **18** | **80,791** | 330 |
+
+So **12 claims → +2,215 gold and +10 gems**, i.e. ~185 gold per claim on average (tier 85 was an outlier at 1,600).
+**1 crown = 1 claim, confirmed at scale.**
+
+**Automation notes:**
+- the layout re-flows after every claim, so coordinates must be re-read each time — never reuse a stored position
+- the loop reliably nets 2–6 claims per pass before drifting onto the lobby **trophy panel**; recovery is
+  `確定` (401,1289) → hint-bubble tap (400,950) → `578,221` to reopen
+- never blind-tap `400,1290` while the game may be backgrounded — on one run it launched Zoom instead
