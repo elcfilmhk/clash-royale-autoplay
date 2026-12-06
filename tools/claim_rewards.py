@@ -138,6 +138,9 @@ def open_panel(opener, expect, retries=2):
     """
     keys = expect if isinstance(expect, (tuple, list)) else (expect,)
     for attempt in range(retries + 1):
+        # An open modal (the trophy-milestone panel, a reward summary) swallows every tab tap, which is why
+        # shop and events "never open". Clear dialogs and the hint bubble first, every attempt.
+        close_popups()
         dismiss_overlay()
         opener()
         time.sleep(3.2)
@@ -195,7 +198,9 @@ def claim_panel(where, half=None, scrolls=5, explore_only=False):
             # A screen CHANGE is not a claim. Tapping some labels opens an informational panel (the
             # 625/660/700/750 trophy-milestone preview) whose only button is 確定, and counting that as a
             # claim made the run report the same reward as taken on every pass. Demand evidence of a grant.
-            granted = any(k in after_text for k in ("已領取", "已獲得", "獲得", "已解鎖", "選擇獎勵"))
+            # '獲得' alone is NOT evidence: the informational panel contains "升級後還可獲得 10", which made the
+            # same pass reward count as claimed on three runs. Require the completed forms.
+            granted = any(k in after_text for k in ("已領取", "已獲得", "已解鎖！", "已購買！"))
             if fingerprint() == before or not granted:
                 if not granted:
                     print(f"    '{b['text']}' opened a panel without a grant - not counted")
@@ -239,13 +244,16 @@ def run(explore_only=False):
                  expect=("通行券",))
 
     def open_shop():
-        tap(*TAB_SHOP)
+        # The bottom tabs often need a second tap to actually switch panel (the first only wakes the bar),
+        # which is why a single tap reported "panel did not open" while a manual double-tap worked.
+        tap(*TAB_SHOP); time.sleep(0.5); tap(*TAB_SHOP)
         time.sleep(2)
-        swipe("left")                     # shop has horizontal rows
     got += visit("shop", open_shop, explore_only=explore_only, expect=("市集", "商店", "特惠"))
 
-    got += visit("cards", lambda: tap(*TAB_CARDS), explore_only=explore_only, expect=("牌組", "收藏"))
-    got += visit("events", lambda: tap(*TAB_EVENTS), explore_only=explore_only, expect=("挑戰", "活動"))   # NOT 主題季: that is the 盛大重開 splash, which traps the UI and has no claims
+    got += visit("cards", lambda: (tap(*TAB_CARDS), time.sleep(0.5), tap(*TAB_CARDS)),
+                 explore_only=explore_only, expect=("牌組", "收藏"))
+    got += visit("events", lambda: (tap(*TAB_EVENTS), time.sleep(0.5), tap(*TAB_EVENTS)),
+                 explore_only=explore_only, expect=("挑戰", "活動"))   # NOT 主題季: that is the 盛大重開 splash, which traps the UI and has no claims
 
     tap(*TAB_BATTLE)
     time.sleep(2)
