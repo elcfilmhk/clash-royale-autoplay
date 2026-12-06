@@ -193,3 +193,17 @@ The collection-level badge works the same way: `領取` on the milestone row →
 When a screen refuses to open, **change the scroll position before re-mapping coordinates**. Jerry's hint — scroll
 the pass until the `39` badge with the upward arrow is out of view — landed directly on the deck screen that
 `組建` never reached.
+
+### 9. The pass badge is a crown counter, not a claim tally
+
+Settled 2026-12-06 after six full scroll sweeps of the track returned **zero** `領取` buttons while the lobby still
+showed `皇室通行券` + **39**:
+
+- That number is the **crown count / tier index**, not "39 rewards unclaimed". It does not reach zero by claiming.
+- The **`17/20`** under it is **Lucky Loop progress** — 17 of the 20 crowns needed for the next `魔法幸運寶箱`.
+- With `你已完成獎勵之路` on screen and no `領取` anywhere on the track, the only remaining path is:
+  **win battles → earn crowns → reach 20/20 → claim that chest**.
+- Claimed during this sweep anyway: collection-level 62 reward (`炸彈兵 ×20`, plus `20x 普通魔法外卡` auto-converted
+  because the magic-item inventory was full).
+
+Resources after: gold **73,449** · gems **320** · collection level **62** · pass crowns **39** · Lucky Loop **17/20**.
