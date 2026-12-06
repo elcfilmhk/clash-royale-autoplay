@@ -1,0 +1,860 @@
+1796451673.236 strategy v7.9.0 (adaptive-modes)
+1796451673.236 deck current-ladder: Knight · Archers · Minions · Arrows · Fireball · Giant · Mini P.E.K.K.A · Musketeer
+1796451673.236 
+1796451673.236 === match 1 (strategy v7.9.0) ===
+1796451686.022     [not-battle] elixir=None hand_conf=[0.07, 0.0, 0.03, 0.01]
+1796451692.214     [clock] t=0s elixir_rate=1x elixir=9.92 conf=0.78 hand: Arch3@95.8/106.9 Fire4@149.1/143.4 Mini3@75.5/90.5 Gian5@103.8/113.6
+1796451693.298     [select] slot 4 x=676 selection_changed=True mad=n/a
+1796451693.565     [deploy] Giant slot 4 via tap @x=676 sat=103.8 val=113.6 elixir=9.92
+1796451697.804     [place] Giant          PUSH    aim=(400, 950) no new unit seen (unseen)
+1796451697.804 t=  6.2s PUSH Giant (elixir 9.92, their units 0) -> Giant (5) @(400, 950) elixir_before=9.92
+1796451698.719     [deploy] Giant slot 4: played (hand advanced, elixir inconclusive)
+1796451699.881     [select] slot 1 x=256 selection_changed=True mad=n/a
+1796451700.028     [deploy] Archers slot 1 via tap @x=256 sat=95.8 val=106.9 elixir=6.81
+1796451704.304     [place] Archers        OPENING aim=(250, 900) no new unit seen (unseen)
+1796451704.304 t= 12.7s OPENING CYCLE at 6.81 elixir -> Archers (3) @(250, 900) elixir_before=6.81
+1796451705.254     [deploy] Archers slot 1: played (hand advanced, elixir inconclusive)
+1796451705.254     [clock] t=13s elixir_rate=1x elixir=6.01 conf=0.7 hand: Mini4@58.8/100.9 Fire4@149.1/143.3 Mini3@75.5/90.5 Knig3@75.2/130.2
+1796451706.360     [select] slot 4 x=676 selection_changed=True mad=n/a
+1796451706.508     [deploy] Knight slot 4 via tap @x=676 sat=75.2 val=130.2 elixir=6.01
+1796451710.702     [place] Knight         DEFEND  aim=(525, 888) land=(539,852) err= 38.6px  0.9t lane=ok depth=ok
+1796451710.711 t= 19.2s DEFEND 2 threat(s) x=527 w=18 -> Knight (3) @(525, 888) elixir_before=6.01
+1796451711.678     [deploy] Knight slot 4: played (hand advanced, elixir inconclusive)
+1796451712.816     [select] slot 3 x=540 selection_changed=True mad=n/a
+1796451713.073     [deploy] Minions slot 3 via tap @x=540 sat=75.5 val=90.5 elixir=5.23
+1796451717.180     [place] Minions        OPENING aim=(250, 900) land=(146,533) err=381.5px  9.1t lane=ok depth=off
+1796451717.184 t= 25.6s OPENING CYCLE at 5.23 elixir -> Minions (3) @(250, 900) elixir_before=5.23
+1796451718.115     [deploy] Minions slot 3: played (hand advanced, elixir inconclusive)
+1796451718.115     [clock] t=26s elixir_rate=1x elixir=5.26 conf=0.7 hand: Mini4@58.8/100.9 Fire4@149.1/143.3 Musk4@54.0/129.7 Arro3@69.2/177.7
+1796451719.330     [select] slot 1 x=256 selection_changed=True mad=n/a
+1796451719.510     [deploy] Mini P.E.K.K.A slot 1 via tap @x=256 sat=58.8 val=100.9 elixir=5.26
+1796451723.546     [place] Mini P.E.K.K.A DEFEND  aim=(129, 822) no new unit seen (unseen)
+1796451723.546 t= 32.0s DEFEND 1 threat(s) x=129 w=25 -> Mini P.E.K.K.A (4) @(129, 822) elixir_before=5.26
+1796451724.502     [deploy] Mini P.E.K.K.A slot 1: played (hand advanced, elixir inconclusive)
+1796451726.549     [clock] t=34s elixir_rate=1x elixir=4.48 conf=0.62 hand: Musk4*@0.0/151.6 Mini4*@0.0/178.0 Knig3*@0.0/144.1 Arro3@69.2/177.7
+1796451731.383     [select] slot 3 x=540 selection_changed=True mad=n/a
+1796451731.634     [deploy] Musketeer slot 3 via tap @x=540 sat=54.0 val=129.7 elixir=5.23
+1796451735.728     [place] Musketeer      COMBO   aim=(525, 480) land=(406,1077) err=608.7px 14.5t lane=ok depth=off
+1796451735.732 t= 44.2s COMBO Musketeer joins 1 unit(s) across the river at y=480 -> Musketeer (4) @(525, 480) elixir_before=5.23
+1796451736.716     [deploy] Musketeer slot 3: played (hand advanced, elixir inconclusive)
+1796451736.716     [clock] t=45s elixir_rate=1x elixir=3.67 conf=0.54 hand: Knig3*@0.0/156.1 Musk4*@0.0/186.7 Arch3*@0.0/104.5 Arro3*@0.0/174.8
+1796451738.595     [select] slot 3 x=540 selection_changed=True mad=n/a
+1796451738.750     [deploy] Archers slot 3 via tap @x=540 sat=95.8 val=106.9 elixir=4.48
+1796451741.416     [place] Archers        DEFEND  aim=(130, 905) land=(238,453) err=464.7px 11.1t lane=ok depth=off
+1796451741.420 t= 49.9s DEFEND 1 threat(s) x=165 w=31 tank -> Archers (3) @(130, 905) elixir_before=4.48
+1796451742.281     [deploy] Archers slot 3: played (hand advanced, elixir inconclusive)
+1796451745.312     [clock] t=53s elixir_rate=1x elixir=3.67 conf=0.54 hand: Musk4*@0.0/155.3 Mini4*@0.0/185.4 Knig3*@0.0/140.7 Arro3*@0.0/174.4
+1796451747.346     [select] slot 3 x=540 selection_changed=True mad=n/a
+1796451747.581     [deploy] Knight slot 3 via tap @x=540 sat=77.6 val=132.2 elixir=4.48
+1796451750.360     [place] Knight         DEFEND  aim=(130, 800) land=(406,1077) err=391.0px  9.3t lane=WRONG depth=off
+1796451750.364 t= 58.8s DEFEND 1 threat(s) x=131 w=19 -> Knight (3) @(130, 800) elixir_before=4.48
+1796451751.202     [deploy] Knight slot 3: played (hand advanced, elixir inconclusive)
+1796451754.329     [clock] t=62s elixir_rate=1x elixir=4.58 conf=0.63 hand: Knig3*@0.0/152.9 Musk4*@0.0/181.1 Mini3@77.0/92.2 Arro3@70.8/181.6
+1796451756.605     [select] slot 3 x=540 selection_changed=True mad=n/a
+1796451756.863     [deploy] Minions slot 3 via tap @x=540 sat=75.5 val=90.5 elixir=4.45
+1796451760.931     [place] Minions        DEFEND  aim=(393, 874) no new unit seen (unseen)
+1796451760.931 t= 69.4s DEFEND 1 threat(s) x=393 w=18 -> Minions (3) @(393, 874) elixir_before=4.45
+1796451762.004     [deploy] Minions slot 3: played (hand advanced, elixir inconclusive)
+1796451763.060     [clock] t=71s elixir_rate=1x elixir=4.48 conf=0.62 hand: Musk4*@0.0/151.8 Mini4*@0.0/178.3 Knig3*@0.0/113.6 Arro3@69.2/177.7
+1796451767.156     [select] slot 3 x=540 selection_changed=True mad=n/a
+1796451767.428     [deploy] Mini P.E.K.K.A slot 3 via tap @x=540 sat=58.7 val=100.9 elixir=5.25
+1796451770.446     [place] Mini P.E.K.K.A DEFEND  aim=(130, 906) land=(436,1077) err=350.5px  8.4t lane=WRONG depth=off
+1796451770.451 t= 78.9s DEFEND 2 threat(s) x=167 w=29 -> Mini P.E.K.K.A (4) @(130, 906) elixir_before=5.25
+1796451771.453     [deploy] Mini P.E.K.K.A slot 3: played (hand advanced, elixir inconclusive)
+1796451771.453     [clock] t=79s elixir_rate=1x elixir=3.69 conf=0.54 hand: Knig3*@0.0/163.9 Mini4*@0.0/190.8 Musk4*@0.0/169.5 Arro3*@0.0/189.9
+1796451780.085     [clock] t=88s elixir_rate=1x elixir=6.04 conf=0.7 hand: Gian5@105.7/112.8 Fire4@149.1/143.3 Musk4@54.0/129.7 Arro3@69.2/177.7
+1796451781.224     [select] slot 3 x=540 selection_changed=True mad=n/a
+1796451781.508     [deploy] Musketeer slot 3 via tap @x=540 sat=54.0 val=129.7 elixir=6.04
+1796451784.545     [place] Musketeer      DEFEND  aim=(449, 851) land=(432,1076) err=225.6px  5.4t spawn_err=227px 5.4t lane=ok depth=off
+1796451784.550 t= 93.0s DEFEND 1 threat(s) x=449 w=21 -> Musketeer (4) @(449, 851) elixir_before=6.04
+1796451785.653     [deploy] Musketeer slot 3: played (hand advanced, elixir inconclusive)
+1796451788.950     [clock] t=97s elixir_rate=1x elixir=5.23 conf=0.7 hand: Knig3*@0.0/125.1 Fire4@149.1/143.3 Arch3@95.8/106.9 Arro3@69.2/177.7
+1796451792.281     [select] slot 3 x=540 selection_changed=True mad=n/a
+1796451792.539     [deploy] Archers slot 3 via tap @x=540 sat=95.8 val=106.9 elixir=6.04
+1796451795.589     [place] Archers        CYCLE   aim=(250, 900) land=(205,808) err=102.4px  2.4t lane=ok depth=ok
+1796451795.595 t=104.0s CYCLE at 6.04 elixir -> Archers (3) @(250, 900) elixir_before=6.04
+1796451796.643     [deploy] Archers slot 3: played (hand advanced, elixir inconclusive)
+1796451797.701     [clock] t=105s elixir_rate=1x elixir=5.23 conf=0.7 hand: Musk4*@0.0/124.2 Fire4@149.1/143.3 Knig3@77.6/132.2 Arro3@69.2/177.7
+1796451800.938     [select] slot 3 x=540 selection_changed=True mad=n/a
+1796451801.137     [deploy] Knight slot 3 via tap @x=540 sat=77.6 val=132.2 elixir=6.04
+1796451805.552     [place] Knight         CYCLE   aim=(250, 900) no new unit seen (unseen)
+1796451805.552 t=114.0s CYCLE at 6.04 elixir -> Knight (3) @(250, 900) elixir_before=6.04
+1796451806.651     [deploy] Knight slot 3: played (hand advanced, elixir inconclusive)
+1796451806.651     [clock] t=114s elixir_rate=1x elixir=7.3 conf=0.76 hand: Gian5@105.7/112.8 Fire4@149.1/143.3 Mini3@75.5/90.5 Arro3@69.2/177.7
+1796451811.133     [select] slot 1 x=256 selection_changed=True mad=n/a
+1796451811.416     [deploy] Giant slot 1 via tap @x=256 sat=105.7 val=112.8 elixir=9.15
+1796451814.534     [place] Giant          PUSH    aim=(400, 950) land=(406,1077) err=127.1px  3.0t spawn_err=129px 3.1t lane=WRONG depth=off
+1796451814.539 t=123.0s PUSH Giant (elixir 9.15, their units 0) -> Giant (5) @(400, 950) elixir_before=9.15
+1796451815.515     [deploy] Giant slot 1: played (hand advanced, elixir inconclusive)
+1796451815.515     [clock] t=123s elixir_rate=2x elixir=6.8 conf=0.72 hand: Mini4@58.8/100.9 Fire4@149.1/143.3 Mini3@75.5/90.5 Arro3@69.2/177.7
+1796451816.019     [select] slot 1 x=256 selection_changed=True mad=n/a
+1796451816.249     [deploy] Mini P.E.K.K.A slot 1 via tap @x=256 sat=58.8 val=100.9 elixir=6.8
+1796451820.621     [place] Mini P.E.K.K.A DEFEND  aim=(352, 957) no new unit seen (unseen)
+1796451820.621 t=129.1s DEFEND 1 threat(s) x=352 w=56 tank -> Mini P.E.K.K.A (4) @(352, 957) elixir_before=6.8
+1796451821.583     [deploy] Mini P.E.K.K.A slot 1: played (hand advanced, elixir inconclusive)
+1796451822.772     [select] slot 3 x=540 selection_changed=True mad=n/a
+1796451822.964     [deploy] Minions slot 3 via tap @x=540 sat=75.5 val=90.5 elixir=7.32
+1796451825.933     [place] Minions        DEFEND  aim=(300, 909) land=(432,1076) err=212.9px  5.1t spawn_err=222px 5.3t lane=WRONG depth=off
+1796451825.939 t=134.4s DEFEND 1 threat(s) x=240 w=31 tank -> Minions (3) @(300, 909) elixir_before=7.32
+1796451827.029     [deploy] Minions slot 3: played (hand advanced, elixir inconclusive)
+1796451827.029     [clock] t=135s elixir_rate=2x elixir=7.58 conf=0.77 hand: Musk4@54.1/129.4 Fire4@149.1/143.3 Arch3@95.8/106.9 Arro3@69.2/177.7
+1796451827.346     [select] slot 3 x=540 selection_changed=True mad=n/a
+1796451827.613     [deploy] Archers slot 3 via tap @x=540 sat=95.8 val=106.9 elixir=7.58
+1796451832.184     [place] Archers        CYCLE   aim=(250, 900) no new unit seen (unseen)
+1796451832.184 t=140.6s CYCLE at 7.58 elixir -> Archers (3) @(250, 900) elixir_before=7.58
+1796451833.259     [deploy] Archers slot 3: played (hand advanced, elixir inconclusive)
+1796451834.348     [select] slot 3 x=540 selection_changed=True mad=n/a
+1796451834.626     [deploy] Knight slot 3 via tap @x=540 sat=77.6 val=132.2 elixir=9.15
+1796451837.598     [place] Knight         CYCLE   aim=(250, 900) land=(432,1076) err=253.2px  6.0t spawn_err=263px 6.3t lane=WRONG depth=off
+1796451837.604 t=146.0s CYCLE at 9.15 elixir -> Knight (3) @(250, 900) elixir_before=9.15
+1796451838.687     [deploy] Knight slot 3: played (hand advanced, elixir inconclusive)
+1796451838.687     [clock] t=146s elixir_rate=2x elixir=8.36 conf=0.77 hand: Musk4@54.1/129.4 Fire4@149.1/143.3 Gian5@105.9/113.2 Arro3@69.2/177.7
+1796451839.167     [select] slot 3 x=540 selection_changed=True mad=n/a
+1796451839.424     [deploy] Giant slot 3 via tap @x=540 sat=105.9 val=113.2 elixir=8.36
+1796451842.534     [place] Giant          PUSH    aim=(400, 950) land=(399,216) err=734.0px 17.5t spawn_err=734px 17.5t lane=WRONG depth=off
+1796451842.539 t=151.0s PUSH Giant (elixir 8.36, their units 0) -> Giant (5) @(400, 950) elixir_before=8.36
+1796451843.572     [deploy] Giant slot 3: played (hand advanced, elixir inconclusive)
+1796451844.050     [select] slot 1 x=256 selection_changed=True mad=n/a
+1796451844.276     [deploy] Musketeer slot 1 via tap @x=256 sat=54.1 val=129.4 elixir=6.8
+1796451848.656     [place] Musketeer      CYCLE   aim=(250, 900) no new unit seen (unseen)
+1796451848.657 t=157.1s CYCLE at 6.8 elixir -> Musketeer (4) @(250, 900) elixir_before=6.8
+1796451849.734     [deploy] Musketeer slot 1: played (hand advanced, elixir inconclusive)
+1796451849.734     [clock] t=158s elixir_rate=2x elixir=7.57 conf=0.77 hand: Mini3@75.6/90.6 Fire4@149.1/143.3 Mini4@58.7/100.9 Arro3@69.2/177.7
+1796451850.898     [select] slot 1 x=256 selection_changed=True mad=n/a
+1796451851.158     [deploy] Minions slot 1 via tap @x=256 sat=75.6 val=90.6 elixir=7.57
+1796451854.123     [place] Minions        CYCLE   aim=(250, 900) land=(399,216) err=700.0px 16.7t spawn_err=700px 16.7t lane=ok depth=off
+1796451854.128 t=162.6s CYCLE at 7.57 elixir -> Minions (3) @(250, 900) elixir_before=7.57
+1796451855.248     [deploy] Minions slot 1: played (hand advanced, elixir inconclusive)
+1796451855.709     [select] slot 1 x=256 selection_changed=True mad=n/a
+1796451855.952     [deploy] Archers slot 1 via tap @x=256 sat=95.8 val=106.9 elixir=8.49
+1796451860.545     [place] Archers        CYCLE   aim=(250, 900) no new unit seen (unseen)
+1796451860.545 t=169.0s CYCLE at 8.49 elixir -> Archers (3) @(250, 900) elixir_before=8.49
+1796451861.661     [deploy] Archers slot 1: played (hand advanced, elixir inconclusive)
+1796451861.661     [clock] t=169s elixir_rate=2x elixir=None conf=0.0 hand: Gian5@70.2/75.7 Arch3@74.9/105.1 Musk4@35.1/98.3 Knig3@55.0/103.6
+1796451865.370   frame time: mean 670 ms over 64 frames
+1796451865.370   match over after 174s (4 unreadable frames)
+1796451866.558     screen at exit: runs/miss-142425.jpg tokens=['-234-', '1322', 'GoldeNMocHa', '無部落', 'VS', '包mar', '123456', '2+30', '無部落']
+1796451866.558   deploys/min: 7.5
+1796451866.558   deploys: confirmed hand=22 elixir=0 | retried=0 gaveup=0 unknown=0 unaffordable=0
+1796451866.558   elixir: generated 74, spent 78 (105%), leaked at cap 2 (3%), unspent -5%
+1796451870.407   RESULT: win  (banner_y=539, trophy None)  deploys=22 defends=9  streak=1
+1796451870.407 
+1796451870.407 === match 2 (strategy v7.9.0) ===
+1796451889.377     [not-battle] elixir=None hand_conf=[0.04, 0.0, 0.01, 0.05]
+1796451895.704     [clock] t=0s elixir_rate=1x elixir=9.92 conf=0.78 hand: Knig3@77.7/132.2 Arch3@96.0/107.0 Arro3@71.2/181.4 Mini3@73.2/88.9
+1796451896.895     [select] slot 1 x=256 selection_changed=True mad=n/a
+1796451897.075     [deploy] Knight slot 1 via tap @x=256 sat=77.7 val=132.2 elixir=9.92
+1796451901.570     [place] Knight         OPENING aim=(250, 900) no new unit seen (unseen)
+1796451901.571 t=  6.5s OPENING CYCLE at 9.92 elixir -> Knight (3) @(250, 900) elixir_before=9.92
+1796451902.641     [deploy] Knight slot 1: played (hand advanced, elixir inconclusive)
+1796451903.835     [select] slot 2 x=396 selection_changed=True mad=n/a
+1796451904.057     [deploy] Archers slot 2 via tap @x=396 sat=96.0 val=107.0 elixir=8.36
+1796451908.441     [place] Archers        OPENING aim=(250, 900) no new unit seen (unseen)
+1796451908.441 t= 13.4s OPENING CYCLE at 8.36 elixir -> Archers (3) @(250, 900) elixir_before=8.36
+1796451909.538     [deploy] Archers slot 2: played (hand advanced, elixir inconclusive)
+1796451909.538     [clock] t=14s elixir_rate=1x elixir=7.58 conf=0.77 hand: Mini4@58.8/100.9 Fire4@149.1/143.3 Arro3@71.2/181.4 Mini3@73.3/88.9
+1796451910.603     [select] slot 4 x=676 selection_changed=True mad=n/a
+1796451910.790     [deploy] Minions slot 4 via tap @x=676 sat=73.3 val=88.9 elixir=7.58
+1796451913.691     [place] Minions        OPENING aim=(250, 900) land=(406,1077) err=235.9px  5.6t spawn_err=254px 6.1t lane=WRONG depth=off
+1796451913.696 t= 18.7s OPENING CYCLE at 7.58 elixir -> Minions (3) @(250, 900) elixir_before=7.58
+1796451914.783     [deploy] Minions slot 4: played (hand advanced, elixir inconclusive)
+1796451915.232     [select] slot 1 x=256 selection_changed=True mad=n/a
+1796451915.507     [deploy] Mini P.E.K.K.A slot 1 via tap @x=256 sat=58.8 val=100.9 elixir=6.8
+1796451918.418     [place] Mini P.E.K.K.A DEFEND  aim=(300, 800) land=(397,1077) err=293.5px  7.0t lane=ok depth=off
+1796451918.424 t= 23.4s DEFEND 1 threat(s) x=221 w=23 -> Mini P.E.K.K.A (4) @(300, 800) elixir_before=6.8
+1796451919.414     [deploy] Mini P.E.K.K.A slot 1: played (hand advanced, elixir inconclusive)
+1796451919.414     [clock] t=24s elixir_rate=1x elixir=5.23 conf=0.7 hand: Musk4@54.1/129.4 Fire4@149.1/143.3 Arro3@71.2/181.4 Knig3*@0.0/126.0
+1796451919.926     [select] slot 1 x=256 selection_changed=True mad=n/a
+1796451920.189     [deploy] Musketeer slot 1 via tap @x=256 sat=54.1 val=129.4 elixir=5.23
+1796451923.233     [place] Musketeer      DEFEND  aim=(130, 822) land=(436,1077) err=398.3px  9.5t lane=WRONG depth=off
+1796451923.238 t= 28.2s DEFEND 2 threat(s) x=130 w=26 -> Musketeer (4) @(130, 822) elixir_before=5.23
+1796451924.343     [deploy] Musketeer slot 1: played (hand advanced, elixir inconclusive)
+1796451927.461     [clock] t=32s elixir_rate=1x elixir=4.48 conf=0.62 hand: Knig3@77.6/132.2 Mini4*@0.0/176.6 Arro3@71.2/181.4 Musk4*@0.0/154.6
+1796451930.648     [select] slot 1 x=256 selection_changed=True mad=n/a
+1796451930.886     [deploy] Knight slot 1 via tap @x=256 sat=77.6 val=132.2 elixir=4.45
+1796451933.933     [place] Knight         DEFEND  aim=(448, 849) land=(216,359) err=542.1px 12.9t lane=WRONG depth=off
+1796451933.938 t= 38.9s DEFEND 1 threat(s) x=448 w=31 tank -> Knight (3) @(448, 849) elixir_before=4.45
+1796451935.042     [deploy] Knight slot 1: played (hand advanced, elixir inconclusive)
+1796451936.107     [clock] t=40s elixir_rate=1x elixir=4.45 conf=0.62 hand: Arch3@95.8/106.9 Knig3*@0.0/173.2 Arro3@71.2/181.4 Musk4*@0.0/153.0
+1796451940.471     [select] slot 1 x=256 selection_changed=True mad=n/a
+1796451940.733     [deploy] Archers slot 1 via tap @x=256 sat=95.8 val=106.9 elixir=5.23
+1796451943.747     [place] Archers        DEFEND  aim=(130, 800) land=(432,1076) err=409.1px  9.8t spawn_err=419px 10.0t lane=WRONG depth=off
+1796451943.753 t= 48.7s DEFEND 1 threat(s) x=192 w=19 -> Archers (3) @(130, 800) elixir_before=5.23
+1796451944.724     [deploy] Archers slot 1: played (hand advanced, elixir inconclusive)
+1796451944.724     [clock] t=49s elixir_rate=1x elixir=4.45 conf=0.62 hand: Mini3@75.6/90.6 Knig3*@0.0/170.4 Arro3@71.2/181.4 Musk4*@0.0/151.3
+1796451947.045     [select] slot 1 x=256 selection_changed=True mad=n/a
+1796451947.215     [deploy] Minions slot 1 via tap @x=256 sat=75.6 val=90.6 elixir=4.45
+1796451951.641     [place] Minions        DEFEND  aim=(130, 800) land=(397,1077) err=384.7px  9.2t lane=ok depth=off
+1796451951.647 t= 56.6s DEFEND 1 threat(s) x=131 w=19 -> Minions (3) @(130, 800) elixir_before=4.45
+1796451952.755     [deploy] Minions slot 1: played (hand advanced, elixir inconclusive)
+1796451952.755     [clock] t=57s elixir_rate=1x elixir=4.48 conf=0.62 hand: Knig3*@0.0/111.0 Mini4*@0.0/176.6 Arro3@71.2/181.4 Musk4*@0.0/154.6
+1796451956.112     [select] slot 3 x=540 selection_changed=True mad=n/a
+1796451956.396     [deploy] Arrows slot 3 via tap @x=540 sat=71.2 val=181.4 elixir=4.45
+1796451956.428     [place] Arrows         DEFEND  aim=(695, 916) spell - no unit to audit
+1796451956.428 t= 61.4s DEFEND 1 threat(s) x=641 w=18 -> Arrows (3) @(695, 916) elixir_before=4.45
+1796451957.506     [deploy] Arrows slot 3: played (hand advanced, elixir inconclusive)
+1796451961.836     [clock] t=66s elixir_rate=1x elixir=4.45 conf=0.62 hand: Arch3*@0.0/102.3 Arro3*@0.0/168.5 Knig3*@0.0/134.3 Musk4*@0.0/148.8
+1796451968.370     [select] slot 1 x=256 selection_changed=True mad=n/a
+1796451968.509     [deploy] Mini P.E.K.K.A slot 1 via tap @x=256 sat=58.8 val=100.9 elixir=6.01
+1796451973.050     [place] Mini P.E.K.K.A CYCLE   aim=(250, 900) no new unit seen (unseen)
+1796451973.050 t= 78.0s CYCLE at 6.01 elixir -> Mini P.E.K.K.A (4) @(250, 900) elixir_before=6.01
+1796451974.166     [deploy] Mini P.E.K.K.A slot 1: played (hand advanced, elixir inconclusive)
+1796451974.166     [clock] t=78s elixir_rate=1x elixir=4.45 conf=0.62 hand: Knig3@77.6/132.2 Arro3*@0.0/163.3 Musk4*@0.0/127.6 Arch3*@0.0/135.7
+1796451975.352     [select] slot 1 x=256 selection_changed=True mad=n/a
+1796451975.608     [deploy] Knight slot 1 via tap @x=256 sat=77.6 val=132.2 elixir=4.45
+1796451980.136     [place] Knight         DEFEND  aim=(304, 839) land=(575,787) err=275.9px  6.6t lane=WRONG depth=ok
+1796451980.141 t= 85.1s DEFEND 3 threat(s) x=304 w=63 tank -> Knight (3) @(304, 839) elixir_before=4.45
+1796451981.210     [deploy] Knight slot 1: played (hand advanced, elixir inconclusive)
+1796451982.341     [select] slot 1 x=256 selection_changed=True mad=n/a
+1796451982.604     [deploy] Archers slot 1 via tap @x=256 sat=95.8 val=106.9 elixir=4.45
+1796451987.025     [place] Archers        SUPPORT aim=(525, 877) no new unit seen (unseen)
+1796451987.025 t= 92.0s SUPPORT Archers behind 1 advancing unit(s) at y=877 -> Archers (3) @(525, 877) elixir_before=4.45
+1796451989.589     [deploy] Archers slot 1: no spend - retry at x=274 (was 256)
+1796451989.589     [clock] t=94s elixir_rate=1x elixir=3.67 conf=0.54 hand: Arch3*@0.0/87.8 Arro3*@0.0/186.3 Knig3*@0.0/159.6 Musk4*@0.0/159.3
+1796451990.679     [deploy] Archers slot 1: played (hand advanced, elixir inconclusive)
+1796451998.403     [clock] t=103s elixir_rate=1x elixir=4.45 conf=0.62 hand: Arro3@71.4/181.3 Mini4*@0.0/167.5 Knig3*@0.0/132.9 Musk4*@0.0/146.4
+1796451999.543     [select] slot 1 x=256 selection_changed=True mad=n/a
+1796451999.684     [deploy] Arrows slot 1 via tap @x=256 sat=71.4 val=181.3 elixir=4.45
+1796451999.720     [place] Arrows         DEFEND  aim=(525, 800) spell - no unit to audit
+1796451999.720 t=104.7s DEFEND 1 threat(s) x=572 w=18 -> Arrows (3) @(525, 800) elixir_before=4.45
+1796452000.818     [deploy] Arrows slot 1: played (hand advanced, elixir inconclusive)
+1796452007.589     [select] slot 1 x=256 selection_changed=True mad=n/a
+1796452007.831     [deploy] Mini P.E.K.K.A slot 1 via tap @x=256 sat=58.8 val=100.9 elixir=5.25
+1796452010.745     [place] Mini P.E.K.K.A DEFEND  aim=(525, 800) land=(432,1076) err=291.2px  7.0t spawn_err=290px 6.9t lane=ok depth=off
+1796452010.750 t=115.7s DEFEND 1 threat(s) x=571 w=19 -> Mini P.E.K.K.A (4) @(525, 800) elixir_before=5.25
+1796452011.851     [deploy] Mini P.E.K.K.A slot 1: played (hand advanced, elixir inconclusive)
+1796452011.851     [clock] t=116s elixir_rate=1x elixir=5.25 conf=0.7 hand: Knig3@77.6/132.2 Fire4@149.1/143.3 Musk4@54.0/129.7 Arro3*@0.0/126.2
+1796452012.369     [select] slot 1 x=256 selection_changed=True mad=n/a
+1796452012.652     [deploy] Knight slot 1 via tap @x=256 sat=77.6 val=132.2 elixir=5.25
+1796452015.700     [place] Knight         DEFEND  aim=(396, 887) land=(575,787) err=205.0px  4.9t spawn_err=204px 4.9t lane=WRONG depth=ok
+1796452015.706 t=120.7s DEFEND 1 threat(s) x=396 w=18 -> Knight (3) @(396, 887) elixir_before=5.25
+1796452016.823     [deploy] Knight slot 1: played (hand advanced, elixir inconclusive)
+1796452017.263     [select] slot 1 x=256 selection_changed=True mad=n/a
+1796452017.514     [deploy] Archers slot 1 via tap @x=256 sat=95.8 val=106.9 elixir=5.23
+1796452020.477     [place] Archers        CYCLE   aim=(250, 900) land=(574,787) err=343.1px  8.2t spawn_err=343px 8.2t lane=WRONG depth=ok
+1796452020.483 t=125.4s CYCLE at 5.23 elixir -> Archers (3) @(250, 900) elixir_before=5.23
+1796452021.616     [deploy] Archers slot 1: played (hand advanced, elixir inconclusive)
+1796452021.616     [clock] t=126s elixir_rate=2x elixir=6.04 conf=0.7 hand: Mini3@75.6/90.6 Fire4@149.1/143.3 Musk4@54.0/129.7 Gian5@103.7/113.5
+1796452023.837     [select] slot 3 x=540 selection_changed=True mad=n/a
+1796452024.095     [deploy] Musketeer slot 3 via tap @x=540 sat=54.0 val=129.7 elixir=6.9
+1796452027.148     [place] Musketeer      SUPPORT aim=(525, 877) land=(432,1076) err=219.7px  5.2t spawn_err=232px 5.6t lane=ok depth=off
+1796452027.153 t=132.1s SUPPORT Musketeer behind 1 advancing unit(s) at y=877 -> Musketeer (4) @(525, 877) elixir_before=6.9
+1796452028.271     [deploy] Musketeer slot 3: played (hand advanced, elixir inconclusive)
+1796452028.763     [select] slot 1 x=256 selection_changed=True mad=n/a
+1796452029.046     [deploy] Minions slot 1 via tap @x=256 sat=75.6 val=90.6 elixir=6.01
+1796452033.644     [place] Minions        DEFEND  aim=(525, 800) no new unit seen (unseen)
+1796452033.644 t=138.6s DEFEND 1 threat(s) x=572 w=20 -> Minions (3) @(525, 800) elixir_before=6.01
+1796452034.755     [deploy] Minions slot 1: played (hand advanced, elixir inconclusive)
+1796452034.755     [clock] t=139s elixir_rate=2x elixir=7.58 conf=0.77 hand: Mini4@58.8/100.9 Fire4@149.1/143.3 Arro3@71.2/181.4 Gian5@103.7/113.5
+1796452035.715     [select] slot 1 x=256 selection_changed=True mad=n/a
+1796452035.992     [deploy] Mini P.E.K.K.A slot 1 via tap @x=256 sat=58.8 val=100.9 elixir=7.58
+1796452040.689     [place] Mini P.E.K.K.A SUPPORT aim=(525, 877) no new unit seen (unseen)
+1796452040.689 t=145.7s SUPPORT Mini P.E.K.K.A behind 1 advancing unit(s) at y=877 -> Mini P.E.K.K.A (4) @(525, 877) elixir_before=7.58
+1796452041.765     [deploy] Mini P.E.K.K.A slot 1: played (hand advanced, elixir inconclusive)
+1796452042.971     [select] slot 1 x=256 selection_changed=True mad=n/a
+1796452043.226     [deploy] Knight slot 1 via tap @x=256 sat=77.6 val=132.2 elixir=8.36
+1796452047.871     [place] Knight         DEFEND  aim=(525, 800) land=(574,787) err= 50.7px  1.2t lane=ok depth=ok
+1796452047.876 t=152.8s DEFEND 1 threat(s) x=573 w=20 -> Knight (3) @(525, 800) elixir_before=8.36
+1796452048.967     [deploy] Knight slot 1: played (hand advanced, elixir inconclusive)
+1796452048.967     [clock] t=153s elixir_rate=2x elixir=9.15 conf=0.78 hand: Arch3@95.8/106.9 Fire4@149.1/143.3 Arro3@71.2/181.4 Gian5@103.7/113.5
+1796452050.035     [select] slot 1 x=256 selection_changed=True mad=n/a
+1796452050.308     [deploy] Archers slot 1 via tap @x=256 sat=95.8 val=106.9 elixir=9.15
+1796452053.166     [place] Archers        SUPPORT aim=(525, 877) land=(443,1078) err=217.1px  5.2t lane=ok depth=off
+1796452053.171 t=158.1s SUPPORT Archers behind 1 advancing unit(s) at y=877 -> Archers (3) @(525, 877) elixir_before=9.15
+1796452054.119     [deploy] Archers slot 1: played (hand advanced, elixir inconclusive)
+1796452054.579     [select] slot 4 x=676 selection_changed=True mad=n/a
+1796452054.839     [deploy] Giant slot 4 via tap @x=676 sat=103.7 val=113.5 elixir=8.36
+1796452057.889     [place] Giant          PUSH    aim=(400, 950) land=(574,787) err=238.4px  5.7t lane=ok depth=off
+1796452057.894 t=162.9s PUSH Giant (elixir 8.36, their units 0) -> Giant (5) @(400, 950) elixir_before=8.36
+1796452058.961     [deploy] Giant slot 4: played (hand advanced, elixir inconclusive)
+1796452058.961     [clock] t=163s elixir_rate=2x elixir=6.8 conf=0.72 hand: Musk4@54.1/129.4 Fire4@149.1/143.3 Arro3@71.2/181.4 Mini3@73.3/88.9
+1796452059.426     [select] slot 4 x=676 selection_changed=True mad=n/a
+1796452059.688     [deploy] Minions slot 4 via tap @x=676 sat=73.3 val=88.9 elixir=6.8
+1796452064.280     [place] Minions        DEFEND  aim=(353, 962) land=(397,1077) err=123.1px  2.9t lane=ok depth=ok
+1796452064.285 t=169.3s DEFEND 1 threat(s) x=353 w=58 tank -> Minions (3) @(353, 962) elixir_before=6.8
+1796452065.376     [deploy] Minions slot 4: played (hand advanced, elixir inconclusive)
+1796452066.473     [select] slot 1 x=256 selection_changed=True mad=n/a
+1796452066.718     [deploy] Musketeer slot 1 via tap @x=256 sat=54.1 val=129.4 elixir=8.37
+1796452069.782     [place] Musketeer      DEFEND  aim=(130, 822) land=(432,1076) err=394.6px  9.4t spawn_err=376px 9.0t lane=WRONG depth=off
+1796452069.788 t=174.8s DEFEND 2 threat(s) x=130 w=26 -> Musketeer (4) @(130, 822) elixir_before=8.37
+1796452070.893     [deploy] Musketeer slot 1: played (hand advanced, elixir inconclusive)
+1796452070.893     [clock] t=175s elixir_rate=2x elixir=7.58 conf=0.77 hand: Knig3@77.6/132.2 Fire4@149.1/143.3 Arro3@71.2/181.4 Mini4@56.2/99.8
+1796452071.411     [select] slot 1 x=256 selection_changed=True mad=n/a
+1796452071.617     [deploy] Knight slot 1 via tap @x=256 sat=77.6 val=132.2 elixir=7.58
+1796452076.091     [place] Knight         CYCLE   aim=(250, 900) no new unit seen (unseen)
+1796452076.091 t=181.1s CYCLE at 7.58 elixir -> Knight (3) @(250, 900) elixir_before=7.58
+1796452077.182     [deploy] Knight slot 1: played (hand advanced, elixir inconclusive)
+1796452078.226     [select] slot 1 x=256 selection_changed=True mad=n/a
+1796452078.465     [deploy] Archers slot 1 via tap @x=256 sat=95.8 val=106.9 elixir=9.15
+1796452083.148     [place] Archers        CYCLE   aim=(250, 900) no new unit seen (unseen)
+1796452083.148 t=188.1s CYCLE at 9.15 elixir -> Archers (3) @(250, 900) elixir_before=9.15
+1796452084.224     [deploy] Archers slot 1: played (hand advanced, elixir inconclusive)
+1796452084.224     [clock] t=189s elixir_rate=3x elixir=9.15 conf=0.78 hand: Gian5@105.7/112.8 Fire4@149.1/143.3 Arro3@71.2/181.4 Mini4@56.2/99.8
+1796452085.287     [select] slot 4 x=676 selection_changed=True mad=n/a
+1796452085.496     [deploy] Mini P.E.K.K.A slot 4 via tap @x=676 sat=56.2 val=99.8 elixir=9.15
+1796452090.076     [place] Mini P.E.K.K.A DEFEND  aim=(130, 800) no new unit seen (unseen)
+1796452090.076 t=195.0s DEFEND 1 threat(s) x=131 w=19 -> Mini P.E.K.K.A (4) @(130, 800) elixir_before=9.15
+1796452091.118     [deploy] Mini P.E.K.K.A slot 4: played (hand advanced, elixir inconclusive)
+1796452092.268     [select] slot 4 x=676 selection_changed=True mad=n/a
+1796452092.530     [deploy] Minions slot 4 via tap @x=676 sat=73.3 val=88.9 elixir=8.36
+1796452097.148     [place] Minions        DEFEND  aim=(740, 1010) no new unit seen (unseen)
+1796452097.148 t=202.1s DEFEND 1 threat(s) x=787 w=25 -> Minions (3) @(740, 1010) elixir_before=8.36
+1796452098.202     [deploy] Minions slot 4: played (hand advanced, elixir inconclusive)
+1796452098.202     [clock] t=202s elixir_rate=3x elixir=9.15 conf=0.78 hand: Gian5@105.7/112.8 Fire4@149.1/143.3 Arro3@71.2/181.4 Musk4@52.0/129.0
+1796452099.244     [select] slot 1 x=256 selection_changed=True mad=n/a
+1796452099.525     [deploy] Giant slot 1 via tap @x=256 sat=105.7 val=112.8 elixir=9.15
+1796452104.080     [place] Giant          PUSH    aim=(400, 950) no new unit seen (unseen)
+1796452104.080 t=209.0s PUSH Giant (elixir 9.15, their units 0) -> Giant (5) @(400, 950) elixir_before=9.15
+1796452105.081     [deploy] Giant slot 1: played (hand advanced, elixir inconclusive)
+1796452106.165     [select] slot 1 x=256 selection_changed=True mad=n/a
+1796452106.389     [deploy] Knight slot 1 via tap @x=256 sat=77.6 val=132.2 elixir=7.58
+1796452109.466     [place] Knight         CYCLE   aim=(250, 900) land=(438,1077) err=258.2px  6.2t lane=WRONG depth=off
+1796452109.471 t=214.4s CYCLE at 7.58 elixir -> Knight (3) @(250, 900) elixir_before=7.58
+1796452110.567     [deploy] Knight slot 1: played (hand advanced, elixir inconclusive)
+1796452110.567     [clock] t=215s elixir_rate=3x elixir=None conf=0.0 hand: Gian5@76.5/91.7 Arch3@79.8/109.5 Musk4@32.9/105.0 Knig3@51.1/107.5
+1796452114.262   frame time: mean 689 ms over 69 frames
+1796452114.262   match over after 219s (4 unreadable frames)
+1796452115.465     screen at exit: runs/miss-142834.jpg tokens=['加時寶', '1:16', '1417', 'X2', 'NaiaRavaRas', '無部落', 'VS', '獲勝者！', '123456', '1+30', '無部落', '獎勵']
+1796452115.465   deploys/min: 8.2
+1796452115.465   deploys: confirmed hand=30 elixir=0 | retried=1 gaveup=0 unknown=0 unaffordable=0
+1796452115.465   elixir: generated 120, spent 102 (85%), leaked at cap 2 (2%), unspent 15%
+1796452119.352   RESULT: win  (banner_y=538, trophy +30)  deploys=30 defends=16  streak=2
+1796452119.352 
+1796452119.352 === match 3 (strategy v7.9.0) ===
+1796452138.204     [not-battle] elixir=None hand_conf=[0.05, 0.0, 0.0, 0.01]
+1796452144.482     [clock] t=0s elixir_rate=1x elixir=9.93 conf=0.68 hand: Mini4@58.8/100.9 Mini3@75.2/90.3 Arch3@95.8/106.9 Arro3@69.3/177.7
+1796452145.621     [select] slot 2 x=396 selection_changed=True mad=n/a
+1796452145.881     [deploy] Minions slot 2 via tap @x=396 sat=75.2 val=90.3 elixir=9.93
+1796452149.015     [place] Minions        DEFEND  aim=(393, 874) land=(205,808) err=199.2px  4.8t lane=ok depth=ok
+1796452149.020 t=  5.2s DEFEND 1 threat(s) x=393 w=18 -> Minions (3) @(393, 874) elixir_before=9.93
+1796452149.929     [deploy] Minions slot 2: played (elixir fell 2.3 of 3)
+1796452150.504     [select] slot 3 x=540 selection_changed=True mad=n/a
+1796452150.746     [deploy] Archers slot 3 via tap @x=540 sat=95.8 val=106.9 elixir=7.58
+1796452153.742     [place] Archers        OPENING aim=(250, 900) land=(205,808) err=102.4px  2.4t lane=ok depth=ok
+1796452153.748 t=  9.9s OPENING CYCLE at 7.58 elixir -> Archers (3) @(250, 900) elixir_before=7.58
+1796452154.825     [deploy] Archers slot 3: played (hand advanced, elixir inconclusive)
+1796452154.825     [clock] t=10s elixir_rate=1x elixir=6.8 conf=0.72 hand: Mini4@58.8/100.9 Fire4@149.1/143.3 Gian5@105.9/113.2 Arro3@69.2/177.7
+1796452155.327     [select] slot 1 x=256 selection_changed=True mad=n/a
+1796452155.561     [deploy] Mini P.E.K.K.A slot 1 via tap @x=256 sat=58.8 val=100.9 elixir=6.8
+1796452160.075     [place] Mini P.E.K.K.A OPENING aim=(250, 900) no new unit seen (unseen)
+1796452160.075 t= 16.3s OPENING CYCLE at 6.8 elixir -> Mini P.E.K.K.A (4) @(250, 900) elixir_before=6.8
+1796452161.067     [deploy] Mini P.E.K.K.A slot 1: played (hand advanced, elixir inconclusive)
+1796452162.253     [select] slot 1 x=256 selection_changed=True mad=n/a
+1796452162.527     [deploy] Musketeer slot 1 via tap @x=256 sat=54.1 val=129.4 elixir=5.23
+1796452167.004     [place] Musketeer      OPENING aim=(250, 900) no new unit seen (unseen)
+1796452167.004 t= 23.2s OPENING CYCLE at 5.23 elixir -> Musketeer (4) @(250, 900) elixir_before=5.23
+1796452168.075     [deploy] Musketeer slot 1: played (hand advanced, elixir inconclusive)
+1796452168.075     [clock] t=24s elixir_rate=1x elixir=4.45 conf=0.62 hand: Knig3@77.6/132.2 Mini4*@0.0/172.4 Musk4*@0.0/150.1 Arro3@69.2/177.7
+1796452169.268     [select] slot 1 x=256 selection_changed=True mad=n/a
+1796452169.509     [deploy] Knight slot 1 via tap @x=256 sat=77.6 val=132.2 elixir=4.45
+1796452174.110     [place] Knight         DEFEND  aim=(130, 800) land=(436,1077) err=412.8px  9.9t lane=WRONG depth=off
+1796452174.115 t= 30.3s DEFEND 1 threat(s) x=131 w=19 -> Knight (3) @(130, 800) elixir_before=4.45
+1796452175.189     [deploy] Knight slot 1: played (hand advanced, elixir inconclusive)
+1796452176.274     [clock] t=32s elixir_rate=1x elixir=4.46 conf=0.62 hand: Mini3@75.6/90.6 Knig3*@0.0/175.5 Musk4*@0.0/151.6 Arro3@69.2/177.7
+1796452182.587     [select] slot 1 x=256 selection_changed=True mad=n/a
+1796452182.855     [deploy] Minions slot 1 via tap @x=256 sat=75.6 val=90.6 elixir=6.13
+1796452185.896     [place] Minions        CYCLE   aim=(250, 900) land=(432,1076) err=253.2px  6.0t spawn_err=263px 6.3t lane=WRONG depth=off
+1796452185.901 t= 42.1s CYCLE at 6.13 elixir -> Minions (3) @(250, 900) elixir_before=6.13
+1796452186.990     [deploy] Minions slot 1: played (hand advanced, elixir inconclusive)
+1796452186.990     [clock] t=43s elixir_rate=1x elixir=5.4 conf=0.7 hand: Arch3@95.8/106.9 Fire4@153.1/148.4 Knig3*@0.0/130.7 Arro3@69.2/177.7
+1796452189.237     [select] slot 1 x=256 selection_changed=True mad=n/a
+1796452189.485     [deploy] Archers slot 1 via tap @x=256 sat=95.8 val=106.9 elixir=5.23
+1796452193.840     [place] Archers        DEFEND  aim=(130, 800) land=(205,808) err= 75.4px  1.8t lane=ok depth=ok
+1796452193.845 t= 50.0s DEFEND 1 threat(s) x=191 w=18 -> Archers (3) @(130, 800) elixir_before=5.23
+1796452196.384     [deploy] Archers slot 1: no spend - retry at x=274 (was 256)
+1796452196.384     [clock] t=52s elixir_rate=1x elixir=4.45 conf=0.62 hand: Arch3*@0.0/95.6 Knig3*@0.0/163.0 Musk4*@0.0/134.2 Arro3@69.2/177.7
+1796452197.487     [deploy] Archers slot 1: played (hand advanced, elixir inconclusive)
+1796452205.426     [clock] t=61s elixir_rate=1x elixir=4.45 conf=0.62 hand: Knig3*@0.0/130.1 Mini4*@0.0/165.7 Musk4*@0.0/140.0 Arro3@69.2/177.7
+1796452208.728     [select] slot 1 x=256 selection_changed=True mad=n/a
+1796452208.947     [deploy] Musketeer slot 1 via tap @x=256 sat=54.1 val=129.4 elixir=5.23
+1796452213.399     [place] Musketeer      DEFEND  aim=(393, 874) no new unit seen (unseen)
+1796452213.399 t= 69.6s DEFEND 1 threat(s) x=393 w=18 -> Musketeer (4) @(393, 874) elixir_before=5.23
+1796452214.352     [deploy] Musketeer slot 1: played (hand advanced, elixir inconclusive)
+1796452214.352     [clock] t=70s elixir_rate=1x elixir=3.67 conf=0.54 hand: Knig3*@0.0/141.4 Mini4*@0.0/186.5 Musk4*@0.0/156.9 Arro3*@0.0/174.8
+1796452219.650     [select] slot 1 x=256 selection_changed=True mad=n/a
+1796452219.928     [deploy] Knight slot 1 via tap @x=256 sat=77.6 val=132.2 elixir=5.23
+1796452224.265     [place] Knight         DEFEND  aim=(695, 916) no new unit seen (unseen)
+1796452224.265 t= 80.5s DEFEND 1 threat(s) x=626 w=23 -> Knight (3) @(695, 916) elixir_before=5.23
+1796452225.313     [deploy] Knight slot 1: played (hand advanced, elixir inconclusive)
+1796452225.313     [clock] t=81s elixir_rate=1x elixir=4.45 conf=0.62 hand: Mini3@75.6/90.6 Knig3*@0.0/165.0 Musk4*@0.0/138.3 Arro3@69.2/177.7
+1796452226.384     [select] slot 1 x=256 selection_changed=True mad=n/a
+1796452226.643     [deploy] Minions slot 1 via tap @x=256 sat=75.6 val=90.6 elixir=4.45
+1796452231.233     [place] Minions        DEFEND  aim=(130, 822) no new unit seen (unseen)
+1796452231.233 t= 87.4s DEFEND 2 threat(s) x=130 w=26 -> Minions (3) @(130, 822) elixir_before=4.45
+1796452232.303     [deploy] Minions slot 1: played (hand advanced, elixir inconclusive)
+1796452233.416     [clock] t=89s elixir_rate=1x elixir=4.45 conf=0.62 hand: Arch3@95.8/106.9 Musk4*@0.0/166.6 Knig3*@0.0/142.1 Arro3@69.2/177.7
+1796452238.844     [select] slot 1 x=256 selection_changed=True mad=n/a
+1796452239.091     [deploy] Archers slot 1 via tap @x=256 sat=95.8 val=106.9 elixir=6.04
+1796452243.476     [place] Archers        CYCLE   aim=(250, 900) no new unit seen (unseen)
+1796452243.476 t= 99.7s CYCLE at 6.04 elixir -> Archers (3) @(250, 900) elixir_before=6.04
+1796452244.440     [deploy] Archers slot 1: played (hand advanced, elixir inconclusive)
+1796452244.440     [clock] t=100s elixir_rate=1x elixir=5.23 conf=0.7 hand: Mini4@58.8/100.9 Fire4@149.1/143.3 Knig3*@0.0/124.8 Arro3@69.2/177.7
+1796452246.677     [select] slot 1 x=256 selection_changed=True mad=n/a
+1796452246.923     [deploy] Mini P.E.K.K.A slot 1 via tap @x=256 sat=58.8 val=100.9 elixir=5.23
+1796452251.402     [place] Mini P.E.K.K.A DEFEND  aim=(525, 800) no new unit seen (unseen)
+1796452251.402 t=107.6s DEFEND 1 threat(s) x=586 w=19 -> Mini P.E.K.K.A (4) @(525, 800) elixir_before=5.23
+1796452252.439     [deploy] Mini P.E.K.K.A slot 1: played (hand advanced, elixir inconclusive)
+1796452253.511     [clock] t=109s elixir_rate=1x elixir=5.29 conf=0.68 hand: Musk4@54.9/127.8 Fire4@152.2/147.2 Knig3*@0.0/129.3 Arro3@69.2/177.7
+1796452256.899     [select] slot 1 x=256 selection_changed=True mad=n/a
+1796452257.155     [deploy] Musketeer slot 1 via tap @x=256 sat=54.1 val=129.4 elixir=6.01
+1796452261.669     [place] Musketeer      DEFEND  aim=(130, 822) no new unit seen (unseen)
+1796452261.669 t=117.9s DEFEND 2 threat(s) x=130 w=26 -> Musketeer (4) @(130, 822) elixir_before=6.01
+1796452262.749     [deploy] Musketeer slot 1: played (hand advanced, elixir inconclusive)
+1796452262.749     [clock] t=118s elixir_rate=1x elixir=6.8 conf=0.72 hand: Knig3@77.6/132.2 Fire4@149.1/143.3 Gian5@105.9/113.2 Arro3@69.2/177.7
+1796452266.104     [select] slot 3 x=540 selection_changed=True mad=n/a
+1796452266.332     [deploy] Giant slot 3 via tap @x=540 sat=105.9 val=113.2 elixir=8.37
+1796452269.313     [place] Giant          PUSH    aim=(400, 950) land=(432,1076) err=130.0px  3.1t spawn_err=127px 3.0t lane=ok depth=off
+1796452269.319 t=125.5s PUSH Giant (elixir 8.37, their units 0) -> Giant (5) @(400, 950) elixir_before=8.37
+1796452270.279     [deploy] Giant slot 3: played (hand advanced, elixir inconclusive)
+1796452270.778     [select] slot 1 x=256 selection_changed=True mad=n/a
+1796452271.032     [deploy] Knight slot 1 via tap @x=256 sat=77.6 val=132.2 elixir=6.8
+1796452275.594     [place] Knight         CYCLE   aim=(250, 900) no new unit seen (unseen)
+1796452275.594 t=131.8s CYCLE at 6.8 elixir -> Knight (3) @(250, 900) elixir_before=6.8
+1796452276.687     [deploy] Knight slot 1: played (hand advanced, elixir inconclusive)
+1796452276.687     [clock] t=132s elixir_rate=2x elixir=8.36 conf=0.77 hand: Arch3@95.8/106.9 Fire4@149.1/143.3 Mini3@75.5/90.5 Arro3@69.2/177.7
+1796452277.877     [select] slot 1 x=256 selection_changed=True mad=n/a
+1796452278.110     [deploy] Archers slot 1 via tap @x=256 sat=95.8 val=106.9 elixir=8.36
+1796452282.721     [place] Archers        CYCLE   aim=(250, 900) no new unit seen (unseen)
+1796452282.721 t=138.9s CYCLE at 8.36 elixir -> Archers (3) @(250, 900) elixir_before=8.36
+1796452283.799     [deploy] Archers slot 1: played (hand advanced, elixir inconclusive)
+1796452284.957     [select] slot 1 x=256 selection_changed=True mad=n/a
+1796452285.229     [deploy] Mini P.E.K.K.A slot 1 via tap @x=256 sat=58.8 val=100.9 elixir=9.15
+1796452289.708     [place] Mini P.E.K.K.A DEFEND  aim=(300, 907) land=(214,419) err=495.5px 11.8t lane=ok depth=off
+1796452289.714 t=145.9s DEFEND 1 threat(s) x=239 w=34 tank -> Mini P.E.K.K.A (4) @(300, 907) elixir_before=9.15
+1796452290.641     [deploy] Mini P.E.K.K.A slot 1: played (hand advanced, elixir inconclusive)
+1796452290.641     [clock] t=146s elixir_rate=2x elixir=8.36 conf=0.77 hand: Musk4@54.1/129.4 Fire4@149.1/143.3 Mini3@75.5/90.5 Arro3@69.2/177.7
+1796452291.802     [select] slot 3 x=540 selection_changed=True mad=n/a
+1796452292.076     [deploy] Minions slot 3 via tap @x=540 sat=75.5 val=90.5 elixir=8.36
+1796452296.569     [place] Minions        CYCLE   aim=(250, 900) no new unit seen (unseen)
+1796452296.569 t=152.8s CYCLE at 8.36 elixir -> Minions (3) @(250, 900) elixir_before=8.36
+1796452297.690     [deploy] Minions slot 3: played (hand advanced, elixir inconclusive)
+1796452298.858     [select] slot 1 x=256 selection_changed=True mad=n/a
+1796452299.124     [deploy] Musketeer slot 1 via tap @x=256 sat=54.1 val=129.4 elixir=9.15
+1796452303.440     [place] Musketeer      DEFEND  aim=(130, 800) no new unit seen (unseen)
+1796452303.441 t=159.6s DEFEND 1 threat(s) x=214 w=18 -> Musketeer (4) @(130, 800) elixir_before=9.15
+1796452304.537     [deploy] Musketeer slot 1: played (hand advanced, elixir inconclusive)
+1796452304.537     [clock] t=160s elixir_rate=2x elixir=8.36 conf=0.77 hand: Knig3@77.6/132.2 Fire4@149.1/143.3 Gian5@105.9/113.2 Arro3@69.2/177.7
+1796452305.633     [select] slot 3 x=540 selection_changed=True mad=n/a
+1796452305.907     [deploy] Giant slot 3 via tap @x=540 sat=105.9 val=113.2 elixir=8.36
+1796452308.867     [place] Giant          PUSH    aim=(400, 950) land=(436,1077) err=132.0px  3.2t spawn_err=127px 3.0t lane=ok depth=off
+1796452308.872 t=165.1s PUSH Giant (elixir 8.36, their units 0) -> Giant (5) @(400, 950) elixir_before=8.36
+1796452309.839     [deploy] Giant slot 3: played (hand advanced, elixir inconclusive)
+1796452310.446     [select] slot 1 x=256 selection_changed=True mad=n/a
+1796452310.706     [deploy] Knight slot 1 via tap @x=256 sat=77.6 val=132.2 elixir=6.8
+1796452315.331     [place] Knight         DEFEND  aim=(354, 960) no new unit seen (unseen)
+1796452315.331 t=171.5s DEFEND 1 threat(s) x=354 w=55 tank -> Knight (3) @(354, 960) elixir_before=6.8
+1796452316.441     [deploy] Knight slot 1: played (hand advanced, elixir inconclusive)
+1796452316.441     [clock] t=172s elixir_rate=2x elixir=None conf=0.0 hand: Arch3@79.9/100.5 Gian5@83.4/114.2 Musk4@32.4/107.9 Knig3@53.0/109.1
+1796452320.174   frame time: mean 686 ms over 57 frames
+1796452320.174   match over after 176s (4 unreadable frames)
+1796452321.377     screen at exit: runs/miss-143200.jpg tokens=['加時餐', '2:00', '獲勝者！', 'Mat Mat', '無部落', 'US', '123456', '11-14', '無部落', '獎勵', '2X2', '67']
+1796452321.377   deploys/min: 7.1
+1796452321.377   deploys: confirmed hand=20 elixir=1 | retried=1 gaveup=0 unknown=0 unaffordable=0
+1796452321.377   elixir: generated 75, spent 74 (98%), leaked at cap 2 (3%), unspent 2%
+1796452325.237   RESULT: loss  (banner_y=145, trophy -14)  deploys=21 defends=11  streak=0
+1796452325.237 
+1796452325.237 === match 4 (strategy v7.9.0) ===
+1796452344.102     [not-battle] elixir=None hand_conf=[0.05, 0.0, 0.0, 0.01]
+1796452350.377     [clock] t=0s elixir_rate=1x elixir=9.93 conf=0.7 hand: Gian5@105.7/112.8 Arro3@71.2/181.5 Musk4@54.0/129.8 Mini4@56.2/99.8
+1796452351.561     [select] slot 1 x=256 selection_changed=True mad=n/a
+1796452351.778     [deploy] Giant slot 1 via tap @x=256 sat=105.7 val=112.8 elixir=9.93
+1796452354.719     [place] Giant          PUSH    aim=(400, 950) land=(421,235) err=715.3px 17.1t spawn_err=715px 17.1t lane=ok depth=off
+1796452354.724 t=  5.0s PUSH Giant (elixir 9.93, their units 0) -> Giant (5) @(400, 950) elixir_before=9.93
+1796452355.711     [deploy] Giant slot 1: played (elixir fell 3.9 of 5)
+1796452356.175     [select] slot 3 x=540 selection_changed=True mad=n/a
+1796452356.395     [deploy] Musketeer slot 3 via tap @x=540 sat=54.0 val=129.7 elixir=6.01
+1796452360.881     [place] Musketeer      OPENING aim=(250, 900) no new unit seen (unseen)
+1796452360.881 t= 11.1s OPENING CYCLE at 6.01 elixir -> Musketeer (4) @(250, 900) elixir_before=6.01
+1796452361.955     [deploy] Musketeer slot 3: played (hand advanced, elixir inconclusive)
+1796452361.955     [clock] t=12s elixir_rate=1x elixir=5.28 conf=0.67 hand: Fire4@152.9/147.8 Arro3@71.2/181.5 Knig3@77.6/132.2 Mini4@57.3/101.2
+1796452363.075     [select] slot 3 x=540 selection_changed=True mad=n/a
+1796452363.327     [deploy] Knight slot 3 via tap @x=540 sat=77.6 val=132.2 elixir=5.28
+1796452366.386     [place] Knight         DEFEND  aim=(130, 822) land=(201,808) err= 72.4px  1.7t lane=ok depth=ok
+1796452366.392 t= 16.6s DEFEND 2 threat(s) x=130 w=26 -> Knight (3) @(130, 822) elixir_before=5.28
+1796452367.359     [deploy] Knight slot 3: played (hand advanced, elixir inconclusive)
+1796452369.576     [select] slot 3 x=540 selection_changed=True mad=n/a
+1796452369.801     [deploy] Minions slot 3 via tap @x=540 sat=75.5 val=90.5 elixir=4.45
+1796452372.727     [place] Minions        OPENING aim=(250, 900) land=(172,695) err=219.3px  5.2t lane=ok depth=off
+1796452372.732 t= 23.0s OPENING CYCLE at 4.45 elixir -> Minions (3) @(250, 900) elixir_before=4.45
+1796452373.843     [deploy] Minions slot 3: played (hand advanced, elixir inconclusive)
+1796452373.843     [clock] t=23s elixir_rate=1x elixir=3.67 conf=0.54 hand: Musk4*@0.0/188.1 Arro3*@0.0/189.4 Arch3*@0.0/127.1 Knig3*@0.0/142.7
+1796452382.456     [clock] t=32s elixir_rate=1x elixir=6.01 conf=0.7 hand: Fire4@149.5/143.1 Arro3@71.2/181.5 Arch3@95.8/106.9 Mini4@56.2/99.8
+1796452383.594     [select] slot 3 x=540 selection_changed=True mad=n/a
+1796452383.839     [deploy] Archers slot 3 via tap @x=540 sat=95.8 val=106.9 elixir=6.01
+1796452388.504     [place] Archers        SUPPORT aim=(300, 738) no new unit seen (unseen)
+1796452388.504 t= 38.8s SUPPORT Archers behind 1 advancing unit(s) at y=738 -> Archers (3) @(300, 738) elixir_before=6.01
+1796452389.593     [deploy] Archers slot 3: played (hand advanced, elixir inconclusive)
+1796452390.661     [clock] t=40s elixir_rate=1x elixir=6.01 conf=0.7 hand: Fire4@149.5/143.1 Arro3@71.2/181.5 Gian5@105.9/113.2 Mini4@56.2/99.8
+1796452391.790     [select] slot 4 x=676 selection_changed=True mad=n/a
+1796452391.986     [deploy] Mini P.E.K.K.A slot 4 via tap @x=676 sat=56.2 val=99.8 elixir=6.01
+1796452396.532     [place] Mini P.E.K.K.A DEFEND  aim=(393, 874) no new unit seen (unseen)
+1796452396.532 t= 46.8s DEFEND 2 threat(s) x=393 w=18 -> Mini P.E.K.K.A (4) @(393, 874) elixir_before=6.01
+1796452397.650     [deploy] Mini P.E.K.K.A slot 4: played (hand advanced, elixir inconclusive)
+1796452398.755     [clock] t=48s elixir_rate=1x elixir=5.26 conf=0.7 hand: Fire4@149.5/143.1 Arro3@71.2/181.5 Knig3*@0.0/128.8 Musk4@52.0/129.0
+1796452403.091     [select] slot 4 x=676 selection_changed=True mad=n/a
+1796452403.365     [deploy] Musketeer slot 4 via tap @x=676 sat=52.0 val=129.0 elixir=6.01
+1796452407.957     [place] Musketeer      DEFEND  aim=(396, 874) no new unit seen (unseen)
+1796452407.957 t= 58.2s DEFEND 1 threat(s) x=396 w=18 -> Musketeer (4) @(396, 874) elixir_before=6.01
+1796452409.055     [deploy] Musketeer slot 4: played (hand advanced, elixir inconclusive)
+1796452409.055     [clock] t=59s elixir_rate=1x elixir=4.45 conf=0.62 hand: Mini4*@0.0/163.2 Arro3@71.2/181.5 Musk4*@0.0/135.5 Knig3@75.2/130.2
+1796452414.602     [select] slot 4 x=676 selection_changed=True mad=n/a
+1796452414.780     [deploy] Knight slot 4 via tap @x=676 sat=75.2 val=130.2 elixir=6.01
+1796452419.090     [place] Knight         CYCLE   aim=(250, 900) no new unit seen (unseen)
+1796452419.090 t= 69.3s CYCLE at 6.01 elixir -> Knight (3) @(250, 900) elixir_before=6.01
+1796452420.061     [deploy] Knight slot 4: played (hand advanced, elixir inconclusive)
+1796452420.061     [clock] t=70s elixir_rate=1x elixir=5.23 conf=0.7 hand: Fire4@149.5/143.1 Arro3@71.2/181.5 Knig3*@0.0/122.1 Mini3@73.3/88.9
+1796452422.374     [select] slot 4 x=676 selection_changed=True mad=n/a
+1796452422.627     [deploy] Minions slot 4 via tap @x=676 sat=73.3 val=88.9 elixir=6.04
+1796452427.057     [place] Minions        CYCLE   aim=(250, 900) no new unit seen (unseen)
+1796452427.057 t= 77.3s CYCLE at 6.04 elixir -> Minions (3) @(250, 900) elixir_before=6.04
+1796452428.157     [deploy] Minions slot 4: played (hand advanced, elixir inconclusive)
+1796452428.157     [clock] t=78s elixir_rate=1x elixir=5.23 conf=0.7 hand: Fire4@149.5/143.1 Arro3@71.2/181.5 Knig3*@0.0/123.6 Arch3@94.1/106.1
+1796452431.406     [select] slot 4 x=676 selection_changed=True mad=n/a
+1796452431.677     [deploy] Archers slot 4 via tap @x=676 sat=94.1 val=106.1 elixir=6.01
+1796452436.146     [place] Archers        CYCLE   aim=(250, 900) no new unit seen (unseen)
+1796452436.146 t= 86.4s CYCLE at 6.01 elixir -> Archers (3) @(250, 900) elixir_before=6.01
+1796452437.220     [deploy] Archers slot 4: played (hand advanced, elixir inconclusive)
+1796452437.220     [clock] t=87s elixir_rate=1x elixir=5.23 conf=0.7 hand: Fire4@149.5/143.1 Arro3@71.2/181.5 Knig3*@0.0/120.8 Mini4@56.2/99.8
+1796452439.441     [select] slot 4 x=676 selection_changed=True mad=n/a
+1796452439.723     [deploy] Mini P.E.K.K.A slot 4 via tap @x=676 sat=56.2 val=99.8 elixir=6.04
+1796452444.099     [place] Mini P.E.K.K.A CYCLE   aim=(250, 900) land=(406,1077) err=235.9px  5.6t lane=WRONG depth=off
+1796452444.105 t= 94.4s CYCLE at 6.04 elixir -> Mini P.E.K.K.A (4) @(250, 900) elixir_before=6.04
+1796452445.069     [deploy] Mini P.E.K.K.A slot 4: played (hand advanced, elixir inconclusive)
+1796452446.155     [clock] t=96s elixir_rate=1x elixir=4.74 conf=0.66 hand: Fire4@150.8/144.8 Arro3@71.2/181.5 Knig3*@0.0/131.1 Musk4@52.5/129.6
+1796452449.565     [select] slot 4 x=676 selection_changed=True mad=n/a
+1796452449.837     [deploy] Musketeer slot 4 via tap @x=676 sat=52.0 val=129.0 elixir=5.23
+1796452454.376     [place] Musketeer      COMBO   aim=(300, 499) no new unit seen (unseen)
+1796452454.377 t=104.6s COMBO Musketeer joins 1 unit(s) across the river at y=499 -> Musketeer (4) @(300, 499) elixir_before=5.23
+1796452455.444     [deploy] Musketeer slot 4: played (hand advanced, elixir inconclusive)
+1796452455.444     [clock] t=105s elixir_rate=1x elixir=4.45 conf=0.62 hand: Mini4*@0.0/171.1 Arro3@71.2/181.5 Musk4*@0.0/149.6 Knig3@75.2/130.2
+1796452459.426     [select] slot 4 x=676 selection_changed=True mad=n/a
+1796452459.651     [deploy] Knight slot 4 via tap @x=676 sat=75.2 val=130.2 elixir=5.23
+1796452462.681     [place] Knight         DEFEND  aim=(130, 822) land=(218,435) err=396.9px  9.5t lane=ok depth=off
+1796452462.686 t=112.9s DEFEND 1 threat(s) x=130 w=26 -> Knight (3) @(130, 822) elixir_before=5.23
+1796452463.673     [deploy] Knight slot 4: played (hand advanced, elixir inconclusive)
+1796452463.673     [clock] t=113s elixir_rate=1x elixir=5.24 conf=0.67 hand: Fire4@149.5/143.1 Arro3@71.2/181.5 Gian5@105.9/113.2 Mini3@73.3/88.9
+1796452464.222     [select] slot 4 x=676 selection_changed=True mad=n/a
+1796452464.469     [deploy] Minions slot 4 via tap @x=676 sat=73.3 val=88.9 elixir=5.24
+1796452469.044     [place] Minions        DEFEND  aim=(393, 874) no new unit seen (unseen)
+1796452469.044 t=119.3s DEFEND 1 threat(s) x=393 w=18 -> Minions (3) @(393, 874) elixir_before=5.24
+1796452470.131     [deploy] Minions slot 4: played (hand advanced, elixir inconclusive)
+1796452472.260     [clock] t=122s elixir_rate=2x elixir=8.34 conf=0.77 hand: Fire4@149.5/143.1 Arro3@71.2/181.5 Gian5@105.9/113.2 Arch3@94.1/106.1
+1796452473.452     [select] slot 3 x=540 selection_changed=True mad=n/a
+1796452473.731     [deploy] Giant slot 3 via tap @x=540 sat=105.9 val=113.2 elixir=8.34
+1796452476.768     [place] Giant          PUSH    aim=(400, 950) land=(205,808) err=241.2px  5.8t spawn_err=241px 5.8t lane=WRONG depth=off
+1796452476.773 t=127.0s PUSH Giant (elixir 8.34, their units 0) -> Giant (5) @(400, 950) elixir_before=8.34
+1796452477.870     [deploy] Giant slot 3: played (hand advanced, elixir inconclusive)
+1796452478.458     [select] slot 4 x=676 selection_changed=True mad=n/a
+1796452478.727     [deploy] Archers slot 4 via tap @x=676 sat=94.1 val=106.1 elixir=6.8
+1796452481.769     [place] Archers        CYCLE   aim=(250, 900) land=(432,1076) err=253.2px  6.0t spawn_err=236px 5.6t lane=WRONG depth=off
+1796452481.775 t=132.0s CYCLE at 6.8 elixir -> Archers (3) @(250, 900) elixir_before=6.8
+1796452482.851     [deploy] Archers slot 4: played (hand advanced, elixir inconclusive)
+1796452482.851     [clock] t=132s elixir_rate=2x elixir=7.6 conf=0.77 hand: Fire4@149.5/143.1 Arro3@71.2/181.5 Mini4@58.7/100.9 Musk4@52.0/129.0
+1796452483.308     [select] slot 3 x=540 selection_changed=True mad=n/a
+1796452483.580     [deploy] Mini P.E.K.K.A slot 3 via tap @x=540 sat=58.7 val=100.9 elixir=7.6
+1796452488.097     [place] Mini P.E.K.K.A CYCLE   aim=(250, 900) no new unit seen (unseen)
+1796452488.097 t=138.3s CYCLE at 7.6 elixir -> Mini P.E.K.K.A (4) @(250, 900) elixir_before=7.6
+1796452489.076     [deploy] Mini P.E.K.K.A slot 3: played (hand advanced, elixir inconclusive)
+1796452490.246     [select] slot 3 x=540 selection_changed=True mad=n/a
+1796452490.526     [deploy] Knight slot 3 via tap @x=540 sat=77.6 val=132.2 elixir=7.58
+1796452495.152     [place] Knight         CYCLE   aim=(250, 900) land=(432,1076) err=253.2px  6.0t lane=WRONG depth=off
+1796452495.158 t=145.4s CYCLE at 7.58 elixir -> Knight (3) @(250, 900) elixir_before=7.58
+1796452496.271     [deploy] Knight slot 3: played (hand advanced, elixir inconclusive)
+1796452496.271     [clock] t=146s elixir_rate=2x elixir=9.15 conf=0.78 hand: Fire4@149.5/143.1 Arro3@71.2/181.5 Mini3@75.5/90.5 Musk4@52.0/129.0
+1796452497.415     [select] slot 3 x=540 selection_changed=True mad=n/a
+1796452497.674     [deploy] Minions slot 3 via tap @x=540 sat=75.5 val=90.5 elixir=9.15
+1796452500.657     [place] Minions        CYCLE   aim=(250, 900) land=(339,368) err=539.4px 12.9t spawn_err=545px 13.0t lane=ok depth=off
+1796452500.663 t=150.9s CYCLE at 9.15 elixir -> Minions (3) @(250, 900) elixir_before=9.15
+1796452501.763     [deploy] Minions slot 3: played (hand advanced, elixir inconclusive)
+1796452502.264     [select] slot 3 x=540 selection_changed=True mad=n/a
+1796452502.523     [deploy] Giant slot 3 via tap @x=540 sat=105.9 val=113.2 elixir=8.36
+1796452506.923     [place] Giant          PUSH    aim=(400, 950) no new unit seen (unseen)
+1796452506.923 t=157.2s PUSH Giant (elixir 8.36, their units 0) -> Giant (5) @(400, 950) elixir_before=8.36
+1796452508.018     [deploy] Giant slot 3: played (hand advanced, elixir inconclusive)
+1796452508.018     [clock] t=158s elixir_rate=2x elixir=7.58 conf=0.77 hand: Fire4@149.5/143.1 Arro3@71.2/181.5 Arch3@95.8/106.9 Musk4@52.0/129.0
+1796452509.181     [select] slot 3 x=540 selection_changed=True mad=n/a
+1796452509.455     [deploy] Archers slot 3 via tap @x=540 sat=95.8 val=106.9 elixir=7.58
+1796452513.833     [place] Archers        CYCLE   aim=(250, 900) no new unit seen (unseen)
+1796452513.833 t=164.1s CYCLE at 7.58 elixir -> Archers (3) @(250, 900) elixir_before=7.58
+1796452514.913     [deploy] Archers slot 3: played (hand advanced, elixir inconclusive)
+1796452516.051     [select] slot 3 x=540 selection_changed=True mad=n/a
+1796452516.303     [deploy] Mini P.E.K.K.A slot 3 via tap @x=540 sat=58.7 val=100.9 elixir=9.15
+1796452519.431     [place] Mini P.E.K.K.A CYCLE   aim=(250, 900) land=(381,237) err=675.8px 16.1t lane=ok depth=off
+1796452519.436 t=169.7s CYCLE at 9.15 elixir -> Mini P.E.K.K.A (4) @(250, 900) elixir_before=9.15
+1796452520.516     [deploy] Mini P.E.K.K.A slot 3: played (hand advanced, elixir inconclusive)
+1796452520.516     [clock] t=170s elixir_rate=2x elixir=None conf=0.0 hand: Gian5@71.7/79.5 Arch3@76.3/106.2 Musk4@34.4/100.0 Knig3@53.7/104.7
+1796452524.268   frame time: mean 686 ms over 56 frames
+1796452524.268   match over after 175s (4 unreadable frames)
+1796452525.391     screen at exit: runs/miss-143524.jpg tokens=['SuSSYBBQ', '無部落', 'VS', '123456', '/+30', '無部落']
+1796452525.391   deploys/min: 7.5
+1796452525.391   deploys: confirmed hand=21 elixir=1 | retried=0 gaveup=0 unknown=0 unaffordable=0
+1796452525.391   elixir: generated 75, spent 79 (106%), leaked at cap 2 (3%), unspent -6%
+1796452529.272   RESULT: win  (banner_y=538, trophy None)  deploys=22 defends=5  streak=1
+1796452529.272 
+1796452529.272 === match 5 (strategy v7.9.0) ===
+1796452547.991     [not-battle] elixir=None hand_conf=[0.05, 0.0, 0.0, 0.02]
+1796452554.261     [clock] t=0s elixir_rate=1x elixir=9.93 conf=0.68 hand: Musk4@54.1/129.4 Mini3@75.2/90.3 Gian5@105.9/113.2 Arch3@94.1/106.0
+1796452555.341     [select] slot 2 x=396 selection_changed=True mad=n/a
+1796452555.594     [deploy] Minions slot 2 via tap @x=396 sat=75.2 val=90.3 elixir=9.93
+1796452560.116     [place] Minions        DEFEND  aim=(98, 899) no new unit seen (unseen)
+1796452560.116 t=  6.5s DEFEND 1 threat(s) x=98 w=20 -> Minions (3) @(98, 899) elixir_before=9.93
+1796452561.046     [deploy] Minions slot 2: played (hand advanced, elixir inconclusive)
+1796452562.127     [select] slot 2 x=396 selection_changed=True mad=n/a
+1796452562.293     [deploy] Knight slot 2 via tap @x=396 sat=77.4 val=132.4 elixir=8.36
+1796452565.241     [place] Knight         OPENING aim=(250, 900) land=(218,822) err= 84.3px  2.0t lane=ok depth=ok
+1796452565.247 t= 11.6s OPENING CYCLE at 8.36 elixir -> Knight (3) @(250, 900) elixir_before=8.36
+1796452566.326     [deploy] Knight slot 2: played (hand advanced, elixir inconclusive)
+1796452566.326     [clock] t=12s elixir_rate=1x elixir=7.6 conf=0.77 hand: Musk4@54.1/129.4 Mini4@58.4/101.1 Gian5@105.9/113.2 Arch3@94.1/106.1
+1796452566.902     [select] slot 4 x=676 selection_changed=True mad=n/a
+1796452567.157     [deploy] Archers slot 4 via tap @x=676 sat=94.1 val=106.1 elixir=7.6
+1796452570.256     [place] Archers        DEFEND  aim=(318, 855) land=(397,1077) err=235.6px  5.6t spawn_err=248px 5.9t lane=WRONG depth=off
+1796452570.261 t= 16.7s DEFEND 2 threat(s) x=318 w=23 -> Archers (3) @(318, 855) elixir_before=7.6
+1796452571.146     [deploy] Archers slot 4: played (hand advanced, elixir inconclusive)
+1796452571.602     [select] slot 1 x=256 selection_changed=True mad=n/a
+1796452571.822     [deploy] Musketeer slot 1 via tap @x=256 sat=54.1 val=129.4 elixir=6.01
+1796452574.740     [place] Musketeer      DEFEND  aim=(130, 822) land=(406,1077) err=375.8px  9.0t spawn_err=398px 9.5t lane=WRONG depth=off
+1796452574.746 t= 21.1s DEFEND 2 threat(s) x=130 w=26 -> Musketeer (4) @(130, 822) elixir_before=6.01
+1796452575.845     [deploy] Musketeer slot 1: played (hand advanced, elixir inconclusive)
+1796452575.845     [clock] t=22s elixir_rate=1x elixir=4.45 conf=0.62 hand: Knig3*@0.0/165.4 Arch3*@0.0/99.4 Musk4*@0.0/140.3 Arro3@69.2/177.7
+1796452578.057     [select] slot 4 x=676 selection_changed=True mad=n/a
+1796452578.319     [deploy] Arrows slot 4 via tap @x=676 sat=69.2 val=177.7 elixir=4.45
+1796452578.353     [place] Arrows         DEFEND  aim=(130, 800) spell - no unit to audit
+1796452578.353 t= 24.7s DEFEND 1 threat(s) x=207 w=18 -> Arrows (3) @(130, 800) elixir_before=4.45
+1796452579.411     [deploy] Arrows slot 4: played (hand advanced, elixir inconclusive)
+1796452583.075     [select] slot 4 x=676 selection_changed=True mad=n/a
+1796452583.352     [deploy] Minions slot 4 via tap @x=676 sat=75.5 val=90.9 elixir=4.45
+1796452587.870     [place] Minions        DEFEND  aim=(130, 823) no new unit seen (unseen)
+1796452587.870 t= 34.3s DEFEND 1 threat(s) x=130 w=26 -> Minions (3) @(130, 823) elixir_before=4.45
+1796452588.970     [deploy] Minions slot 4: played (hand advanced, elixir inconclusive)
+1796452588.970     [clock] t=35s elixir_rate=1x elixir=3.67 conf=0.54 hand: Arro3*@0.0/188.1 Knig3*@0.0/142.8 Arch3*@0.0/163.4 Musk4*@0.0/157.9
+1796452595.625     [select] slot 4 x=676 selection_changed=True mad=n/a
+1796452595.865     [deploy] Knight slot 4 via tap @x=676 sat=75.2 val=130.2 elixir=5.23
+1796452600.423     [place] Knight         DEFEND  aim=(518, 910) land=(177,451) err=571.8px 13.7t lane=WRONG depth=off
+1796452600.429 t= 46.8s DEFEND 1 threat(s) x=518 w=22 -> Knight (3) @(518, 910) elixir_before=5.23
+1796452601.438     [deploy] Knight slot 4: played (hand advanced, elixir inconclusive)
+1796452601.438     [clock] t=47s elixir_rate=1x elixir=4.45 conf=0.62 hand: Arro3*@0.0/164.1 Knig3*@0.0/97.9 Musk4*@0.0/137.3 Arch3@94.1/106.1
+1796452602.611     [select] slot 4 x=676 selection_changed=True mad=n/a
+1796452602.863     [deploy] Archers slot 4 via tap @x=676 sat=94.1 val=106.1 elixir=4.45
+1796452607.282     [place] Archers        COMBO   aim=(300, 492) no new unit seen (unseen)
+1796452607.282 t= 53.7s COMBO Archers joins 2 unit(s) across the river at y=492 -> Archers (3) @(300, 492) elixir_before=4.45
+1796452608.377     [deploy] Archers slot 4: played (hand advanced, elixir inconclusive)
+1796452610.458     [clock] t=56s elixir_rate=1x elixir=4.45 conf=0.62 hand: Arro3*@0.0/161.9 Arch3*@0.0/95.2 Musk4*@0.0/132.6 Knig3*@0.0/125.7
+1796452614.824     [select] slot 2 x=396 selection_changed=True mad=n/a
+1796452615.062     [deploy] Mini P.E.K.K.A slot 2 via tap @x=396 sat=58.4 val=101.1 elixir=6.04
+1796452619.617     [place] Mini P.E.K.K.A CYCLE   aim=(250, 900) no new unit seen (unseen)
+1796452619.617 t= 66.0s CYCLE at 6.04 elixir -> Mini P.E.K.K.A (4) @(250, 900) elixir_before=6.04
+1796452620.660     [deploy] Mini P.E.K.K.A slot 2: played (hand advanced, elixir inconclusive)
+1796452620.660     [clock] t=66s elixir_rate=1x elixir=4.45 conf=0.62 hand: Mini4*@0.0/165.8 Arro3@71.2/181.5 Musk4*@0.0/141.2 Knig3*@0.0/130.9
+1796452621.844     [select] slot 2 x=396 selection_changed=True mad=n/a
+1796452622.110     [deploy] Arrows slot 2 via tap @x=396 sat=71.2 val=181.5 elixir=4.45
+1796452622.144     [place] Arrows         DEFEND  aim=(130, 800) spell - no unit to audit
+1796452622.144 t= 68.5s DEFEND 1 threat(s) x=168 w=33 tank -> Arrows (3) @(130, 800) elixir_before=4.45
+1796452623.259     [deploy] Arrows slot 2: played (hand advanced, elixir inconclusive)
+1796452628.779     [clock] t=75s elixir_rate=1x elixir=4.45 conf=0.62 hand: Arro3*@0.0/167.7 Mini3@75.2/90.3 Musk4*@0.0/145.7 Knig3*@0.0/133.4
+1796452632.044     [select] slot 2 x=396 selection_changed=True mad=n/a
+1796452632.321     [deploy] Minions slot 2 via tap @x=396 sat=75.2 val=90.3 elixir=5.25
+1796452635.253     [place] Minions        DEFEND  aim=(525, 800) land=(204,622) err=367.0px  8.8t lane=WRONG depth=off
+1796452635.258 t= 81.7s DEFEND 1 threat(s) x=576 w=20 -> Minions (3) @(525, 800) elixir_before=5.25
+1796452636.235     [deploy] Minions slot 2: played (hand advanced, elixir inconclusive)
+1796452636.747     [select] slot 2 x=396 selection_changed=True mad=n/a
+1796452636.973     [deploy] Knight slot 2 via tap @x=396 sat=77.4 val=132.4 elixir=4.48
+1796452639.842     [place] Knight         DEFEND  aim=(130, 800) land=(312,781) err=183.0px  4.4t lane=ok depth=ok
+1796452639.847 t= 86.2s DEFEND 1 threat(s) x=206 w=24 -> Knight (3) @(130, 800) elixir_before=4.48
+1796452640.919     [deploy] Knight slot 2: played (hand advanced, elixir inconclusive)
+1796452640.919     [clock] t=87s elixir_rate=1x elixir=2.9 conf=0.54 hand: Knig3*@0.0/189.2 Arch3*@0.0/151.0 Arro3*@0.0/169.8 Musk4*@0.0/174.3
+1796452646.431     [select] slot 2 x=396 selection_changed=True mad=n/a
+1796452646.652     [deploy] Archers slot 2 via tap @x=396 sat=96.0 val=107.0 elixir=4.45
+1796452651.064     [place] Archers        SUPPORT aim=(300, 789) no new unit seen (unseen)
+1796452651.064 t= 97.5s SUPPORT Archers behind 1 advancing unit(s) at y=789 -> Archers (3) @(300, 789) elixir_before=4.45
+1796452652.168     [deploy] Archers slot 2: played (hand advanced, elixir inconclusive)
+1796452652.168     [clock] t=98s elixir_rate=1x elixir=3.67 conf=0.54 hand: Arro3*@0.0/184.5 Knig3*@0.0/131.1 Arch3*@0.0/157.2 Musk4*@0.0/161.7
+1796452657.744     [select] slot 2 x=396 selection_changed=True mad=n/a
+1796452658.017     [deploy] Mini P.E.K.K.A slot 2 via tap @x=396 sat=58.4 val=101.1 elixir=5.23
+1796452662.559     [place] Mini P.E.K.K.A DEFEND  aim=(396, 888) no new unit seen (unseen)
+1796452662.559 t=109.0s DEFEND 1 threat(s) x=396 w=18 -> Mini P.E.K.K.A (4) @(396, 888) elixir_before=5.23
+1796452663.579     [deploy] Mini P.E.K.K.A slot 2: played (hand advanced, elixir inconclusive)
+1796452663.579     [clock] t=109s elixir_rate=1x elixir=4.48 conf=0.62 hand: Mini4*@0.0/175.6 Arro3@71.2/181.5 Musk4*@0.0/152.1 Knig3*@0.0/142.3
+1796452664.618     [select] slot 2 x=396 selection_changed=True mad=n/a
+1796452664.867     [deploy] Arrows slot 2 via tap @x=396 sat=71.2 val=181.5 elixir=4.48
+1796452664.901     [place] Arrows         DEFEND  aim=(300, 800) spell - no unit to audit
+1796452664.901 t=111.3s DEFEND 1 threat(s) x=242 w=21 -> Arrows (3) @(300, 800) elixir_before=4.48
+1796452665.990     [deploy] Arrows slot 2: played (hand advanced, elixir inconclusive)
+1796452668.712     [select] slot 2 x=396 selection_changed=True mad=n/a
+1796452668.927     [deploy] Minions slot 2 via tap @x=396 sat=75.2 val=90.3 elixir=4.45
+1796452671.864     [place] Minions        DEFEND  aim=(525, 800) land=(317,752) err=213.5px  5.1t lane=WRONG depth=ok
+1796452671.869 t=118.3s DEFEND 1 threat(s) x=571 w=19 -> Minions (3) @(525, 800) elixir_before=4.45
+1796452672.944     [deploy] Minions slot 2: played (hand advanced, elixir inconclusive)
+1796452672.944     [clock] t=119s elixir_rate=1x elixir=4.45 conf=0.62 hand: Arro3*@0.0/162.6 Knig3@77.4/132.4 Arch3*@0.0/134.2 Musk4*@0.0/126.9
+1796452673.350     [select] slot 2 x=396 selection_changed=True mad=n/a
+1796452673.629     [deploy] Knight slot 2 via tap @x=396 sat=77.4 val=132.4 elixir=4.45
+1796452678.289     [place] Knight         DEFEND  aim=(517, 800) no new unit seen (unseen)
+1796452678.289 t=124.7s DEFEND 1 threat(s) x=517 w=18 -> Knight (3) @(517, 800) elixir_before=4.45
+1796452679.376     [deploy] Knight slot 2: played (hand advanced, elixir inconclusive)
+1796452681.646     [select] slot 4 x=676 selection_changed=True mad=n/a
+1796452681.811     [deploy] Musketeer slot 4 via tap @x=676 sat=52.0 val=129.0 elixir=6.83
+1796452686.382     [place] Musketeer      COMBO   aim=(525, 515) no new unit seen (unseen)
+1796452686.383 t=132.8s COMBO Musketeer joins 1 unit(s) across the river at y=515 -> Musketeer (4) @(525, 515) elixir_before=6.83
+1796452687.408     [deploy] Musketeer slot 4: played (hand advanced, elixir inconclusive)
+1796452687.408     [clock] t=133s elixir_rate=2x elixir=7.58 conf=0.77 hand: Fire4@149.5/143.1 Arch3@96.0/107.0 Gian5@105.9/113.2 Mini4@56.2/99.8
+1796452688.552     [select] slot 4 x=676 selection_changed=True mad=n/a
+1796452688.808     [deploy] Mini P.E.K.K.A slot 4 via tap @x=676 sat=56.2 val=99.8 elixir=7.58
+1796452691.807     [place] Mini P.E.K.K.A DEFEND  aim=(305, 840) land=(432,1076) err=268.0px  6.4t spawn_err=276px 6.6t lane=WRONG depth=off
+1796452691.812 t=138.2s DEFEND 1 threat(s) x=305 w=45 tank -> Mini P.E.K.K.A (4) @(305, 840) elixir_before=7.58
+1796452692.883     [deploy] Mini P.E.K.K.A slot 4: played (hand advanced, elixir inconclusive)
+1796452693.395     [select] slot 2 x=396 selection_changed=True mad=n/a
+1796452693.657     [deploy] Archers slot 2 via tap @x=396 sat=96.0 val=107.0 elixir=7.58
+1796452696.632     [place] Archers        DEFEND  aim=(317, 878) land=(348,770) err=112.4px  2.7t lane=ok depth=ok
+1796452696.637 t=143.0s DEFEND 1 threat(s) x=317 w=41 tank -> Archers (3) @(317, 878) elixir_before=7.58
+1796452697.747     [deploy] Archers slot 2: played (hand advanced, elixir inconclusive)
+1796452697.747     [clock] t=143s elixir_rate=2x elixir=None conf=0.0 hand: Arch3@65.9/70.3 Gian5@69.6/106.6 Musk4@37.1/90.8 Knig3@65.5/101.3
+1796452701.542   frame time: mean 692 ms over 56 frames
+1796452701.542   match over after 148s (4 unreadable frames)
+1796452702.730     screen at exit: runs/miss-143821.jpg tokens=['2904', 'GlitcHedRogue', '無部落', 'US', '123456', '-14', '無部落']
+1796452702.730   deploys/min: 8.0
+1796452702.730   deploys: confirmed hand=20 elixir=0 | retried=0 gaveup=0 unknown=0 unaffordable=0
+1796452702.730   elixir: generated 57, spent 65 (115%), leaked at cap 2 (4%), unspent -15%
+1796452706.601   RESULT: loss  (banner_y=145, trophy -14)  deploys=20 defends=15  streak=0
+1796452706.602 
+1796452706.602 === match 6 (strategy v7.9.0) ===
+1796452733.521     [not-battle] elixir=None hand_conf=[0.06, 0.12, 0.11, 0.17]
+1796452739.675     [clock] t=0s elixir_rate=1x elixir=9.15 conf=0.78 hand: Gian5@105.7/112.8 Mini3@75.2/90.3 Fire4@149.4/143.2 Arch3@94.1/106.1
+1796452740.713     [select] slot 1 x=256 selection_changed=True mad=n/a
+1796452740.946     [deploy] Giant slot 1 via tap @x=256 sat=105.7 val=112.8 elixir=9.15
+1796452745.499     [place] Giant          PUSH    aim=(330, 950) no new unit seen (unseen)
+1796452745.499 t=  6.5s PUSH Giant (elixir 9.15, their units 0) -> Giant (5) @(330, 950) elixir_before=9.15
+1796452746.577     [deploy] Giant slot 1: played (hand advanced, elixir inconclusive)
+1796452747.736     [select] slot 2 x=396 selection_changed=True mad=n/a
+1796452747.995     [deploy] Minions slot 2 via tap @x=396 sat=75.2 val=90.3 elixir=6.8
+1796452752.651     [place] Minions        OPENING aim=(250, 900) no new unit seen (unseen)
+1796452752.652 t= 13.6s OPENING CYCLE at 6.8 elixir -> Minions (3) @(250, 900) elixir_before=6.8
+1796452753.716     [deploy] Minions slot 2: played (hand advanced, elixir inconclusive)
+1796452753.716     [clock] t=14s elixir_rate=1x elixir=6.01 conf=0.7 hand: Arro3@71.4/181.3 Musk4@53.7/130.5 Fire4@149.4/143.2 Arch3@94.1/106.1
+1796452754.937     [select] slot 4 x=676 selection_changed=True mad=n/a
+1796452755.211     [deploy] Archers slot 4 via tap @x=676 sat=94.1 val=106.1 elixir=6.01
+1796452758.212     [place] Archers        DEFEND  aim=(130, 822) land=(432,1076) err=394.6px  9.4t spawn_err=405px 9.7t lane=WRONG depth=off
+1796452758.217 t= 19.2s DEFEND 2 threat(s) x=130 w=26 -> Archers (3) @(130, 822) elixir_before=6.01
+1796452759.258     [deploy] Archers slot 4: played (hand advanced, elixir inconclusive)
+1796452759.676     [select] slot 4 x=676 selection_changed=True mad=n/a
+1796452759.924     [deploy] Knight slot 4 via tap @x=676 sat=75.2 val=130.2 elixir=5.23
+1796452764.543     [place] Knight         DEFEND  aim=(130, 800) no new unit seen (unseen)
+1796452764.543 t= 25.5s DEFEND 1 threat(s) x=149 w=23 -> Knight (3) @(130, 800) elixir_before=5.23
+1796452765.632     [deploy] Knight slot 4: played (hand advanced, elixir inconclusive)
+1796452765.632     [clock] t=26s elixir_rate=1x elixir=5.25 conf=0.7 hand: Arro3@71.4/181.3 Musk4@53.7/130.5 Fire4@149.4/143.2 Mini4@56.2/99.8
+1796452766.804     [select] slot 2 x=396 selection_changed=True mad=n/a
+1796452767.041     [deploy] Musketeer slot 2 via tap @x=396 sat=53.7 val=130.5 elixir=5.25
+1796452771.525     [place] Musketeer      DEFEND  aim=(130, 822) no new unit seen (unseen)
+1796452771.525 t= 32.5s DEFEND 1 threat(s) x=130 w=26 -> Musketeer (4) @(130, 822) elixir_before=5.25
+1796452773.712     [clock] t=34s elixir_rate=1x elixir=4.43 conf=0.62 hand: Arro3@71.5/181.2 Musk4*@0.0/156.0 Mini4*@0.0/179.6 Knig3*@0.0/117.4
+1796452778.176     [select] slot 4 x=676 selection_changed=True mad=n/a
+1796452778.421     [deploy] Mini P.E.K.K.A slot 4 via tap @x=676 sat=56.2 val=99.8 elixir=5.25
+1796452782.782     [place] Mini P.E.K.K.A DEFEND  aim=(489, 879) land=(184,365) err=597.7px 14.3t lane=WRONG depth=off
+1796452782.787 t= 43.8s DEFEND 1 threat(s) x=489 w=34 tank -> Mini P.E.K.K.A (4) @(489, 879) elixir_before=5.25
+1796452783.750     [deploy] Mini P.E.K.K.A slot 4: played (hand advanced, elixir inconclusive)
+1796452783.750     [clock] t=44s elixir_rate=1x elixir=3.67 conf=0.54 hand: Arro3*@0.0/179.3 Knig3*@0.0/161.2 Musk4*@0.0/187.6 Arch3*@0.0/90.8
+1796452791.333     [select] slot 4 x=676 selection_changed=True mad=n/a
+1796452791.583     [deploy] Minions slot 4 via tap @x=676 sat=73.3 val=88.9 elixir=5.23
+1796452794.647     [place] Minions        DEFEND  aim=(130, 800) land=(195,674) err=141.8px  3.4t lane=ok depth=off
+1796452794.653 t= 55.6s DEFEND 1 threat(s) x=192 w=19 -> Minions (3) @(130, 800) elixir_before=5.23
+1796452795.750     [deploy] Minions slot 4: played (hand advanced, elixir inconclusive)
+1796452795.750     [clock] t=56s elixir_rate=1x elixir=4.45 conf=0.62 hand: Arro3@71.4/181.3 Knig3*@0.0/134.6 Musk4*@0.0/162.3 Arch3@94.1/106.1
+1796452796.282     [select] slot 4 x=676 selection_changed=True mad=n/a
+1796452796.559     [deploy] Archers slot 4 via tap @x=676 sat=94.1 val=106.1 elixir=4.45
+1796452799.643     [place] Archers        SUPPORT aim=(130, 744) land=(432,1076) err=448.8px 10.7t spawn_err=433px 10.3t lane=WRONG depth=off
+1796452799.649 t= 60.6s SUPPORT Archers behind 2 advancing unit(s) at y=744 -> Archers (3) @(130, 744) elixir_before=4.45
+1796452800.725     [deploy] Archers slot 4: played (hand advanced, elixir inconclusive)
+1796452803.960     [clock] t=64s elixir_rate=1x elixir=4.45 conf=0.62 hand: Arro3@71.4/181.3 Musk4*@0.0/136.3 Mini4*@0.0/163.1 Knig3@75.2/130.2
+1796452805.113     [select] slot 4 x=676 selection_changed=True mad=n/a
+1796452805.382     [deploy] Knight slot 4 via tap @x=676 sat=75.2 val=130.2 elixir=4.45
+1796452809.847     [place] Knight         DEFEND  aim=(393, 874) land=(397,1077) err=203.0px  4.8t lane=ok depth=off
+1796452809.852 t= 70.8s DEFEND 1 threat(s) x=393 w=18 -> Knight (3) @(393, 874) elixir_before=4.45
+1796452812.377     [deploy] Knight slot 4: no spend - retry at x=694 (was 676)
+1796452812.377     [clock] t=73s elixir_rate=1x elixir=4.45 conf=0.62 hand: Arro3@71.4/181.3 Musk4*@0.0/152.4 Mini4*@0.0/172.1 Knig3*@0.0/137.8
+1796452812.984     [select] slot 1 x=256 selection_changed=True mad=n/a
+1796452813.244     [deploy] Arrows slot 1 via tap @x=256 sat=71.4 val=181.3 elixir=4.45
+1796452813.278     [place] Arrows         DEFEND  aim=(130, 800) spell - no unit to audit
+1796452813.278 t= 74.3s DEFEND 1 threat(s) x=192 w=18 -> Arrows (3) @(130, 800) elixir_before=4.45
+1796452814.376     [deploy] Arrows slot 1: played (hand advanced, elixir inconclusive)
+1796452821.198     [clock] t=82s elixir_rate=1x elixir=3.67 conf=0.54 hand: Gian5*@0.0/173.6 Musk4*@0.0/157.0 Arro3*@0.0/181.4 Knig3*@0.0/121.5
+1796452823.440     [select] slot 1 x=256 selection_changed=True mad=n/a
+1796452823.674     [deploy] Arrows slot 1 via tap @x=256 sat=82.7 val=181.1 elixir=4.42
+1796452823.709     [place] Arrows         DEFEND  aim=(130, 800) spell - no unit to audit
+1796452823.709 t= 84.7s DEFEND 1 threat(s) x=191 w=18 -> Arrows (3) @(130, 800) elixir_before=4.42
+1796452824.816     [deploy] Arrows slot 1: played (hand advanced, elixir inconclusive)
+1796452829.355     [clock] t=90s elixir_rate=1x elixir=3.67 conf=0.54 hand: Arch3*@0.0/86.0 Musk4*@0.0/158.3 Arro3*@0.0/183.3 Knig3*@0.0/125.9
+1796452831.680     [select] slot 1 x=256 selection_changed=True mad=n/a
+1796452831.941     [deploy] Minions slot 1 via tap @x=256 sat=75.6 val=90.6 elixir=4.45
+1796452836.278     [place] Minions        COMBO   aim=(300, 608) no new unit seen (unseen)
+1796452836.278 t= 97.3s COMBO Minions joins 1 unit(s) across the river at y=608 -> Minions (3) @(300, 608) elixir_before=4.45
+1796452837.210     [deploy] Minions slot 1: played (hand advanced, elixir inconclusive)
+1796452838.305     [clock] t=99s elixir_rate=1x elixir=4.46 conf=0.62 hand: Arch3@96.5/107.6 Musk4*@0.0/156.2 Arro3*@0.0/180.1 Knig3*@0.0/118.4
+1796452846.010     [select] slot 1 x=256 selection_changed=True mad=n/a
+1796452846.236     [deploy] Archers slot 1 via tap @x=256 sat=95.8 val=106.9 elixir=6.01
+1796452850.778     [place] Archers        DEFEND  aim=(130, 800) no new unit seen (unseen)
+1796452850.778 t=111.8s DEFEND 1 threat(s) x=191 w=19 -> Archers (3) @(130, 800) elixir_before=6.01
+1796452851.861     [deploy] Archers slot 1: played (hand advanced, elixir inconclusive)
+1796452851.861     [clock] t=112s elixir_rate=1x elixir=6.01 conf=0.7 hand: Knig3@77.6/132.2 Gian5@106.5/114.1 Fire4@149.4/143.2 Mini4@56.2/99.8
+1796452852.885     [select] slot 1 x=256 selection_changed=True mad=n/a
+1796452853.149     [deploy] Knight slot 1 via tap @x=256 sat=77.6 val=132.2 elixir=6.01
+1796452857.664     [place] Knight         CYCLE   aim=(250, 900) no new unit seen (unseen)
+1796452857.664 t=118.6s CYCLE at 6.01 elixir -> Knight (3) @(250, 900) elixir_before=6.01
+1796452858.762     [deploy] Knight slot 1: played (hand advanced, elixir inconclusive)
+1796452860.911     [select] slot 2 x=396 selection_changed=True mad=n/a
+1796452861.166     [deploy] Giant slot 2 via tap @x=396 sat=106.5 val=114.1 elixir=8.37
+1796452865.650     [place] Giant          PUSH    aim=(470, 950) no new unit seen (unseen)
+1796452865.650 t=126.6s PUSH Giant (elixir 8.37, their units 0) -> Giant (5) @(470, 950) elixir_before=8.37
+1796452866.748     [deploy] Giant slot 2: played (hand advanced, elixir inconclusive)
+1796452866.748     [clock] t=127s elixir_rate=2x elixir=7.58 conf=0.77 hand: Musk4@54.1/129.4 Arro3@71.2/181.5 Fire4@149.4/143.2 Mini4@56.2/99.8
+1796452867.845     [select] slot 1 x=256 selection_changed=True mad=n/a
+1796452868.082     [deploy] Musketeer slot 1 via tap @x=256 sat=54.1 val=129.4 elixir=7.58
+1796452872.689     [place] Musketeer      CYCLE   aim=(250, 900) no new unit seen (unseen)
+1796452872.689 t=133.7s CYCLE at 7.58 elixir -> Musketeer (4) @(250, 900) elixir_before=7.58
+1796452873.768     [deploy] Musketeer slot 1: played (hand advanced, elixir inconclusive)
+1796452874.949     [select] slot 1 x=256 selection_changed=True mad=n/a
+1796452875.214     [deploy] Minions slot 1 via tap @x=256 sat=75.6 val=90.6 elixir=8.36
+1796452879.684     [place] Minions        CYCLE   aim=(250, 900) no new unit seen (unseen)
+1796452879.684 t=140.7s CYCLE at 8.36 elixir -> Minions (3) @(250, 900) elixir_before=8.36
+1796452880.624     [deploy] Minions slot 1: played (hand advanced, elixir inconclusive)
+1796452880.624     [clock] t=141s elixir_rate=2x elixir=9.15 conf=0.78 hand: Arch3@95.8/106.9 Arro3@71.2/181.5 Fire4@149.4/143.2 Mini4@56.2/99.8
+1796452881.615     [select] slot 1 x=256 selection_changed=True mad=n/a
+1796452881.894     [deploy] Archers slot 1 via tap @x=256 sat=95.8 val=106.9 elixir=9.15
+1796452886.351     [place] Archers        DEFEND  aim=(300, 946) no new unit seen (unseen)
+1796452886.351 t=147.3s DEFEND 2 threat(s) x=239 w=27 -> Archers (3) @(300, 946) elixir_before=9.15
+1796452887.319     [deploy] Archers slot 1: played (hand advanced, elixir inconclusive)
+1796452888.503     [select] slot 1 x=256 selection_changed=True mad=n/a
+1796452888.774     [deploy] Knight slot 1 via tap @x=256 sat=77.6 val=132.2 elixir=9.15
+1796452891.695     [place] Knight         CYCLE   aim=(250, 900) land=(436,1077) err=256.8px  6.1t spawn_err=263px 6.3t lane=WRONG depth=off
+1796452891.701 t=152.7s CYCLE at 9.15 elixir -> Knight (3) @(250, 900) elixir_before=9.15
+1796452892.784     [deploy] Knight slot 1: played (hand advanced, elixir inconclusive)
+1796452892.784     [clock] t=153s elixir_rate=2x elixir=8.36 conf=0.77 hand: Gian5@105.7/112.8 Arro3@71.2/181.5 Fire4@149.4/143.2 Mini4@56.2/99.8
+1796452893.251     [select] slot 4 x=676 selection_changed=True mad=n/a
+1796452893.506     [deploy] Mini P.E.K.K.A slot 4 via tap @x=676 sat=56.2 val=99.8 elixir=8.36
+1796452897.901     [place] Mini P.E.K.K.A DEFEND  aim=(130, 822) no new unit seen (unseen)
+1796452897.901 t=158.9s DEFEND 2 threat(s) x=130 w=26 -> Mini P.E.K.K.A (4) @(130, 822) elixir_before=8.36
+1796452899.005     [deploy] Mini P.E.K.K.A slot 4: played (hand advanced, elixir inconclusive)
+1796452900.126     [select] slot 1 x=256 selection_changed=True mad=n/a
+1796452900.323     [deploy] Giant slot 1 via tap @x=256 sat=105.7 val=112.8 elixir=8.36
+1796452903.309     [place] Giant          PUSH    aim=(470, 950) land=(440,1077) err=130.5px  3.1t lane=ok depth=off
+1796452903.314 t=164.3s PUSH Giant (elixir 8.36, their units 0) -> Giant (5) @(470, 950) elixir_before=8.36
+1796452904.441     [deploy] Giant slot 1: played (hand advanced, elixir inconclusive)
+1796452904.441     [clock] t=165s elixir_rate=2x elixir=6.8 conf=0.72 hand: Mini3@75.6/90.6 Arro3@71.2/181.5 Fire4@149.4/143.2 Musk4@52.0/129.0
+1796452904.909     [select] slot 1 x=256 selection_changed=True mad=n/a
+1796452905.188     [deploy] Minions slot 1 via tap @x=256 sat=75.6 val=90.6 elixir=6.8
+1796452909.568     [place] Minions        DEFEND  aim=(521, 896) land=(274,421) err=535.4px 12.8t lane=WRONG depth=off
+1796452909.573 t=170.6s DEFEND 1 threat(s) x=521 w=63 tank -> Minions (3) @(521, 896) elixir_before=6.8
+1796452910.667     [deploy] Minions slot 1: played (hand advanced, elixir inconclusive)
+1796452913.169     [clock] t=173s elixir_rate=2x elixir=None conf=0.0 hand: Gian5@77.2/93.5 Arch3@80.4/110.2 Musk4@32.8/105.7 Knig3@51.0/107.8
+1796452914.427   frame time: mean 689 ms over 59 frames
+1796452914.427   match over after 175s (4 unreadable frames)
+1796452915.595     screen at exit: runs/miss-144154.jpg tokens=['VS', 'M1035']
+1796452915.595   deploys/min: 7.5
+1796452915.595   deploys: confirmed hand=20 elixir=0 | retried=1 gaveup=0 unknown=0 unaffordable=1
+1796452915.595   elixir: generated 75, spent 76 (101%), leaked at cap 0 (0%), unspent -1%
+1796452919.475   RESULT: loss  (banner_y=145, trophy -14)  deploys=22 defends=12  streak=0
+1796452919.476 
+1796452919.476 summary:
+1796452919.476   win   deploys=22  defends=9   gold ours=4508 theirs=0
+1796452919.476   win   deploys=30  defends=16  gold ours=9608 theirs=4744
+1796452919.476   loss  deploys=21  defends=11  gold ours=0 theirs=4770
+1796452919.476   win   deploys=22  defends=5   gold ours=4623 theirs=0
+1796452919.476   loss  deploys=20  defends=15  gold ours=4643 theirs=14703
+1796452919.476   loss  deploys=22  defends=12  gold ours=0 theirs=4729

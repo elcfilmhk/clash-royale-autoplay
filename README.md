@@ -7,6 +7,13 @@ absolute touches through a persistent `uiautomator2` JSON-RPC socket.
 Every strategy is a **versioned data object** (`autoplay/strategy.py` → `strategies/vX.Y.Z.json`, git tag
 `vX.Y.Z`), so behaviour can be diffed, tagged and re-run instead of living in if-statements.
 
+## Rewards
+
+Free rewards (Royale Pass free column, collection level, shop free pack, chests) are mapped in
+**`docs/REWARDS-MAP.md`**, with the traps that cost real claims — including the paid-only centre button that
+made every automated run report "nothing to claim". Collector: `tools/claim_rewards.py` (`--pass` drains the
+pass free column).
+
 ## Results (real matches, measured — including the losses)
 
 | version | name | live record | what changed |

@@ -1,9 +1,7 @@
-__pycache__/
-*.pyc
-/tmp/
-__pycache__/
-*.pyc
-.venv/
+# Recorded frames are large binaries and regenerate on every run: keep them out of git.
+runs/frames/
 runs/videos/
-shots/review.jpg
+runs/ind/
 shots/
+__pycache__/
+*.pyc

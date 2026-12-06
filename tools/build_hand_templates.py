@@ -31,8 +31,8 @@ from sklearn.cluster import KMeans
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FRAMES = os.path.join(ROOT, "shots", "hand_eval")
-SLOT_X = (200, 340, 480, 620)
-CROP = (70, 150)                      # half-width, top of crop (crop is 140 x 150)
+SLOT_X = (256, 396, 540, 676)          # card centres, measured from the recorded frames (see senses.SLOTS)
+CROP = (60, 1112, 156)                # half-width, top of crop, height - card body is x+-60, y 1112-1268
 LABELS = os.path.join(ROOT, "data", "hand_cluster_labels.json")
 OUT = os.path.join(ROOT, "data", "hand_tpl.npz")
 K = 8
@@ -60,7 +60,7 @@ def load():
     for f in sorted(glob.glob(os.path.join(FRAMES, "*.jpg"))):
         im = Image.open(f).convert("RGB")
         for i, cx in enumerate(SLOT_X):
-            crops.append(im.crop((cx - CROP[0], CROP[1], cx + CROP[0], CROP[1] + 150)))
+            crops.append(im.crop((cx - CROP[0], CROP[1], cx + CROP[0], CROP[1] + CROP[2])))
             origin.append((os.path.basename(f), i))
     return crops, origin
 
@@ -117,7 +117,7 @@ def main():
     def read(img):
         out = []
         for cx in SLOT_X:
-            c = img.crop((cx - CROP[0], CROP[1], cx + CROP[0], CROP[1] + 150))
+            c = img.crop((cx - CROP[0], CROP[1], cx + CROP[0], CROP[1] + CROP[2]))
             f, h = feat(c), hist(c)
             d = [float(((f - tf) ** 2).sum()) + 40.0 * float(((h - th) ** 2 / (h + th + 1e-6)).sum())
                  for tf, th in zip(tpl_f, tpl_h)]

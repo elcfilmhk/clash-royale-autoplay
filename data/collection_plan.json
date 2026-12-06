@@ -1,84 +1,114 @@
 {
  "owned": [
+  "Archers",
   "Arrows",
   "Fireball",
-  "Firecracker",
   "Giant",
+  "Goblin Hut",
+  "Goblins",
   "Knight",
-  "MiniPekka",
+  "Mini P.E.K.K.A",
   "Minions",
-  "Valkyrie"
+  "Musketeer"
  ],
  "ranked": [
   {
    "missing": 4,
    "cards": [
-    "Witch",
+    "Mortar",
+    "Goblins",
+    "SkeletonBalloon",
+    "BlowdartGoblin",
+    "Knight",
+    "Fireball",
+    "Minions",
+    "BarbLog"
+   ],
+   "weight": 0.2
+  },
+  {
+   "missing": 4,
+   "cards": [
+    "Mortar",
+    "Musketeer",
+    "SkeletonBalloon",
+    "Knight",
+    "BarbLog",
+    "Minions",
+    "Fireball",
+    "Skeletons"
+   ],
+   "weight": 0.2
+  },
+  {
+   "missing": 5,
+   "cards": [
+    "Musketeer",
+    "Knight",
+    "Cannon",
+    "HogRider",
+    "Log",
+    "Skeletons",
+    "IceSpirits",
+    "Fireball"
+   ],
+   "weight": 0.21739130434782608
+  },
+  {
+   "missing": 5,
+   "cards": [
+    "Musketeer",
     "Bowler",
     "Snowball",
-    "MiniPekka",
-    "Minions",
+    "Graveyard",
+    "Arrows",
+    "SkeletonWarriors",
+    "Giant",
+    "DarkWitch"
+   ],
+   "weight": 0.21538461538461537
+  },
+  {
+   "missing": 5,
+   "cards": [
+    "Musketeer",
+    "Giant",
+    "Snowball",
     "Arrows",
     "Graveyard",
+    "Bowler",
+    "DarkWitch",
+    "SkeletonWarriors"
+   ],
+   "weight": 0.21538461538461537
+  },
+  {
+   "missing": 5,
+   "cards": [
+    "Snowball",
+    "Bowler",
+    "Musketeer",
+    "DarkWitch",
+    "Graveyard",
+    "Arrows",
+    "MiniSparkys",
     "Giant"
    ],
    "weight": 0.21538461538461537
   },
   {
-   "missing": 4,
-   "cards": [
-    "Witch",
-    "Giant",
-    "Snowball",
-    "MiniPekka",
-    "Arrows",
-    "Bowler",
-    "Graveyard",
-    "Minions"
-   ],
-   "weight": 0.21538461538461537
-  },
-  {
-   "missing": 4,
-   "cards": [
-    "Witch",
-    "MiniPekka",
-    "Snowball",
-    "Giant",
-    "Arrows",
-    "Bowler",
-    "Graveyard",
-    "Minions"
-   ],
-   "weight": 0.21538461538461537
-  },
-  {
    "missing": 5,
    "cards": [
-    "AngryBarbarians",
+    "Snowball",
+    "Bowler",
+    "Musketeer",
+    "Graveyard",
     "Giant",
-    "Witch",
-    "MiniPekka",
+    "MiniSparkys",
     "Arrows",
-    "Heal",
-    "Rage",
-    "Elixir Collector"
+    "Barbarians"
    ],
-   "weight": 0.2352941176470588
-  },
-  {
-   "missing": 5,
-   "cards": [
-    "Zap",
-    "Giant",
-    "MinionHorde",
-    "MiniPekka",
-    "Arrows",
-    "ZapMachine",
-    "Bats",
-    "SkeletonArmy"
-   ],
-   "weight": 0.2352941176470588
+   "weight": 0.21538461538461537
   },
   {
    "missing": 5,
@@ -114,11 +144,39 @@
     "Witch",
     "Bowler",
     "Snowball",
-    "Graveyard",
-    "Giant",
     "MiniPekka",
-    "MiniSparkys",
-    "Arrows"
+    "Minions",
+    "Arrows",
+    "Graveyard",
+    "Giant"
+   ],
+   "weight": 0.21538461538461537
+  },
+  {
+   "missing": 5,
+   "cards": [
+    "Witch",
+    "Giant",
+    "Snowball",
+    "MiniPekka",
+    "Arrows",
+    "Bowler",
+    "Graveyard",
+    "Minions"
+   ],
+   "weight": 0.21538461538461537
+  },
+  {
+   "missing": 5,
+   "cards": [
+    "Witch",
+    "MiniPekka",
+    "Snowball",
+    "Giant",
+    "Arrows",
+    "Bowler",
+    "Graveyard",
+    "Minions"
    ],
    "weight": 0.21538461538461537
   },
@@ -126,13 +184,13 @@
    "missing": 5,
    "cards": [
     "Mortar",
-    "Goblins",
+    "BarbLog",
     "SkeletonBalloon",
-    "BlowdartGoblin",
-    "Knight",
     "Fireball",
     "Minions",
-    "BarbLog"
+    "MovingCannon",
+    "Rascals",
+    "Goblins"
    ],
    "weight": 0.2
   },
@@ -140,13 +198,27 @@
    "missing": 5,
    "cards": [
     "Mortar",
-    "Musketeer",
+    "Goblins",
     "SkeletonBalloon",
-    "Knight",
-    "BarbLog",
+    "MovingCannon",
+    "Rascals",
     "Minions",
+    "Log",
+    "Fireball"
+   ],
+   "weight": 0.2
+  },
+  {
+   "missing": 5,
+   "cards": [
+    "SkeletonBalloon",
+    "Goblins",
+    "Mortar",
+    "MovingCannon",
     "Fireball",
-    "Skeletons"
+    "Minions",
+    "Rascals",
+    "BarbLog"
    ],
    "weight": 0.2
   },
@@ -163,48 +235,6 @@
     "Fireball"
    ],
    "weight": 0.2
-  },
-  {
-   "missing": 5,
-   "cards": [
-    "Firecracker",
-    "IceGolemite",
-    "RoyalHogs",
-    "Bats",
-    "Fireball",
-    "GoblinGang",
-    "Log",
-    "MiniPekka"
-   ],
-   "weight": 0.1176470588235294
-  },
-  {
-   "missing": 5,
-   "cards": [
-    "RoyalHogs",
-    "MiniPekka",
-    "Firecracker",
-    "GoblinGang",
-    "IceGolemite",
-    "Log",
-    "Bats",
-    "Fireball"
-   ],
-   "weight": 0.1176470588235294
-  },
-  {
-   "missing": 6,
-   "cards": [
-    "InfernoDragon",
-    "Valkyrie",
-    "Zap",
-    "LavaHound",
-    "GiantBuffer",
-    "SkeletonDragons",
-    "Fireball",
-    "Tombstone"
-   ],
-   "weight": 0.6666666666666665
   },
   {
    "missing": 6,
@@ -251,44 +281,16 @@
   {
    "missing": 6,
    "cards": [
-    "Knight",
-    "MegaMinion",
-    "LittlePrince",
-    "BarbLog",
-    "Arrows",
-    "RamRider",
+    "Ghost",
+    "Goblins",
+    "MegaKnight",
     "Zap",
-    "Pekka"
+    "MergeMaiden",
+    "Fireball",
+    "FirespiritHut",
+    "RamRider"
    ],
    "weight": 0.6222222222222222
-  },
-  {
-   "missing": 6,
-   "cards": [
-    "MegaKnight",
-    "Firecracker",
-    "Goblinstein",
-    "GoblinBarrel",
-    "Minions",
-    "SkeletonArmy",
-    "RamRider",
-    "Zap"
-   ],
-   "weight": 0.6222222222222222
-  },
-  {
-   "missing": 6,
-   "cards": [
-    "RoyalGiant",
-    "MegaKnight",
-    "Firecracker",
-    "Bats",
-    "SkeletonArmy",
-    "SkeletonBalloon",
-    "SpearGoblins",
-    "Arrows"
-   ],
-   "weight": 0.509090909090909
   }
  ],
  "unlock_priority": [
@@ -313,11 +315,11 @@
    10.599999999999994
   ],
   [
-   "Assassin",
+   "Ghost",
    10.199999999999996
   ],
   [
-   "Ghost",
+   "Assassin",
    10.199999999999996
   ],
   [

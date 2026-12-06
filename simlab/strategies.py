@@ -40,12 +40,20 @@ def back_cell(v, lane):
 
 
 def place(v, lane, card, placement=None):
-    """x from the lane, y from the corpus median for this card (falls back to the old constant)."""
+    """x from the lane, y from the corpus median for this card (falls back to the old constant).
+
+    The placement table is written in TEAM 0 coordinates (own-half tiles, 4.2 = our back wall). Half of every
+    evaluated match is played with the sides swapped, so a table entry must be mirrored for team 1 - without the
+    mirror the swapped-side matches deploy onto the wrong half of the board, and the policy looks 50 points worse
+    than it is. Every placement comparison before this fix was measured with that bug in it.
+    """
     x = 6.0 if lane == 0 else 12.0
-    y = None
-    if placement:
-        y = placement.get(card)
-    return (x, y if y is not None else (4.2 if v.team == 0 else 27.8))
+    y = placement.get(card) if placement else None
+    if y is None:
+        y = 4.2 if v.team == 0 else 27.8
+    elif v.team == 1:
+        y = 32.0 - y
+    return (x, y)
 
 
 def lane_of(tx):

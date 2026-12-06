@@ -1,0 +1,14 @@
+1796451603.512 Traceback (most recent call last):
+1796451603.512   File "<frozen runpy>", line 198, in _run_module_as_main
+1796451603.512   File "<frozen runpy>", line 88, in _run_code
+1796451603.512   File "/Users/jerryho/.hermes/cache/scratch/cra/autoplay/__main__.py", line 7, in <module>
+1796451603.512     from .runner import Runner
+1796451603.512   File "/Users/jerryho/.hermes/cache/scratch/cra/autoplay/runner.py", line 13, in <module>
+1796451603.512     from . import engine, strategy as strat_mod
+1796451603.512   File "/Users/jerryho/.hermes/cache/scratch/cra/autoplay/strategy.py", line 953, in <module>
+1796451603.512     V713 = Strategy(
+1796451603.512         version="7.13.0",
+1796451603.512     ...<40 lines>...
+1796451603.512         bridge_push_at=0.0,
+1796451603.512     )
+1796451603.512 TypeError: Strategy.__init__() got an unexpected keyword argument 'measured'

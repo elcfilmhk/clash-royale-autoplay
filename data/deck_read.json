@@ -6,18 +6,18 @@
  },
  {
   "slot": 1,
+  "name_zh": null,
+  "level": null
+ },
+ {
+  "slot": 2,
   "name_zh": "出戰牌組",
   "level": "1級"
  },
  {
-  "slot": 2,
-  "name_zh": null,
-  "level": null
- },
- {
   "slot": 3,
-  "name_zh": null,
-  "level": null
+  "name_zh": "出戰牌組",
+  "level": "1級"
  },
  {
   "slot": 4,
@@ -31,8 +31,8 @@
  },
  {
   "slot": 6,
-  "name_zh": "出戰牌組",
-  "level": "1級"
+  "name_zh": null,
+  "level": null
  },
  {
   "slot": 7,

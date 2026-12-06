@@ -1,0 +1,38 @@
+1796392767.886 strategy v7.3.0 (giant-first)
+1796392767.886 deck current-ladder: Knight · Archers · Minions · Arrows · Fireball · Giant · Mini P.E.K.K.A · Musketeer
+1796392767.886 
+1796392767.886 === match 1 (strategy v7.3.0) ===
+1796392786.897     [not-battle] elixir=None hand_conf=[0.05, 0.0, 0.0, 0.01]
+1796392793.060     [clock] t=0s elixir_rate=1x elixir=9.93 conf=0.71 hand: Arch3@95.8/106.9 Knig3@77.4/132.4 Mini4@58.6/100.9 Gian5@103.8/113.6
+1796392794.028     [select] slot 4 x=676 selection_changed=True mad=n/a
+1796392799.745     [ctl] aim=(400,940) before=58px after= 31.0px 0.74t shifted=27px
+1796392799.745     [deploy] Giant slot 4 via tap @x=676 sat=103.8 val=113.6 elixir=9.93
+1796392803.886     [place] Giant          PUSH    aim=(400, 940) land=(615,839) err=237.5px  5.7t lane=ok depth=ok
+1796392803.886 t= 11.5s PUSH Giant (elixir 9.93, their units 0) -> Giant (5) @(400, 940) elixir_before=9.93
+1796392804.795     [deploy] Giant slot 4: played (hand advanced)
+1796392804.795     [clock] t=12s elixir_rate=1x elixir=6.83 conf=0.72 hand: Arch3@95.8/106.9 Knig3@77.4/132.4 Mini4@58.7/100.9 Fire4@145.5/142.5
+1796392806.001     [select] slot 2 x=396 selection_changed=True mad=n/a
+1796392810.193     [ctl] aim=(130,800) before=46px after= 21.6px 0.52t shifted=46px
+1796392810.193     [deploy] Knight slot 2 via tap @x=396 sat=77.4 val=132.4 elixir=6.83
+1796392814.366     [place] Knight         DEFEND  aim=(130, 800) no new unit seen (unseen)
+1796392814.366 t= 22.0s DEFEND 2 threat(s) x=130 w=26 -> Knight (3) @(130, 800) elixir_before=6.83
+1796392815.339     [deploy] Knight slot 2: played (hand advanced)
+1796392815.339     [clock] t=22s elixir_rate=1x elixir=6.8 conf=0.72 hand: Arch3@95.8/106.9 Musk4@53.7/130.5 Mini4@58.7/100.9 Fire4@145.5/142.5
+1796392816.313     [select] slot 3 x=540 selection_changed=True mad=n/a
+1796392819.040     [ctl] aim=(484,800) before=20px after= 19.7px 0.47t shifted=0px
+1796392819.040     [deploy] Mini P.E.K.K.A slot 3 via tap @x=540 sat=58.7 val=100.9 elixir=6.8
+1796392823.242     [place] Mini P.E.K.K.A DEFEND  aim=(484, 800) no new unit seen (unseen)
+1796392823.242 t= 30.8s DEFEND 2 threat(s) x=484 w=35 tank -> Mini P.E.K.K.A (4) @(484, 800) elixir_before=6.8
+1796392824.254     [deploy] Mini P.E.K.K.A slot 3: played (hand advanced)
+1796392824.254     [clock] t=31s elixir_rate=1x elixir=None conf=0.0 hand: Gian5*@41.2/53.6 Arro3@43.2/58.7 Musk4*@15.9/54.2 Knig3@30.3/55.8
+1796392827.635   frame time: mean 655 ms over 7 frames
+1796392827.635   match over after 35s (4 unreadable frames)
+1796392828.816     screen at exit: runs/miss-220027.jpg tokens=['獲勝者！', 'AFKIiNk88', '無部落', 'VS', '123456', '12-14', '無部落', '再來一場', '確定']
+1796392828.816   deploys/min: 4.9
+1796392828.816   deploys: confirmed hand=3 elixir=0 | retried=0 gaveup=0 unknown=0 unaffordable=0
+1796392828.816   control (game indicator): 3/3 measured, median 21.6px (0.52 tiles), p90 21.6px, 3/3 within 1 tile, 0 no indicator, before control 45.7px
+1796392828.816   placement: 1 audited, median spawn err 238px (5.7 tiles) [raw 238px includes walk-off during the 0.7s frame], 0/1 within 1 tile, lane 1/1 correct, depth 1/1 within 120px, 2 unseen
+1796392832.532   RESULT: loss  (banner_y=144, trophy -14)  deploys=3 defends=2  streak=0
+1796392832.532 
+1796392832.532 summary:
+1796392832.532   loss  deploys=3   defends=2   gold ours=0 theirs=14688

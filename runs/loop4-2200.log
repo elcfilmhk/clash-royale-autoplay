@@ -1,0 +1,50 @@
+1796392854.950 strategy v7.3.0 (giant-first)
+1796392854.950 deck current-ladder: Knight · Archers · Minions · Arrows · Fireball · Giant · Mini P.E.K.K.A · Musketeer
+1796392854.950 
+1796392854.950 === match 1 (strategy v7.3.0) ===
+1796392873.935     [not-battle] elixir=None hand_conf=[0.04, 0.0, 0.0, 0.01]
+1796392880.171     [clock] t=0s elixir_rate=1x elixir=9.93 conf=0.72 hand: Arro3@71.4/181.3 Gian5@106.5/114.1 Musk4@54.0/129.7 Mini4@56.1/99.7
+1796392881.300     [select] slot 3 x=540 selection_changed=True mad=n/a
+1796392884.040     [ctl] aim=(306,800) before=10px after= 10.2px 0.24t shifted=0px
+1796392884.040     [deploy] Musketeer slot 3 via tap @x=540 sat=54.0 val=129.7 elixir=9.93
+1796392886.863     [place] Musketeer      DEFEND  aim=(306, 800) land=(600,808) err=294.1px  7.0t lane=WRONG depth=ok
+1796392886.863 t=  7.4s DEFEND 2 threat(s) x=306 w=21 -> Musketeer (4) @(306, 800) elixir_before=9.93
+1796392887.934     [deploy] Musketeer slot 3: played (hand advanced)
+1796392888.449     [select] slot 1 x=256 selection_changed=True mad=n/a
+1796392891.184     [ctl] aim=(572,604) before=5px after=  5.0px 0.12t shifted=0px
+1796392891.184     [deploy] Arrows slot 1 via tap @x=256 sat=71.4 val=181.3 elixir=6.8
+1796392891.196     [place] Arrows         SPELL   aim=(572, 604) spell - no unit to audit
+1796392891.196 t= 11.7s SPELL Arrows on 3 clustered units -> Arrows (3) @(572, 604) elixir_before=6.8
+1796392892.130     [deploy] Arrows slot 1: played (hand advanced)
+1796392892.130     [clock] t=12s elixir_rate=1x elixir=6.04 conf=0.7 hand: Mini3@133.6/72.3 Gian5@106.5/114.1 Knig3@77.6/132.2 Mini4@56.2/99.8
+1796392893.633     [select] slot 1 x=256 selection_changed=True mad=111.1
+1796392896.286     [ctl] aim=(300,800) before=19px after= 19.1px 0.46t shifted=0px
+1796392896.287     [deploy] Minions slot 1 via tap @x=256 sat=133.6 val=72.3 elixir=6.04
+1796392900.749     [place] Minions        DEFEND  aim=(300, 800) no new unit seen (unseen)
+1796392900.749 t= 21.3s DEFEND 2 threat(s) x=239 w=34 tank -> Minions (3) @(300, 800) elixir_before=6.04
+1796392901.650     [deploy] Minions slot 1: played (hand advanced)
+1796392901.650     [clock] t=21s elixir_rate=1x elixir=8.36 conf=0.77 hand: Fire4@149.5/143.1 Gian5@106.5/114.1 Knig3@77.6/132.2 Mini4@56.2/99.8
+1796392902.684     [select] slot 1 x=256 selection_changed=True mad=n/a
+1796392905.415     [ctl] aim=(507,803) before=20px after= 19.8px 0.47t shifted=0px
+1796392905.415     [deploy] Fireball slot 1 via tap @x=256 sat=149.5 val=143.1 elixir=8.36
+1796392905.427     [place] Fireball       SPELL   aim=(507, 803) spell - no unit to audit
+1796392905.427 t= 25.9s SPELL Fireball on 3 clustered units -> Fireball (4) @(507, 803) elixir_before=8.36
+1796392906.413     [deploy] Fireball slot 1: played (hand advanced)
+1796392907.819     [select] slot 1 x=256 selection_changed=True mad=80.2
+1796392910.696     [ctl] aim=(490,800) before=15px after= 14.8px 0.35t shifted=0px
+1796392910.696     [deploy] Minions slot 1 via tap @x=256 sat=133.6 val=72.3 elixir=6.83
+1796392914.719     [place] Minions        DEFEND  aim=(490, 800) no new unit seen (unseen)
+1796392914.719 t= 35.2s DEFEND 1 threat(s) x=490 w=60 tank -> Minions (3) @(490, 800) elixir_before=6.83
+1796392915.685     [deploy] Minions slot 1: played (hand advanced)
+1796392915.685     [clock] t=36s elixir_rate=1x elixir=None conf=0.0 hand: Knig3@106.3/114.1 Fire4@106.7/101.3 Musk4@96.1/128.6 Gian5@35.1/58.3
+1796392919.340   frame time: mean 665 ms over 9 frames
+1796392919.340   match over after 40s (4 unreadable frames)
+1796392920.500     screen at exit: runs/miss-220159.jpg tokens=['獲勝者！', 'GlacieRRice', '無部落', 'VS', '123456', '無部落', '再來一場', '確定']
+1796392920.500   deploys/min: 7.3
+1796392920.500   deploys: confirmed hand=5 elixir=0 | retried=0 gaveup=0 unknown=0 unaffordable=0
+1796392920.500   control (game indicator): 5/5 measured, median 14.8px (0.35 tiles), p90 19.1px, 5/5 within 1 tile, 0 no indicator, before control 14.8px
+1796392920.500   placement: 1 audited, median spawn err 294px (7.0 tiles) [raw 294px includes walk-off during the 0.7s frame], 0/1 within 1 tile, lane 0/1 correct, depth 1/1 within 120px, 2 unseen
+1796392924.372   RESULT: loss  (banner_y=144, trophy -4)  deploys=5 defends=3  streak=0
+1796392924.372 
+1796392924.372 summary:
+1796392924.372   loss  deploys=5   defends=3   gold ours=0 theirs=14718

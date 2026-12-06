@@ -1,0 +1,295 @@
+1796511646.597 strategy v7.21.0 (v79-defence-fixed)
+1796511646.597 deck current-ladder: Knight · Archers · Minions · Spear Goblins · Fireball · Giant · Mini P.E.K.K.A · Musketeer
+1796511646.597 
+1796511646.597 === match 1 (strategy v7.21.0) ===
+1796511659.784     [not-battle] elixir=None hand_conf=[0.0, 0.07, 0.01, 0.05]
+1796511667.423 t=  2.2s SUPPORT Mini P.E.K.K.A behind 1 advancing unit(s) at y=700 -> Mini P.E.K.K.A (4) @(300, 700) elixir_before=9.92
+1796511669.241 t=  4.0s OPENING CYCLE at 6.83 elixir -> Giant (5) @(250, 900) elixir_before=6.83
+1796511673.355 t=  8.1s DEFEND 1 threat(s) x=239 w=24 -> Minions (3) @(300, 856) elixir_before=3.67
+1796511682.249 t= 17.0s OPENING CYCLE at 4.45 elixir -> Minions (3) @(250, 900) elixir_before=4.45
+1796511690.271 t= 25.0s DEFEND 1 threat(s) x=296 w=19 -> Knight (3) @(300, 875) elixir_before=4.58
+1796511695.889     [opp] opp: unknown | units=3 elixir>=9 | goblinx1 minionx1 musketeerx1
+1796511703.846 t= 38.6s DEFEND 1 threat(s) x=256 w=52 tank -> Mini P.E.K.K.A (4) @(300, 780) elixir_before=5.23
+1796511710.696 t= 45.4s DEFEND 2 threat(s) x=329 w=59 tank -> Archers (3) @(329, 881) elixir_before=4.45
+1796511714.846 t= 49.6s DEFEND 2 threat(s) x=296 w=24 -> Minions (3) @(300, 863) elixir_before=3.7
+1796511723.927 t= 58.7s DEFEND 1 threat(s) x=229 w=23 -> Minions (3) @(300, 816) elixir_before=4.54
+1796511726.232     [opp] opp: unknown | units=3 elixir>=9 | goblinx1 minionx1 musketeerx1
+1796511736.407 t= 71.1s DEFEND 1 threat(s) x=236 w=34 tank -> Knight (3) @(300, 780) elixir_before=5.23
+1796511739.172 t= 73.9s DEFEND 2 threat(s) x=274 w=30 tank -> Minions (3) @(300, 825) elixir_before=3.69
+1796511743.354 t= 78.1s SUPPORT Musketeer behind 1 advancing unit(s) at y=877 -> Musketeer (4) @(525, 877) elixir_before=5.23
+1796511752.683 t= 87.4s DEFEND 1 threat(s) x=166 w=22 -> Archers (3) @(130, 780) elixir_before=4.46
+1796511757.121     [opp] opp: unknown | units=3 elixir>=9 | goblinx1 minionx1 musketeerx1
+1796511757.831 t= 92.6s DEFEND 1 threat(s) x=121 w=25 -> Minions (3) @(121, 809) elixir_before=3.67
+1796511766.915 t=101.6s SUPPORT Minions behind 2 advancing unit(s) at y=726 -> Minions (3) @(361, 726) elixir_before=4.45
+1796511778.130 t=112.9s CYCLE at 6.02 elixir -> Knight (3) @(250, 900) elixir_before=6.02
+1796511780.079 t=114.8s COMBO Mini P.E.K.K.A over minor threat (danger 24) -> Mini P.E.K.K.A (4) @(300, 480) elixir_before=5.26
+1796511784.094 t=118.8s DEFEND 2 threat(s) x=282 w=55 tank -> Archers (3) @(300, 859) elixir_before=4.48
+1796511787.393 t=122.1s DEFEND 2 threat(s) x=207 w=30 tank -> Minions (3) @(130, 857) elixir_before=3.71
+1796511788.427     [opp] opp: swarm | units=4 elixir>=11 | goblinx2 minionx1 musketeerx1
+1796511791.308 t=126.0s DEFEND 1 threat(s) x=309 w=31 tank -> Minions (3) @(309, 913) elixir_before=4.48
+1796511795.257 t=130.0s DEFEND 2 threat(s) x=360 w=25 -> Knight (3) @(360, 901) elixir_before=4.46
+1796511801.841 t=136.6s DEFEND 1 threat(s) x=13 w=26 -> Musketeer (4) @(60, 798) elixir_before=5.25
+1796511804.156 t=138.9s CYCLE at 3.7 elixir -> Minions (3) @(250, 900) elixir_before=3.7
+1796511806.486 t=141.2s SUPPORT Archers behind 1 advancing unit(s) at y=700 -> Archers (3) @(424, 700) elixir_before=4.45
+1796511808.938 t=143.7s CYCLE at 3.69 elixir -> Minions (3) @(250, 900) elixir_before=3.69
+1796511810.632 t=145.4s SUPPORT Mini P.E.K.K.A behind 1 advancing unit(s) at y=700 -> Mini P.E.K.K.A (4) @(695, 700) elixir_before=5.26
+1796511813.520 t=148.3s CYCLE at 3.71 elixir -> Minions (3) @(250, 900) elixir_before=3.71
+1796511817.550 t=152.3s SUPPORT Minions behind 3 advancing unit(s) at y=728 -> Minions (3) @(695, 728) elixir_before=4.63
+1796511818.644     [opp] opp: cycle | units=5 elixir>=15 | goblinx2 musketeerx2 minionx1
+1796511822.515 t=157.2s DEFEND 1 threat(s) x=236 w=26 -> Knight (3) @(300, 800) elixir_before=4.45
+1796511826.365 t=161.1s CYCLE at 4.46 elixir -> Archers (3) @(250, 900) elixir_before=4.46
+1796511832.978 t=167.7s SUPPORT Musketeer behind 2 advancing unit(s) at y=700 -> Musketeer (4) @(300, 700) elixir_before=5.23
+1796511835.332 t=170.1s COMBO Minions joins 2 unit(s) across the river at y=480 -> Minions (3) @(510, 480) elixir_before=3.69
+1796511837.147 t=171.9s DEFEND 1 threat(s) x=571 w=19 -> Mini P.E.K.K.A (4) @(525, 841) elixir_before=5.4
+1796511839.912 t=174.6s CYCLE at 3.76 elixir -> Minions (3) @(250, 900) elixir_before=3.76
+1796511844.946 t=179.7s SUPPORT Minions behind 2 advancing unit(s) at y=700 -> Minions (3) @(516, 700) elixir_before=4.45
+1796511849.012 t=183.7s SUPPORT Archers behind 1 advancing unit(s) at y=700 -> Archers (3) @(130, 700) elixir_before=4.45
+1796511850.109     [opp] opp: swarm | units=6 elixir>=18 | goblinx2 minionx2 musketeerx2
+1796511853.781   frame time: mean 688 ms over 138 frames
+1796511853.781   match over after 189s (4 unreadable frames)
+1796511855.083     screen at exit: runs/miss-070413.jpg tokens=['加時餐', '1:45', '2336', '厲害！', 'X2', 'QQtHUNdERURYU', '無部落', 'VS', '2T268', '123456', '/+30', '無部落']
+1796511855.083   deploys/min: 11.4
+1796511855.083   deploys: confirmed hand=26 elixir=2 | retried=0 gaveup=0 unknown=0 unaffordable=8
+1796511855.083   elixir: generated 89, spent 118 (133%), leaked at cap 1 (1%), unspent -33%
+1796511859.068   RESULT: win  (banner_y=537, trophy +30)  deploys=36 defends=17  streak=1
+1796511859.068 
+1796511859.068 === match 2 (strategy v7.21.0) ===
+1796511870.099     [not-battle] elixir=None hand_conf=[0.09, 0.22, 0.13, 0.1]
+1796511886.902     [not-battle] elixir=None hand_conf=[0.01, 0.0, 0.05, 0.05]
+1796511894.762 t=  2.1s OPENING CYCLE at 9.92 elixir -> Archers (3) @(250, 900) elixir_before=9.92
+1796511896.650 t=  4.0s DEFEND 1 threat(s) x=17 w=34 tank -> Minions (3) @(60, 798) elixir_before=7.6
+1796511898.535 t=  5.9s OPENING CYCLE at 5.25 elixir -> Musketeer (4) @(250, 900) elixir_before=5.25
+1796511903.796 t= 11.2s COMBO Minions joins 1 unit(s) across the river at y=480 -> Minions (3) @(300, 480) elixir_before=3.67
+1796511911.892 t= 19.3s OPENING CYCLE at 4.43 elixir -> Knight (3) @(250, 900) elixir_before=4.43
+1796511923.425 t= 30.8s SUPPORT Archers behind 1 advancing unit(s) at y=700 -> Archers (3) @(740, 700) elixir_before=5.26
+1796511924.489     [opp] opp: cycle | units=4 elixir>=16 | musketeerx4
+1796511934.738 t= 42.1s CYCLE at 6.04 elixir -> Minions (3) @(250, 900) elixir_before=6.04
+1796511939.707 t= 47.1s DEFEND 2 threat(s) x=393 w=18 -> Musketeer (4) @(393, 923) elixir_before=5.26
+1796511945.137 t= 52.5s DEFEND 2 threat(s) x=202 w=67 tank -> Minions (3) @(130, 925) elixir_before=3.76
+1796511954.737     [opp] opp: swarm | units=21 elixir>=67 | knightx17 musketeerx4
+1796511957.200 t= 64.6s SUPPORT Mini P.E.K.K.A behind 1 advancing unit(s) at y=700 -> Mini P.E.K.K.A (4) @(300, 700) elixir_before=5.26
+1796511967.582 t= 74.9s SUPPORT Archers behind 1 advancing unit(s) at y=700 -> Archers (3) @(117, 700) elixir_before=4.45
+1796511976.612 t= 84.0s SUPPORT Minions behind 1 advancing unit(s) at y=700 -> Minions (3) @(316, 700) elixir_before=5.0
+1796511985.431     [opp] opp: swarm | units=21 elixir>=67 | knightx17 musketeerx4
+1796511986.810 t= 94.2s DEFEND 1 threat(s) x=226 w=45 tank -> Knight (3) @(300, 780) elixir_before=5.23
+1796511991.808 t= 99.2s SUPPORT Minions behind 4 advancing unit(s) at y=700 -> Minions (3) @(300, 700) elixir_before=4.45
+1796511993.636     [deploy] Minions slot 1: no spend - retry at x=274 (was 256)
+1796511998.592 t=106.0s DEFEND 1 threat(s) x=396 w=18 -> Mini P.E.K.K.A (4) @(396, 938) elixir_before=5.25
+1796512007.702 t=115.1s SUPPORT Musketeer behind 7 advancing unit(s) at y=700 -> Musketeer (4) @(426, 700) elixir_before=6.02
+1796512010.570 t=117.9s SUPPORT Archers behind 1 advancing unit(s) at y=700 -> Archers (3) @(314, 700) elixir_before=4.45
+1796512014.602 t=122.0s SUPPORT Minions behind 1 advancing unit(s) at y=700 -> Minions (3) @(525, 700) elixir_before=4.45
+1796512015.667     [opp] opp: swarm | units=28 elixir>=92 | knightx18 musketeerx5 minionx2 minipekkax2 valkyriex1
+1796512018.201 t=125.6s CYCLE at 3.68 elixir -> Minions (3) @(250, 900) elixir_before=3.68
+1796512020.084     [deploy] Minions slot 3: no spend - retry at x=558 (was 540)
+1796512022.251 t=129.6s CYCLE at 3.69 elixir -> Minions (3) @(250, 900) elixir_before=3.69
+1796512027.315 t=134.7s CYCLE at 4.45 elixir -> Knight (3) @(250, 900) elixir_before=4.45
+1796512031.162 t=138.5s DEFEND 1 threat(s) x=393 w=18 -> Archers (3) @(393, 937) elixir_before=4.48
+1796512035.130 t=142.5s COMBO Minions joins 1 unit(s) across the river at y=501 -> Minions (3) @(525, 501) elixir_before=4.48
+1796512038.727 t=146.1s DEFEND 1 threat(s) x=393 w=18 -> Minions (3) @(393, 937) elixir_before=3.71
+1796512043.409 t=150.8s DEFEND 1 threat(s) x=242 w=22 -> Mini P.E.K.K.A (4) @(300, 918) elixir_before=5.2
+1796512046.651     [opp] opp: swarm | units=34 elixir>=115 | knightx18 musketeerx9 minionx3 minipekkax3 valkyriex1
+1796512048.378 t=155.7s DEFEND 1 threat(s) x=594 w=61 tank -> Knight (3) @(525, 853) elixir_before=4.45
+1796512052.325 t=159.7s DEFEND 1 threat(s) x=553 w=37 tank -> Archers (3) @(525, 780) elixir_before=4.45
+1796512056.224 t=163.6s DEFEND-AIR-COUNTER x=463 -> Minions vs ground-only knight -> Minions (3) @(463, 944) elixir_before=4.48
+1796512059.722 t=167.1s CYCLE at 3.69 elixir -> Minions (3) @(250, 900) elixir_before=3.69
+1796512064.538   frame time: mean 694 ms over 128 frames
+1796512064.538   match over after 172s (4 unreadable frames)
+1796512065.909     screen at exit: runs/miss-070744.jpg tokens=['GRUNCHIYGiRi', '無部落', '751', '店72030', '2032']
+1796512065.909   deploys/min: 10.0
+1796512065.909   deploys: confirmed hand=18 elixir=4 | retried=2 gaveup=0 unknown=0 unaffordable=6
+1796512065.909   elixir: generated 75, spent 93 (124%), leaked at cap 1 (1%), unspent -24%
+1796512069.865   RESULT: loss  (banner_y=144, trophy -30)  deploys=29 defends=11  streak=0
+1796512069.865 
+1796512069.865 === match 3 (strategy v7.21.0) ===
+1796512089.177     [not-battle] elixir=None hand_conf=[0.0, 0.0, 0.01, 0.05]
+1796512096.929 t=  2.1s DEFEND 1 threat(s) x=16 w=32 tank -> Mini P.E.K.K.A (4) @(60, 798) elixir_before=9.92
+1796512098.797 t=  4.0s OPENING CYCLE at 6.83 elixir -> Musketeer (4) @(250, 900) elixir_before=6.83
+1796512101.495 t=  6.7s DEFEND-AIR-COUNTER x=110 -> Minions vs ground-only minipekka -> Minions (3) @(110, 826) elixir_before=3.69
+1796512108.578 t= 13.7s DEFEND-AIR-COUNTER x=141 -> Minions vs ground-only knight -> Minions (3) @(130, 780) elixir_before=4.4
+1796512117.891 t= 23.0s DEFEND 2 threat(s) x=238 w=30 tank -> Knight (3) @(300, 846) elixir_before=4.45
+1796512125.708     [opp] opp: unknown | units=1 elixir>=2 | spear_goblinx1
+1796512129.259 t= 34.4s SUPPORT Archers behind 1 advancing unit(s) at y=700 -> Archers (3) @(300, 700) elixir_before=5.23
+1796512139.371 t= 44.5s SUPPORT Musketeer behind 1 advancing unit(s) at y=700 -> Musketeer (4) @(300, 700) elixir_before=5.23
+1796512146.035 t= 51.2s SUPPORT Minions behind 1 advancing unit(s) at y=700 -> Minions (3) @(300, 700) elixir_before=4.45
+1796512147.866     [deploy] Minions slot 4: no spend - retry at x=694 (was 676)
+1796512151.883 t= 57.0s SUPPORT Minions behind 1 advancing unit(s) at y=700 -> Minions (3) @(300, 700) elixir_before=4.45
+1796512156.371     [opp] opp: swarm | units=4 elixir>=9 | spear_goblinx3 minionx1
+1796512159.900 t= 65.1s DEFEND 1 threat(s) x=393 w=18 -> Knight (3) @(393, 924) elixir_before=4.45
+1796512168.047 t= 73.2s DEFEND 1 threat(s) x=220 w=32 tank -> Archers (3) @(300, 780) elixir_before=4.48
+1796512180.442 t= 85.6s SUPPORT Musketeer behind 1 advancing unit(s) at y=700 -> Musketeer (4) @(300, 700) elixir_before=5.23
+1796512187.375 t= 92.5s SUPPORT Minions behind 1 advancing unit(s) at y=700 -> Minions (3) @(300, 700) elixir_before=4.43
+1796512188.448     [opp] opp: swarm | units=4 elixir>=9 | spear_goblinx3 minionx1
+1796512194.105 t= 99.3s DEFEND 1 threat(s) x=396 w=18 -> Minions (3) @(396, 924) elixir_before=4.45
+1796512204.188 t=109.3s DEFEND 1 threat(s) x=393 w=18 -> Knight (3) @(393, 924) elixir_before=5.22
+1796512206.917 t=112.1s DEFEND 1 threat(s) x=192 w=18 -> Minions (3) @(130, 845) elixir_before=3.69
+1796512214.734 t=119.9s CYCLE at 6.01 elixir -> Mini P.E.K.K.A (4) @(250, 900) elixir_before=6.01
+1796512217.018 t=122.2s DEFEND 1 threat(s) x=256 w=20 -> Minions (3) @(300, 866) elixir_before=4.48
+1796512218.850     [deploy] Minions slot 1: no spend - retry at x=274 (was 256)
+1796512218.850     [opp] opp: swarm | units=6 elixir>=16 | spear_goblinx3 minionx1 minipekkax1 knightx1
+1796512219.650 t=124.8s DEFEND 1 threat(s) x=388 w=22 -> Musketeer (4) @(388, 907) elixir_before=5.23
+1796512224.830 t=130.0s SUPPORT Minions behind 1 advancing unit(s) at y=700 -> Minions (3) @(300, 700) elixir_before=4.48
+1796512228.863 t=134.0s CYCLE at 4.21 elixir -> Archers (3) @(250, 900) elixir_before=4.21
+1796512233.845 t=139.0s CYCLE at 4.45 elixir -> Knight (3) @(250, 900) elixir_before=4.45
+1796512237.360 t=142.5s DEFEND-AIR-COUNTER x=247 -> Minions vs ground-only minipekka -> Minions (3) @(300, 929) elixir_before=3.68
+1796512239.025     [deploy] Minions slot 4: no spend - retry at x=694 (was 676)
+1796512241.042 t=146.2s CYCLE at 3.69 elixir -> Minions (3) @(250, 900) elixir_before=3.69
+1796512242.105 t=147.3s DEFEND 1 threat(s) x=267 w=26 -> Minions (3) @(300, 856) elixir_before=3.08
+1796512246.276 t=151.4s CYCLE at 4.45 elixir -> Minions (3) @(250, 900) elixir_before=4.45
+1796512249.397     [opp] opp: swarm | units=7 elixir>=19 | spear_goblinx3 knightx2 minionx1 minipekkax1
+1796512250.259 t=155.4s SUPPORT Archers behind 1 advancing unit(s) at y=700 -> Archers (3) @(130, 700) elixir_before=4.48
+1796512254.291 t=159.4s CYCLE at 4.46 elixir -> Knight (3) @(250, 900) elixir_before=4.46
+1796512257.771 t=162.9s DEFEND-AIR-COUNTER x=249 -> Minions vs ground-only knight -> Minions (3) @(300, 931) elixir_before=3.71
+1796512262.755 t=167.9s CYCLE at 5.26 elixir -> Mini P.E.K.K.A (4) @(250, 900) elixir_before=5.26
+1796512267.580   frame time: mean 687 ms over 124 frames
+1796512267.580   match over after 173s (4 unreadable frames)
+1796512268.887     screen at exit: runs/miss-071107.jpg tokens=['673228-', '2030', 'CRiNgeSHuaig', '無部落', 'VS', '123456', '無部落']
+1796512268.887   deploys/min: 10.3
+1796512268.887   deploys: confirmed hand=16 elixir=2 | retried=3 gaveup=0 unknown=0 unaffordable=9
+1796512268.887   elixir: generated 77, spent 94 (122%), leaked at cap 1 (1%), unspent -22%
+1796512272.806   RESULT: win  (banner_y=537, trophy +30)  deploys=30 defends=14  streak=1
+1796512272.806 
+1796512272.806 === match 4 (strategy v7.21.0) ===
+1796512292.197     [not-battle] elixir=None hand_conf=[0.0, 0.0, 0.01, 0.05]
+1796512299.795 t=  2.0s DEFEND 2 threat(s) x=393 w=18 -> Knight (3) @(393, 924) elixir_before=9.92
+1796512301.676 t=  3.9s OPENING CYCLE at 7.6 elixir -> Archers (3) @(250, 900) elixir_before=7.6
+1796512303.494 t=  5.7s DEFEND 1 threat(s) x=207 w=61 tank -> Mini P.E.K.K.A (4) @(130, 800) elixir_before=5.26
+1796512308.809 t= 11.0s DEFEND-AIR-COUNTER x=133 -> Minions vs ground-only minipekka -> Minions (3) @(130, 827) elixir_before=3.67
+1796512316.988 t= 19.2s OPENING CYCLE at 4.43 elixir -> Minions (3) @(250, 900) elixir_before=4.43
+1796512327.966     [opp] opp: unknown | units=0 elixir>=0 | 
+1796512331.353 t= 33.6s SUPPORT Musketeer behind 1 advancing unit(s) at y=700 -> Musketeer (4) @(130, 700) elixir_before=6.04
+1796512339.319 t= 41.6s SUPPORT Archers behind 1 advancing unit(s) at y=700 -> Archers (3) @(130, 700) elixir_before=4.45
+1796512350.531 t= 52.8s SUPPORT Mini P.E.K.K.A behind 2 advancing unit(s) at y=700 -> Mini P.E.K.K.A (4) @(130, 700) elixir_before=5.23
+1796512353.913 t= 56.2s DEFEND-AIR-COUNTER x=205 -> Minions vs ground-only giant -> Minions (3) @(130, 856) elixir_before=3.69
+1796512354.909 t= 57.1s DEFEND 1 threat(s) x=110 w=22 -> Minions (3) @(110, 835) elixir_before=3.09
+1796512358.411     [opp] opp: unknown | units=3 elixir>=7 | spear_goblinx2 knightx1
+1796512362.062 t= 64.3s DEFEND-AIR-COUNTER x=274 -> Minions vs ground-only goblin -> Minions (3) @(300, 901) elixir_before=4.48
+1796512371.358 t= 73.6s DEFEND 1 threat(s) x=229 w=26 -> Knight (3) @(300, 813) elixir_before=4.45
+1796512382.743 t= 85.0s SUPPORT Musketeer behind 1 advancing unit(s) at y=760 -> Musketeer (4) @(322, 760) elixir_before=5.23
+1796512389.350     [opp] opp: swarm | units=4 elixir>=9 | spear_goblinx2 knightx1 goblinx1
+1796512396.252 t= 98.5s SUPPORT Archers behind 1 advancing unit(s) at y=700 -> Archers (3) @(316, 700) elixir_before=6.04
+1796512398.786 t=101.0s SUPPORT Minions behind 1 advancing unit(s) at y=700 -> Minions (3) @(313, 700) elixir_before=4.48
+1796512403.765 t=106.0s SUPPORT Mini P.E.K.K.A behind 1 advancing unit(s) at y=700 -> Mini P.E.K.K.A (4) @(305, 700) elixir_before=6.04
+1796512411.716 t=114.0s CYCLE at 6.04 elixir -> Minions (3) @(250, 900) elixir_before=6.04
+1796512413.567     [deploy] Minions slot 4: no spend - retry at x=694 (was 676)
+1796512416.264 t=118.5s DEFEND 1 threat(s) x=238 w=35 tank -> Minions (3) @(300, 910) elixir_before=4.48
+1796512418.130     [deploy] Minions slot 4: no spend - retry at x=694 (was 676)
+1796512420.168     [opp] opp: swarm | units=4 elixir>=9 | spear_goblinx2 knightx1 goblinx1
+1796512421.512 t=123.8s SUPPORT Musketeer behind 1 advancing unit(s) at y=700 -> Musketeer (4) @(439, 700) elixir_before=6.83
+1796512423.280 t=125.5s CYCLE at 4.48 elixir -> Knight (3) @(250, 900) elixir_before=4.48
+1796512425.010 t=127.3s DEFEND 1 threat(s) x=245 w=24 -> Archers (3) @(300, 872) elixir_before=4.48
+1796512429.011 t=131.3s DEFEND 1 threat(s) x=393 w=18 -> Minions (3) @(393, 938) elixir_before=4.64
+1796512433.909 t=136.2s CYCLE at 4.45 elixir -> Knight (3) @(250, 900) elixir_before=4.45
+1796512438.926 t=141.2s CYCLE at 5.2 elixir -> Mini P.E.K.K.A (4) @(250, 900) elixir_before=5.2
+1796512442.393 t=144.6s CYCLE at 3.66 elixir -> Minions (3) @(250, 900) elixir_before=3.66
+1796512446.357 t=148.6s DEFEND 2 threat(s) x=559 w=28 -> Archers (3) @(525, 792) elixir_before=4.48
+1796512450.339 t=152.6s DEFEND-AIR-COUNTER x=650 -> Minions vs ground-only knight -> Minions (3) @(695, 820) elixir_before=4.48
+1796512451.339     [opp] opp: swarm | units=7 elixir>=17 | knightx3 spear_goblinx3 goblinx1
+1796512454.205 t=156.4s DEFEND 2 threat(s) x=558 w=27 -> Knight (3) @(525, 824) elixir_before=4.66
+1796512460.885 t=163.1s CYCLE at 5.25 elixir -> Mini P.E.K.K.A (4) @(250, 900) elixir_before=5.25
+1796512463.320 t=165.6s DEFEND 1 threat(s) x=254 w=21 -> Minions (3) @(300, 866) elixir_before=3.66
+1796512465.182     [deploy] Minions slot 2: no spend - retry at x=414 (was 396)
+1796512467.320 t=169.6s SUPPORT Minions behind 1 advancing unit(s) at y=700 -> Minions (3) @(695, 700) elixir_before=4.45
+1796512472.126   frame time: mean 687 ms over 125 frames
+1796512472.126   match over after 174s (4 unreadable frames)
+1796512473.417     screen at exit: runs/miss-071432.jpg tokens=['FTIFTI', 'RaNgel 014', '無部落', 'US', '123456', '1-29', '無部落']
+1796512473.417   deploys/min: 10.6
+1796512473.417   deploys: confirmed hand=21 elixir=3 | retried=3 gaveup=0 unknown=0 unaffordable=4
+1796512473.417   elixir: generated 76, spent 98 (128%), leaked at cap 1 (1%), unspent -28%
+1796512477.382   RESULT: loss  (banner_y=145, trophy -29)  deploys=31 defends=14  streak=0
+1796512477.382 
+1796512477.382 === match 5 (strategy v7.21.0) ===
+1796512496.494     [not-battle] elixir=None hand_conf=[0.0, 0.07, 0.01, 0.05]
+1796512504.221 t=  2.1s PUSH Giant (elixir 9.92, their units 0) -> Giant (5) @(400, 950) elixir_before=9.92
+1796512506.026 t=  3.9s OPENING CYCLE at 6.04 elixir -> Minions (3) @(250, 900) elixir_before=6.04
+1796512508.676 t=  6.6s DEFEND-AIR-COUNTER x=380 -> Minions vs ground-only giant -> Minions (3) @(380, 1022) elixir_before=3.69
+1796512516.640 t= 14.6s OPENING CYCLE at 3.67 elixir -> Minions (3) @(250, 900) elixir_before=3.67
+1796512524.640 t= 22.6s SUPPORT Archers behind 2 advancing unit(s) at y=700 -> Archers (3) @(455, 700) elixir_before=4.48
+1796512532.466     [opp] opp: beatdown | units=11 elixir>=47 | giantx7 knightx4
+1796512537.101 t= 35.0s DEFEND 1 threat(s) x=584 w=63 tank -> Mini P.E.K.K.A (4) @(525, 780) elixir_before=5.23
+1796512544.117 t= 42.0s DEFEND 1 threat(s) x=228 w=19 -> Minions (3) @(300, 840) elixir_before=4.45
+1796512553.430 t= 51.3s DEFEND 1 threat(s) x=393 w=18 -> Knight (3) @(393, 937) elixir_before=4.45
+1796512558.578 t= 56.5s COMBO Minions joins 1 unit(s) across the river at y=581 -> Minions (3) @(130, 581) elixir_before=3.67
+1796512563.094     [opp] opp: beatdown | units=14 elixir>=56 | giantx7 knightx4 archerx2 minionx1
+1796512567.744 t= 65.7s DEFEND 1 threat(s) x=393 w=18 -> Archers (3) @(393, 937) elixir_before=4.45
+1796512581.370 t= 79.3s CYCLE at 6.01 elixir -> Mini P.E.K.K.A (4) @(250, 900) elixir_before=6.01
+1796512584.041 t= 82.0s DEFEND 1 threat(s) x=254 w=21 -> Minions (3) @(300, 866) elixir_before=3.69
+1796512594.070     [opp] opp: swarm | units=27 elixir>=102 | knightx12 giantx11 archerx2 minionx1 spear_goblinx1
+1796512595.332 t= 93.2s DEFEND 1 threat(s) x=523 w=50 tank -> Knight (3) @(523, 806) elixir_before=4.45
+1796512600.370 t= 98.3s DEFEND-AIR-COUNTER x=480 -> Minions vs ground-only giant -> Minions (3) @(480, 892) elixir_before=3.67
+1796512608.565 t=106.5s DEFEND 1 threat(s) x=192 w=18 -> Archers (3) @(130, 845) elixir_before=4.58
+1796512616.630 t=114.5s SUPPORT Musketeer behind 4 advancing unit(s) at y=700 -> Musketeer (4) @(432, 700) elixir_before=5.23
+1796512620.647 t=118.6s COMBO Minions joins 1 unit(s) across the river at y=480 -> Minions (3) @(525, 480) elixir_before=4.74
+1796512622.479     [deploy] Minions slot 2: no spend - retry at x=414 (was 396)
+1796512625.063 t=123.0s CYCLE at 4.45 elixir -> Knight (3) @(250, 900) elixir_before=4.45
+1796512626.169     [opp] opp: swarm | units=29 elixir>=106 | knightx13 giantx11 archerx2 minionx1 spear_goblinx1 skeletonx1
+1796512627.611 t=125.5s DEFEND-AIR-COUNTER x=243 -> Minions vs ground-only knight -> Minions (3) @(300, 915) elixir_before=3.69
+1796512629.411 t=127.3s DEFEND 1 threat(s) x=388 w=22 -> Mini P.E.K.K.A (4) @(388, 957) elixir_before=5.25
+1796512632.228 t=130.1s CYCLE at 3.69 elixir -> Minions (3) @(250, 900) elixir_before=3.69
+1796512636.242 t=134.2s CYCLE at 4.45 elixir -> Archers (3) @(250, 900) elixir_before=4.45
+1796512641.307 t=139.2s SUPPORT Minions behind 1 advancing unit(s) at y=700 -> Minions (3) @(300, 700) elixir_before=4.45
+1796512643.074     [deploy] Minions slot 1: no spend - retry at x=274 (was 256)
+1796512645.272 t=143.2s CYCLE at 3.67 elixir -> Minions (3) @(250, 900) elixir_before=3.67
+1796512650.369 t=148.3s CYCLE at 5.26 elixir -> Mini P.E.K.K.A (4) @(250, 900) elixir_before=5.26
+1796512653.954 t=151.9s DEFEND-AIR-COUNTER x=238 -> Minions vs ground-only minipekka -> Minions (3) @(300, 932) elixir_before=3.71
+1796512655.770     [deploy] Minions slot 1: no spend - retry at x=274 (was 256)
+1796512657.781 t=155.7s DEFEND-AIR-COUNTER x=254 -> Minions vs ground-only minipekka -> Minions (3) @(300, 853) elixir_before=3.76
+1796512658.720     [opp] opp: swarm | units=32 elixir>=118 | knightx13 giantx11 archerx2 minipekkax2 minionx1 spear_goblinx1
+1796512661.462 t=159.4s SUPPORT Minions behind 2 advancing unit(s) at y=700 -> Minions (3) @(300, 700) elixir_before=4.48
+1796512666.234 t=164.2s CYCLE at 4.45 elixir -> Knight (3) @(250, 900) elixir_before=4.45
+1796512674.203   frame time: mean 687 ms over 123 frames
+1796512674.203   match over after 172s (4 unreadable frames)
+1796512675.574     screen at exit: runs/miss-071754.jpg tokens=['Mawickedjoel®', '無部落', '122', 'KGM191S', 'L846', '1544-']
+1796512675.574   deploys/min: 10.0
+1796512675.574   deploys: confirmed hand=19 elixir=2 | retried=3 gaveup=0 unknown=0 unaffordable=6
+1796512675.574   elixir: generated 76, spent 94 (123%), leaked at cap 1 (1%), unspent -23%
+1796512679.461   RESULT: loss  (banner_y=145, trophy -30)  deploys=29 defends=13  streak=0
+1796512679.461 
+1796512679.461 === match 6 (strategy v7.21.0) ===
+1796512698.860     [not-battle] elixir=None hand_conf=[0.0, 0.0, 0.01, 0.05]
+1796512706.492 t=  2.0s PUSH Giant (elixir 9.93, their units 0) -> Giant (5) @(400, 950) elixir_before=9.93
+1796512708.172 t=  3.7s DEFEND 1 threat(s) x=585 w=18 -> Archers (3) @(525, 844) elixir_before=6.04
+1796512710.756 t=  6.3s DEFEND 1 threat(s) x=381 w=19 -> Minions (3) @(381, 969) elixir_before=3.69
+1796512718.687 t= 14.2s DEFEND-AIR-COUNTER x=471 -> Minions vs ground-only goblin -> Minions (3) @(471, 901) elixir_before=4.45
+1796512726.520 t= 22.1s DEFEND 2 threat(s) x=595 w=29 -> Knight (3) @(525, 800) elixir_before=3.97
+1796512735.408     [opp] opp: swarm | units=5 elixir>=13 | minionx2 minipekkax1 skeletonx1 goblinx1
+1796512738.014 t= 33.5s SUPPORT Musketeer behind 1 advancing unit(s) at y=700 -> Musketeer (4) @(300, 700) elixir_before=5.26
+1796512750.457 t= 46.0s DEFEND 1 threat(s) x=577 w=21 -> Archers (3) @(525, 780) elixir_before=5.23
+1796512753.045 t= 48.6s DEFEND-AIR-COUNTER x=490 -> Minions vs ground-only skeleton -> Minions (3) @(490, 900) elixir_before=3.69
+1796512754.794     [deploy] Minions slot 4: no spend - retry at x=694 (was 676)
+1796512757.573 t= 53.1s DEFEND 1 threat(s) x=462 w=26 -> Minions (3) @(462, 836) elixir_before=4.45
+1796512759.340     [deploy] Minions slot 4: no spend - retry at x=694 (was 676)
+1796512762.110 t= 57.6s DEFEND 1 threat(s) x=260 w=26 -> Minions (3) @(300, 836) elixir_before=3.67
+1796512766.300     [opp] opp: swarm | units=8 elixir>=21 | minionx4 goblinx2 minipekkax1 skeletonx1
+1796512775.340 t= 70.9s CYCLE at 6.01 elixir -> Knight (3) @(250, 900) elixir_before=6.01
+1796512777.922 t= 73.5s DEFEND-AIR-COUNTER x=243 -> Minions vs ground-only knight -> Minions (3) @(300, 914) elixir_before=4.48
+1796512780.788 t= 76.3s DEFEND 1 threat(s) x=549 w=26 -> Mini P.E.K.K.A (4) @(525, 837) elixir_before=5.23
+1796512788.819 t= 84.4s DEFEND 2 threat(s) x=590 w=24 -> Archers (3) @(525, 817) elixir_before=4.48
+1796512796.454     [opp] opp: swarm | units=9 elixir>=24 | minionx5 goblinx2 minipekkax1 skeletonx1
+1796512797.866 t= 93.4s SUPPORT Minions behind 1 advancing unit(s) at y=700 -> Minions (3) @(335, 700) elixir_before=4.45
+1796512799.766     [deploy] Minions slot 1: no spend - retry at x=274 (was 256)
+1796512803.833 t= 99.4s SUPPORT Minions behind 1 advancing unit(s) at y=700 -> Minions (3) @(377, 700) elixir_before=4.45
+1796512814.797 t=110.3s SUPPORT Musketeer behind 1 advancing unit(s) at y=824 -> Musketeer (4) @(522, 824) elixir_before=5.23
+1796512817.447 t=113.0s DEFEND 2 threat(s) x=505 w=25 -> Minions (3) @(505, 904) elixir_before=3.69
+1796512819.393 t=114.9s DEFEND 1 threat(s) x=228 w=19 -> Knight (3) @(300, 841) elixir_before=5.26
+1796512822.778 t=118.3s SUPPORT Archers behind 1 advancing unit(s) at y=877 -> Archers (3) @(300, 877) elixir_before=4.48
+1796512826.395 t=121.9s DEFEND 1 threat(s) x=290 w=24 -> Minions (3) @(300, 906) elixir_before=3.68
+1796512828.210     [deploy] Minions slot 1: no spend - retry at x=274 (was 256)
+1796512828.210     [opp] opp: swarm | units=11 elixir>=30 | minionx7 goblinx2 minipekkax1 skeletonx1
+1796512830.409 t=125.9s DEFEND 2 threat(s) x=291 w=21 -> Minions (3) @(300, 867) elixir_before=3.69
+1796512832.210     [deploy] Minions slot 1: no spend - retry at x=274 (was 256)
+1796512834.257 t=129.8s DEFEND 2 threat(s) x=565 w=34 tank -> Minions (3) @(525, 815) elixir_before=3.69
+1796512842.188   frame time: mean 679 ms over 92 frames
+1796512842.188   match over after 138s (4 unreadable frames)
+1796512843.571     screen at exit: runs/miss-072042.jpg tokens=['57865', 'VS']
+1796512843.571   deploys/min: 9.9
+1796512843.571   deploys: confirmed hand=13 elixir=2 | retried=5 gaveup=0 unknown=0 unaffordable=4
+1796512843.571   elixir: generated 52, spent 74 (143%), leaked at cap 1 (2%), unspent -43%
+1796512847.505   RESULT: loss  (banner_y=144, trophy None)  deploys=23 defends=16  streak=0
+1796512847.505 
+1796512847.505 summary:
+1796512847.505   win   deploys=36  defends=17  gold ours=9597 theirs=4743
+1796512847.505   loss  deploys=29  defends=11  gold ours=0 theirs=9968
+1796512847.505   win   deploys=30  defends=14  gold ours=4617 theirs=0
+1796512847.505   loss  deploys=31  defends=14  gold ours=4621 theirs=9737
+1796512847.505   loss  deploys=29  defends=13  gold ours=0 theirs=4795
+1796512847.505   loss  deploys=23  defends=16  gold ours=0 theirs=14566

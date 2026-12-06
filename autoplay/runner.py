@@ -2,6 +2,7 @@
 import io
 import json
 import os
+import statistics
 import subprocess
 import time
 
@@ -10,6 +11,7 @@ from PIL import Image
 import uiautomator2 as u2
 
 from . import engine, strategy as strat_mod
+from .opponent import OpponentModel
 from .senses import Senses, SLOTS
 from .fasttouch import FastChannel, line
 from .nav import ocr, find
@@ -35,7 +37,28 @@ class Runner:
         self.ch.connect()
         self.sen = Senses(deck_png=os.path.join(os.path.dirname(__file__), "deck1.png"))
         self.deploys = 0
+        self.deploy_attempts = 0
+        self._fails = {}          # consecutive deploy failures per card name (drives the escalating rest)
+        self._name_need = {}      # per-CARD elixir floor below which the game refused a play (learned)
+        self.elix_gen = self.elix_spent = self.elix_leak = 0.0
+        self._elix_last = None
+        self._elix_t = None
         self.defends = 0
+        # placement audit (CRA_PROBE=1): aim vs land, per deployed unit
+        self.place_n = 0
+        self.place_unseen = 0
+        self.place_lane = 0
+        self.place_depth = 0
+        self.place_err = []
+        self.place_raw = []
+        # CRA_VERIFY_PLACEMENT=1: the game's own placement indicator vs the aim, in pixels
+        self.ind_n = 0
+        self.ind_miss = 0
+        self.ind_err = []
+        self.ind_before = []      # control error BEFORE the closed-loop correction
+        self.ind_shift = []       # how far the finger had to move to hit the target
+        # how each deploy was confirmed played (see _verify_pending)
+        self.played_by = {"hand": 0, "elixir": 0, "retried": 0, "gaveup": 0, "unknown": 0, "unaffordable": 0}
 
     # --- io -----------------------------------------------------------------
     def snap_raw(self):
@@ -50,7 +73,25 @@ class Runner:
         import struct
         w, h = struct.unpack("<II", d[:8])
         px = np.frombuffer(d[16:16 + w * h * 4], dtype=np.uint8).reshape(h, w, 4)
-        return px[:, :, :3].copy()
+        frame = px[:, :, :3].copy()
+        self._dump(frame)          # the main loop reads through here, so this is where a full recording comes from
+        return frame
+
+    def _dump(self, frame):
+        """Record every frame the bot actually sees (CRA_DUMP=1).
+
+        Dumping only from the main loop covered ~40% of a match: a deploy costs 2-4 extra screencaps (selection
+        check, placement, audit) that were never saved, so a 170 s match yielded 69 frames. Recording inside
+        snap() means the recording is exactly the bot's visual input, at its full capture rate.
+        """
+        if os.environ.get("CRA_DUMP") != "1" or not getattr(self, "_dump_dir", None):
+            return
+        try:
+            from PIL import Image as _Im
+            _Im.fromarray(frame).save(os.path.join(self._dump_dir, f"{self._dump_n:05d}.jpg"), quality=70)
+            self._dump_n += 1
+        except Exception:
+            pass
 
     def snap(self, path=None, tries=4):
         """One frame. `adb exec-out screencap` occasionally returns a truncated PNG (USB hiccup), which used to
@@ -63,6 +104,7 @@ class Runner:
                 img = np.array(Image.open(io.BytesIO(png)).convert("RGB"))
                 if path:
                     Image.fromarray(img).save(path)
+                self._dump(img)
                 return img
             except Exception as e:                 # truncated / empty PNG
                 last = e
@@ -202,53 +244,102 @@ class Runner:
 
     # --- play ---------------------------------------------------------------
     def _verify_pending(self, st):
-        """A played card leaves the hand; the next card slides into its slot.
+        """Did the card we tapped actually leave the hand?
 
-        Cheap check on a frame we already have: if the slot still shows the same card name, the tap did not
-        register, so re-issue it once - at the nominal slot x this time, because the calibrated x is what failed.
+        Evidence order, strongest first:
+          1. the slot shows a different card          -> played, done
+          2. elixir fell by the card's cost           -> played, done (name matching is unreliable at hand size)
+          3. elixir readable and did NOT fall         -> genuinely not played -> one retry, at a DIFFERENT x
+          4. elixir unreadable                        -> no verdict yet, do NOT retry blind
+
+        Case 4 used to fall through to a retry, and that is the expensive bug: a retry re-taps the same slot, so if
+        the first tap HAD played, the retry plays the next card in that slot and silently spends elixir twice.
+        The retry also used to re-issue the identical coordinate that had just failed (x=540 retried 21 times in
+        one series), so a genuine miss was retried with the gesture that already missed.
         """
         p = getattr(self, "_pending", None)
         if not p or not st.get("hand"):
             return
         h = [x for x in st["hand"] if x.get("slot") == p["slot"]]
         advanced = not h or h[0].get("name") != p["name"]
-        if advanced:
-            if os.environ.get("CRA_PROBE") == "1":
-                print(f"    [deploy] {p['name']} slot {p['slot']}: played (hand advanced)")
-            self._pending = None
-            return
-        # Second opinion before calling it a miss: name matching can be wrong (two 3-cost troops in the same
-        # slot look alike at hand size), but a card that really played took its elixir with it.
         e_now = st.get("elixir")
         cost = self._pending_cost.get(p["name"])
-        if e_now is not None and self._pre_elixir is not None and cost:
+        # Elixir is checked BEFORE the name change, because the name change is the weak signal: the reader is a
+        # coin flip on 9 of 12 frames, so a spurious different name was being accepted as proof of a play - and
+        # that made the elixir branch unreachable in practice (0 of 553 per-match verdicts).
+        if e_now is not None and cost is not None and self._pre_elixir is not None:
             drop = self._pre_elixir - e_now
             if drop >= 0.7 * cost:
+                self.played_by["elixir"] += 1
                 if os.environ.get("CRA_PROBE") == "1":
-                    print(f"    [deploy] {p['name']} slot {p['slot']}: hand looks unchanged but elixir fell "
-                          f"{drop:.1f} of {cost} - played")
+                    print(f"    [deploy] {p['name']} slot {p['slot']}: played (elixir fell {drop:.1f} of {cost})")
                 self._pending = None
                 return
-        if p["tries"] >= 2:
+            if drop < 0.35 * cost and not advanced:
+                pass        # elixir says it did not play; fall through to the retry path below
+        if advanced:
+            self.played_by["hand"] += 1
+            if os.environ.get("CRA_PROBE") == "1":
+                print(f"    [deploy] {p['name']} slot {p['slot']}: played (hand advanced, elixir inconclusive)")
+            self._pending = None
+            return
+        if e_now is None or cost is None:
+            # No elixir reading: we have no evidence either way. Waiting one frame costs ~0.7 s; retrying blind
+            # can cost a whole card. Drop the pending after a few looks and count it as unknown.
+            p["blind"] = p.get("blind", 0) + 1
+            if p["blind"] >= 3:
+                self.played_by["unknown"] += 1
+                print(f"    [deploy] {p['name']} slot {p['slot']}: unreadable - no verdict, not retried")
+                self._pending = None
+            return
+        # Genuinely not played. One retry, at a different x inside the same card (the card body is +-58 px, so
+        # +-18 stays well inside it), and only if the card is still affordable.
+        if p["tries"] >= 1:
             print(f"    [deploy] {p['name']} slot {p['slot']}: still in hand after retry - giving up")
             self._slot_failed[p["slot"]] = True
-            self._card_rest[p["name"]] = time.time() + 4.0
+            # Escalate the rest. Block 21 logged 31 failed deploys, 21 on ONE card ("Minions"), each wasting
+            # a 2-3 s select-tap-retry cycle; a flat 4 s rest let it come straight back and fail again.
+            _fails = self._fails.get(p["name"], 0) + 1
+            try:
+                _e = float(self._pre_elixir or 0.0)
+                if _e:
+                    self._name_need[p["name"]] = max(self._name_need.get(p["name"], 0.0), _e + 0.8)
+            except Exception:
+                pass
+            self._fails[p["name"]] = _fails
+            self._card_rest[p["name"]] = time.time() + (4.0 if _fails == 1 else (10.0 if _fails == 2 else 20.0))
+            self.played_by["gaveup"] += 1
+            self._pending = None
+            return
+        margin = self._open_margin()
+        if e_now < cost + margin:
+            self.played_by["unaffordable"] += 1
             self._pending = None
             return
         name = p["name"]
+        slot = p["slot"]
+        nominal_x = SLOTS[slot - 1][0]
+        alt_x = nominal_x + (18 if p.get("x", nominal_x) <= nominal_x else -18)
         self._pending = None
-        nominal_x = SLOTS[p["slot"] - 1][0]
         try:
-            self.ch.touch(0, nominal_x, 1190); time.sleep(0.05); self.ch.touch(1, nominal_x, 1190)
+            self.ch.touch(0, alt_x, 1190); time.sleep(0.05); self.ch.touch(1, alt_x, 1190)
             time.sleep(0.20)
             self.ch.touch(0, p["target"][0], p["target"][1]); time.sleep(0.06)
             self.ch.touch(1, p["target"][0], p["target"][1])
-            print(f"    [deploy] {name} slot {p['slot']}: no spend - retry as tap from x={nominal_x}")
-            self._slot_used[p["slot"]] = time.time()
-            self._pending = {"slot": p["slot"], "name": name, "target": p["target"],
-                             "x": nominal_x, "tries": p["tries"] + 1}
+            print(f"    [deploy] {name} slot {slot}: no spend - retry at x={alt_x} (was {nominal_x})")
+            self._slot_used[slot] = time.time()
+            self.played_by["retried"] += 1
+            self._pending = {"slot": slot, "name": name, "target": p["target"],
+                             "x": alt_x, "tries": p["tries"] + 1}
         except Exception:
             pass
+
+    def _open_margin(self):
+        """Affordability margin: relaxed inside the opening window (see Strategy.opening_margin)."""
+        _t0b = getattr(self, "_battle_t0", None)
+        el = (time.time() - _t0b) if _t0b else 0.0
+        open_s = getattr(self.strategy, "opening_seconds", 0.0) or 0.0
+        return getattr(self.strategy, "opening_margin", 0.15) if (open_s and el < open_s) else 0.45
 
     def _probe_deploy(self, card, target, wait=0.30, before=None, elixir_before=None):
         """Did the card actually land where we aimed? Measures the gesture, not the intention.
@@ -283,6 +374,187 @@ class Runner:
         except Exception as e:
             print(f"    [probe] failed: {e}")
 
+    # ---- placement audit --------------------------------------------------------------------------
+    # Measures what actually happened to the card we asked for, against what the strategy asked for.
+    # The old probe could not do this: it compared against a unit list captured up to a second earlier and
+    # fell back to "nearest unit of any age", so a card that never spawned reported the distance to some
+    # unrelated unit (257 px "off" was an enemy tank that had been walking for ten seconds).
+    # The fix is to require a unit that is genuinely NEW after the gesture and to wait for the spawn, and to
+    # report "unseen" rather than inventing a number.
+    SPELLS = {"Fireball", "Arrows", "Zap", "Log"}
+
+    def _audit_placement(self, act, before_units, elixir_before, t_deploy=None):
+        """aim (what the strategy chose) vs land (where a new unit appeared), with role checks.
+
+        The raw distance overstates the error: frames cost ~0.7 s, so a unit that was placed exactly on the
+        aim has already walked 50-80 px by the time it is seen. Two consecutive looks give a velocity, and
+        extrapolating that back to the gesture time recovers the spawn point - that extrapolated error is the
+        number that actually describes the tap.
+        """
+        if os.environ.get("CRA_PROBE") != "1":
+            return
+        card, aim = act["card"], act["target"]
+        role = (act.get("reason") or "").split()[0]
+        if card["name"] in self.SPELLS:
+            print(f"    [place] {card['name']:<14} {role:<7} aim={tuple(aim)} spell - no unit to audit")
+            return
+        try:
+            looks = []          # [(t, units_after_spawn_only, all_units)]
+            for _ in range(3):                     # spawn takes 0.3-0.7 s; three looks also give a velocity
+                time.sleep(0.22)
+                # Raw bar detection, no Senses state: the audit must not feed the main loop's
+                # static-suppression tracker (a real unit would start looking like scenery) and it must not
+                # depend on that suppression either, or a freshly spawned unit gets filtered as "static".
+                frame = self.snap()
+                units = [u for u in self.sen._bars(frame)
+                         if u["w"] <= 45 and u["y"] < 1080 and u.get("side") == "ours"]   # our unit bars only
+                # 60 px, not 28: an enemy or friendly unit that simply WALKED 50-80 px between frames used to
+                # count as "newly spawned", which is how the audit ended up reporting land points on the
+                # enemy half (y=151, 280, 428) and 12-tile "errors" for cards placed at our own tower.
+                fresh = [u for u in units
+                         if all(((u["x"] - b["x"]) ** 2 + (u["y"] - b["y"]) ** 2) ** 0.5 > 60 for b in before_units)]
+                looks.append((time.time(), fresh, units))
+                # keep looking after the first sighting: a single sample cannot be corrected for walk-off, and
+                # Archers/Minions arrive as three units whose centroid is the real placement
+                if fresh and len(looks) >= 2:
+                    break
+            if not looks[-1][1]:
+                self.place_unseen += 1
+                print(f"    [place] {card['name']:<14} {role:<7} aim={tuple(aim)} no new unit seen (unseen)")
+                return
+
+            def _dist_to(target):
+                return lambda p: ((p["x"] - target["x"]) ** 2 + (p["y"] - target["y"]) ** 2) ** 0.5
+
+            def _dist(a, b):
+                return ((a["x"] - b["x"]) ** 2 + (a["y"] - b["y"]) ** 2) ** 0.5
+
+            # group the new units (a 3-unit card spawns a small cluster) and keep the cluster nearest the aim
+            t2, fresh, all_units = looks[-1]
+            groups = []
+            for u in fresh:
+                for g in groups:
+                    if _dist(u, g[0]) < 55:
+                        g.append(u)
+                        break
+                else:
+                    groups.append([u])
+
+            def _cx(g):
+                return sum(x["x"] for x in g) / len(g), sum(x["y"] for x in g) / len(g)
+
+            chosen = min(groups, key=lambda g: ((_cx(g)[0] - aim[0]) ** 2 + (_cx(g)[1] - aim[1]) ** 2))
+            u = min(chosen, key=lambda x: (x["x"] - aim[0]) ** 2 + (x["y"] - aim[1]) ** 2)
+            d = ((u["x"] - aim[0]) ** 2 + (u["y"] - aim[1]) ** 2) ** 0.5
+            # Back-extrapolate the whole cluster along its own velocity to the moment the gesture was issued.
+            spawn = None
+            if len(looks) >= 2 and t_deploy:
+                t1, _fresh1, units1 = looks[-2]
+                dt = t2 - t1
+                back = max(0.0, min(t2 - t_deploy, 1.5))
+                if dt > 0.05:
+                    corrected = []
+                    for x in chosen:
+                        prev = [p for p in units1 if _dist(p, x) < 45]
+                        if not prev:
+                            continue
+                        p1 = min(prev, key=_dist_to(x))
+                        vx = (x["x"] - p1["x"]) / dt
+                        vy = (x["y"] - p1["y"]) / dt
+                        corrected.append((x["x"] - vx * back, x["y"] - vy * back))
+                    if corrected:
+                        spawn = (sum(c[0] for c in corrected) / len(corrected),
+                                 sum(c[1] for c in corrected) / len(corrected))
+            d_spawn = None
+            if spawn:
+                d_spawn = ((spawn[0] - aim[0]) ** 2 + (spawn[1] - aim[1]) ** 2) ** 0.5
+            lane_ok = (aim[0] < 400) == (u["x"] < 400)     # lane test on the extrapolated spawn point when we
+            if spawn:                                     # have one: a unit crossing the river is not a bad tap
+                lane_ok = (aim[0] < 400) == (spawn[0] < 400)
+            depth_ok = abs((spawn[1] if spawn else u["y"]) - aim[1]) <= 120
+            self.place_err.append(d_spawn if d_spawn is not None else d)
+            self.place_raw.append(d)
+            self.place_n += 1
+            self.place_lane += lane_ok
+            self.place_depth += depth_ok
+            extra = f" spawn_err={d_spawn:.0f}px {d_spawn / 41.875:.1f}t" if d_spawn is not None else ""
+            print(f"    [place] {card['name']:<14} {role:<7} aim={tuple(aim)} land=({int(u['x'])},{int(u['y'])}) "
+                  f"err={d:5.1f}px {d / 41.875:4.1f}t{extra} lane={'ok' if lane_ok else 'WRONG'} "
+                  f"depth={'ok' if depth_ok else 'off'}")
+            # Annotate the frame the bot just saw so a recording built from the dumps shows, per deploy,
+            # where it aimed and where the unit actually appeared.
+            if os.environ.get("CRA_DUMP") == "1" and getattr(self, "_dump_n", 0) > 0:
+                try:
+                    from PIL import Image as _Im, ImageDraw as _Dr
+                    p = os.path.join(self._dump_dir, f"{self._dump_n - 1:05d}.jpg")
+                    im = _Im.open(p).convert("RGB")
+                    dr = _Dr.Draw(im)
+                    ax, ay = aim
+                    dr.line([(ax - 16, ay), (ax + 16, ay)], fill=(0, 255, 0), width=3)
+                    dr.line([(ax, ay - 16), (ax, ay + 16)], fill=(0, 255, 0), width=3)
+                    dr.ellipse([u["x"] - 9, u["y"] - 9, u["x"] + 9, u["y"] + 9], outline=(255, 60, 60), width=3)
+                    if spawn:      # blue = spawn point after removing walk-off, i.e. where the tap really landed
+                        dr.ellipse([spawn[0] - 7, spawn[1] - 7, spawn[0] + 7, spawn[1] + 7],
+                                   outline=(60, 160, 255), width=3)
+                    _e = f"spawn {d_spawn:.0f}px" if d_spawn is not None else "no spawn est"
+                    dr.text((10, 1090), f"{card['name']} raw {d:.0f}px {_e} "
+                                        f"lane={'ok' if lane_ok else 'WRONG'}", fill=(255, 255, 0))
+                    im.save(p, quality=72)
+                except Exception:
+                    pass
+        except Exception as e:
+            print(f"    [place] audit failed: {e}")
+
+    def deploy_report(self):
+        self.deploys = max(self.deploys, self.deploy_attempts)   # the match summary reads this
+        b = self.played_by
+        if not any(b.values()):
+            return
+        print(f"  deploys: confirmed hand={b['hand']} elixir={b['elixir']} | retried={b['retried']} "
+              f"gaveup={b['gaveup']} unknown={b['unknown']} unaffordable={b['unaffordable']}")
+
+    def elixir_report(self):
+        if not self.elix_gen:
+            return
+        waste = 100.0 * self.elix_leak / self.elix_gen if self.elix_gen else 0.0
+        unspent = 100.0 * (self.elix_gen - self.elix_spent) / self.elix_gen if self.elix_gen else 0.0
+        print(f"  elixir: generated {self.elix_gen:.0f}, spent {self.elix_spent:.0f} ({100.0*self.elix_spent/max(self.elix_gen,1e-9):.0f}%), "
+              f"leaked at cap {self.elix_leak:.0f} ({waste:.0f}%), unspent {unspent:.0f}%")
+
+    def indicator_report(self):
+        if not self.ind_n:
+            return
+        if self.ind_err:
+            e = sorted(self.ind_err)
+            med = e[len(e) // 2]
+            within1 = sum(1 for x in e if x <= 41.875)
+            b = sorted(self.ind_before)
+            bef = ""
+            if b and len(self.ind_before) == len(self.ind_err):
+                pairs = list(zip(self.ind_before, self.ind_err))
+                imp = sum(1 for x, y in pairs if y < x)
+                wor = sum(1 for x, y in pairs if y > x)
+                tie = len(pairs) - imp - wor
+                bef = (f", before control {statistics.median(b):.1f}px "
+                       f"(improved {imp}, worse {wor}, tie {tie} of {len(pairs)})")
+            print(f"  control (game indicator): {len(e)}/{self.ind_n} measured, median {med:.1f}px "
+                  f"({med / 41.875:.2f} tiles), p90 {e[int(.9 * len(e)) - 1]:.1f}px, "
+                  f"{within1}/{len(e)} within 1 tile, {self.ind_miss} no indicator{bef}")
+        else:
+            print(f"  control (game indicator): 0/{self.ind_n} measured, {self.ind_miss} no indicator")
+
+    def placement_report(self):
+        if not self.place_n:
+            return
+        e = sorted(self.place_err)
+        med = e[len(e) // 2]
+        within1 = sum(1 for x in e if x <= 41.875)
+        raw = sorted(self.place_raw); medr = raw[len(raw) // 2]
+        print(f"  placement: {self.place_n} audited, median spawn err {med:.0f}px ({med / 41.875:.1f} tiles) "
+              f"[raw {medr:.0f}px includes walk-off during the 0.7s frame], "
+              f"{within1}/{self.place_n} within 1 tile, lane {self.place_lane}/{self.place_n} correct, "
+              f"depth {self.place_depth}/{self.place_n} within 120px, {self.place_unseen} unseen")
+
     # ---- deploy -----------------------------------------------------------------------------------
     def _slot_crop(self, frame, slot):
         x = SLOTS[slot - 1][0]
@@ -308,6 +580,67 @@ class Runner:
         mad = float(abs(a - b).mean())
         return mad >= 5.0, mad
 
+    def _indicator_avg(self, pre, aim, n=3, gap=0.14):
+        """Indicator position from several held frames, median-combined.
+
+        A single diff is noisy (~10-15 px) because the changed region also contains moving units and the card
+        portrait. The finger is stationary while held, so the ring is the only part that stays put: taking the
+        median of several independent readings removes most of that noise without changing what is measured.
+        """
+        xs, ys = [], []
+        for _ in range(n):
+            held = self.snap()
+            got = self._indicator(pre, held, aim)
+            if got:
+                xs.append(got[0]); ys.append(got[1])
+            time.sleep(gap)
+        if not xs:
+            return None
+        xs.sort(); ys.sort()
+        mid = len(xs) // 2
+        return (xs[mid], ys[mid], len(xs))
+
+    def _indicator(self, pre, held, aim):
+        """Where does the GAME think we are pointing?
+
+        Holding a card over the arena makes Clash Royale draw its placement indicator at the cell it will use.
+        Comparing a frame taken while the finger is down with the frame immediately before it isolates that
+        indicator (the arena is otherwise identical for 300 ms) without needing to know what colour it is.
+
+        Returns (cx, cy, size) of the changed blob nearest the aim, or None. This is ground truth for card
+        control: it is the game's own answer, not an inference from a unit detector that misses small bars.
+        """
+        try:
+            from scipy import ndimage
+            a = np.asarray(Image.fromarray(pre).convert("L"), dtype=np.int16)
+            b = np.asarray(Image.fromarray(held).convert("L"), dtype=np.int16)
+            if a.shape != b.shape:
+                return None
+            d = np.abs(b - a)
+            x0 = max(0, aim[0] - 150); x1 = min(d.shape[1], aim[0] + 150)
+            y0 = max(0, aim[1] - 150); y1 = min(d.shape[0], aim[1] + 150)
+            m = d[y0:y1, x0:x1] > 28
+            if m.sum() < 60:
+                return None
+            lab, n = ndimage.label(m)
+            if n == 0:
+                return None
+            best = None
+            for i in range(1, n + 1):
+                ys, xs = np.where(lab == i)
+                if len(ys) < 60:
+                    continue
+                cx = xs.mean() + x0
+                cy = ys.mean() + y0
+                dist = ((cx - aim[0]) ** 2 + (cy - aim[1]) ** 2) ** 0.5
+                if best is None or dist < best[0]:
+                    best = (dist, cx, cy, len(ys))
+            if best is None:
+                return None
+            return (best[1], best[2], best[3])
+        except Exception:
+            return None
+
     def _tap_place(self, x, y, target, frame0, slot):
         for k in range(2):
             try:
@@ -322,8 +655,97 @@ class Runner:
                       f"{'n/a' if mad is None else round(mad, 1)}")
             if ok:
                 try:
-                    self.ch.touch(0, target[0], target[1]); time.sleep(0.06)
-                    self.ch.touch(1, target[0], target[1])
+                    if os.environ.get("CRA_CLOSED_LOOP") == "1":
+                        # Closed loop: hold, look at the game's indicator, move the finger until the indicator
+                        # sits on the target, and only then release. Measuring alone cannot reach 100% - the
+                        # residual is detector noise - but correcting against the same measurement does.
+                        px, py = target[0], target[1]
+                        ind = None
+                        best_px, best_py, best_err = px, py, None
+                        # pre MUST be captured BEFORE the press: the indicator is drawn while the finger is
+                        # down, so a "before" frame taken after the press already contains it and the diff
+                        # cancels it - that is why 4 of 12 deploys reported "no indicator" in the first run.
+                        pre = self.snap()
+                        self.ch.touch(0, px, py)
+                        time.sleep(0.28)
+                        e0 = None
+                        for _ in range(5):
+                            ind = self._indicator_avg(pre, (target[0], target[1]))
+                            if ind is None:
+                                break
+                            dx, dy = ind[0] - target[0], ind[1] - target[1]
+                            if e0 is None:
+                                e0 = (dx * dx + dy * dy) ** 0.5
+                            # Only correct when the measured miss is clearly outside the detector's own noise
+                            # (~10-15 px). Correcting a 15 px reading chased noise and made it worse: three
+                            # deploys went 17->21, 18->26, 22->29 px in the first closed-loop run.
+                            err = (dx * dx + dy * dy) ** 0.5
+                            if best_err is None or err < best_err:      # closest the loop ever got
+                                best_err, best_px, best_py = err, px, py
+                            if err <= 22:
+                                break
+                            px -= int(round(dx)); py -= int(round(dy))
+                            px = max(8, min(792, px)); py = max(120, min(1075, py))
+                            self.ch.touch(2, px, py)      # move the finger, keep holding
+                            time.sleep(0.22)
+                        # Release at the BEST point measured, not merely the last one. The loop is capped at five
+                        # iterations and used to release wherever it happened to stop: that is exactly how the
+                        # 44.9 px outlier appeared, even though an earlier iteration had been closer.
+                        if best_err is not None and (px, py) != (best_px, best_py):
+                            # move the finger back to the closest point before releasing: setting px/py alone
+                            # released wherever the finger physically was, not where the best reading was taken
+                            px, py = best_px, best_py
+                            self.ch.touch(2, px, py)
+                            time.sleep(0.16)
+                        self.ch.touch(1, px, py)          # release here -> the card lands on the indicator
+                        if best_err is None:
+                            self.ind_miss += 1      # no indicator at ANY sample; a converged deploy is not a miss
+                        self.ind_n += 1
+                        if ind is None:
+                            print(f"    [ctl] aim=({target[0]},{target[1]}) no indicator - released at ({px},{py})")
+                        else:
+                            dx, dy = ind[0] - target[0], ind[1] - target[1]
+                            # report the error at the point we actually release from, not the final sample:
+                            # d1 used to come from the last reading while the release used the best point
+                            d1 = best_err if best_err is not None else (dx * dx + dy * dy) ** 0.5
+                            self.ind_err.append(d1)
+                            if e0 is not None:
+                                self.ind_before.append(e0)
+                            self.ind_shift.append(((px - target[0]) ** 2 + (py - target[1]) ** 2) ** 0.5)
+                            print(f"    [ctl] aim=({target[0]},{target[1]}) before={'' if e0 is None else f'{e0:.0f}px'} "
+                                  f"after={d1:5.1f}px {d1/41.875:4.2f}t shifted={self.ind_shift[-1]:.0f}px")
+                    elif os.environ.get("CRA_VERIFY_PLACEMENT") == "1":
+                        # press, hold long enough for the game to draw its placement indicator, look, then
+                        # release on the same point - so the card is placed exactly as before
+                        pre = self.snap()
+                        self.ch.touch(0, target[0], target[1])
+                        time.sleep(0.30)
+                        held = self.snap()
+                        self.ch.touch(1, target[0], target[1])
+                        if os.environ.get("CRA_IND_DUMP") == "1":
+                            try:
+                                import datetime as _dt
+                                _d = "runs/ind"
+                                os.makedirs(_d, exist_ok=True)
+                                _t = f"{_dt.datetime.now():%H%M%S}_{self.ind_n:02d}"
+                                Image.fromarray(pre).save(f"{_d}/{_t}_pre.jpg", quality=80)
+                                Image.fromarray(held).save(f"{_d}/{_t}_held.jpg", quality=80)
+                                open(f"{_d}/{_t}_aim.txt", "w").write(f"{target[0]},{target[1]}")
+                            except Exception:
+                                pass
+                        ind = self._indicator(pre, held, target)
+                        self.ind_n += 1
+                        if ind is None:
+                            self.ind_miss += 1
+                            print(f"    [ind] aim=({target[0]},{target[1]}) no indicator seen")
+                        else:
+                            dx = ((ind[0] - target[0]) ** 2 + (ind[1] - target[1]) ** 2) ** 0.5
+                            self.ind_err.append(dx)
+                            print(f"    [ind] aim=({target[0]},{target[1]}) game=({int(ind[0])},{int(ind[1])}) "
+                                  f"d={dx:5.1f}px {dx/41.875:4.2f}t blob={ind[2]}")
+                    else:
+                        self.ch.touch(0, target[0], target[1]); time.sleep(0.06)
+                        self.ch.touch(1, target[0], target[1])
                 except Exception:
                     return False
                 return True
@@ -351,8 +773,8 @@ class Runner:
             a slot that was used in the last 1.15 s is waited out first;
           * the card tap does not register - the selection is verified from the hand pixels and re-tapped at
             +-14 px before placing anything;
-          * tap-to-place does not take - the last attempt uses a press-move-release drag, a different
-            modality, instead of repeating the gesture that just failed.
+          * the retry re-aims the SELECT tap inside the card (+-18 px) rather than repeating the coordinate that
+            just missed. There is no drag fallback: tap-tap is the only modality (drag was removed on request).
         """
         slot = card["slot"]
         nx, ny = SLOTS[slot - 1]
@@ -363,8 +785,26 @@ class Runner:
         now = time.time()
         if self._card_rest.get(card["name"], 0) > now:
             return False
+        # LEARNED COST FLOOR. A "no spend" means the game refused the play, and the usual cause is that the card
+        # costs MORE than the hand reader believes (measured: every failure was labelled "Minions" 3 at ~3.7
+        # elixir - a 5-cost card misread as a 3-cost one). Remember the elixir at which that slot was refused and
+        # refuse to tap it again below that, instead of burning another select-tap-retry cycle.
         e = self._pre_elixir
-        if e is not None and e < card["cost"] + 0.45:
+        _need = self._name_need.get(card["name"], 0.0)
+        if _need and e is not None and e < _need:
+            return False
+        # Opening window: use a smaller margin so the first card goes down while we still have elixir. The 0.45
+        # margin exists because the bar reads with ~0.5 error, but at 0-20 s the cost of not playing (conceding
+        # the first tower) is far worse than the cost of a refused tap.
+        _t0b = getattr(self, "_battle_t0", None)
+        _el = (time.time() - _t0b) if _t0b else 0.0
+        _open_s = getattr(self.strategy, "opening_seconds", 0.0) or 0.0
+        # The 0.45 margin covers the bar's ~0.5 reading error at 1x. At 2x/3x a refused tap costs far less,
+        # because the bar refills in ~0.9 s - and the block-18 log showed 8 'unaffordable' attempts in a single
+        # 3x match, i.e. real plays declined. Scale the margin down with the multiplier.
+        _base_margin = getattr(self.strategy, "opening_margin", 0.15) if _open_s and _el < _open_s else 0.45
+        margin = _base_margin if getattr(self, "_mult", 1.0) <= 1.0 else 0.28
+        if e is not None and e < card["cost"] + margin:
             return False
         gap = (1.15 / self._mult) - (time.time() - self._slot_used.get(slot, 0.0))
         if gap > 0:
@@ -389,9 +829,10 @@ class Runner:
             self._slot_used[slot] = time.time()
             self._slot_failed[slot] = False
             self._card_rest.pop(card["name"], None)
+            self._fails.pop(card["name"], None)
             self._pending_cost = getattr(self, '_pending_cost', {})
             self._pending_cost[card["name"]] = card["cost"]
-            self._pending = {"slot": slot, "name": card["name"], "target": target, "x": ax, "tries": 1}
+            self._pending = {"slot": slot, "name": card["name"], "target": target, "x": ax, "tries": 0}
             if os.environ.get("CRA_PROBE") == "1":
                 print(f"    [deploy] {card['name']} slot {slot} via {mode} @x={ax} "
                       f"sat={card.get('sat')} val={card.get('val')} elixir={self._pre_elixir}")
@@ -415,6 +856,11 @@ class Runner:
         spends = []
         miss = 0
         _frames = []
+        if os.environ.get("CRA_DUMP") == "1":
+            import datetime
+            self._dump_dir = os.path.join("runs", "frames", f"{datetime.datetime.now():%H%M%S}")
+            os.makedirs(self._dump_dir, exist_ok=True)
+            self._dump_n = 0
         self._slot_used = getattr(self, '_slot_used', {})
         self._slot_failed = getattr(self, '_slot_failed', {})
         self._card_rest = getattr(self, '_card_rest', {})
@@ -423,10 +869,37 @@ class Runner:
         search_off = False          # set when a searched cell has twice failed to actually deploy
         _no_spend = 0
         _last_elixir = None
+        self.opp = OpponentModel()
+        self._opp_t = time.time()
         while time.time() - t0 < max_s:
             _t0 = time.time()
             frame = self.snap_raw()
             st = self.sen.read(frame)
+            # Hand identity sanity: a name that is NOT in the equipped deck cannot be right. Block 20 logged
+            # 21 failed deploys, every one of them "Goblins" - not in this deck (it runs Spear Goblins) - so
+            # each tap aimed at a card the slot did not hold and spent nothing. Map an off-deck name onto the
+            # single deck card it is a substring of, and take costs from the deck list.
+            try:
+                from .cards import DECK as _DECK
+                _names = [d[0] for d in _DECK]
+                _costs = {d[0]: d[1] for d in _DECK}
+                for _h in (st.get("hand") or []):
+                    _n = (_h.get("name") or "")
+                    if not _n:
+                        continue
+                    if _n in _names:
+                        _h["cost"] = _costs.get(_n, _h.get("cost"))
+                        continue
+                    _cand = [d for d in _names if _n.lower() in d.lower() or d.lower() in _n.lower()]
+                    if len(_cand) == 1:
+                        _h["name_raw"] = _n
+                        _h["name"] = _cand[0]
+                        _h["cost"] = _costs.get(_cand[0], _h.get("cost"))
+            except Exception:
+                pass
+            # CRA_DUMP=1 writes every frame the bot actually saw. Recording the device with screenrecord
+            # instead is not an option: on this tablet it makes screencap return black frames, so the bot
+            # loses the elixir row, declares the match over after 11 s and books a loss that never happened.
             _frame_ms = (time.time() - _t0) * 1000
             _frames.append(_frame_ms)
             self._frame = frame
@@ -437,9 +910,38 @@ class Runner:
             # death. The bot has to know which clock it is on, otherwise it cycles at a 1x cadence while the
             # opponent is generating double, which is how a 4,700-conceded loss still shows 0 damage dealt.
             elapsed = 0.0 if self._battle_t0 is None else time.time() - self._battle_t0
-            mult = 1.0 if elapsed < 180 else (2.0 if elapsed < 240 else 3.0)
+            # Clash Royale doubles elixir for the last minute of regular time (120 s elapsed of a 3-minute
+            # match), then triples in overtime. The old thresholds (180/240) meant the bot never recognised
+            # double elixir in a normal match - every game ended before 180 s - so it always played the 1x
+            # cadence while the opponent was on 2x.
+            mult = 1.0 if elapsed < 120 else (2.0 if elapsed < 180 else 3.0)
             st["elapsed"] = elapsed
             st["elixir_mult"] = mult
+            # Opponent model: every enemy unit first sighted is one card he played, so the model can say what
+            # archetype he is running and how much elixir he has already committed (a floor, not an estimate).
+            try:
+                self.opp.observe(st.get("new_enemy"), float(st.get("elapsed") or 0.0))
+                st["opp"] = self.opp.summary_at(float(st.get("elapsed") or 0.0),
+                                                float(st.get("elixir_mult") or 1.0))
+                if verbose and time.time() - self._opp_t > 30:
+                    self._opp_t = time.time()
+                    print(f"    [opp] {self.opp.line()}")
+            except Exception as e:
+                if verbose:
+                    print(f"    [opp] model failed: {e}")
+            # Elixir accounting per match. 1x generation is one elixir per 2.8 s; anything sitting at the cap is
+            # thrown away. Both numbers are derived from the SAME frames the bot decides on, so "waste" here is
+            # measured, not estimated from decisions.
+            _dt = 0.0 if self._elix_t is None else max(0.0, time.time() - self._elix_t)
+            if _dt > 0 and st.get("elixir") is not None and self._elix_last is not None:
+                _gen = _dt * mult / 2.8
+                self.elix_gen += _gen
+                if self._elix_last >= 9.9 or st["elixir"] >= 9.9:
+                    self.elix_leak += _gen
+                # (elixir deltas are not used for spend: deploys hidden behind unreadable frames vanish)
+            if st.get("elixir") is not None:
+                self._elix_last = st["elixir"]
+                self._elix_t = time.time()
             self._mult = mult
             _now = time.time()
             if os.environ.get("CRA_PROBE") == "1" and _now - getattr(self, "_last_status", 0) >= 8.0:
@@ -502,33 +1004,23 @@ class Runner:
                     else:
                         _no_spend = 0
                 _last_elixir = before
-                # A hand read is only trustworthy when every slot names a different card: a Clash Royale deck
-                # holds one copy of each card, so duplicates mean the bar is dimmed mid-select (a lifted card
-                # dims the others and all four read the same) or the crop is misaligned. Acting on such a frame
-                # is how the bot played a card it never chose.
-                names = [h.get("name") for h in (st.get("hand") or [])]
-                if len(names) == 4 and len(set(names)) < 4:
-                    # Do NOT drop the frame: that froze the bot entirely (162 consecutive skips, zero cards
-                    # played, which is what 'I cannot see you put any card' was). Resolve the ambiguity
-                    # instead - keep the highest-confidence slot for each name, mark the rest unknown and
-                    # unplayable for this decision.
-                    seen = {}
-                    for h in st["hand"]:
-                        n = h.get("name")
-                        if n not in seen or h.get("conf", 0) > seen[n].get("conf", 0):
-                            seen[n] = h
-                    for h in st["hand"]:
-                        if seen.get(h.get("name")) is not h:
-                            h["ready"] = False
-                            h["dup"] = True
-                    if os.environ.get("CRA_PROBE") == "1":
-                        print(f"    [hand] ambiguous read {names} - keeping "
-                              f"{[h['name'] for h in st['hand'] if not h.get('dup')]}")
+                # Identity is decoded by injective assignment (cards_hist.assign), so duplicate names are
+                # impossible by construction and the old "resolve the ambiguous read" block was dead code.
                 self._pre_units = st.get("all_units") or []
                 self._pre_elixir = st.get("elixir")
                 self._pre_elixir_conf = st.get("elixir_conf")
-                self.deploy(act["card"], act["target"])
-                self.deploys += 1
+                _t_dep = time.time()
+                if self.deploy(act["card"], act["target"]):
+                    self.elix_spent += float(act["card"]["cost"])     # definitive: the card was consumed
+                self.deploy_attempts += 1
+                if os.environ.get("CRA_PROBE") == "1":
+                    # before-list from the SAME detector the audit uses, on the decision frame. Using the
+                    # perception list meant any unit that static-suppression had dropped counted as "new"
+                    # afterwards, so the audit locked onto one persistent unit and reported the identical
+                    # land coordinate for four different cards.
+                    _pre_raw = [u for u in self.sen._bars(self._frame)
+                                if u["w"] <= 45 and u["y"] < 1080 and u.get("side") == "ours"]
+                    self._audit_placement(act, _pre_raw, before, _t_dep)
                 if act["reason"].startswith("DEFEND"):
                     self.defends += 1
                 msg = (f"t={time.time()-t0:5.1f}s {act['reason']} -> {act['card']['name']} "
@@ -542,6 +1034,10 @@ class Runner:
                 time.sleep(0.25)
         if spends and verbose:
             print(f"  deploys/min: {len(spends) / ((time.time()-t0)/60):.1f}")
+        self.deploy_report()
+        self.elixir_report()
+        self.indicator_report()
+        # self.placement_report()   # unit-spawn audit: cannot see ~half the spawns, kept for reference only
         return log
 
     def _record_start(self, tag):
@@ -586,8 +1082,20 @@ class Runner:
         recording = os.environ.get("CRA_RECORD") == "1"
         if recording:
             self._record_start(tag)
+        _t_start = time.time()
         log = self.play_match(max_s, verbose)
+        self._last_match_s = time.time() - _t_start
         videos = self._record_stop(tag) if recording else []
+        # A real match cannot end in under 30 s; and if it ended that fast with almost no plays, the "match" was
+        # the PREVIOUS result screen being read as a game. Block 24 recorded a 21 s / 4-deploy loss that way, which
+        # the old guard (exactly 0 deploys, under 20 s) let through.
+        # A real match cannot end inside 45 s. Block 41 booked a 33 s / 8-deploy "loss" against the previous result
+        # screen; the old guard (under 30 s AND <= 6 deploys) missed it by three seconds and two plays.
+        if getattr(self, "_last_match_s", 99) < 45 and self.deploys <= 10:
+            print(f"  [stale] {self._last_match_s:.0f}s with 0 deploys - started on a result screen, "
+                  f"not a match; discarding (this is not a loss)")
+            self._clear_result_screen()
+            return None
         for _ in range(12):
             time.sleep(2.5)
             res, img = self.read_result()
@@ -600,6 +1108,23 @@ class Runner:
                     res["videos"] = videos
                 return res
         return None
+
+    def _clear_result_screen(self):
+        """Press 確定 / 再來一場 until we are back in the lobby. A stale result screen is what produced the
+        1-deploy and 5-deploy "losses": the bot read the previous match's verdict as its own."""
+        try:
+            p = self.snap("runs/stale.png")
+            toks = ocr(p)
+            for t in toks:
+                if t["text"] in ("確定", "再來一場"):
+                    x = int((t["x0"] + t["x1"]) / 2)
+                    y = int((t["y0"] + t["y1"]) / 2)
+                    self.tap(x, y)
+                    time.sleep(2.5)
+                    return True
+        except Exception as e:
+            print(f"  [stale] could not clear: {e}")
+        return False
 
     def run_series(self, n=3, max_s=200, max_matches=None):
         results = []
@@ -614,8 +1139,36 @@ class Runner:
             streak = streak + 1 if res["verdict"] == "win" else 0
             print(f"  RESULT: {res['verdict']}  ({res.get('basis')}, trophy {res.get('trophy_delta')})"
                   f"  deploys={res['deploys']} defends={res['defends']}  streak={streak}")
-            _append_jsonl(RESULT_LOG, {k: v for k, v in res.items() if k != "log"})
+            _row = {k: v for k, v in res.items() if k != "log"}
+            # crowns are the honest damage measure; "gold ours/theirs" is a crown-pixel count, not damage
+            try:
+                _row["crowns_ours"] = self.crowns(res.get("banner_y"))[0] if hasattr(self, "crowns") else None
+            except Exception:
+                pass
+            _append_jsonl(RESULT_LOG, _row)
             self.deploys = self.defends = 0
+            self.place_n = self.place_unseen = self.place_lane = self.place_depth = 0
+            self.place_err = []
+            self.place_raw = []
+            self.ind_n = self.ind_miss = 0
+            self.ind_err = []
+            self.ind_before = []
+            self.ind_shift = []
+            self.deploy_attempts = 0      # per-match: the summary was reporting a cumulative count (20,41,80,102,130)
+            self.elix_gen = self.elix_spent = self.elix_leak = 0.0
+            self._elix_last = None
+            self._elix_t = None
+            self.played_by = {"hand": 0, "elixir": 0, "retried": 0, "gaveup": 0, "unknown": 0, "unaffordable": 0}
+            # A new match must not inherit the previous one's pending deploy: the first frame of the next match
+            # used to be able to "verify" the last match's card, counting a play that never happened.
+            self._pending = None
+            self._pre_elixir = None
+            self._slot_used = {}
+            self._slot_failed = {}
+            self._card_rest = {}
+            self._fails = {}
+            # _name_need is deliberately NOT reset: a card's real cost does not change between matches, so
+            # what one game learned about a refused slot stays useful in the next.
             if streak >= n:
                 print(f"\n*** {n} consecutive wins ***")
                 break

@@ -1,0 +1,5 @@
+t,role,card,cost,elixir_read,t_select,t_tap,t_verified,result,retry_x,aim_x,aim_y,land_x,land_y,err_px
+3.3,OPENING,Knight,3,9.93,1796387568.988,1796387572.198,1796387568.455,hand,,250,900,129,822,144.0
+9.4,OPENING,Archers,3,5.24,1796387576.847,1796387577.078,1796387574.383,hand,,250,900,,,
+12.9,OPENING,Arrows,3,4.45,1796387585.76,1796387585.961,1796387578.128,hand,,250,900,130,822,143.1
+23.2,OPENING,Minions,3,4.46,,,1796387588.384,hand,,250,900,,,

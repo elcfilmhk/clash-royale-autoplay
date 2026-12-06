@@ -1,8 +1,10 @@
+import os
 """Decision engine: interprets a Strategy against a Senses state."""
 from typing import Optional
 
 TOWER_X = (215, 610)      # our princess towers: never deploy inside these footprints
 SAFE = (250, 900)
+_HOLD = {"start": None, "last": 0.0}   # when the win-condition hold began, so it cannot run for 40 s
 
 
 def clear_of_towers(x: int) -> int:
@@ -18,6 +20,31 @@ def _pick(hand, name_part, max_cost=None):
             if max_cost is None or h["cost"] <= max_cost:
                 return h
     return None
+
+
+def _cluster_members(points, radius):
+    """Like _cluster but keeps the member list, so a spell can aim at a UNIT rather than the centroid
+    between units. Jerry: 'why all fireball fired missed the target' - a centroid can sit in the gap
+    between two skeletons and hit neither."""
+    pts = list(points)
+    groups = []
+    while pts:
+        seed = pts.pop()
+        members = [seed]
+        changed = True
+        while changed:
+            changed = False
+            for p in list(pts):
+                cx = sum(m["x"] for m in members) / len(members)
+                cy = sum(m["y"] for m in members) / len(members)
+                if ((p["x"] - cx) ** 2 + (p["y"] - cy) ** 2) ** 0.5 <= radius:
+                    members.append(p)
+                    pts.remove(p)
+                    changed = True
+        mx = sorted(m["x"] for m in members)[len(members) // 2]
+        my = sorted(m["y"] for m in members)[len(members) // 2]
+        groups.append((mx, my, len(members), members))
+    return groups
 
 
 def _cluster(points, radius):
@@ -57,6 +84,12 @@ def decide(state, s) -> Optional[dict]:
     playable = [h for h in hand if h.get("ready", True) and h["cost"] <= e]
     if not playable:
         return None
+    # Prefer cards from a hand the decoder actually committed to. `amb` means the best and second-best injective
+    # assignments were within 0.15 of each other, i.e. the identity is a coin flip; the card is still playable,
+    # it just should not be the first choice when a confident alternative exists.
+    sure = [h for h in playable if not h.get("amb")]
+    if sure:
+        playable = sure
     hand = playable
 
     threats = sorted(state["threats"], key=lambda b: -b["y"])
@@ -66,27 +99,141 @@ def decide(state, s) -> Optional[dict]:
     troops = [h for h in hand if h["name"] not in SPELLS] or hand
     cheapest = min(troops, key=lambda h: h["cost"])
 
+    # Defensive posture: how hurt are we? (sum of the princess-tower bars, each ~83 px at full)
+    _ours = state.get("our_towers") or []
+    _our_hp = sum(b.get("w", 0) for b in _ours) if _ours else None
+    _full = getattr(s, "tower_bar_full", 83) * 2
+    # Opt-in per strategy. This shipped as an unconditional engine rule, which silently contaminated the v7.9
+    # baseline it was supposed to be tested against: v7.9's two recorded losses logged SUPPORT=0 because the
+    # posture suppressed its attack modes whenever a tower was hurt. Measured lesson: an experiment belongs behind
+    # a flag, or it rewrites the thing it is measured against.
+    _hurt = bool(getattr(s, "defensive_posture", False)
+                 and _our_hp is not None and _our_hp < 0.75 * _full)
+    state["_hurt"] = _hurt
+
     # --- 1. spells on a cluster (v6.3 can disable both spell and defence rules) (only worth it on >= N targets) -----------------
     if enemy_units and getattr(s, "spells_enabled", True):
-        for cx, cy, n in sorted(_cluster(enemy_units, s.cluster_px), key=lambda g: -g[2]):
+        # Read his archetype off the opponent model and adapt the spell. A swarm deck is exactly where
+        # Jerry's advice applies ("use fireball to hit the dense troop"): his replay showed 15 units inside
+        # 120 px, which no single high-damage card can answer, and Fireball at 4 elixir trades for far more
+        # than a troop card can. Against beatdown the reverse holds, so the bar goes UP and elixir is saved.
+        _arch = (state.get("opp") or {}).get("archetype")
+        _px = int(s.cluster_px * (1.35 if _arch == "swarm" else 1.0))
+        _fb_min = max(2, s.fireball_min_targets - (1 if _arch == "swarm" else 0))
+        _ar_min = max(2, s.arrows_min_targets - (1 if _arch == "swarm" else 0))
+        if _arch == "beatdown":
+            _fb_min += 1
+            _ar_min += 1
+        for cx, cy, n, _mem in sorted(_cluster_members(enemy_units, _px), key=lambda g: -g[2]):
+            # Lead the target: enemy troops walk toward our tower (increasing y), so aim a little past the
+            # median unit's position - the spell takes ~0.5 s to land. Median of the MEMBERS, not the
+            # centroid, so the point sits on a body instead of in the gap between two.
+            _lead = int(getattr(s, "spell_lead_px", 25))
+            cx = int(cx)
+            cy = int(min(1230, cy + _lead))
             if cy < 480 and not getattr(s, "spell_allow_enemy_side", False):
                 continue            # their side: not worth a spell, save the elixir
             # v6: the 5,000-battle corpus says forward spells win more than defensive ones
             # (Fireball 53.7-56.0% on their side vs 42.7% on our back), so v6 casts forward.
-            if n >= s.arrows_min_targets:
+            # Dense cluster -> Fireball first (it does not matter that Arrows is cheaper when the point is
+            # to delete the max damage per elixir); thin cluster -> Arrows, which is the better trade.
+            if n >= 4:
+                fb = _pick(hand, "Fireball", e)
+                if fb and e >= s.fireball_min_elixir:
+                    return {"card": fb, "target": (int(cx), int(cy)),
+                            "reason": f"SPELL Fireball on {n} dense units ({_arch})"}
+            if n >= _ar_min:
                 arrows = _pick(hand, "Arrows", e)
                 if arrows:
                     return {"card": arrows, "target": (int(cx), int(cy)),
-                            "reason": f"SPELL Arrows on {n} clustered units"}
-            if n >= s.fireball_min_targets and e >= s.fireball_min_elixir:
+                            "reason": f"SPELL Arrows on {n} clustered units ({_arch})"}
+            if n >= _fb_min and e >= s.fireball_min_elixir:
                 fb = _pick(hand, "Fireball", e)
                 if fb:
                     return {"card": fb, "target": (int(cx), int(cy)),
-                            "reason": f"SPELL Fireball on {n} clustered units"}
+                            "reason": f"SPELL Fireball on {n} clustered units ({_arch})"}
+
+    # --- 1b. RUSH: he is out of elixir, so spend everything now -----------------
+    # Sits BEFORE defence: with the threat threshold at 600 there is almost always some enemy unit in our half,
+    # so a "no threats at all" gate made this branch dead code (RUSH fired 0 times in two blocks). A MINOR threat
+    # (total bar width < minor_threat_width) does not stop a rush - if he is empty, that small unit is all he has.
+    # Jerry: "if we have elixir and he is out, spend all to rush - he cannot defend". The elixir read is an
+    # upper bound (see OpponentModel.elixir_now), so this only fires when even the optimistic number is low.
+    _opp = state.get("opp") or {}
+    _his_max = _opp.get("elixir_max")
+    if (os.environ.get("CRA_RUSH_DEBUG") == "1" and _his_max is not None
+            and _his_max <= getattr(s, "rush_when_their_elixir_below", 3.0) and e >= getattr(s, "rush_min_elixir", 6.0)):
+        _d = sum(u.get("w", 0) for u in threats)
+        print(f"    [rush-dbg] e={e:.1f} his<={_his_max} threats={len(threats)} danger={_d} "
+              f"rush_enabled={getattr(s, 'rush_enabled', None)}")
+    if (_his_max is not None and _opp.get("has_spend") and getattr(s, "rush_enabled", False)
+            and _his_max <= getattr(s, "rush_when_their_elixir_below", 3.0)
+            and e >= getattr(s, "rush_min_elixir", 6.0)
+            and sum(u.get("w", 0) for u in threats) < getattr(s, "rush_max_threat_width", 120)):
+        _towers = [b for b in (state.get("enemy_towers") or []) if b.get("w")]
+        _lane_x = 260
+        if _towers:
+            _weak = min(_towers, key=lambda b: b["w"])
+            _lane_x = int(_weak["x"])
+        # the win condition first if it is affordable, else the strongest damage card we hold
+        _rush = (_pick(hand, "Giant", e) or _pick(hand, "Mini", e) or _pick(hand, "Musketeer", e)
+                 or _pick(hand, "Knight", e) or cheapest)
+        if _rush and _rush["cost"] <= e:
+            # A rush is quick pressure: place at the BRIDGE, not at our own back. It was using giant_target_y
+            # (950, our half), so the "rush" walked the whole field before arriving - measured in a block-14
+            # match: 'RUSH Musketeer @(409,950)'.
+            return {"card": _rush, "target": (clear_of_towers(_lane_x), int(getattr(s, "rush_target_y", 700))),
+                    "reason": f"RUSH {_rush['name']} - his elixir <= {_his_max} (bound)"}
+
+    # --- 1c. ATTACK FLOOR: stop defending forever ---------------------------------
+    # Measured over blocks 5-12: 62-109 DEFEND decisions per block against 0-4 PUSHES, and 13W-29L (31%). The
+    # threats-visible-at-600 fix made "our half is clear" almost never true, so the win condition was never spent
+    # and every loss scored zero crowns. If the elixir bar is nearly full while we are only defending, that is
+    # elixir turning into nothing: push anyway, as long as the incoming force is not a full second push.
+    _danger_all = sum(u.get("w", 0) for u in threats)
+    if (getattr(s, "attack_floor_enabled", False)
+            and e >= getattr(s, "attack_floor_elixir", 9.0)
+            and _danger_all < getattr(s, "attack_floor_max_danger", 150)):
+        _af = (_pick(hand, "Giant", e) or _pick(hand, "Mini", e) or _pick(hand, "Musketeer", e))
+        if _af:
+            _tx = int(getattr(s, "giant_target", (400, 950))[0])
+            return {"card": _af, "target": (clear_of_towers(_tx), int(getattr(s, "giant_target_y", 950))),
+                    "reason": f"ATTACK-FLOOR {_af['name']} at {e:.1f} elixir (danger {_danger_all})"}
 
     # --- 2. defence ------------------------------------------------------------
+    # ...unless we already have troops across the river and the threat is MINOR. Jerry's observation:
+    # "why you not support your troop in combo?" - defence was unconditional, so a live push on their
+    # side was abandoned the moment any single enemy unit appeared in our half. A push that is already
+    # hitting a tower is worth more than answering one damaged unit.
+    _across_now = [u for u in (state.get("all_units") or [])
+                   if u.get("side") == "ours" and u["y"] < getattr(s, "river_y", 520)]
+    _danger = sum(u.get("w", 0) for u in threats)
+    if (_across_now and threats
+            and getattr(s, "combo_over_minor_defence", True)
+            and _danger < getattr(s, "minor_threat_width", 45)
+            and e >= getattr(s, "combo_min_elixir", 3.0)):
+        _sup = (_pick(hand, "Musketeer", e) or _pick(hand, "Archers", e)
+                or _pick(hand, "Minions", e) or _pick(hand, "Mini", e))
+        if _sup:
+            _fx = int(sum(u["x"] for u in _across_now) / len(_across_now))
+            _fy = int(sum(u["y"] for u in _across_now) / len(_across_now))
+            return {"card": _sup,
+                    "target": (clear_of_towers(_fx), max(getattr(s, "river_y", 520) - 40, min(700, _fy + 90))),
+                    "reason": f"COMBO {_sup['name']} over minor threat (danger {_danger})"}
+
     if threats and getattr(s, "defence_enabled", True):
-        t = threats[0]
+        # Pick the DANGEROUS lane, not the first unit in the list. With seven units massing on one
+        # side and one poke on the other, threats[0] could be the single poke, so the bot answered
+        # the wrong lane while the real push walked in - observed in a recorded match (8 enemy units,
+        # 7 of them right of centre). Danger = total HP-bar width per lane.
+        _lanes = {}
+        for u in threats:
+            _k = 0 if u["x"] < 400 else 1
+            _lanes.setdefault(_k, []).append(u)
+        _lane_key = max(_lanes, key=lambda k: sum(u.get("w", 0) for u in _lanes[k]))
+        _lane = sorted(_lanes[_lane_key], key=lambda u: -u["y"])       # nearest our tower first
+        t = _lane[0]
+        state["_defend_lane"] = _lane_key
         tanky = t["w"] >= s.tank_bar_width
         candidates = []
         if getattr(s, "air_aware", False) and t.get("air") is True:
@@ -95,16 +242,40 @@ def decide(state, s) -> Optional[dict]:
             pick = next((c for c in air_c if c), None)
             if pick:
                 tx = clear_of_towers(int(t["x"]))
-                ty = max(getattr(s, "defend_y_min", 700), min(getattr(s, "defend_y_max", 800),
-                                                              t["y"] + s.defend_intercept_dy))
+                _lo = max(getattr(s, "defend_y_min", 800), int(t["y"]) + 20)   # never BEHIND the threat
+                _hi = getattr(s, "defend_y_max", 1060)
+                ty = max(_lo, min(_hi, int(t["y"]) + s.defend_intercept_dy))
                 return {"card": pick, "target": (tx, ty),
                         "reason": f"DEFEND-AIR x={t['x']} -> anti-air {pick['name']}"}
+        # GROUND-ONLY melee (Mini P.E.K.K.A, Prince, Knight, Valkyrie, Giant, Hog, Barbarians) cannot hit air.
+        # Jerry's replay: a single Mini P.E.K.K.A walked in and sat in our half on 182 of 200 frames chipping the
+        # tower. Minions are immune to it and out-damage it, so against that class the air card is the answer -
+        # not a ground card that trades evenly and dies.
+        _nm = (t.get("name") or "").lower().replace(" ", "_")
+        _GROUND_ONLY = ("minipekka", "mini_p.e.k.k.a", "prince", "knight", "valkyrie", "giant", "hog_rider",
+                        "barbarian", "pekka", "skeleton", "goblin", "brawler", "bomber")
+        if _nm in _GROUND_ONLY:
+            _air = _pick(hand, "Minions", e)
+            if _air:
+                _tx = clear_of_towers(int(t["x"]))
+                _lo = max(getattr(s, "defend_y_min", 800), int(t["y"]) + 20)   # never BEHIND the threat
+                _hi = getattr(s, "defend_y_max", 1060)
+                _ty = max(_lo, min(_hi, int(t["y"]) + getattr(s, "defend_intercept_dy", 0)))
+                return {"card": _air, "target": (_tx, _ty),
+                        "reason": f"DEFEND-AIR-COUNTER x={t['x']} -> Minions vs ground-only {_nm}"}
         if tanky:
             candidates += [_pick(hand, "Mini", e), _pick(hand, "Valkyrie", e)]
         candidates += [_pick(hand, "Knight", e), _pick(hand, "Firecracker", e),
                        _pick(hand, "Minions", e)]
         if e > s.elixir_reserve:
             candidates.append(cheapest)
+        # Never answer a push with the win condition or a spell. A Giant spent defending is the
+        # win condition thrown away: measured 24 of 661 DEFEND decisions (3.6%) used the Giant and
+        # 32 (4.8%) used a spell, on a deck whose whole plan is Giant + support.
+        _SPELLS = ("Arrows", "Fireball", "Rocket", "Zap", "Lightning", "Poison")
+        _maxc = getattr(s, "defence_max_cost", 4)
+        candidates = [c for c in candidates
+                      if c and c.get("name") not in _SPELLS and c.get("cost", 99) <= _maxc]
         # layered defence: a high-HP threat gets two answers, not one
         if getattr(s, "layered_defence", False) and t["w"] >= 40 and e >= s.layer_min_elixir:
             pick = next((c for c in [_pick(hand, "Mini", e), _pick(hand, "Valkyrie", e)] if c), None)
@@ -112,35 +283,72 @@ def decide(state, s) -> Optional[dict]:
             pick = next((c for c in candidates if c and c["cost"] <= e), None)
         if pick:
             tx = clear_of_towers(int(t["x"]))
-            lo = getattr(s, "defend_y_min", 800)
-            hi = getattr(s, "defend_y_max", 1010)
-            ty = max(lo, min(hi, t["y"] + s.defend_intercept_dy))
+            # The defender must land BETWEEN the threat and our tower, never behind it. With the old window
+            # (700..800) a threat already at y=880 got a defender at y=800 - i.e. spawned behind it - so the unit
+            # walked on and chipped the tower untouched. That is the single-unit leak Jerry reported.
+            lo = max(getattr(s, "defend_y_min", 800), int(t["y"]) + 20)
+            hi = getattr(s, "defend_y_max", 1060)
+            ty = max(lo, min(hi, int(t["y"]) + s.defend_intercept_dy))
             return {"card": pick, "target": (tx, ty),
                     "reason": f"DEFEND {len(threats)} threat(s) x={t['x']} w={t['w']}"
                               f"{' tank' if tanky else ''}"}
 
-    # --- 3. counterpush: our unit is already attacking --------------------------
-    if s.counterpush:
-        lead = [u for u in our_units if u["y"] < s.counterpush_unit_y]
-        if lead and e >= s.counterpush_min_elixir:
-            support = (_pick(hand, "Firecracker", e) or _pick(hand, "Minions", e)
-                       or _pick(hand, "Archers", e))
+    # --- 3. SUPPORT / COUNTERPUSH: put damage behind whatever is already walking ---
+    # This is the behaviour the deck is built for and the bot has never done: in 271 logged deploys, 1 landed
+    # within 3 s of another, so every tank and every defender walked alone. Beatdown guides are unanimous that
+    # the tank alone is the mistake - the tank absorbs, the support does the damage.
+    if getattr(s, "counterpush", False) and not _hurt:
+        river = getattr(s, "river_y", 520)
+        # Units already ACROSS the river are worth more than units walking towards it: the push is live, the
+        # tower is taking damage, and one more body converts it. Previously the support target was clamped to
+        # y >= 700 (our own half), so a card sent to help a unit at y=430 landed 270 px behind it and arrived
+        # alone - which is why "support" never turned into a grouped push.
+        across = [u for u in our_units if u["y"] < river]
+        lead = across or [u for u in our_units if u["y"] < s.counterpush_unit_y]
+        min_e = getattr(s, "combo_min_elixir", 3.0) if across else s.counterpush_min_elixir
+        if lead and e >= min_e:
+            # ranged-first support: Musketeer and Archers out-range the tower, Minions fly over ground troops
+            support = (_pick(hand, "Musketeer", e) or _pick(hand, "Archers", e)
+                       or _pick(hand, "Minions", e) or _pick(hand, "Mini", e))
             if support:
-                x = clear_of_towers(int(sum(u["x"] for u in lead) / len(lead)))
-                y = min(930, int(sum(u["y"] for u in lead) / len(lead)) + 60)   # behind the lead unit
+                fx = int(sum(u["x"] for u in lead) / len(lead))
+                fy = int(sum(u["y"] for u in lead) / len(lead))
+                x = clear_of_towers(fx)
+                pad = getattr(s, "support_gap", 90)
+                if across:
+                    # land just behind the river-crossing troops so it walks straight into the fight
+                    y = max(river - 40, min(getattr(s, "support_join_y", 700), fy + pad))
+                    return {"card": support, "target": (x, y),
+                            "reason": f"COMBO {support['name']} joins {len(across)} unit(s) across the river at y={y}"}
+                y = max(700, min(1010, fy + pad))
                 return {"card": support, "target": (x, y),
-                        "reason": f"COUNTERPUSH support {len(lead)} advancing unit(s)"}
+                        "reason": f"SUPPORT {support['name']} behind {len(lead)} advancing unit(s) at y={y}"}
 
     # --- 3b. finish a wounded tower with a spell ---------------------------------
-    if getattr(s, "spell_finish_below", 0):
-        wounded = [b for b in (state.get("enemy_towers") or []) if b["w"] <= s.spell_finish_below]
+    # FINISH the tower - and COUNT what it needs. Jerry: "the tower is almost out, hit it directly, and count how
+    # many fireballs are needed". Bar width is proportional to remaining HP, so spells needed = ceil(hp / dmg).
+    # Urgent mode also engages late (time short) even while the bar is still wide-ish, because a tower that takes
+    # one more spell is worth more than a cluster that dies to a Knight anyway.
+    if getattr(s, "spell_finish_below", 0) or getattr(s, "spell_finish_urgent", False):
+        _tw = [b for b in (state.get("enemy_towers") or []) if b.get("w")]
+        _el = float(state.get("elapsed") or 0.0)
+        _urgent = (_el >= getattr(s, "spell_finish_after", 150.0)
+                   and any(b["w"] <= getattr(s, "spell_finish_below_urgent", 40) for b in _tw))
+        wounded = [b for b in _tw if b["w"] <= s.spell_finish_below or _urgent and
+                   b["w"] <= getattr(s, "spell_finish_below_urgent", 40)]
         if wounded and e >= s.spell_finish_min_elixir:
             target = sorted(wounded, key=lambda b: b["w"])[0]
             for name in ("Fireball", "Arrows"):
                 c = _pick(hand, name, e)
                 if c:
-                    return {"card": c, "target": (int(target["x"]), 210),
-                            "reason": f"FINISH {name} on tower w={target['w']}"}
+                    # how many of THIS spell the tower still needs (bar width ~ remaining HP)
+                    _frac = min(1.0, target["w"] / float(getattr(s, "tower_bar_full", 83)))
+                    _dmg = (getattr(s, "fireball_damage", 300) if name == "Fireball"
+                            else getattr(s, "arrows_damage", 120))
+                    _need = max(1, int(-(-(_frac * getattr(s, "tower_hp_max", 2400)) // _dmg)))
+                    return {"card": c, "target": (int(target["x"]), int(target.get("y", 210))),
+                            "reason": (f"FINISH {name} on tower w={target['w']} "
+                                       f"needs~{_need} {name}{' URGENT' if _urgent else ''}")}
 
     # --- 4. Giant push (lane chosen from the enemy towers' HP bars) ------------
     giant = _pick(hand, "Giant", e)
@@ -151,11 +359,31 @@ def decide(state, s) -> Optional[dict]:
             weakest = min(b["w"] for b in towers)
             ahead = weakest <= s.tower_bar_full - s.ahead_tower_bar_delta
         # no tower bars visible = no evidence we are ahead = do not push
-    push_ok = (not getattr(s, "giant_only_when_ahead", False)) or ahead
+    # Double/triple elixir: the same push costs a smaller share of the bar, so the requirement drops. Holding
+    # for 9 elixir at 2x is the "waste power" behaviour - the bar caps while the Giant waits.
+    _m2 = state.get("elixir_mult", 1.0) or 1.0
+    _giant_min = max(6.0, float(getattr(s, "giant_min_elixir", 9.0)) - (_m2 - 1.0))
+    # A push with a damaged tower is how both v7.9 losses became 3-crown losses: build first, attack second.
+    push_ok = ((not getattr(s, "giant_only_when_ahead", False)) or ahead) and not _hurt
     gate_units = (threats if getattr(s, "push_clears", "field") == "our_half" else enemy_units)
-    if (giant and push_ok and e >= s.giant_min_elixir
+    # CONVERSION GATE (v7.22). Measured over 29 v7.21 games: 12 of 17 losses scored ZERO crowns, while deploys
+    # per game were identical in wins and losses (median 40.5 vs 37.0) - so the losses are not over-committing,
+    # they are failures to convert. The log shows why: "PUSH Giant (elixir 7.58, their units 0)" in 3x overtime,
+    # where the threshold drops to 7.0 - the Giant walks in with 2.5 elixir behind it, no support arrives, and it
+    # dies alone. A push now needs the Giant's cost PLUS ~2.5 elixir for the card that follows it, unless nothing
+    # left in hand could support it anyway.
+    _sup_hand = [c for c in ( _pick(hand, "Musketeer", e), _pick(hand, "Archers", e),
+                              _pick(hand, "Mini", e), _pick(hand, "Minions", e)) if c]
+    _sup_cost = min((c.get("cost") or 99) for c in _sup_hand) if _sup_hand else 0
+    _support_ready = ((not getattr(s, "push_needs_support_elixir", False)) or (not _sup_hand)
+                      or e >= 5.0 + _sup_cost - 0.5)      # Giant + the cheapest card that can follow it
+    if (giant and push_ok and e >= _giant_min and _support_ready
             and len(gate_units) <= s.giant_max_enemy_units):
-        target = s.giant_target
+        # Apply the corpus depth unconditionally. It used to sit inside the lane_targeting branch, which only
+        # runs when both enemy towers are visible AND unequal, so in practice every push used the dataclass
+        # default (400, 940) - our own back wall, three tiles behind the princess tower.
+        _gy = getattr(s, "giant_target_y", None)
+        target = (s.giant_target[0], _gy) if _gy else s.giant_target
         if getattr(s, "lane_targeting", False):
             tw = state.get("enemy_towers") or []
             left = [b for b in tw if b["x"] < 400]
@@ -187,9 +415,55 @@ def decide(state, s) -> Optional[dict]:
     # Elixir arrives 1x/2x/3x as the match clock runs; the cycle threshold is a share of the bar, so scale it
     # with the rate or the bot keeps hoarding while the opponent doubles up.
     _m = state.get("elixir_mult", 1.0) or 1.0
-    if e >= (s.cycle_at / _m):
+    _thresh = s.cycle_at / _m
+    # Opening: inside the first opening_seconds the bot deploys as soon as the cheapest card is affordable.
+    # Waiting for a near-full bar at 0-20 s is what produced the 7-deploy, 0-damage losses: the opponent's
+    # first push lands while we are still holding elixir, and the match is decided before the cycle starts.
+    _elapsed = state.get("elapsed") or 0.0
+    _open_s = getattr(s, "opening_seconds", 0.0) or 0.0
+    _opening = bool(_open_s and _elapsed < _open_s)
+    if _opening:
+        _thresh = min(_thresh, float(cheapest["cost"]))
+    if e >= _thresh:
+        # Hold for the win condition. Measured: cycle_at 8.0 is BELOW giant_min_elixir 9.0, so the bot dumped a
+        # cheap card at 8 and never reached 9 - the Giant was in hand all match and PUSH Giant fired 0 times in
+        # back-to-back matches, while the deck dealt 0 tower damage. Cycling is only correct when the elixir
+        # cannot be spent on the card the strategy is actually built around.
+        # win_condition is a MODE ("giant" = push to win, "cycle" = chip), not a card name; map it to the card
+        # that elixir should be saved for. Before this, hold-for-wincon compared "giant" against hand names
+        # like "Giant" and therefore never fired at all.
+        _wc_mode = str(getattr(s, "win_condition", "")).lower()
+        _wc = "Giant" if _wc_mode == "giant" else str(getattr(s, "hold_card", "") or "")
+        if getattr(s, "hold_for_wincon", True) and _wc and not _opening:
+            _wc_in_hand = any(h["name"] == _wc for h in hand)
+            _wc_need = max(float(getattr(s, "wincon_min_elixir", 9.0)) - (_m2 - 1.0),
+                           float(next((h["cost"] for h in hand if h["name"] == _wc), 0)))
+            # The push gate (v7.22) demands Giant cost + the cheapest follow-up card. Hold must use the SAME bar,
+            # otherwise it releases at 8.0, cycles a 3-cost card at 8.4, and the Giant is never affordable again -
+            # the "banked nothing, spent nothing" loop this whole block of code exists to prevent.
+            if getattr(s, "push_needs_support_elixir", False):
+                _supc = [h["cost"] for h in hand if h["name"] in ("Musketeer", "Archers", "Minions", "Mini P.E.K.K.A")]
+                if _supc:
+                    _wc_need = max(_wc_need, float(next((h["cost"] for h in hand if h["name"] == _wc), 5)) + min(_supc) - 0.5)
+            # Hold only when the Giant is within reach of the current bar. Holding from 3 elixir froze the bot
+            # for 12-40 s at a time (86% of all idle time in 11 recorded matches); holding from 6.5 costs a
+            # couple of seconds and still banks the push.
+            # HOLD BUDGET. Raising the bar to Giant+support (8.5) made the bot bank from 6.0, and block 37 logged
+            # 407 s of idle across six games (worst single gap 45 s) with matches of 5 and 12 deploys. Waiting is
+            # right for a few seconds and ruinous for forty: it hands the opponent a free lane while we sit on a
+            # full bar. Cap the wait at 4 s, then play the cycle card and bank again on the next rotation.
+            if _elapsed < _HOLD["last"] - 5.0:        # new match: elapsed restarts
+                _HOLD["start"] = None
+            _HOLD["last"] = _elapsed
+            if _HOLD["start"] is None:
+                _HOLD["start"] = _elapsed
+            _hold_ok = (_elapsed - _HOLD["start"]) < 4.0
+            if (_hold_ok and _wc_in_hand and e >= (_wc_need - 2.5) and e < _wc_need
+                    and e < (9.4 if _m2 < 2 else 9.9)):
+                return None
+            _HOLD["start"] = None
         target = getattr(s, "cycle_target", SAFE)
-        why = f"CYCLE at {e} elixir"
+        why = f"{'OPENING ' if _opening else ''}CYCLE at {e} elixir"
         # v6.9: placement by role instead of one constant. A tank is worth sending to the bridge; a
         # ranged troop wants to stand behind whatever is already walking; cheap cycle cards go to the back
         # of the lane we are least likely to get punished in.
@@ -208,7 +482,8 @@ def decide(state, s) -> Optional[dict]:
             y_by_cost = getattr(s, "cycle_y_by_cost", None) or {}
             y = y_by_name.get(cheapest["name"], y_by_cost.get(cheapest["cost"], getattr(s, "cycle_y", 900)))
             target = (lanes[lane], y)
-            why = f"CYCLE at {e} elixir (lane {lane}, y={y} for cost {cheapest['cost']})"
+            why = (f"{'OPENING ' if _opening else ''}CYCLE at {e} elixir "
+                   f"(lane {lane}, y={y} for cost {cheapest['cost']})")
         return {"card": cheapest, "target": target, "reason": why}
 
     return None
