@@ -114,6 +114,43 @@ def in_lobby():
     return ("對戰" in text) or ("領取" in text and ("商店" in text or "卡" in text))
 
 
+def dismiss_overlay():
+    """The '該選單包含…' hint bubble sits over the top-right and SWALLOWS taps on the pass banner.
+
+    Found by manual audit: tapping 皇室通行券 did nothing while that bubble was up, so the run reported the
+    pass as 'visited' while the screen was still the lobby. Tap neutral space until the bubble is gone.
+    """
+    for _ in range(2):
+        shot()
+        if not any("該選單包含" in l["text"] for l in ocr()):
+            return True
+        tap(400, 950)
+        time.sleep(1.5)
+    shot()
+    return not any("該選單包含" in l["text"] for l in ocr())
+
+
+def open_panel(opener, expect, retries=2):
+    """Open a panel and PROVE it opened by looking for a keyword that only exists on that panel.
+
+    `expect` may be a tuple: the shop's header alternates between 市集/商店/特惠 depending on which row is
+    showing, and the events tab sometimes opens a seasonal splash (主題季) instead of the event list.
+    """
+    keys = expect if isinstance(expect, (tuple, list)) else (expect,)
+    for attempt in range(retries + 1):
+        dismiss_overlay()
+        opener()
+        time.sleep(3.2)
+        shot()
+        text = " ".join(l["text"] for l in ocr())
+        if any(k in text for k in keys):
+            return True
+        print(f"    panel did not open (wanted any of {keys}) - attempt {attempt+1}")
+        tap(*TAB_BATTLE)
+        time.sleep(2)
+    return False
+
+
 def close_popups(max_n=3):
     for _ in range(max_n):
         shot()
@@ -163,10 +200,16 @@ def claim_panel(where, half=None, scrolls=5, explore_only=False):
     return got
 
 
-def visit(name, opener, half=None, explore_only=False, scrolls=5):
+def visit(name, opener, half=None, explore_only=False, scrolls=5, expect=""):
     print(name)
-    opener()
-    time.sleep(3.5)
+    if expect and not open_panel(opener, expect):
+        print(f"  [{name}] SKIPPED - panel never opened")
+        tap(*TAB_BATTLE)
+        time.sleep(1.8)
+        return []
+    if not expect:
+        opener()
+        time.sleep(3.5)
     got = claim_panel(name, half=half, explore_only=explore_only, scrolls=scrolls)
     close_popups()
     tap(*TAB_BATTLE)
@@ -183,17 +226,19 @@ def run(explore_only=False):
         print("NOT in the lobby - refusing to tap (a match may be running)")
         return got
 
-    got += visit("collection-level", lambda: tap(*CLAIM_TOPLEFT), explore_only=explore_only)
-    got += visit("royale-pass-free", lambda: tap(*PASS_BANNER), half="left", explore_only=explore_only)
+    got += visit("collection-level", lambda: tap(*CLAIM_TOPLEFT), explore_only=explore_only,
+                 expect=("收藏等級",))
+    got += visit("royale-pass-free", lambda: tap(*PASS_BANNER), half="left", explore_only=explore_only,
+                 expect=("通行券",))
 
     def open_shop():
         tap(*TAB_SHOP)
         time.sleep(2)
         swipe("left")                     # shop has horizontal rows
-    got += visit("shop", open_shop, explore_only=explore_only)
+    got += visit("shop", open_shop, explore_only=explore_only, expect=("市集", "商店", "特惠"))
 
-    got += visit("cards", lambda: tap(*TAB_CARDS), explore_only=explore_only)
-    got += visit("events", lambda: tap(*TAB_EVENTS), explore_only=explore_only)
+    got += visit("cards", lambda: tap(*TAB_CARDS), explore_only=explore_only, expect=("牌組", "收藏"))
+    got += visit("events", lambda: tap(*TAB_EVENTS), explore_only=explore_only, expect=("挑戰", "活動", "主題季"))
 
     tap(*TAB_BATTLE)
     time.sleep(2)
