@@ -114,6 +114,31 @@ def in_lobby():
     return ("對戰" in text) or ("領取" in text and ("商店" in text or "卡" in text))
 
 
+MODAL_MARKERS = ("獎盃數達到", "升級後還可獲得", "解鎖該獎勵")
+
+
+def in_modal():
+    shot()
+    text = " ".join(l["text"] for l in ocr())
+    return any(m in text for m in MODAL_MARKERS)
+
+
+def clear_modal(max_taps=4):
+    """A full-screen dialog sits on top of everything and swallows taps.
+
+    Measured: the trophy-milestone panel (625/660/700/750) covers the lobby, and because its numbers animate,
+    every tap looks like it "worked" - the screenshot changed - while nothing progressed. It closes with one
+    tap on 確定 (400,1290) and does not come back on its own. Tap up to four times, verifying by TEXT not by
+    screenshot hash, because the animation defeats the hash.
+    """
+    for _ in range(max_taps):
+        if not in_modal():
+            return True
+        tap(400, 1290)                    # 確定
+        time.sleep(1.5)
+    return not in_modal()
+
+
 def dismiss_overlay():
     """The '該選單包含…' hint bubble sits over the top-right and SWALLOWS taps on the pass banner.
 
@@ -140,14 +165,19 @@ def open_panel(opener, expect, retries=2):
     for attempt in range(retries + 1):
         # An open modal (the trophy-milestone panel, a reward summary) swallows every tab tap, which is why
         # shop and events "never open". Clear dialogs and the hint bubble first, every attempt.
+        clear_modal()
         close_popups()
         dismiss_overlay()
-        opener()
-        time.sleep(3.2)
-        shot()
+        # Jerry's observation, measured: a button can need 1 to 4 taps before the panel actually switches.
+        # Tap up to four times, checking after each, instead of assuming one tap landed.
+        for k in range(4):
+            opener()
+            time.sleep(2.2)
+            shot()
+            text = " ".join(l["text"] for l in ocr())
+            if any(kk in text for kk in keys):
+                return True
         text = " ".join(l["text"] for l in ocr())
-        if any(k in text for k in keys):
-            return True
         print(f"    panel did not open (wanted any of {keys}) - attempt {attempt+1}")
         tap(*TAB_BATTLE)
         time.sleep(2)
@@ -181,6 +211,8 @@ def claim_panel(where, half=None, scrolls=5, explore_only=False):
         if fp in seen:                  # panel no longer moves -> fully explored
             break
         seen.add(fp)
+        clear_modal()
+        shot()
         lines = ocr()
         log_explore(where, step, " ".join(l["text"] for l in lines))
         if explore_only:
