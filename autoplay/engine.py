@@ -365,7 +365,18 @@ def decide(state, s) -> Optional[dict]:
     # A push with a damaged tower is how both v7.9 losses became 3-crown losses: build first, attack second.
     push_ok = ((not getattr(s, "giant_only_when_ahead", False)) or ahead) and not _hurt
     gate_units = (threats if getattr(s, "push_clears", "field") == "our_half" else enemy_units)
-    if (giant and push_ok and e >= _giant_min
+    # CONVERSION GATE (v7.22). Measured over 29 v7.21 games: 12 of 17 losses scored ZERO crowns, while deploys
+    # per game were identical in wins and losses (median 40.5 vs 37.0) - so the losses are not over-committing,
+    # they are failures to convert. The log shows why: "PUSH Giant (elixir 7.58, their units 0)" in 3x overtime,
+    # where the threshold drops to 7.0 - the Giant walks in with 2.5 elixir behind it, no support arrives, and it
+    # dies alone. A push now needs the Giant's cost PLUS ~2.5 elixir for the card that follows it, unless nothing
+    # left in hand could support it anyway.
+    _sup_hand = [c for c in ( _pick(hand, "Musketeer", e), _pick(hand, "Archers", e),
+                              _pick(hand, "Mini", e), _pick(hand, "Minions", e)) if c]
+    _sup_cost = min((c.get("cost") or 99) for c in _sup_hand) if _sup_hand else 0
+    _support_ready = ((not getattr(s, "push_needs_support_elixir", False)) or (not _sup_hand)
+                      or e >= 5.0 + _sup_cost - 0.5)      # Giant + the cheapest card that can follow it
+    if (giant and push_ok and e >= _giant_min and _support_ready
             and len(gate_units) <= s.giant_max_enemy_units):
         # Apply the corpus depth unconditionally. It used to sit inside the lane_targeting branch, which only
         # runs when both enemy towers are visible AND unequal, so in practice every push used the dataclass
@@ -426,6 +437,13 @@ def decide(state, s) -> Optional[dict]:
             _wc_in_hand = any(h["name"] == _wc for h in hand)
             _wc_need = max(float(getattr(s, "wincon_min_elixir", 9.0)) - (_m2 - 1.0),
                            float(next((h["cost"] for h in hand if h["name"] == _wc), 0)))
+            # The push gate (v7.22) demands Giant cost + the cheapest follow-up card. Hold must use the SAME bar,
+            # otherwise it releases at 8.0, cycles a 3-cost card at 8.4, and the Giant is never affordable again -
+            # the "banked nothing, spent nothing" loop this whole block of code exists to prevent.
+            if getattr(s, "push_needs_support_elixir", False):
+                _supc = [h["cost"] for h in hand if h["name"] in ("Musketeer", "Archers", "Minions", "Mini P.E.K.K.A")]
+                if _supc:
+                    _wc_need = max(_wc_need, float(next((h["cost"] for h in hand if h["name"] == _wc), 5)) + min(_supc) - 0.5)
             # Hold only when the Giant is within reach of the current bar. Holding from 3 elixir froze the bot
             # for 12-40 s at a time (86% of all idle time in 11 recorded matches); holding from 6.5 costs a
             # couple of seconds and still banks the push.

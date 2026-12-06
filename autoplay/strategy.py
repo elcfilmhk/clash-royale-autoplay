@@ -1290,3 +1290,16 @@ V721.defend_intercept_dy = 50
 V721.defend_y_min = 780
 V721.defend_y_max = 1060
 REGISTRY["7.21"] = V721
+
+
+# --- v7.22: only push the Giant with support behind it -----------------------------------------------
+V722 = Strategy(**{k: v for k, v in vars(REGISTRY["7.21"]).items() if not k.startswith("_")})
+V722.version = "7.22.0"
+V722.name = "push-with-support"
+V722.notes = ("v7.21 + a conversion gate. Across 29 v7.21 games, 12 of 17 losses scored ZERO crowns while deploys "
+              "per game were identical in wins and losses (median 40.5 vs 37.0), so the problem is not over-committing "
+              "but failing to convert: the log shows a Giant pushed at 7.58 elixir in 3x overtime, leaving 2.5 elixir "
+              "behind it, so no support card ever arrived and it died alone. A Giant push now also requires ~2.5 "
+              "elixir left for the follow-up card unless none is in hand.")
+V722.push_needs_support_elixir = True
+REGISTRY["7.22"] = V722
