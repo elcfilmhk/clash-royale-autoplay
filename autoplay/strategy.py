@@ -71,6 +71,7 @@ class Strategy:
     lane_targeting: bool = False         # push the lane whose enemy princess tower is weakest
     tower_bar_full: int = 83             # bar width of an undamaged princess tower
     layered_defence: bool = False        # allow a second defender when the threat is big
+    push_needs_support_elixir: bool = False   # Giant push also requires elixir for the card that follows it
     defend_y_min: int = 700              # intercept band on our side (river ~700, towers ~838)
     defend_y_max: int = 800
     # v5: air handling + tower finisher
@@ -1303,3 +1304,19 @@ V722.notes = ("v7.21 + a conversion gate. Across 29 v7.21 games, 12 of 17 losses
               "elixir left for the follow-up card unless none is in hand.")
 V722.push_needs_support_elixir = True
 REGISTRY["7.22"] = V722
+
+
+# --- v7.23: play from 3 elixir, not 6 ------------------------------------------------------------
+# Measured: v7.21 2610 s idle over 29 games, v7.22 1661 s over 18 (about 90 s of doing nothing per game), plus
+# losses at 5, 11, 12 and 21 deploys. cycle_at was 6.0, so outside the 20 s opening the bot refused to touch a
+# card until the bar had SIX elixir. At 2.8 s per elixir, every defence that spent down to 4-5 bought it 3-6 s of
+# standing still, and a defended push that cost 10 elixir parked it entirely. A human plays from 3 - the cost of
+# the cheapest card in hand.
+V723 = Strategy(**{k: v for k, v in vars(REGISTRY["7.22"]).items() if not k.startswith("_")})
+V723.version = "7.23.0"
+V723.name = "play-from-three"
+V723.notes = ("v7.22 + cycle_at 6.0 -> 3.0. Idle time was ~90 s per game and blocks produced 5-, 11-, 12- and 21-deploy "
+              "matches because the bot would not play a card below six elixir after the 20 s opening. It now plays "
+              "whenever the cheapest card in hand is affordable, subject to the 1.5 reserve and the 4 s win-condition hold.")
+V723.cycle_at = 3.0
+REGISTRY["7.23"] = V723
