@@ -35,7 +35,9 @@ TAB_BATTLE = (401, 1318)
 TAB_SHOP = (90, 1286)
 TAB_CARDS = (225, 1286)
 TAB_EVENTS = (590, 1286)
-PASS_BANNER = (579, 222)
+# REMOVED: (579,222) used to be the 皇室通行券 banner. Measured 2026-12-06: tapping it opened a Google Play
+# CASH PAYMENT sheet. Never tap this region again - a claimer must never be able to reach a purchase flow.
+PASS_BANNER = None
 CLAIM_TOPLEFT = (157, 38)
 
 
@@ -272,8 +274,9 @@ def run(explore_only=False):
 
     got += visit("collection-level", lambda: tap(*CLAIM_TOPLEFT), explore_only=explore_only,
                  expect=("收藏等級",))
-    got += visit("royale-pass-free", lambda: tap(*PASS_BANNER), half="left", explore_only=explore_only,
-                 expect=("通行券",))
+    if PASS_BANNER:      # disabled: that coordinate now opens a real-money purchase sheet
+        got += visit("royale-pass-free", lambda: tap(*PASS_BANNER), half="left", explore_only=explore_only,
+                     expect=("通行券",))
 
     def open_shop():
         # The bottom tabs often need a second tap to actually switch panel (the first only wakes the bar),
