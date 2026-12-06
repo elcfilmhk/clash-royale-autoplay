@@ -263,7 +263,63 @@ def visit(name, opener, half=None, explore_only=False, scrolls=5, expect=""):
     return got
 
 
-def run(explore_only=False):
+
+PASS_ENTRY = (579, 222)     # opens the Royale Pass ... but ALSO opened a Google Play payment sheet once, so
+                            # every tap is followed by a purchase-screen guard that backs straight out.
+
+
+def drain_pass(max_claims=25):
+    """Claim the Royale Pass FREE column.
+
+    Measured 2026-12-06: the free reward is the small 領取 on the LEFT of each tier (x < 300). The big centre
+    領取獎勵 is a PAID chooser - it opens 選擇獎勵 and then says 透過皇室通行券解鎖！/獲取通行券！ for every
+    option, which is why a year of runs reported 'nothing to claim' while 717 gold + 971 gold + gems + a
+    稀有魔法外卡 x100 + Spear Goblins were sitting there. Claiming consumes crowns (badge 90 -> 84), so the
+    pass counter is the progress signal.
+    """
+    got = []
+    tap(400, 950); time.sleep(1.2)             # dismiss the hint bubble; it eats the first tap.
+    # NOTE: never use TAB_BATTLE here - (401,1318) is the battle button and can start a match.
+    text = ""
+    for _ in range(3):                         # the pass banner needs up to 3 taps
+        tap(*PASS_ENTRY); time.sleep(3.5)
+        shot()
+        text = " ".join(l["text"] for l in ocr())
+        if "通行券" in text or "Google Play" in text:
+            break
+    if any(k in text for k in ("Google Play", "付款", "購買", "信用卡")):
+        print("  [pass] opened a PURCHASE screen - backing out immediately, nothing tapped")
+        sh(f"adb -s {SERIAL} shell input keyevent 4")
+        time.sleep(2)
+        return got
+    if "通行券" not in text:
+        print("  [pass] did not open")
+        return got
+    streaks = 0
+    for _ in range(max_claims):
+        shot()
+        text = " ".join(l["text"] for l in ocr())
+        if "通行券" not in text:
+            break
+        if "點擊" in text:                       # chest reveal: tap the chest
+            tap(400, 600); time.sleep(2); continue
+        if "確定" in text and any(k in text for k in ("金幣", "寶石", "外卡", "魔法", "稀有", "精良", "史詩", "傳奇", "普通")):
+            tap(400, 1274); time.sleep(2); continue
+        free = sorted([l for l in ocr() if l["text"].strip() == "領取" and (l["x0"] + l["x1"]) / 2 < 300],
+                      key=lambda l: l["y0"])
+        if not free:
+            if streaks >= 8:
+                break
+            sh(f"adb -s {SERIAL} shell input swipe 400 500 400 1100 500")
+            time.sleep(2); streaks += 1; continue
+        streaks = 0
+        b = free[0]
+        print(f"  [pass-free] 領取 at ({b['cx']},{b['cy']})")
+        tap(b["cx"], b["cy"]); got.append("pass-free:領取"); time.sleep(3.5)
+    return got
+
+
+def run(explore_only=False, do_pass=False):
     got = []
     if not in_lobby():
         tap(*TAB_BATTLE)
@@ -274,9 +330,8 @@ def run(explore_only=False):
 
     got += visit("collection-level", lambda: tap(*CLAIM_TOPLEFT), explore_only=explore_only,
                  expect=("收藏等級",))
-    if PASS_BANNER:      # disabled: that coordinate now opens a real-money purchase sheet
-        got += visit("royale-pass-free", lambda: tap(*PASS_BANNER), half="left", explore_only=explore_only,
-                     expect=("通行券",))
+    if do_pass and not explore_only:
+        got += drain_pass()
 
     def open_shop():
         # The bottom tabs often need a second tap to actually switch panel (the first only wakes the bar),
@@ -302,5 +357,7 @@ def run(explore_only=False):
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--explore", action="store_true", help="explore only, claim nothing")
+    ap.add_argument("--pass", dest="do_pass", action="store_true",
+                    help="also drain the Royale Pass FREE column (left 領取 buttons)")
     a = ap.parse_args()
-    run(explore_only=a.explore)
+    run(explore_only=a.explore, do_pass=a.do_pass)
