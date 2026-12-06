@@ -191,7 +191,14 @@ def claim_panel(where, half=None, scrolls=5, explore_only=False):
             tap(b["cx"], b["cy"])
             time.sleep(2.4)
             shot()
-            if fingerprint() == before:
+            after_text = " ".join(l["text"] for l in ocr())
+            # A screen CHANGE is not a claim. Tapping some labels opens an informational panel (the
+            # 625/660/700/750 trophy-milestone preview) whose only button is 確定, and counting that as a
+            # claim made the run report the same reward as taken on every pass. Demand evidence of a grant.
+            granted = any(k in after_text for k in ("已領取", "已獲得", "獲得", "已解鎖", "選擇獎勵"))
+            if fingerprint() == before or not granted:
+                if not granted:
+                    print(f"    '{b['text']}' opened a panel without a grant - not counted")
                 break
             got.append(f"{where}:{b['text']}")
             close_popups()
@@ -238,7 +245,7 @@ def run(explore_only=False):
     got += visit("shop", open_shop, explore_only=explore_only, expect=("市集", "商店", "特惠"))
 
     got += visit("cards", lambda: tap(*TAB_CARDS), explore_only=explore_only, expect=("牌組", "收藏"))
-    got += visit("events", lambda: tap(*TAB_EVENTS), explore_only=explore_only, expect=("挑戰", "活動", "主題季"))
+    got += visit("events", lambda: tap(*TAB_EVENTS), explore_only=explore_only, expect=("挑戰", "活動"))   # NOT 主題季: that is the 盛大重開 splash, which traps the UI and has no claims
 
     tap(*TAB_BATTLE)
     time.sleep(2)
