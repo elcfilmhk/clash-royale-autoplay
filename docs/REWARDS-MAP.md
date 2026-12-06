@@ -219,3 +219,26 @@ Entry: lobby `領取` at ≈(206,647), and the free-side chest on the pass. Head
   Gold 73,449 → **74,949**, collection level 62 → **63**.
 - The grid **shifts left after each claim** — re-read positions between taps.
 - Remaining cells are time-locked (`7小時59分鐘`, `1天7小時`, `2天`, `3天`, `4天`): they become claimable on their timers.
+
+### 11. Walking the pass track tier by tier (1 → 90)
+
+**Scroll gesture (the only one that works):** `input swipe 287 644 287 950 1100` — a slow ~1100 ms drag started on
+the gold diamond tier badge. **Down = lower tier, up = higher.** Fast swipes and horizontal flicks do nothing.
+
+**Lanes:** free = small `領取` at **x < 300**; premium = `領取獎勵` / `選擇獎勵`, identified by **padlocks on the
+chooser's title bar** (the tiles themselves look normal). Verified at tiers 90, 61, 59 and 36 — a header-padlocked
+chooser is **never selectable** on a free account.
+
+**Tier caveat:** the left `領取` **works at ≈1–55** and is **inert at ≈56–90** (never clears, gold unchanged,
+tapping loops). Count a claim only on a gold/gem/level/copies delta.
+
+**Reward resolution:** chest → tap the body repeatedly (410,560) (410,680) (330,620) (490,620) (410,640) →
+`確定` (400,1274). Blank frames are the animation.
+
+**Traps:**
+- a `領取` tap can land on the lobby **trophy panel** (`X25 / 750 / 1000 / 700 / 660 / 625`) — confirm `皇室通行券`
+  is still on screen before reading a tier
+- opening the chooser ticks the *tier* down (38 → 37) while the **lobby crown badge stays 38** — only the badge and
+  resource deltas are progress
+- `你已完成獎勵之路` does **not** mean the badge will reach zero: it is the crown count feeding the `17/20`
+  Lucky Loop bar, which only battles move
