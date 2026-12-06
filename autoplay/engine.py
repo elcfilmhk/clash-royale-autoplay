@@ -521,6 +521,11 @@ def _decide(state, s) -> Optional[dict]:
 # in hand and every rule - SUPPORT, COMBO, CYCLE - replays it. Guarding CYCLE alone was not enough: the card was
 # re-entering through the support path. This is the last gate before a deploy is committed, so it covers every rule.
 _LASTDEPLOY = {"name": None, "t": -1e9}
+# v7.26: a deploy-rate budget. Every build measured here plays 11.6-17.2 cards/min; a human plays ~5. Spending each
+# card the moment it is affordable is why elixir never banks into a push that survives a defence - 40-50 deploys of
+# chip damage feed the counterpush. Defence is exempt (a late defence is simply lost tower HP); everything else is
+# rationed inside a rolling 60 s window.
+_RATE = {"log": []}
 
 
 def decide(state, s) -> Optional[dict]:
@@ -534,5 +539,22 @@ def decide(state, s) -> Optional[dict]:
         _LASTDEPLOY["name"], _LASTDEPLOY["t"] = None, -1e9
     if gap and name == _LASTDEPLOY["name"] and (t - _LASTDEPLOY["t"]) < gap:
         return None
+
+    # --- rate budget -------------------------------------------------------------------------------
+    cap = float(getattr(s, "max_deploys_per_min", 0.0) or 0.0)
+    if cap:
+        is_def = str(d.get("reason", "")).startswith("DEFEND")
+        log = _RATE["log"]
+        log[:] = [(tt, dd) for tt, dd in log if t - tt < 60.0]
+        total = len(log)
+        defends = sum(1 for _, dd in log if dd)
+        if is_def:
+            # defence may exceed the offensive budget, but not without limit - 16/min is still 3x a human
+            if defends >= float(getattr(s, "max_defends_per_min", 16.0)):
+                return None
+        elif total >= cap:
+            return None
+        log.append((t, is_def))
+
     _LASTDEPLOY["name"], _LASTDEPLOY["t"] = name, t
     return d

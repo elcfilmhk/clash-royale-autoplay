@@ -1113,8 +1113,11 @@ class Runner:
         """Press 確定 / 再來一場 until we are back in the lobby. A stale result screen is what produced the
         1-deploy and 5-deploy "losses": the bot read the previous match's verdict as its own."""
         try:
-            p = self.snap("runs/stale.png")
-            toks = ocr(p)
+            # snap() RETURNS the frame and saves it only as a side effect; passing the return value to ocr() is
+            # what raised "expected str, bytes or os.PathLike object, not ndarray" and left the bot parked on the
+            # result screen for whole matches (0 deploys, 100 % elixir leaked). Save, then OCR the path.
+            self.snap("runs/stale.png")
+            toks = ocr("runs/stale.png")
             for t in toks:
                 if t["text"] in ("確定", "再來一場"):
                     x = int((t["x0"] + t["x1"]) / 2)

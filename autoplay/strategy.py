@@ -41,6 +41,8 @@ class Strategy:
     cycle_target: tuple = (250, 900)     # where a cycle card goes
     cycle_min_gap: float = 0.0           # v7.24: min seconds between two CYCLE deploys
     same_card_gap: float = 0.0           # v7.25: min seconds before the same card may be deployed again
+    max_deploys_per_min: float = 0.0     # v7.26: rolling 60 s cap on non-defence deploys (0 = off)
+    max_defends_per_min: float = 16.0    # v7.26: separate, looser cap for DEFEND deploys
     # counterpush
     counterpush: bool = False
     support_gap: int = 90               # how far behind an advancing unit the support is placed
@@ -1352,3 +1354,24 @@ V725.notes = ("v7.24 + a global same-card guard: no card may be deployed twice i
               "CYCLE, SUPPORT or COMBO proposed it. Fixes the 6x Minions replay caused by low hand-reader confidence.")
 V725.same_card_gap = 2.0
 REGISTRY["7.25"] = V725
+
+
+
+# --- v7.26: deploy-rate budget ----------------------------------------------------------------
+# Block 44: 45 matches, 19W-26L (42 %), and deploys/min of 11.6-17.2 in every series. A human plays ~5. The bot
+# spends each card the moment it is affordable, so elixir never banks and nothing survives a defence: the wins are
+# 30-45 deploys of chip damage, the losses are 40-50 deploys feeding a counterpush. No threshold change fixes that -
+# cycle_at, hold_for_wincon and the push gate all only change WHEN each card leaves the hand, not that every card
+# leaves it. This version rations the hand instead: 8 offensive deploys per rolling minute, defence exempt.
+V726 = Strategy(**{k: v for k, v in vars(REGISTRY["7.24"]).items() if not k.startswith("_")})
+V726.version = "7.26.0"
+V726.name = "rate-budget"
+V726.notes = ("v7.24 + a rolling 60 s deploy budget: 8 non-defence deploys per minute (a human plays ~5, the bot was "
+              "playing 11.6-17.2), 16 defence deploys, cycle_at 7.0 so a banked bar can afford tank + support. "
+              "Defence is exempt so a late defend cannot cost tower HP.")
+V726.cycle_at = 7.0
+V726.cycle_min_gap = 3.0
+V726.same_card_gap = 2.0
+V726.max_deploys_per_min = 8.0
+V726.max_defends_per_min = 16.0
+REGISTRY["7.26"] = V726
