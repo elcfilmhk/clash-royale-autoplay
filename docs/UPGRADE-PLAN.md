@@ -111,3 +111,25 @@ v7.20/v7.22 defensive rework was built around is finally levelled above the oppo
 
 **Rule learned the hard way:** a visible `升級` button is not evidence an upgrade is possible; only a changed level
 badge is.
+
+### Second pass (same session) — plan executed to its limit
+
+Followed the priority ladder into `收藏`/`牌組` and used the wildcard control on every rare card that was short:
+
+| card | before | after | notes |
+|---|---|---|---|
+| **Musketeer** | 5級 6/10 | **6級** 0/20 | dialog auto-sized to 4 wildcards |
+| **Giant** | 3級 2/2? / 4級 | **4級** 3/4 | wildcards, then 3/4 short of level 5 |
+| **Mini P.E.K.K.A** | 5級 9/10 | **6級** 0/20 | done in the first pass |
+| **Fireball** | 3級 3/4 | **5級** 0/10 | first pass |
+| **Archers** | 3級 24/10 | **4級** 14/20 | copies ready |
+| **Minions** | 4級 39/20 | **5級** 19/50 | copies ready |
+
+**Hard limit found:** the `n/20` beside `稀有魔法外卡` is a **per-card cap**, not the stash size. A card that reads
+`0/20` cannot take another wildcard — `使用` silently does nothing. That is why Giant stops at 3/4 while ~90 rare
+wildcards still show in the account.
+
+`升級選項` also offers **卡等提升藥水** (temporary level boost — expires, so not taken) and **魔法碎片**.
+
+End state: gold **73,449** · gems **320** · collection level **59** · deck levels
+Knight 5 · Archers 4 · Minions 5 · Spear Goblins 4 · Fireball 5 · Giant 4 · Mini P.E.K.K.A 6 · Musketeer 6.
