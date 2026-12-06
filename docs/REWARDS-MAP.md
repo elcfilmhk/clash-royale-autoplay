@@ -207,3 +207,15 @@ showed `皇室通行券` + **39**:
   because the magic-item inventory was full).
 
 Resources after: gold **73,449** · gems **320** · collection level **62** · pass crowns **39** · Lucky Loop **17/20**.
+
+### 10. 歡迎特惠包 (Welcome Pack) — 10-day grid, tap the ICON
+
+Entry: lobby `領取` at ≈(206,647), and the free-side chest on the pass. Header `歡迎特惠包` + `離結束還有：10天…`.
+
+- **Tap the reward icon, not the green `領取` label.** The label does nothing; the icon claims.
+  Gold bag ≈(204,270), chests ≈(425,265) and ≈(647,265), 1000-gold ≈(180,555).
+- Chests then show `點擊打開` — keep tapping to open them.
+- **Claimed:** 500 gold + 1000 gold + 2 chests → **加農炮 (Cannon) `已解鎖！` ×200**.
+  Gold 73,449 → **74,949**, collection level 62 → **63**.
+- The grid **shifts left after each claim** — re-read positions between taps.
+- Remaining cells are time-locked (`7小時59分鐘`, `1天7小時`, `2天`, `3天`, `4天`): they become claimable on their timers.
