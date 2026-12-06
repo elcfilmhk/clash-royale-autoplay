@@ -303,6 +303,13 @@ def drain_pass(max_claims=25):
             break
         if "點擊" in text:                       # chest reveal: tap the chest
             tap(400, 600); time.sleep(2); continue
+        if "選擇獎勵" in text:                     # choice tier: pick by docs/PASS-CHOICE-PLAN.md
+            picked = resolve_choice()
+            if picked:
+                got.append(f"pass-choice:{picked[:12]}")
+            else:
+                tap(400, 950); time.sleep(1.5)
+            continue
         if "確定" in text and any(k in text for k in ("金幣", "寶石", "外卡", "魔法", "稀有", "精良", "史詩", "傳奇", "普通")):
             tap(400, 1274); time.sleep(2); continue
         free = sorted([l for l in ocr() if l["text"].strip() == "領取" and (l["x0"] + l["x1"]) / 2 < 300],
@@ -317,6 +324,66 @@ def drain_pass(max_claims=25):
         print(f"  [pass-free] 領取 at ({b['cx']},{b['cy']})")
         tap(b["cx"], b["cy"]); got.append("pass-free:領取"); time.sleep(3.5)
     return got
+
+
+# ---------------------------------------------------------------- choice tiers
+# Pass choice tiers (March 2026 rework: first one offers 4 options, the rest 2) ask you to pick ONE reward.
+# Priority is fixed by docs/PASS-CHOICE-PLAN.md and is driven by what actually blocks the ladder: copies, not gold.
+#   P0 rare wildcard > P1 common wildcard > P2 rare deck card (Mini PEK.K.A > Fireball > Musketeer > Giant)
+#   > P3 common deck card (Knight > Spear Goblins) > P4 gold > P5 chest > P6 currency > P7 cosmetics
+CHOICE_PICKS = (
+    ("稀有魔法外卡", 0),
+    ("普通魔法外卡", 1),
+    ("魔法外卡", 1),
+    ("迷你皮卡", 2),
+    ("火球", 3),
+    ("火槍手", 4),
+    ("巨人", 5),
+    ("騎士", 6),
+    ("哥布林投矛手", 7),
+    ("金幣", 8),
+    ("寶箱", 9),
+    ("魔法碎片", 10),
+    ("勇者幣", 11),
+)
+# anything here means the panel belongs to the PAID track - back out, claim nothing
+CHOICE_PAID = ("透過皇室通行券解鎖", "獲取通行券", "升級！")
+
+
+def resolve_choice():
+    """Pick the option that best serves the upgrade plan, then confirm.
+
+    Returns the label picked, or None if the panel was paid or unreadable.
+    """
+    text = " ".join(l["text"] for l in ocr())
+    if any(k in text for k in CHOICE_PAID) and "選擇獎勵" in text and "領取" not in text:
+        print("  [choice] paid-track panel - backing out")
+        sh(f"adb -s {SERIAL} shell input keyevent 4")
+        time.sleep(2)
+        return None
+    best, best_rank = None, 99
+    for line in ocr():
+        t = line["text"].strip()
+        if len(t) < 2 or t in ("選擇獎勵", "確定", "領取獎勵"):
+            continue
+        for word, rank in CHOICE_PICKS:
+            if word in t and rank < best_rank:
+                best, best_rank = line, rank
+    if not best:
+        print("  [choice] no recognisable option - leaving it alone")
+        return None
+    cx, cy = int(best["cx"]), int(best["cy"])
+    print(f"  [choice] picking '{best['text'][:20]}' (rank {best_rank}) at ({cx},{cy})")
+    sh(f"adb -s {SERIAL} shell input tap {cx} {cy}")
+    time.sleep(2)
+    shot()
+    if "確定" in " ".join(l["text"] for l in ocr()):
+        for l in ocr():
+            if l["text"].strip() == "確定":
+                sh(f"adb -s {SERIAL} shell input tap {int(l['cx'])} {int(l['cy'])}")
+                break
+        time.sleep(2.5)
+    return best["text"]
 
 
 def run(explore_only=False, do_pass=False):

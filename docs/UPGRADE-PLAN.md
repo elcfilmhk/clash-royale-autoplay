@@ -68,3 +68,22 @@ The identity method works and needs no vision model and no manual labelling: ORB
 card art. Wire it into `autoplay/cards_hist.py` as a calibration step so `DECK` in `autoplay/cards.py` matches the
 8 cards actually in the deck, then re-run the paired leaderboard before spending more ladder matches — every
 result recorded so far was produced by an engine that thought it was holding different cards.
+
+---
+
+## Pass `選擇獎勵` choices feed this plan (2026-12-06)
+
+The Royale Pass choice tiers are now a first-class source of the thing that actually blocks the deck — **copies**.
+Pick order (full rationale in `docs/PASS-CHOICE-PLAN.md`):
+
+1. **稀有魔法外卡** — closes Mini P.E.K.K.A 9/10, Fireball 3/4, and feeds Musketeer/Giant
+2. **普通魔法外卡** — closes Knight 13/50, Spear Goblins 4/20
+3. rare deck card, in order **Mini P.E.K.K.A > Fireball > Musketeer > Giant**
+4. common deck card, **Knight > Spear Goblins**
+5. gold (only once a card is copy-complete — Archers and Minions already are)
+6. chest, then currency, never cosmetics
+
+Current deck state after this season's claims: gold **74,649**, gems **320**, level **56**,
+Mini P.E.K.K.A **9/10**, Fireball **3/4**, Archers **12/10 (ready)**, Minions **36/20 (ready)**,
+稀有魔法外卡 **×100 banked**. Four cards are one click from an upgrade; the only blocker left is the
+commander-era UI hiding the card detail panel from automation.
