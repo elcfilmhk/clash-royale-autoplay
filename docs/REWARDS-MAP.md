@@ -242,3 +242,23 @@ tapping loops). Count a claim only on a gold/gem/level/copies delta.
   resource deltas are progress
 - `你已完成獎勵之路` does **not** mean the badge will reach zero: it is the crown count feeding the `17/20`
   Lucky Loop bar, which only battles move
+
+### 12. Walk result — 2026-12-06 (1 → 90 attempt)
+
+| | value |
+|---|---|
+| Gold | 74,949 → **76,444** (+1,495 across the walks) |
+| Gems | 320 |
+| Collection level | 63 |
+| Pass crown badge | 38 → **33** (5 tiers claimed) |
+| Season progress | 17/20 |
+| Crown chest | refreshes in 5h28m |
+| Trophies / clan | 660 · 無部落 |
+
+Credited claims happened at **tiers 13, 15, 40, 38** — all in the low band, consistent with the rule that the left
+`領取` is alive below ~55 and inert above ~56.
+
+**Known automation gap:** a `領取` tap near the bottom of the track can land on the lobby **trophy panel**
+(`X25 / 750 / 1000 / 700 / 660 / 625` + `獎盃數達到…`). The recovery that works is one tap on `確定` (400,1290),
+then `400,950` to clear the hint bubble, then `578,221` to reopen the pass — in that order. Recovery loops that
+skip the `確定` step stall indefinitely.
