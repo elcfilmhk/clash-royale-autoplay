@@ -1,0 +1,108 @@
+# Rewards map — where the free stuff actually is
+
+Measured on device `R83W90N98RB` (SM-X115), screen **800×1340**, accounts state:
+trophies 660 (Arena 3), collection level 49, gold 63,704, gems 285, no clan.
+
+This file exists because a year of automated runs reported **"nothing to claim"** while a claimable
+Royale Pass tier sat in plain sight. The cause was a wrong button, not a missing reward. Every rule
+below is written from a failed attempt, so treat deviations as bugs, not as style.
+
+---
+
+## 1. Royale Pass — free column (the one that was missed)
+
+```
+[ tier 73 ]  領取獎勵(centre, PAID)        750 (paid)
+     領取 (x≈141, FREE)   ← this one
+```
+
+| element | position | truth |
+|---|---|---|
+| pass entry | `皇室通行券` text, top-right of arena | locate by **text**; the coordinate moves between seasons |
+| **free claim** | small `領取`, **x ≈ 141**, one per tier | **this is the real free reward** |
+| paid chooser | big `領取獎勵`, centre (x ≈ 236) | opens `選擇獎勵` → every option replies `透過皇室通行券解鎖！` / `獲取通行券！` |
+| paid column | x ≥ 540, includes `升級！` | never tap |
+| progress | crown badge at the top of the pass | falls when tiers are claimed (observed **90 → 84**) |
+
+**Claim flow:** tap left `領取` → chest appears (`點擊打開`) → tap chest → card/currency panel →
+`確定` at (400,1274) → next tier. Repeat, scrolling the track down to expose more tiers.
+
+**Verified in one pass:** +717 gold, +971 gold, +15 gems, Spear Goblins cards,
+**稀有魔法外卡 ×100** (Rare Magic Wildcard ×100 — converts to any rare card), collection level **48 → 49**.
+Gold 62,016 → 63,704 · gems 270 → 285 · crown badge 90 → 84.
+
+**Payment trap:** `(579,222)` has opened the pass and has also opened a **Google Play cash-payment sheet**.
+Read the screen after every tap; on `Google Play` / `付款` / `購買` press BACK immediately and verify gold and
+gems are unchanged before doing anything else.
+
+---
+
+## 2. Trophy panel — the red `2` is not a reward count
+
+| element | position | truth |
+|---|---|---|
+| trophy panel | right of `對戰`, **(660,1035)** | opens `遊戲模式` (Game Modes) |
+| `榮耀之路` card | left card in that menu | Trophy Road reward track — **card would not open** from taps at its label or centre; treat as unverified |
+| `合成奇兵` | middle card, `倒數計時：24天1小時`, `新！` | the new merge mode — one of the 2 alerts |
+| `競技模式 → 天梯` | bottom, `獎盃數達到13000即可解鎖` | locked at 13,000 trophies |
+
+The **red `2`** counted two `新！` flags: the new merge mode (*"歡迎來到合成奇兵！"*) and a commander unlock
+(*"新統帥已解鎖！皇室國王"*). Opening each consumed the badge and **granted nothing**. Never report a badge
+as a pending reward.
+
+---
+
+## 3. Collection Level track
+
+- Entry: top-left `領取` badge at **(157,38)**.
+- Milestones every 10 levels; `領取` sits to the right of a milestone row.
+- State at time of writing: **48** with `已領取` on 40 and 50; next reward at **60**.
+- The claim that took level 48 → 49 came from the pass, not from this track.
+
+## 4. Shop — card market
+
+- Entry: shop tab **(90,1286)**, needs a **double tap** (the first only wakes the tab bar).
+- Three rotating card packs. The free one shows **`免費！`**.
+- Taken this cycle: `迷你皮卡 X4 已收集！`, `萬箭齊發 X2 已購買！`, `哥布林 X10 已購買！`.
+- Refresh timer observed: **11h43m** — nothing to do until it rolls.
+- Rows scroll **horizontally**; the page scrolls vertically.
+
+## 5. Chests and time gates
+
+| gate | observed | action |
+|---|---|---|
+| crown chest | `皇冠 離刷新還有 11h44m` | wait |
+| chest 2 | `1天4小時` | wait |
+| 魔法幸運寶箱 | `達到4階競技場可升級` | needs Arena 4 |
+| shop refresh | `11h43m` | wait |
+| pass season | `1天4小時` left | crowns expire with the season — spend them |
+| 合成奇兵 mode | `24天1小時` left | new mode, not a reward |
+
+---
+
+## What actually gates deck progress
+
+Copies, not gold. Deck state: Knight 5 · Archers 3 · Minions 3 · Spear Goblins 4 · Fireball 4 · Giant 5 ·
+Mini P.E.K.K.A **5 (9/10 copies)** · Musketeer 5. Gold 63,704 is idle because every card reports
+`needs copies`.
+
+The **Rare Wildcard ×100** claimed from the pass removes that blocker for rare cards. Spending path:
+Cards tab → the card → `升級` → `確認`. Wildcards convert on the upgrade prompt.
+
+## Automation
+
+`tools/claim_rewards.py` — OCR-driven, no hardcoded click points for rewards.
+
+- `--explore` surveys without claiming.
+- `--pass` also drains the Royale Pass free column (`drain_pass()`).
+- Refuses to act unless the lobby is confirmed, so a run colliding with a match is a no-op.
+- Aborts on any purchase screen.
+- **Never taps (401,1318)** — that is the `對戰` battle button and can start a match.
+
+Scheduled: cron `72d5e86094c0`, 09:00 and 21:00 HKT, local delivery.
+
+## Reporting rule
+
+Three signals, strongest first: **resource delta** on the top bar → **crown badge drop** → a completed-state
+string (`已領取` / `已獲得` / `已解鎖！` / `已購買！`). `獲得` alone is not evidence — it appears inside
+`升級後還可獲得 10`. A run that cannot show one of the three must say `nothing new`.

@@ -1,3 +1,14 @@
+# STATUS
+
+> **Rewards update — 2026-12-06.** The account was leaving real rewards unclaimed because the automation
+> tapped the **centre** `領取獎勵` on the Royale Pass (a *paid* chooser: `選擇獎勵` → `透過皇室通行券解鎖！`)
+> while the **free claim is the small `領取` on the LEFT of each tier (x ≈ 141)**. One corrected pass claimed
+> **+1,688 gold, +15 gems, Spear Goblins cards and 稀有魔法外卡 ×100**, and moved collection level **48 → 49**
+> (gold 62,016 → 63,704, gems 270 → 285, crown badge 90 → 84). Full map, traps and verification rules:
+> **`docs/REWARDS-MAP.md`**. That wildcard set is what unblocks Mini P.E.K.K.A, which gold alone could not.
+
+## History
+
 # STATUS — 2026-12-03 (evening)
 
 One page of where this project is, what has been measured, and what is known to be unreliable.
