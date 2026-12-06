@@ -29,15 +29,49 @@ class Strategy:
     # economy
     elixir_reserve: float = 2.0          # never go below this when defending
     cycle_at: float = 9.5                # dump a cheap card at this elixir
+    # Opening window. cycle_at is a "never leak elixir" rule for the mid-game, but at 0-20 s it reads as
+    # "stand still while the opponent pushes": measured series losses had 7 deploys and 0 damage while the
+    # wins had 16-65 deploys and 9.6k-13.8k damage. Inside this window the bot plays the cheapest card as
+    # soon as it is affordable instead of waiting for a full bar.
+    opening_seconds: float = 20.0
+    opening_margin: float = 0.15         # affordability margin used inside the opening window (see runner)
+    win_condition: str = "Giant"    # the card the strategy is built around (drives hold-for-wincon below)
+    hold_for_wincon: bool = True    # do not cycle away elixir that the win condition needs
+    wincon_min_elixir: float = 9.0  # elixir the win condition needs before it may be played
     cycle_target: tuple = (250, 900)     # where a cycle card goes
     # counterpush
     counterpush: bool = False
+    support_gap: int = 90               # how far behind an advancing unit the support is placed
+    defensive_posture: bool = False      # opt-in: suppress attack modes when a tower is below 75%
+    defence_max_cost: int = 4            # never spend a 5+ elixir card (the win condition) on defence
+    rush_enabled: bool = False            # attack hard when the opponent is provably out of elixir
+    rush_when_their_elixir_below: float = 3.0
+    rush_min_elixir: float = 6.0
+    rush_target_y: int = 700             # rush lands at the bridge, never at our own back
+    spell_lead_px: int = 25               # aim this far past the median enemy unit (they walk toward our tower)
+    tower_hp_max: int = 2400              # princess tower HP, for the "how many spells left" count
+    fireball_damage: int = 300
+    arrows_damage: int = 120
+    spell_finish_urgent: bool = False     # late game: hit a low tower even if its bar is not tiny yet
+    spell_finish_after: float = 150.0     # match seconds after which finishing counts as urgent
+    spell_finish_below_urgent: int = 40
+    attack_floor_enabled: bool = False    # push when the bar is full even if we are still defending
+    attack_floor_elixir: float = 9.0
+    attack_floor_max_danger: int = 150
+    rush_max_threat_width: int = 120     # incoming bar width below which a rush may still go (about 1.5 units)
+    combo_over_minor_defence: bool = True  # support a live push instead of answering one small unit
+    minor_threat_width: int = 45          # total enemy bar width below which a threat is "minor"
+    measured: str = ""                   # ladder record, so a reverted variant states why
+    river_y: int = 520                   # y of the river; units above it are across, on their side
+    combo_min_elixir: float = 3.0         # elixir needed to reinforce troops already across the river
+    support_join_y: int = 700            # furthest back a river-crossing reinforcement may be placed
     counterpush_min_elixir: float = 4.0
     counterpush_unit_y: int = 620        # our unit above this y = it is attacking
     # v4: tower-aware play
     lane_targeting: bool = False         # push the lane whose enemy princess tower is weakest
     tower_bar_full: int = 83             # bar width of an undamaged princess tower
     layered_defence: bool = False        # allow a second defender when the threat is big
+    push_needs_support_elixir: bool = False   # Giant push also requires elixir for the card that follows it
     defend_y_min: int = 700              # intercept band on our side (river ~700, towers ~838)
     defend_y_max: int = 800
     # v5: air handling + tower finisher
@@ -675,6 +709,501 @@ V73 = Strategy(
 )
 REGISTRY["7.3"] = V73
 
+V75 = Strategy(
+    version="7.5.0",
+    name="ranged-cycle-reaches-the-river",
+    notes=("Same strategy as v7.3 with one placement change. Measured on the frames the bot itself saw: our "
+           "units were on the enemy half of the board in 1 of 102 frames (match 1) and 2 of 117 (match 2), and "
+           "both matches dealt 0 tower damage. Cause: the cycle placed Archers and Musketeer at y=1047, our own "
+           "back line, so they had ~700 px to walk and died on the way - the cycle could never chip. v7.5 keeps "
+           "everything else identical (cycle_at 8.0, Giant gate untouched) and moves the two ranged cards to "
+           "y=760, just behind the bridge, so a cycle card can actually reach a tower."),
+    win_condition="cycle",
+    defence_enabled=True,
+    spells_enabled=True,
+    elixir_reserve=2.0,
+    air_aware=True,
+    giant_min_elixir=9.0,
+    giant_max_enemy_units=0,
+    push_clears="field",
+    giant_target_y=754,
+    cycle_at=8.0,
+    cycle_target=(355, 754),
+    cycle_split=True,
+    cycle_lanes=(330, 470),
+    cycle_y=838,
+    cycle_y_by_name={"Giant": 754, "Mini P.E.K.K.A": 754, "Knight": 838, "Minions": 760,
+                     "Archers": 760, "Musketeer": 760, "Fireball": 420, "Arrows": 460},
+    defend_intercept_dy=0,
+    counterpush=False,
+    lane_targeting=True,
+    layered_defence=False,
+    spell_finish_below=0,
+    bridge_push_at=0.0,
+)
+REGISTRY["7.5"] = V75
+
+V76 = Strategy(
+    version="7.6.0",
+    name="giant-enabled-cycle",
+    notes=("v6.3's churn, but with the deck's only win condition actually playable. Measured reason: in 12 recent "
+           "matches PUSH Giant fired 0 times, every loss dealt exactly 0 tower damage, and two of eight deck slots "
+           "(Giant 5, Fireball 4) were never played because the cycle always takes the cheapest card - 34 of 40 "
+           "deploys came from one slot in one match. v7.6 keeps cycle_at 6.0, no defence, no spells and the same "
+           "cycle placement, but sets giant_min_elixir to 9.0, allows the push when OUR half is clear "
+           "(push_clears='our_half', at most one enemy unit) instead of demanding an empty field, and holds elixir "
+           "for the Giant instead of dumping it at 6."),
+    win_condition="giant",
+    hold_for_wincon=True,
+    wincon_min_elixir=9.0,
+    defence_enabled=False,
+    spells_enabled=False,
+    elixir_reserve=2.0,
+    air_aware=False,
+    giant_min_elixir=9.0,
+    giant_max_enemy_units=1,
+    push_clears="our_half",
+    giant_target_y=754,
+    cycle_at=6.0,
+    cycle_target=(250, 900),
+    cycle_y=900,
+    defend_intercept_dy=0,
+    counterpush=False,
+    lane_targeting=True,
+    layered_defence=False,
+    spell_finish_below=0,
+    bridge_push_at=0.0,
+)
+REGISTRY["7.6"] = V76
+
+V78 = Strategy(
+    version="7.8.0",
+    name="giant-cycle-plus-defence",
+    notes=("v7.6 with defence switched on, which is the one thing every measurement points at. Evidence: after "
+           "fixing Giant depth (16/16 pushes at the river instead of behind our tower), the 43% idle freeze and "
+           "elixir waste (100% of generated elixir spent, 3% leaked), the record was still 1W-4L and 3 of the 4 "
+           "losses scored ZERO crowns while conceding 1-3. Every loss logs defends=0 because defence_enabled was "
+           "False - not because sensing failed. This variant answers threats in our half with a cheap card and "
+           "keeps the Giant push otherwise."),
+    win_condition="giant",
+    hold_for_wincon=True,
+    wincon_min_elixir=9.0,
+    defence_enabled=True,
+    spells_enabled=False,
+    elixir_reserve=1.5,
+    air_aware=True,
+    giant_min_elixir=9.0,
+    giant_max_enemy_units=1,
+    push_clears="our_half",
+    giant_target=(400, 754),
+    giant_target_y=754,
+    cycle_at=6.0,
+    cycle_target=(250, 900),
+    cycle_y=900,
+    defend_intercept_dy=0,
+    defend_y_min=800,
+    defend_y_max=1010,
+    counterpush=False,
+    lane_targeting=True,
+    layered_defence=False,
+    spell_finish_below=0,
+    bridge_push_at=0.0,
+)
+REGISTRY["7.8"] = V78
+
+V79 = Strategy(
+    version="7.9.0",
+    name="adaptive-modes",
+    notes=("Switches mode inside the match instead of running one policy. Research (beatdown and counterpush "
+           "guides) plus the project's own logs agree on two things the bot has never done: it never pairs cards "
+           "(1 of 271 deploys within 3 s of another) and it sends the tank alone. v7.9 keeps v7.8's defence, adds "
+           "SUPPORT behind whatever is already walking, and moves the Giant to our own back (y=950) so support "
+           "can join it instead of the Giant arriving at the river alone. Modes, in ladder order: DEFEND a threat "
+           "in our half -> SUPPORT an advancing unit -> PUSH the Giant -> CYCLE the cheapest card."),
+    win_condition="giant",
+    hold_for_wincon=True,
+    wincon_min_elixir=9.0,
+    defence_enabled=True,
+    spells_enabled=False,
+    elixir_reserve=1.5,
+    air_aware=True,
+    giant_min_elixir=9.0,
+    giant_max_enemy_units=1,
+    push_clears="our_half",
+    giant_target=(400, 950),
+    giant_target_y=950,
+    counterpush=True,
+    counterpush_unit_y=800,
+    counterpush_min_elixir=4.0,
+    support_gap=90,
+    cycle_at=6.0,
+    cycle_target=(250, 900),
+    cycle_y=900,
+    defend_intercept_dy=0,
+    defend_y_min=800,
+    defend_y_max=1010,
+    lane_targeting=True,
+    layered_defence=False,
+    spell_finish_below=0,
+    bridge_push_at=0.0,
+)
+REGISTRY["7.9"] = V79
+
+V716 = Strategy(
+    version="7.16.0",
+    name="adaptive-archetype",
+    notes=("v7.9 + spells that read the opponent. Jerry's replay: densest cluster 15 units inside 120 px, and the "
+           "opponent's pool was a swarm deck (136 skeletons, 132 goblins, 80 minions). No single high-damage card "
+           "answers that - Fireball at 4 elixir does. So spells are on, Fireball is preferred on dense clusters "
+           "(n>=4) regardless of price, and the cluster radius/thresholds adapt to the archetype the opponent model "
+           "infers: swarm widens the radius and lowers the bar, beatdown raises it and keeps elixir home."),
+    win_condition="giant",
+    hold_for_wincon=True,
+    wincon_min_elixir=9.0,
+    defence_enabled=True,
+    spells_enabled=True,
+    arrows_min_targets=3,
+    fireball_min_targets=2,
+    fireball_min_elixir=4.0,
+    spell_allow_enemy_side=True,
+    cluster_px=120,
+    elixir_reserve=1.5,
+    air_aware=True,
+    giant_min_elixir=9.0,
+    giant_max_enemy_units=1,
+    push_clears="our_half",
+    giant_target=(400, 950),
+    giant_target_y=950,
+    counterpush=True,
+    counterpush_unit_y=800,
+    counterpush_min_elixir=4.0,
+    combo_min_elixir=3.0,
+    support_gap=90,
+    support_join_y=700,
+    river_y=520,
+    cycle_at=6.0,
+    cycle_target=(250, 900),
+    cycle_y=900,
+    defend_intercept_dy=0,
+    defend_y_min=800,
+    defend_y_max=1010,
+    defence_max_cost=4,
+    lane_targeting=True,
+    layered_defence=False,
+    bridge_push_at=0.0,
+)
+REGISTRY["7.16"] = V716
+
+V717 = Strategy(
+    version="7.17.0",
+    name="archetype-plus-rush",
+    notes=("v7.16 + rush. Jerry: 'if he is out of elixir and we have elixir, spend all and rush - he cannot defend'. "
+           "The opponent model already counts what he spent; elixir_now() turns that into an UPPER BOUND on what he "
+           "still holds (regen 1/2.8s capped at 10x, minus spend). RUSH fires only when even that optimistic bound is "
+           "<= 3 and we hold >= 6, aiming at his weakest tower's lane - and never while a threat is already in our "
+           "half, because that is a rush counter-push waiting to happen."),
+    win_condition="giant",
+    hold_for_wincon=True,
+    wincon_min_elixir=9.0,
+    defence_enabled=True,
+    spells_enabled=True,
+    arrows_min_targets=3,
+    fireball_min_targets=2,
+    fireball_min_elixir=4.0,
+    spell_allow_enemy_side=True,
+    cluster_px=120,
+    rush_enabled=True,
+    rush_when_their_elixir_below=3.0,
+    rush_min_elixir=6.0,
+    elixir_reserve=1.5,
+    air_aware=True,
+    giant_min_elixir=9.0,
+    giant_max_enemy_units=1,
+    push_clears="our_half",
+    giant_target=(400, 950),
+    giant_target_y=950,
+    counterpush=True,
+    counterpush_unit_y=800,
+    counterpush_min_elixir=4.0,
+    combo_min_elixir=3.0,
+    support_gap=90,
+    support_join_y=700,
+    river_y=520,
+    cycle_at=6.0,
+    cycle_target=(250, 900),
+    cycle_y=900,
+    defend_intercept_dy=0,
+    defend_y_min=800,
+    defend_y_max=1010,
+    defence_max_cost=4,
+    lane_targeting=True,
+    layered_defence=False,
+    bridge_push_at=0.0,
+)
+REGISTRY["7.17"] = V717
+
+V718 = Strategy(
+    version="7.18.0",
+    name="attack-floor",
+    notes=("v7.17 + an attack floor, because blocks 5-12 measured 0-4 pushes against 62-109 defences and won 31%. The "
+           "threat-visible-at-600 fix made 'our half is clear' effectively never true, so the Giant was never spent "
+           "and every loss scored zero crowns. When the bar reaches 9 elixir and the incoming force is under 150 px "
+           "of bar width, the bot now pushes anyway - full elixir spent on defence is elixir spent on nothing."),
+    win_condition="giant", hold_for_wincon=True, wincon_min_elixir=9.0,
+    defence_enabled=True, spells_enabled=True, arrows_min_targets=3, fireball_min_targets=2,
+    fireball_min_elixir=4.0, spell_allow_enemy_side=True, cluster_px=120,
+    rush_enabled=True, rush_when_their_elixir_below=3.0, rush_min_elixir=6.0,
+    attack_floor_enabled=True, attack_floor_elixir=9.0, attack_floor_max_danger=150,
+    elixir_reserve=1.5, air_aware=True, giant_min_elixir=9.0, giant_max_enemy_units=1,
+    push_clears="our_half", giant_target=(400, 950), giant_target_y=950,
+    counterpush=True, counterpush_unit_y=800, counterpush_min_elixir=4.0, combo_min_elixir=3.0,
+    support_gap=90, support_join_y=700, river_y=520,
+    cycle_at=6.0, cycle_target=(250, 900), cycle_y=900,
+    defend_intercept_dy=0, defend_y_min=800, defend_y_max=1010, defence_max_cost=4,
+    lane_targeting=True, layered_defence=False, bridge_push_at=0.0,
+)
+REGISTRY["7.18"] = V718
+
+V719 = Strategy(
+    version="7.19.0",
+    name="spell-aim-and-finish",
+    notes=("v7.18 + the two things Jerry saw in his replay: spells aimed at the CENTROID could land in the gap "
+           "between units (they now aim at the median MEMBER plus a 25 px lead, because troops walk toward our "
+           "tower), and nothing counted how many spells a dying tower still needs. Bar width is proportional to "
+           "remaining HP, so the FINISH branch now reports 'needs~N' and engages URGENT late in the match when a "
+           "tower is under 40 px even if it is not yet tiny."),
+    win_condition="giant", hold_for_wincon=True, wincon_min_elixir=9.0,
+    defence_enabled=True, spells_enabled=True, arrows_min_targets=3, fireball_min_targets=2,
+    fireball_min_elixir=4.0, spell_allow_enemy_side=True, cluster_px=120,
+    spell_lead_px=25, tower_hp_max=2400, fireball_damage=300, arrows_damage=120,
+    spell_finish_below=20, spell_finish_min_elixir=4.0,
+    spell_finish_urgent=True, spell_finish_after=150.0, spell_finish_below_urgent=40,
+    rush_enabled=True, rush_when_their_elixir_below=3.0, rush_min_elixir=6.0, rush_target_y=700,
+    attack_floor_enabled=True, attack_floor_elixir=9.0, attack_floor_max_danger=150,
+    elixir_reserve=1.5, air_aware=True, giant_min_elixir=9.0, giant_max_enemy_units=1,
+    push_clears="our_half", giant_target=(400, 950), giant_target_y=950,
+    counterpush=True, counterpush_unit_y=800, counterpush_min_elixir=4.0, combo_min_elixir=3.0,
+    support_gap=90, support_join_y=700, river_y=520,
+    cycle_at=6.0, cycle_target=(250, 900), cycle_y=900,
+    defend_intercept_dy=0, defend_y_min=800, defend_y_max=1010, defence_max_cost=4,
+    lane_targeting=True, layered_defence=False, bridge_push_at=0.0,
+)
+REGISTRY["7.19"] = V719
+
+V710 = Strategy(
+    version="7.10.0",
+    name="adaptive-plus-defensive-posture",
+    defensive_posture=True,
+    notes=("v7.9 with one added rule, from its own series: both losses were 3-CROWN losses while the bot was pushing "
+           "(one spent 103 elixir attacking and still lost three towers). When a princess tower is already below "
+           "75% the attack modes are suppressed - no Giant push, no support - and the bot only defends and cycles, "
+           "so it builds before it commits. Healthy towers behave exactly like v7.9."),
+    win_condition="giant",
+    hold_for_wincon=True,
+    wincon_min_elixir=9.0,
+    defence_enabled=True,
+    spells_enabled=False,
+    elixir_reserve=1.5,
+    air_aware=True,
+    giant_min_elixir=9.0,
+    giant_max_enemy_units=1,
+    push_clears="our_half",
+    giant_target=(400, 950),
+    giant_target_y=950,
+    counterpush=True,
+    counterpush_unit_y=800,
+    counterpush_min_elixir=4.0,
+    support_gap=90,
+    cycle_at=6.0,
+    cycle_target=(250, 900),
+    cycle_y=900,
+    defend_intercept_dy=0,
+    defend_y_min=800,
+    defend_y_max=1010,
+    lane_targeting=True,
+    layered_defence=False,
+    spell_finish_below=0,
+    bridge_push_at=0.0,
+)
+REGISTRY["7.10"] = V710
+
+V711 = Strategy(
+    version="7.11.0",
+    name="adaptive-plus-spells",
+    notes=("v7.9 with spells switched on, because the only reason they were off was inherited from the v6.3 cycle "
+           "baseline and justified by a simulator that cannot gate anything (it models level 11 against an account "
+           "at levels 1-3 and produces 0/60 zero-damage matches where live produces 8/13). Replay evidence says the "
+           "opponent actually plays swarm decks: the ONNX detector finds 17-20 units on single frames of a recorded "
+           "ladder loss (skeletons, goblins, spear goblins, minions, a brawler and a bomber), which is exactly what "
+           "Arrows at 3 elixir is for. Fires on >=3 clustered units within 120 px, on either side of the river."),
+    win_condition="giant",
+    hold_for_wincon=True,
+    wincon_min_elixir=9.0,
+    defence_enabled=True,
+    spells_enabled=True,
+    arrows_min_targets=3,
+    fireball_min_targets=4,
+    spell_allow_enemy_side=True,
+    cluster_px=120,
+    elixir_reserve=1.5,
+    air_aware=True,
+    giant_min_elixir=9.0,
+    giant_max_enemy_units=1,
+    push_clears="our_half",
+    giant_target=(400, 950),
+    giant_target_y=950,
+    counterpush=True,
+    counterpush_unit_y=800,
+    counterpush_min_elixir=4.0,
+    support_gap=90,
+    cycle_at=6.0,
+    cycle_target=(250, 900),
+    cycle_y=900,
+    defend_intercept_dy=0,
+    defend_y_min=800,
+    defend_y_max=1010,
+    lane_targeting=True,
+    layered_defence=False,
+    spell_finish_below=0,
+    bridge_push_at=0.0,
+)
+REGISTRY["7.11"] = V711
+
+V712 = Strategy(
+    version="7.12.0",
+    name="adaptive-plus-spells-plus-finish",
+    notes=("v7.11 plus finishing kills: Fireball/Arrows straight at an enemy tower whose bar is nearly gone (<=20 px "
+           "of the 83 px full bar) once 4 elixir is available, before any other decision. This was unreachable "
+           "before: senses threw away enemy towers with w < 40, i.e. every damaged tower, so the finish branch had "
+           "nothing to fire at even when spell_finish_below was set. The bar filter is now >=6 px, and the spell is "
+           "aimed at the tower's own y instead of a hardcoded 210."),
+    win_condition="giant",
+    hold_for_wincon=True,
+    wincon_min_elixir=9.0,
+    defence_enabled=True,
+    spells_enabled=True,
+    arrows_min_targets=3,
+    fireball_min_targets=4,
+    spell_allow_enemy_side=True,
+    cluster_px=120,
+    spell_finish_below=20,
+    spell_finish_min_elixir=4.0,
+    elixir_reserve=1.5,
+    air_aware=True,
+    giant_min_elixir=9.0,
+    giant_max_enemy_units=1,
+    push_clears="our_half",
+    giant_target=(400, 950),
+    giant_target_y=950,
+    counterpush=True,
+    counterpush_unit_y=800,
+    counterpush_min_elixir=4.0,
+    support_gap=90,
+    cycle_at=6.0,
+    cycle_target=(250, 900),
+    cycle_y=900,
+    defend_intercept_dy=0,
+    defend_y_min=800,
+    defend_y_max=1010,
+    lane_targeting=True,
+    layered_defence=False,
+    bridge_push_at=0.0,
+)
+REGISTRY["7.12"] = V712
+
+V713 = Strategy(
+    version="7.13.0",
+    name="combo-when-across",
+    measured="1W-5L over 6 ladder matches",
+    notes=("v7.12 plus grouping: when troops of ours are already across the river, reinforcing them outranks "
+           "everything except finishing a tower and answering a threat, at 3 elixir instead of 4. The bug this "
+           "fixes is geometric - the support target was clamped to y >= 700 (our own half), so a card meant to help "
+           "a unit standing at y=430 landed 270 px behind it, arrived late and fought alone. Cross-river "
+           "reinforcements now land at the river's edge (y ~ 480-700) and walk into the fight."),
+    win_condition="giant",
+    hold_for_wincon=True,
+    wincon_min_elixir=9.0,
+    defence_enabled=True,
+    spells_enabled=True,
+    arrows_min_targets=3,
+    fireball_min_targets=4,
+    spell_allow_enemy_side=True,
+    cluster_px=120,
+    spell_finish_below=20,
+    spell_finish_min_elixir=4.0,
+    elixir_reserve=1.5,
+    air_aware=True,
+    giant_min_elixir=9.0,
+    giant_max_enemy_units=1,
+    push_clears="our_half",
+    giant_target=(400, 950),
+    giant_target_y=950,
+    counterpush=True,
+    counterpush_unit_y=800,
+    counterpush_min_elixir=4.0,
+    combo_min_elixir=3.0,
+    support_gap=90,
+    support_join_y=700,
+    river_y=520,
+    cycle_at=6.0,
+    cycle_target=(250, 900),
+    cycle_y=900,
+    defend_intercept_dy=0,
+    defend_y_min=800,
+    defend_y_max=1010,
+    lane_targeting=True,
+    layered_defence=False,
+    bridge_push_at=0.0,
+)
+REGISTRY["7.13"] = V713
+
+V714 = Strategy(
+    version="7.14.0",
+    name="combo-with-real-tower-bars",
+    measured="0W-6L over 6 ladder matches",
+    notes=("v7.13 with the tower detector fixed. v7.13's six-match series was 1W-5L even though every new behaviour "
+           "fired (SPELL 1-3, COMBO 0-3, FINISH 1-4 per match), and match 4 fired four FINISH spells and scored zero "
+           "crowns. Cause: the enemy-tower detector reported FOUR bars on a board with three - (556,165,33), "
+           "(612,184,88), (215,188,83), (595,252,37) on one recorded frame - including an 88 px bar against an 83 px "
+           "full-health reference. FINISH was aiming at phantom wounded towers. Bars are now held to <= 1.1x full "
+           "and detections within 70 px are merged, which leaves the two real princess towers."),
+    win_condition="giant",
+    hold_for_wincon=True,
+    wincon_min_elixir=9.0,
+    defence_enabled=True,
+    spells_enabled=True,
+    arrows_min_targets=3,
+    fireball_min_targets=4,
+    spell_allow_enemy_side=True,
+    cluster_px=120,
+    spell_finish_below=20,
+    spell_finish_min_elixir=4.0,
+    elixir_reserve=1.5,
+    air_aware=True,
+    giant_min_elixir=9.0,
+    giant_max_enemy_units=1,
+    push_clears="our_half",
+    giant_target=(400, 950),
+    giant_target_y=950,
+    counterpush=True,
+    counterpush_unit_y=800,
+    counterpush_min_elixir=4.0,
+    combo_min_elixir=3.0,
+    support_gap=90,
+    support_join_y=700,
+    river_y=520,
+    cycle_at=6.0,
+    cycle_target=(250, 900),
+    cycle_y=900,
+    defend_intercept_dy=0,
+    defend_y_min=800,
+    defend_y_max=1010,
+    lane_targeting=True,
+    layered_defence=False,
+    bridge_push_at=0.0,
+)
+REGISTRY["7.14"] = V714
+
 V74 = Strategy(
     version="7.4.0",
     name="giant-race-no-defence",
@@ -720,3 +1249,74 @@ def get(version: str) -> Strategy:
     if minor:
         return max(minor, key=lambda s: tuple(int(x) for x in s.version.split(".")))
     raise KeyError(f"unknown strategy version: {version}")
+
+
+# --- v7.20: answer a single ground-only melee unit with air, and meet it in front of the tower -------------
+V720 = Strategy(
+    version="7.20.0",
+    name="air-counter",
+    notes=("v7.9 + Jerry's report: a single Mini P.E.K.K.A walked in and sat in our half for 182 of 200 frames "
+           "chipping a tower. Two changes: (1) against ground-only melee (Mini P.E.K.K.A, Prince, Knight, "
+           "Valkyrie, Giant, Hog, Barbarians, skeletons, goblins) the engine now answers with Minions - air, "
+           "immune to them, and out-damages them; (2) the defender is placed 50 px TOWARD our tower from the "
+           "threat, so it body-blocks on the approach instead of spawning under a unit already at the tower."),
+    defence_enabled=True,
+    air_aware=True,
+    elixir_reserve=1.5,
+    defend_intercept_dy=50,        # land in front of the threat, on the tower side
+    defend_y_min=780,
+    defend_y_max=1060,
+    spells_enabled=True,
+    spell_finish_below=20,
+    spell_finish_min_elixir=4,
+    fireball_min_elixir=4.0,
+)
+REGISTRY["7.20"] = V720
+
+
+# --- v7.21: v7.9 exactly, plus the defence fixes. v7.20 was a trap -------------------------------
+# v7.20 was constructed as a fresh Strategy(), so every field I did not name quietly took the CLASS DEFAULTS
+# rather than v7.9's values: cycle_at 9.5 instead of 6.0, giant_min_elixir 8.0 instead of 9.0, giant_target
+# y=940 instead of 950. Block 29 (1W-4L) therefore tested "v7.9 + defence fix" only in name. v7.21 clones
+# v7.9 attribute-for-attribute and then changes ONLY the defence targeting.
+V721 = Strategy(**{k: v for k, v in vars(REGISTRY["7.9"]).items() if not k.startswith("_")})
+V721.version = "7.21.0"
+V721.name = "v79-defence-fixed"
+V721.notes = ("v7.9 (adaptive-modes) with nothing changed except the three defence defects Jerry's replay exposed: "
+              "(1) defenders land BETWEEN the threat and our tower instead of behind it [floor threat.y+20, window "
+              "780-1060, intercept +50]; (2) ground-only melee (Mini P.E.K.K.A/Prince/Knight/Valkyrie/Giant/Hog) is "
+              "answered with Minions, which they cannot hit; (3) every other v7.9 number is preserved exactly, so a "
+              "result change is attributable to the defence fix and not to silently inherited defaults.")
+V721.defend_intercept_dy = 50
+V721.defend_y_min = 780
+V721.defend_y_max = 1060
+REGISTRY["7.21"] = V721
+
+
+# --- v7.22: only push the Giant with support behind it -----------------------------------------------
+V722 = Strategy(**{k: v for k, v in vars(REGISTRY["7.21"]).items() if not k.startswith("_")})
+V722.version = "7.22.0"
+V722.name = "push-with-support"
+V722.notes = ("v7.21 + a conversion gate. Across 29 v7.21 games, 12 of 17 losses scored ZERO crowns while deploys "
+              "per game were identical in wins and losses (median 40.5 vs 37.0), so the problem is not over-committing "
+              "but failing to convert: the log shows a Giant pushed at 7.58 elixir in 3x overtime, leaving 2.5 elixir "
+              "behind it, so no support card ever arrived and it died alone. A Giant push now also requires ~2.5 "
+              "elixir left for the follow-up card unless none is in hand.")
+V722.push_needs_support_elixir = True
+REGISTRY["7.22"] = V722
+
+
+# --- v7.23: play from 3 elixir, not 6 ------------------------------------------------------------
+# Measured: v7.21 2610 s idle over 29 games, v7.22 1661 s over 18 (about 90 s of doing nothing per game), plus
+# losses at 5, 11, 12 and 21 deploys. cycle_at was 6.0, so outside the 20 s opening the bot refused to touch a
+# card until the bar had SIX elixir. At 2.8 s per elixir, every defence that spent down to 4-5 bought it 3-6 s of
+# standing still, and a defended push that cost 10 elixir parked it entirely. A human plays from 3 - the cost of
+# the cheapest card in hand.
+V723 = Strategy(**{k: v for k, v in vars(REGISTRY["7.22"]).items() if not k.startswith("_")})
+V723.version = "7.23.0"
+V723.name = "play-from-three"
+V723.notes = ("v7.22 + cycle_at 6.0 -> 3.0. Idle time was ~90 s per game and blocks produced 5-, 11-, 12- and 21-deploy "
+              "matches because the bot would not play a card below six elixir after the 20 s opening. It now plays "
+              "whenever the cheapest card in hand is affordable, subject to the 1.5 reserve and the 4 s win-condition hold.")
+V723.cycle_at = 3.0
+REGISTRY["7.23"] = V723

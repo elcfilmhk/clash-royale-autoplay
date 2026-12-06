@@ -8,16 +8,26 @@ import numpy as np
 from PIL import Image
 from scipy import ndimage
 
-from .cards_hist import build as build_tpl, match
+from .cards_hist import build as build_tpl, match, score_matrix, assign
 
 Y0, Y1 = 120, 1080     # includes the enemy tower bars (~y150-200); HUD (>1080) excluded
 UNIT_Y0 = 260          # a *unit* bar must be below this (above it are enemy tower bars)
-OUR_HALF_Y = 770          # below this = our side of the river (tower bars sit at y~838)
+UNIT_Y1 = 1030         # and above this: the king tower bar sits at y~1077 and was being read as a unit,
+                       # which produced an impossible "land" point (397,1077) on card after card and made
+                       # the placement audit look like 7 tiles of error when the cards were fine
+OUR_HALF_Y = 700          # Compromise, measured. 770 ignored a massed push until it was nearly on the tower;
+                          # 600 made "our half is clear" almost never true, which silently disabled the Giant
+                          # push and took the record from 42% (blocks 1-6) to 24% (blocks 7-14). 700 keeps the
+                          # extra warning without starving the attack.
 BAR_ROW = 1312
-# Measured in a live battle by tools/calibrate_hand.py (tap sweep): the four hands sit 140 px apart at
-# x = 200, 340, 480, 620. The old constants (272/414/556/698) were ~75 px right of every card, which is
-# why taps landed on the gap or the neighbouring card and silently did nothing.
-SLOTS = [(200, 1190), (340, 1190), (480, 1190), (620, 1190)]
+# Measured from the recorded battle frames, not from a tap sweep. Averaging 12 frames and profiling the
+# card-body band (y 1150-1260) shows four bright plateaus separated by dark gaps at x = 320, 472, 616:
+#   card 1 body x 200-312 (centre 256)   card 2 x 328-464 (centre 396)
+#   card 3 body x 480-608 (centre 540)   card 4 x 624-716 (centre 676)
+# and the card's vertical span is y 1112-1268. The earlier constants (200/340/480/620) were the cards' LEFT
+# EDGES, so every crop and every tap sat half a card to the left - the reason hand reads were garbage.
+# A tap sweep cannot find centres: any tap inside the card plays it, so it only tells you a card is there.
+SLOTS = [(256, 1190), (396, 1190), (540, 1190), (676, 1190)]
 
 
 def quant(x, y):
@@ -78,15 +88,26 @@ class Senses:
 
         # hand
         pil = Image.fromarray(img)
+        # Identity by ASSIGNMENT, not per-slot argmax. A deck holds one copy of each card, so a real hand can
+        # never show the same card twice - but reading slots independently produces exactly that
+        # ('Knight, Knight, Knight, Knight' in the probe logs), because a mis-scored slot collapses onto a
+        # neighbour's card. Scoring every slot against every card and taking the best injective assignment
+        # makes duplicates impossible by construction and keeps the whole deck's cost as a cross-check.
+        centres = [cx for cx, _ in SLOTS]
+        S = score_matrix(pil, self.tpl, centres, SLOTS[0][1], 68, 78)
+        idx, total, second = assign(S)
+        # How committed is the decoder to THIS hand? The gap between the best and second-best injective
+        # assignment. Per-slot margins were meaningless (they ignored the injectivity constraint and came out
+        # negative in 11 of 48 slots); this one is measured against a genuinely different hand.
+        _gap = None if second != second else round(float(total - second), 3)   # NaN-safe
+        self.hand_score = round(float(total), 2)
+        self.hand_gap = _gap
+        self.hand_amb = bool(_gap is not None and _gap < 0.15)
         hand = []
         for i, (cx, cy) in enumerate(SLOTS):
-            # Per-slot calibration. Fixed slot centres drift with the UI (measured: best match for the
-            # third card sat ~30 px left of the constant), and a mis-aimed tap plays the neighbouring card
-            # or nothing at all - the deploy probe caught deploys whose elixir drop did not match the card.
-            # Fixed centres (measured by tapping, see tools/calibrate_hand.py). A per-slot sweep for the best
-            # match was tried and REMOVED: each slot drifted independently, two slots could converge on the same
-            # card and the hand then read 'Archers, Archers, Knight, Minions' - a hand no deck can hold.
-            b, s = match(pil, self.tpl, cx, cy, 68, 78)
+            j = idx[i]
+            name, cost, _h = self.tpl[j]
+            other = max((S[i, k] for k in range(len(self.tpl)) if k != j), default=0.0)   # informational only
             used_x = cx
             # Playability, straight from the pixels. Clash Royale greys a card out when the player cannot
             # afford it and leaves the slot blank for a few frames while the next card slides in. Tapping
@@ -95,8 +116,12 @@ class Senses:
             sat = float((crop.max(axis=2) - crop.min(axis=2)).mean())
             val = float(crop.mean())
             ready = (sat >= 26.0) and (val >= 55.0)
-            hand.append({"slot": i + 1, "name": b[1], "cost": int(b[2]), "x": used_x, "y": cy,
-                         "conf": round(b[0], 2), "margin": round(b[0] - s[0], 2),
+            # Per-slot ambiguity: how much this slot's chosen card beats the best OTHER card for that slot.
+            # The frame-global flag made the engine's "prefer confident cards" filter inert.
+            _slot_margin = float(S[i, j] - other)
+            hand.append({"slot": i + 1, "name": name, "cost": int(cost), "x": used_x, "y": cy,
+                         "conf": round(float(S[i, j]), 2), "margin": round(_slot_margin, 3),
+                         "amb": bool(_slot_margin < 0.12),
                          "sat": round(sat, 1), "val": round(val, 1), "ready": ready})
 
         # bars
@@ -122,9 +147,25 @@ class Senses:
                 units.append(b)
         self.prev = raw
 
-        units = [u for u in units if u["y"] >= UNIT_Y0]
+        units = [u for u in units if UNIT_Y0 <= u["y"] <= UNIT_Y1]
+        enemies = [u for u in units if u["side"] == "enemy"]
+        # Second opinion on enemy troops: the HP-bar detector is blind during real pushes (measured
+        # 0-1 enemy units on frames containing a P.E.K.K.A), so an ONNX unit detector can add the ones
+        # it missed. Opt-in: CRA_ONNX_UNITS=1.
+        if os.environ.get("CRA_ONNX_UNITS") == "1":
+            try:
+                from . import onnx_units
+                for e in onnx_units.enemy_units(img):
+                    if any(abs(u["x"] - e["x"]) < 60 and abs(u["y"] - e["y"]) < 60 for u in enemies):
+                        continue
+                    enemies.append(e)
+                    units.append(e)
+            except Exception:
+                pass
+
         # --- track units across frames; a river crossing away from a bridge means AIR ---
         BRIDGES = (215, 610)
+        new_enemy = []
         for u in units:
             best = None
             for t in self.tracks:
@@ -143,30 +184,36 @@ class Senses:
                 u["air"] = t.get("air")
             else:
                 self.tracks.append({"id": self._next_id, "x": u["x"], "y": u["y"], "side": u["side"],
-                                    "air": None, "crossed": False, "seen": 1})
+                                    "air": None, "crossed": False, "seen": 1,
+                                    "name": u.get("name")})
                 self._next_id += 1
                 u["air"] = None
+                # a NEW enemy track = one card he played: hand this to the opponent model, which counts
+                # each unit once (frames would otherwise count the same body dozens of times).
+                if u["side"] == "enemy":
+                    new_enemy.append(dict(u))
         self.tracks = [t for t in self.tracks if abs(t["y"] - 800) < 400][-40:]
 
         enemies = [u for u in units if u["side"] == "enemy"]
 
-        # Second opinion on enemy troops: the HP-bar detector is blind during real pushes (measured
-        # 0-1 enemy units on frames containing a P.E.K.K.A), so an ONNX unit detector can add the ones
-        # it missed. Opt-in: CRA_ONNX_UNITS=1.
-        if os.environ.get("CRA_ONNX_UNITS") == "1":
-            try:
-                from . import onnx_units
-                for e in onnx_units.enemy_units(img):
-                    if any(abs(u["x"] - e["x"]) < 60 and abs(u["y"] - e["y"]) < 60 for u in enemies):
-                        continue
-                    enemies.append(e)
-                    units.append(e)
-            except Exception:
-                pass
-
         threats = [u for u in enemies if u["y"] > OUR_HALF_Y]
-        enemy_towers = [b for b in raw if b["side"] == "enemy" and b["y"] < 300 and b["w"] >= 40]
+        # A damaged tower has a SHORTER bar, so a "w >= 40" filter deletes exactly the towers worth finishing:
+        # at 83 px full, 40 px is already half health and 25 px is a tower one spell from falling. Keep any bar
+        # wide enough to be a bar (>=6 px) and let the strategy decide what is damaged.
+        # A princess tower produces several bar-like detections (bar, body edge, and sometimes a stray), so the
+        # raw list can hold four "towers" when the board has three - measured on a recorded frame: (556,165,33),
+        # (612,184,88), (215,188,83), (595,252,37), where 88 px exceeds the 83 px full bar. That made FINISH spells
+        # fire four times in one match and score zero crowns, because it aimed at a phantom "wounded" tower.
+        # Keep plausible bars only, then merge detections whose centres are close, preferring the wider (truer) bar.
+        _cand = [b for b in raw if b["side"] == "enemy" and b["y"] < 300
+                 and 6 <= b["w"] <= int(getattr(self, "tower_bar_full", 83) * 1.1)]
+        enemy_towers = []
+        for b in sorted(_cand, key=lambda b: -b["w"]):
+            if any(abs(b["x"] - t["x"]) < 70 and abs(b["y"] - t["y"]) < 70 for t in enemy_towers):
+                continue
+            enemy_towers.append(b)
         our_towers = [b for b in raw if b["side"] == "ours" and 780 < b["y"] < 900]
         return {"elixir": elix, "elixir_conf": elix_conf, "hand": hand, "enemy_units": enemies,
+                "new_enemy": new_enemy,
                 "threats": threats, "towers": towers, "all_units": units,
                 "enemy_towers": enemy_towers, "our_towers": our_towers}
