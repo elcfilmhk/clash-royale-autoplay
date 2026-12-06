@@ -87,3 +87,27 @@ Current deck state after this season's claims: gold **74,649**, gems **320**, le
 Mini P.E.K.K.A **9/10**, Fireball **3/4**, Archers **12/10 (ready)**, Minions **36/20 (ready)**,
 稀有魔法外卡 **×100 banked**. Four cards are one click from an upgrade; the only blocker left is the
 commander-era UI hiding the card detail panel from automation.
+
+---
+
+## Executed 2026-12-06 — four upgrades, wildcard route found
+
+The `收藏` / `牌組` card detail holds the wildcard control that finishes a short-of-copies upgrade: a small purple
+card icon with a red badge at the **lower-left of the upgrade row, ≈ (285,1174)**. It opens `升級選項`
+(`稀有魔法外卡 n/20` / 寶石, each with `使用` at ≈572,904), and confirming the `轉換魔法外卡` dialog at (400,876)
+fills the missing copies.
+
+| card | before | after | how |
+|---|---|---|---|
+| **Mini P.E.K.K.A** | 5級 9/10 | **6級** 0/20 | 1 rare wildcard + 4,000 gold |
+| **Fireball** | 3級 3/4 | **5級** 0/10 | 1 rare wildcard + gold |
+| **Archers** | 3級 24/10 | **4級** 14/20 | copies ready, 500 gold |
+| **Minions** | 4級 39/20 | **5級** 19/50 | copies ready, 150 gold |
+
+Gold 74,649 → **73,899** · gems 320 · collection level **59** · rare wildcards 100 → **98**.
+
+Mini P.E.K.K.A is now the deck's highest-level troop (damage 472, HP 868) — the tank-killer that the whole
+v7.20/v7.22 defensive rework was built around is finally levelled above the opponents it was losing to.
+
+**Rule learned the hard way:** a visible `升級` button is not evidence an upgrade is possible; only a changed level
+badge is.
