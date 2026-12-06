@@ -135,3 +135,28 @@ of the pass screen** when a season ends. That button is a legitimate catch-up cl
 **Current blocker:** that chest screen did not respond to taps, swipes, a long press, or a force-stop + relaunch
 (the game then showed `失去連線 請重新登入` and restored to the same chest). **Nothing was credited**; balances
 stayed at gold 63,704 / gems 285. Recorded as stuck, not as claimed.
+
+### 7. The pass bottom `領取` works — it is a chest sequence, not a single reward
+
+Correcting the earlier "stuck" note: the mystery-chest screen **does** open, it just needs repeated taps **on the
+chest body** (y ≈ 500–760, x ≈ 300–520), and each chest hands over one reward before the next appears. The
+sequence from one pass-bottom `領取`:
+
+| # | reward |
+|---|---|
+| 1 | 金幣 ×100 |
+| 2 | 亡靈 (Minions) ×36 → `可以升級了！` |
+| 3 | 金幣 ×400 |
+| 4 | 火球 (Fireball) 3/4 |
+| 5 | 火槍手 (Musketeer) 5/10 |
+| 6 | 骷髏墓碑 ×2, 120/2, `可以升級了！` |
+| 7 | 骷髏兵 (Skeletons) 162/2 |
+| 8 | 騎士 (Knight) 13/50 |
+| 9 | 弓箭手 (Archers) 12/10, `可以升級了！` |
+| 10 | 哥布林牢籠 (Goblin Cage) 10/2, `可以升級了！` |
+| 11 | 金幣 ×400 |
+
+**Totals verified:** gold **63,704 → 67,704 (+4,000)**, pass crown badge **84 → 67**, collection level **49 → 53**,
+cards owned 15 → 16 (瓦基麗武神 Valkyrie **已解鎖！** from the collection-level `領取` at (156,39) → (580,430)).
+
+The collection-level badge works the same way: `領取` on the milestone row → chest → repeated chest taps.
