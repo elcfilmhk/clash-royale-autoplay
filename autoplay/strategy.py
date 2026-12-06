@@ -39,6 +39,8 @@ class Strategy:
     hold_for_wincon: bool = True    # do not cycle away elixir that the win condition needs
     wincon_min_elixir: float = 9.0  # elixir the win condition needs before it may be played
     cycle_target: tuple = (250, 900)     # where a cycle card goes
+    cycle_min_gap: float = 0.0           # v7.24: min seconds between two CYCLE deploys
+    same_card_gap: float = 0.0           # v7.25: min seconds before the same card may be deployed again
     # counterpush
     counterpush: bool = False
     support_gap: int = 90               # how far behind an advancing unit the support is placed
@@ -1320,3 +1322,33 @@ V723.notes = ("v7.22 + cycle_at 6.0 -> 3.0. Idle time was ~90 s per game and blo
               "whenever the cheapest card in hand is affordable, subject to the 1.5 reserve and the 4 s win-condition hold.")
 V723.cycle_at = 3.0
 REGISTRY["7.23"] = V723
+
+
+# --- v7.24: cycle is not a mono-repeat ------------------------------------------------------------
+# v7.23 fixed the ~90 s of idle by lowering cycle_at to 3.0, but a 3-cost Minions is affordable at exactly 3
+# elixir, so the gate never closed: block 40 logged 45 deploys in a single loss, "elixir: spent 16 vs generated 8
+# (192%)", and the same back-corner Minions was replayed every 3-4 s while the opponent walked a tank in. The
+# engine now floors the threshold at (card cost + 0.5) so a doubled bar cannot undercut the card, prefers a card
+# other than the one just cycled, and refuses to cycle twice inside cycle_min_gap.
+V724 = Strategy(**{k: v for k, v in vars(REGISTRY["7.23"]).items() if not k.startswith("_")})
+V724.version = "7.24.0"
+V724.name = "no-mono-cycle"
+V724.notes = ("v7.23 + cycle_at 3.0 -> 6.0, a 2.5 s cycle gap, a card floor of cost+0.5 and a no-repeat rule. "
+              "v7.23's 3.0 gate never closed because the cheapest card costs exactly 3: 45 deploys in one loss and "
+              "192% of generated elixir spent. Cycling still fires, but from six and never twice with the same card.")
+V724.cycle_at = 6.0
+V724.cycle_min_gap = 2.5
+REGISTRY["7.24"] = V724
+
+
+# --- v7.25: one card per two seconds -------------------------------------------------------------
+# v7.24's guard only covered CYCLE; block 41 showed the same Minions replaying through SUPPORT six times in ten
+# seconds because the hand reader still saw the spent slot (hand_conf 0.0-0.28). The engine now drops any decision
+# that repeats the previous card within same_card_gap, whatever rule produced it.
+V725 = Strategy(**{k: v for k, v in vars(REGISTRY["7.24"]).items() if not k.startswith("_")})
+V725.version = "7.25.0"
+V725.name = "one-card-per-tick"
+V725.notes = ("v7.24 + a global same-card guard: no card may be deployed twice inside 2 s, regardless of whether "
+              "CYCLE, SUPPORT or COMBO proposed it. Fixes the 6x Minions replay caused by low hand-reader confidence.")
+V725.same_card_gap = 2.0
+REGISTRY["7.25"] = V725

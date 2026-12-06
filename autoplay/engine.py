@@ -8,9 +8,20 @@ _HOLD = {"start": None, "last": 0.0}   # when the win-condition hold began, so i
 
 
 def clear_of_towers(x: int) -> int:
+    """Move a deploy off a tower WITHOUT pushing it into the map corner.
+
+    Block 43 logged SUPPORT placing Musketeer, Archers, Minions and Mini P.E.K.K.A at x=695-724 - the far right
+    edge - because a unit walking at x=640 is inside 85 px of the 620 tower and the old rule answered "tx + 85",
+    i.e. further out. A card dropped at the corner walks the length of the arena before it joins the push, so the
+    support arrives alone and dies. When both sides of the tower are legal, take the one nearer the lane centre.
+    """
     for tx in TOWER_X:
         if abs(x - tx) < 85:
-            return tx + 85 if x >= tx else tx - 85
+            out = tx + 85 if x >= tx else tx - 85
+            inw = tx - 85 if x >= tx else tx + 85
+            if 60 <= out <= 740 and 60 <= inw <= 740:
+                return inw if abs(inw - 400) <= abs(out - 400) else out
+            return max(60, min(740, out if 60 <= out <= 740 else inw))
     return max(60, min(740, x))
 
 
@@ -70,9 +81,11 @@ def _cluster(points, radius):
 
 
 _LANE = {"flip": 0}
+# v7.24: remember the last card the CYCLE rule played, so it cannot dump the same one back-to-back.
+_LAST = {"name": None, "t": -1e9}
 
 
-def decide(state, s) -> Optional[dict]:
+def _decide(state, s) -> Optional[dict]:
     """Return {card, target, reason} or None."""
     e = state["elixir"]
     hand = state["hand"]
@@ -415,7 +428,10 @@ def decide(state, s) -> Optional[dict]:
     # Elixir arrives 1x/2x/3x as the match clock runs; the cycle threshold is a share of the bar, so scale it
     # with the rate or the bot keeps hoarding while the opponent doubles up.
     _m = state.get("elixir_mult", 1.0) or 1.0
-    _thresh = s.cycle_at / _m
+    # A doubled bar must not halve the threshold below the card we are about to play: cycle_at 3.0 / 2 = 1.5
+    # meant the bot "cycled" at 1.5 elixir with a 3-cost Minions in hand, which is how block 40 logged 45 deploys
+    # and elixir spent 192% of what it generated. The floor is the card cost plus a small buffer.
+    _thresh = max(s.cycle_at / _m, float(cheapest["cost"]) + 0.5)
     # Opening: inside the first opening_seconds the bot deploys as soon as the cheapest card is affordable.
     # Waiting for a near-full bar at 0-20 s is what produced the 7-deploy, 0-damage losses: the opponent's
     # first push lands while we are still holding elixir, and the match is decided before the cycle starts.
@@ -462,6 +478,16 @@ def decide(state, s) -> Optional[dict]:
                     and e < (9.4 if _m2 < 2 else 9.9)):
                 return None
             _HOLD["start"] = None
+        # v7.24: a mono-repeat is not a cycle. Prefer any other affordable card, and refuse to re-enter
+        # inside cycle_min_gap seconds of the previous cycle deploy (defence is resolved earlier and is unaffected).
+        _gap = float(getattr(s, "cycle_min_gap", 0.0) or 0.0)
+        if _gap and (_elapsed - _LAST["t"]) < _gap:
+            return None
+        _alt = [h for h in hand if h["cost"] <= e and h["name"] != _LAST["name"]]
+        if _alt:
+            cheapest = min(_alt, key=lambda h: h["cost"])
+        _LAST["name"] = cheapest["name"]
+        _LAST["t"] = _elapsed
         target = getattr(s, "cycle_target", SAFE)
         why = f"{'OPENING ' if _opening else ''}CYCLE at {e} elixir"
         # v6.9: placement by role instead of one constant. A tank is worth sending to the bridge; a
@@ -487,3 +513,26 @@ def decide(state, s) -> Optional[dict]:
         return {"card": cheapest, "target": target, "reason": why}
 
     return None
+
+
+# --- v7.25: the same card cannot be deployed twice in a row --------------------------------------
+# Block 41 logged "SUPPORT Minions" six times in ten seconds (t=187.8 189.2 193.7 198.4 199.4 200.9) on 4.45
+# elixir. The hand reader reports hand_conf as low as 0.0-0.28, so after a deploy it still believes that slot is
+# in hand and every rule - SUPPORT, COMBO, CYCLE - replays it. Guarding CYCLE alone was not enough: the card was
+# re-entering through the support path. This is the last gate before a deploy is committed, so it covers every rule.
+_LASTDEPLOY = {"name": None, "t": -1e9}
+
+
+def decide(state, s) -> Optional[dict]:
+    d = _decide(state, s)
+    if not d:
+        return d
+    name = d["card"]["name"]
+    t = float(state.get("elapsed") or 0.0)
+    gap = float(getattr(s, "same_card_gap", 2.0) or 0.0)
+    if t < _LASTDEPLOY["t"] - 5.0:          # new match, elapsed restarted
+        _LASTDEPLOY["name"], _LASTDEPLOY["t"] = None, -1e9
+    if gap and name == _LASTDEPLOY["name"] and (t - _LASTDEPLOY["t"]) < gap:
+        return None
+    _LASTDEPLOY["name"], _LASTDEPLOY["t"] = name, t
+    return d
