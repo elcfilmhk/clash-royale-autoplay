@@ -310,3 +310,25 @@ on the same screen as the reward rows (`升級！` at ≈573,331), so a stray ta
 
 **Rules added:** never tap within ~100 px of `升級！`; never blind-tap `(400,1290)` while the game may be backgrounded
 (one run launched Zoom); confirm `皇室通行券` is on screen before any coordinate tap.
+
+### 16. Track exhausted — 2026-12-06 end of run
+
+Full sweep: **32 consecutive drags** from tier 90 to the bottom of the track returned **zero `領取` buttons** at any
+tier, with the pass badge pinned at **12**.
+
+Session totals from the badge work:
+
+| | start | end |
+|---|---|---|
+| Pass crown badge | 38 | **12** |
+| Gold | 74,949 | **82,325** (+7,376) |
+| Gems | 320 | **330** |
+| Collection level | 62 | 63 |
+
+**Conclusion:** every claimable tier on the free track has been taken (26 claims). The remaining 12 crowns are
+residue that no longer maps to a claimable tier — they feed the `17/20` Lucky Loop bar, which only battles move.
+**A non-zero badge is not evidence of unclaimed rewards.** Further sweeps are wasted effort; the only path to more
+Lucky Loop chests is winning matches.
+
+**Purchase-offer note:** the guarded loop made contact with the HK$88 offer **5 times** across all runs and backed out
+every time with BACK — **zero purchases**, balances verified unchanged after each.
