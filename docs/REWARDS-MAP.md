@@ -106,3 +106,32 @@ Scheduled: cron `72d5e86094c0`, 09:00 and 21:00 HKT, local delivery.
 Three signals, strongest first: **resource delta** on the top bar → **crown badge drop** → a completed-state
 string (`已領取` / `已獲得` / `已解鎖！` / `已購買！`). `獲得` alone is not evidence — it appears inside
 `升級後還可獲得 10`. A run that cannot show one of the three must say `nothing new`.
+
+---
+
+## 6. Trophy Road — official mechanics vs what this build exposes
+
+Read from Supercell support (`support.clashroyale.com` 榮耀之路 / 賽季榮耀之路 / 皇室通行券) on 2026-12-06:
+
+- **Rewards paid:** cards, **Wild Cards**, chests, gold, gems, emotes (Celebrating Knight @2,200 trophies,
+  Clapping Royal Ghost @4,000), trade tokens.
+- **Permanent and non-expiring.** One claim per milestone; milestones sit between arenas as well as at them.
+- **Arena gates** at 4,000 / 5,000 / 6,000 trophies protect against dropping below the gate. Crossing **4,000**
+  is the biggest single jump available from 660 (10,000 gold + 500 gems reported at that gate).
+- **Seasonal Trophy Road** unlocks at **14,000 trophies** + a completed normal road — not reachable at 660.
+- Supercell names the entry as "點擊遊戲主介面的競技場圖示".
+
+**What this build actually does (measured):**
+
+| attempt | result |
+|---|---|
+| trophy panel right of 對戰 **(660,1035)** | opens `遊戲模式`; its `榮耀之路` card (150,475) only dismisses the menu |
+| `對戰獲勝獎勵` banner **(401,427)** | opens the **crown-chest preview** — `寶箱內容`, `200%`, `更高等級，更多獎勵！`, refresh ~9h44m |
+| pass bottom `領取` **(567,885)** | **opened a mystery-chest reward screen** (3 stars, purple `?` chest, three gold `?` coins) |
+
+The third one matters: Supercell documents that unclaimed pass rewards surface as a **`領取` button at the bottom
+of the pass screen** when a season ends. That button is a legitimate catch-up claim — not the paid column.
+
+**Current blocker:** that chest screen did not respond to taps, swipes, a long press, or a force-stop + relaunch
+(the game then showed `失去連線 請重新登入` and restored to the same chest). **Nothing was credited**; balances
+stayed at gold 63,704 / gems 285. Recorded as stuck, not as claimed.
