@@ -1089,7 +1089,9 @@ class Runner:
         # A real match cannot end in under 30 s; and if it ended that fast with almost no plays, the "match" was
         # the PREVIOUS result screen being read as a game. Block 24 recorded a 21 s / 4-deploy loss that way, which
         # the old guard (exactly 0 deploys, under 20 s) let through.
-        if getattr(self, "_last_match_s", 99) < 30 and self.deploys <= 6:
+        # A real match cannot end inside 45 s. Block 41 booked a 33 s / 8-deploy "loss" against the previous result
+        # screen; the old guard (under 30 s AND <= 6 deploys) missed it by three seconds and two plays.
+        if getattr(self, "_last_match_s", 99) < 45 and self.deploys <= 10:
             print(f"  [stale] {self._last_match_s:.0f}s with 0 deploys - started on a result screen, "
                   f"not a match; discarding (this is not a loss)")
             self._clear_result_screen()
