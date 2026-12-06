@@ -4,6 +4,7 @@ from typing import Optional
 
 TOWER_X = (215, 610)      # our princess towers: never deploy inside these footprints
 SAFE = (250, 900)
+_HOLD = {"start": None, "last": 0.0}   # when the win-condition hold began, so it cannot run for 40 s
 
 
 def clear_of_towers(x: int) -> int:
@@ -447,8 +448,20 @@ def decide(state, s) -> Optional[dict]:
             # Hold only when the Giant is within reach of the current bar. Holding from 3 elixir froze the bot
             # for 12-40 s at a time (86% of all idle time in 11 recorded matches); holding from 6.5 costs a
             # couple of seconds and still banks the push.
-            if _wc_in_hand and e >= (_wc_need - 2.5) and e < _wc_need and e < (9.4 if _m2 < 2 else 9.9):
+            # HOLD BUDGET. Raising the bar to Giant+support (8.5) made the bot bank from 6.0, and block 37 logged
+            # 407 s of idle across six games (worst single gap 45 s) with matches of 5 and 12 deploys. Waiting is
+            # right for a few seconds and ruinous for forty: it hands the opponent a free lane while we sit on a
+            # full bar. Cap the wait at 4 s, then play the cycle card and bank again on the next rotation.
+            if _elapsed < _HOLD["last"] - 5.0:        # new match: elapsed restarts
+                _HOLD["start"] = None
+            _HOLD["last"] = _elapsed
+            if _HOLD["start"] is None:
+                _HOLD["start"] = _elapsed
+            _hold_ok = (_elapsed - _HOLD["start"]) < 4.0
+            if (_hold_ok and _wc_in_hand and e >= (_wc_need - 2.5) and e < _wc_need
+                    and e < (9.4 if _m2 < 2 else 9.9)):
                 return None
+            _HOLD["start"] = None
         target = getattr(s, "cycle_target", SAFE)
         why = f"{'OPENING ' if _opening else ''}CYCLE at {e} elixir"
         # v6.9: placement by role instead of one constant. A tank is worth sending to the bridge; a
