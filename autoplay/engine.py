@@ -1,3 +1,4 @@
+import json
 import os
 """Decision engine: interprets a Strategy against a Senses state."""
 from typing import Optional
@@ -550,6 +551,87 @@ def decide(state, s) -> Optional[dict]:
         defends = sum(1 for _, dd in log if dd)
         if is_def:
             # defence may exceed the offensive budget, but not without limit - 16/min is still 3x a human
+            if defends >= float(getattr(s, "max_defends_per_min", 16.0)):
+                return None
+        elif total >= cap:
+            return None
+        log.append((t, is_def))
+
+    _LASTDEPLOY["name"], _LASTDEPLOY["t"] = name, t
+    return d
+
+
+# --- v8.0: corpus placements + one-crown discipline -----------------------------------------------
+# Fitted on 155,706 IL battles. Two things came out of the fit that the bot can actually use:
+#
+#   * Placements. Per-card modal tile for winning teams, converted to screen px with the orientation the data
+#     actually has (team = TOP half: 86.3 % of team plays at y<16, opponent 13.3 %).
+#   * One-crown discipline. 58,263 of 83,045 wins (70 %) finish 1-0, 10,347 are 2-crown and 14,435 are 3-crown.
+#     The winning habit is to take ONE tower and then hold, not to keep trading into a second push.
+#
+# What the fit did NOT give: a rate or tempo rule. Winners and losers play at 8.33 vs 8.23 plays/min, the same
+# 4.0 s median gap, alone-rate 0.49 both, combo-rate 0.444 vs 0.452, defence lag 2.70 vs 2.75 s. Aggregate
+# behaviour does not separate them, which is why every rate-based build (v7.23-v7.26) landed in the same band.
+_CORPUS = None
+_POLICY_NAME = {"Giant": "giant", "Knight": "knight", "Musketeer": "musketeer", "Mini P.E.K.K.A": "mini-pekka",
+                "Archers": "archers", "Minions": "minions", "Spear Goblins": "spear-goblins", "Fireball": "fireball"}
+
+
+def corpus_placement(name):
+    """Back-of-house screen position for a card, from the corpus. None when unfitted."""
+    global _CORPUS
+    if _CORPUS is None:
+        try:
+            import os
+            path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data", "policy_il.json")
+            with open(path) as fh:
+                _CORPUS = json.load(fh).get("placements", {})
+        except Exception:
+            _CORPUS = {}
+    key = _POLICY_NAME.get(name)
+    if not key or key not in _CORPUS:
+        return None
+    return tuple(_CORPUS[key]["px"])
+
+
+def decide(state, s) -> Optional[dict]:          # noqa: F811 - deliberate re-wrap, see below
+    d = _decide(state, s)
+    if not d:
+        return d
+    name = d["card"]["name"]
+    t = float(state.get("elapsed") or 0.0)
+    gap = float(getattr(s, "same_card_gap", 2.0) or 0.0)
+    if t < _LASTDEPLOY["t"] - 5.0:
+        _LASTDEPLOY["name"], _LASTDEPLOY["t"] = None, -1e9
+    if gap and name == _LASTDEPLOY["name"] and (t - _LASTDEPLOY["t"]) < gap:
+        return None
+    reason = str(d.get("reason", ""))
+    is_def = reason.startswith("DEFEND")
+
+    # one-crown discipline: a destroyed tower leaves the list, so fewer than two enemy towers means we already
+    # hold a tower. From that point the game is won by defending it, not by trading into a second push.
+    if getattr(s, "one_crown_hold", False) and not is_def:
+        tw = state.get("enemy_towers") or []
+        if len([b for b in tw if b.get("w")]) < 2:
+            return None
+
+    # defence must answer the threat where it is; everything else uses the corpus placement
+    # Only PUSH and CYCLE take the corpus position. SUPPORT/COMBO must land where the push actually is - the
+    # modal Musketeer tile is (419,1166), the back wall, which is right for a fresh cycle and useless as support.
+    if (getattr(s, "use_corpus_placement", False) and not is_def
+            and (reason.startswith("PUSH") or reason.startswith("CYCLE") or reason.startswith("OPENING"))):
+        px = corpus_placement(name)
+        if px:
+            d["target"] = px
+            d["reason"] = reason + f" [corpus {px[0]},{px[1]}]"
+
+    cap = float(getattr(s, "max_deploys_per_min", 0.0) or 0.0)
+    if cap:
+        log = _RATE["log"]
+        log[:] = [(tt, dd) for tt, dd in log if t - tt < 60.0]
+        total = len(log)
+        defends = sum(1 for _, dd in log if dd)
+        if is_def:
             if defends >= float(getattr(s, "max_defends_per_min", 16.0)):
                 return None
         elif total >= cap:

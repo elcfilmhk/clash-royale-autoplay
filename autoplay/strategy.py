@@ -43,6 +43,8 @@ class Strategy:
     same_card_gap: float = 0.0           # v7.25: min seconds before the same card may be deployed again
     max_deploys_per_min: float = 0.0     # v7.26: rolling 60 s cap on non-defence deploys (0 = off)
     max_defends_per_min: float = 16.0    # v7.26: separate, looser cap for DEFEND deploys
+    use_corpus_placement: bool = False   # v8.0: PUSH/CYCLE use the fitted per-card tile
+    one_crown_hold: bool = False         # v8.0: after taking a tower, defend instead of pushing
     # counterpush
     counterpush: bool = False
     support_gap: int = 90               # how far behind an advancing unit the support is placed
@@ -1375,3 +1377,29 @@ V726.same_card_gap = 2.0
 V726.max_deploys_per_min = 8.0
 V726.max_defends_per_min = 16.0
 REGISTRY["7.26"] = V726
+
+
+
+# --- v8.0: corpus placement + one-crown discipline ------------------------------------------------
+# Fitted on 155,706 IL battles (analysis/fit_policy.py). The fit killed the rate hypothesis outright: winners and
+# losers play 8.33 vs 8.23 cards/min, the same 4.0 s gap, alone-rate 0.49 both, combo 0.444 vs 0.452, defence lag
+# 2.70 vs 2.75 s. Nothing aggregate separates them, which is why v7.23-v7.26 all landed in the same band.
+#
+# What the corpus does give:
+#   * per-card modal placements for winning teams, converted with the measured orientation (team = TOP half);
+#   * the 1-crown habit: 58,263 of 83,045 wins (70 %) end 1-0, so the plan is take one tower, then hold it.
+# The rate budget is off: it was fitted to a hypothesis the data refuted, and it starved the bot (0W-5L, 50-87 %
+# of elixir leaked at cap).
+V80 = Strategy(**{k: v for k, v in vars(REGISTRY["7.24"]).items() if not k.startswith("_")})
+V80.version = "8.0.0"
+V80.name = "corpus-placement-one-crown"
+V80.notes = ("v7.24 + corpus placements for PUSH/CYCLE and one-crown discipline: once an enemy tower is down the bot "
+             "stops pushing and defends. Rate cap removed - the 155k fit showed winners and losers play at the same "
+             "8.3 cards/min, so tempo was never the discriminator.")
+V80.cycle_at = 5.0
+V80.cycle_min_gap = 2.5
+V80.same_card_gap = 2.0
+V80.max_deploys_per_min = 0.0
+V80.use_corpus_placement = True
+V80.one_crown_hold = True
+REGISTRY["8.0"] = V80
