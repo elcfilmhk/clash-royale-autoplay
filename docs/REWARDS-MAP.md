@@ -160,3 +160,36 @@ sequence from one pass-bottom `領取`:
 cards owned 15 → 16 (瓦基麗武神 Valkyrie **已解鎖！** from the collection-level `領取` at (156,39) → (580,430)).
 
 The collection-level badge works the same way: `領取` on the milestone row → chest → repeated chest taps.
+
+---
+
+## 8. The verified runbook (the order that actually works)
+
+### Claim
+
+1. **Collection level:** `領取` at (157,38) → `領取` on the milestone row (580,430) → chest → `確定` (400,1274).
+2. **Royale Pass:** dismiss the `該選單包含…` hint bubble first (tap 400,950) — it covers the banner and eats the
+   tap — then tap `皇室通行券`.
+3. **Tap the small `領取` at x ≈ 141 on the LEFT of each tier.** Never the centre `領取獎勵` (paid chooser), never
+   x ≥ 500 (paid column).
+4. **Each `領取` is a chest SEQUENCE:** tap the chest body repeatedly — (410,560), (410,700), (330,620),
+   (490,620) — one reward per tap. One claim produced **eleven** rewards.
+5. `你已完成獎勵之路` ends the *track* only; **幸運循環** still owes daily `魔法幸運寶箱` (all elapsed days unlock
+   at once). Claim those before spending a choice tier.
+6. **`選擇獎勵`:** 4 options on the first choice tier, 2 afterwards. Priority in `docs/PASS-CHOICE-PLAN.md`.
+
+### Upgrade
+
+1. Cards tab (225,1286) → **`牌組` (240,146)** — **not** `組建`, which is the commander view.
+2. Deck 4×2 grid: x ≈ 123/307/489/672, rows y ≈ 510 / 807; copies counter ~47 px below the card.
+3. Card → `資訊` → detail with `升級` + gold cost.
+4. **Short of copies:** tap the **wildcard icon at ≈(285,1174)** — small purple card with a red badge, lower-left of
+   the upgrade row → `升級選項` → `使用` (≈572,904) → confirm `轉換魔法外卡` (400,876) → copies fill.
+5. Dismiss the reveal → `升級` (460,1132) → `確認` (459,978).
+6. Verify by the **level badge and stat deltas**. A visible `升級` button is **not** evidence an upgrade is possible.
+
+### Navigation lesson
+
+When a screen refuses to open, **change the scroll position before re-mapping coordinates**. Jerry's hint — scroll
+the pass until the `39` badge with the upward arrow is out of view — landed directly on the deck screen that
+`組建` never reached.
