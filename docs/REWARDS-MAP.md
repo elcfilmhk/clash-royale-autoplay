@@ -299,3 +299,14 @@ So **12 claims → +2,215 gold and +10 gems**, i.e. ~185 gold per claim on avera
 - the loop reliably nets 2–6 claims per pass before drifting onto the lobby **trophy panel**; recovery is
   `確定` (401,1289) → hint-bubble tap (400,950) → `578,221` to reopen
 - never blind-tap `400,1290` while the game may be backgrounded — on one run it launched Zoom instead
+
+### 15. SAFETY — the grind can drift onto the HK$88 purchase offer
+
+One batch ended on `全《皇室戰爭》最划算！…解鎖90多項獎勵！…HK$88.00 …確定` — the premium-pass purchase offer. It sits
+on the same screen as the reward rows (`升級！` at ≈573,331), so a stray tap near the upgrade banner reaches it.
+
+**Recovery: press BACK, never `確定`.** Verified afterwards: no purchase sheet appeared and balances were unchanged
+(gold 80,791 · gems 330), so nothing was bought.
+
+**Rules added:** never tap within ~100 px of `升級！`; never blind-tap `(400,1290)` while the game may be backgrounded
+(one run launched Zoom); confirm `皇室通行券` is on screen before any coordinate tap.
