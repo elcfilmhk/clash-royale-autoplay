@@ -32,8 +32,9 @@ pass free column).
 | **v6.3.0** | **cycle-only** | **10W / 4L** | **defence and spells disabled** — a plain cheapest-card cycle at 6 elixir, plus ONNX enemy sensing |
 | v6.4.0 | cycle-only+cell-search | **0W / 1L** | v6.3, but the simulator chooses **where** the card lands — it collapsed onto one forward cell and every troop died there; score needs a survivability term |
 
-**Milestone 1 — 5 consecutive wins: not yet. Best so far: 3.** Achieved 2026-12-03 with v6.3.0: three straight
-wins, 32/31/34 deploys, **0 defends in all three**, damage ~14,200 vs 1,700–4,800 (`runs/series-v63-three-wins.log`).
+**Milestone 1 — 5 consecutive wins: not yet. Best so far: 4** (v7.24). The earlier three-win run was v6.3.0:
+32/31/34 deploys, **0 defends in all three**, damage ~14,200 vs 1,700–4,800
+(`runs/series-v63-three-wins.log`).
 Cumulative live record across 52 matches: **19W–33L**, with v6.3.0 accounting for 10 of the 19 wins.
 
 The decisive change was not a new rule — it was **removing** rules. Against 60 real human attack sequences in
@@ -105,7 +106,7 @@ is a perception/decision-fidelity wall, not a parameter one, and it is where the
 
 | milestone | target | status |
 |---|---|---|
-| M1 | **5 consecutive ladder wins** | best so far **3** (v6.3.0, 2026-12-03) |
+| M1 | **5 consecutive ladder wins** | best so far **4** |
 | M2 | **7 consecutive wins** | not started — gated on M1 |
 | ongoing | card collection + upgrade plan | `docs/CARD-PLAN.md`, 4 unlocks from a Giant+Graveyard meta deck |
 | weekly | strategy review | Mondays 09:00: paired leaderboard **and** 60 real-replay opponents |
@@ -162,10 +163,11 @@ autoplay/
   live_state.py    pixel state -> RoyaleSim snapshot (reset spawns/tower_hp/elixir)
   cell_planner.py  rules pick the card, the simulator picks the cell
   runner.py        match loop, lobby handling, streak, result detection
+cr/                shared Obs/Action contract + read-only sim/live environment adapters
 simlab/            RoyaleSim lab: leaderboard, replay opponents, search, distill, archetypes
 strategies/        exported JSON per version
 tools/             collection OCR, card plan, replay check, strategy export, tower probe
-docs/              STATUS.md (state), PLAN-v2.md, CARD-PLAN.md, LANDSCAPE.md, experiments/
+docs/              STATUS.md (state), ARCHITECTURE-v3.md, CARD-PLAN.md, LANDSCAPE.md, experiments/
 runs/              results.jsonl + every series log
 ```
 
@@ -174,7 +176,8 @@ runs/              results.jsonl + every series log
 - **Search-chosen placement is new and unmeasured live.** Offline it is the strongest policy (86.7% vs real
   replay opponents), but the snapshot is approximate: unit HP is assumed full, the opponent's hand and elixir
   are unknown, and missed detections are missed.
-- **Card levels are still unknown** (`data/collection.json`), so the upgrade plan is a floor, not a budget.
+- **Collection data is still being reconciled** between `collection.json` and `decks.json`, so the upgrade
+  plan remains a floor rather than a budget.
 - Replay opponents **do not react** — their win rates are a proxy, not a forecast; the archetype screen
   (74–82% across deck types) shows the harness cannot test adaptation.
 - No opponent-elixir estimate, so "safe to push" is a proxy.

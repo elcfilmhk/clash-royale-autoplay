@@ -7,8 +7,9 @@ Supersedes `docs/PLAN-v2.md` §3 (workstream list). Keeps its evidence base; cha
 `docs/STATUS.md` remains the state-of-the-project. `docs/NEXT-STEPS.md` remains the live-policy plan and is
 **not** cancelled — v3 sits above it and reorders the work.
 
-Status of this document: **proposal**. Nothing in it has been measured. Every step below carries an
-acceptance test and a kill condition, in the same spirit as `NEXT-STEPS.md`.
+Status: **Step 1 implemented; steps 2-6 remain proposals.** Step 1 has an offline acceptance suite and keeps
+the old live path in production. Every later step still carries an acceptance test and kill condition, in the
+same spirit as `NEXT-STEPS.md`.
 
 ---
 
@@ -212,16 +213,16 @@ from (`tower_dealt`, `tower_lost`, `elixir_spent`, `crowns`), so step 6 can shap
 - Read-only: `live_env` observes and computes legal actions but does **not** touch. `autoplay/runner.py`
   keeps ownership of touch injection and the `--attended` guard.
 
-### 2.6 Migration map (step 1 only)
+### 2.6 Migration status
 
-| today | becomes |
-|---|---|
-| `autoplay/engine.py::decide(state, strategy)` | `cr/policy/rules.py::act(obs) -> Action` — league opponent, not the live brain |
-| `autoplay/cell_planner.py::refine` | `cr/policy/search.py::best_cell(obs, action)` |
-| `autoplay/live_state.py::build` | `cr/env/sim_env.py::from_obs(obs)` (snapshot for rollouts) |
-| `cell_planner.to_sim` / `to_screen` | `cr/contract.py::screen_to_tile` / `tile_to_screen` |
-| `simlab/runner.py::View` | `cr/env/sim_env.py::observe()` (View stays as a shim for old experiments) |
-| `simlab/search_core.py` | unchanged — the shared-score pattern this contract generalises |
+| component | step-1 status | later target |
+|---|---|---|
+| `autoplay/engine.py::decide(state, strategy)` | unchanged live path | `cr/policy/rules.py::act(obs) -> Action`, kept as a league opponent |
+| `autoplay/cell_planner.py::refine` | uses the shared tile conversion and score | `cr/policy/search.py::best_cell(obs, action)` |
+| `autoplay/live_state.py::build` | unchanged compatibility path; aliases come from the contract | `cr/env/sim_env.py` snapshot builder |
+| `cell_planner.to_sim` / `to_screen` | delegates to `cr/contract.py` | remove once no caller needs the shim |
+| `simlab/runner.py::View` | unchanged experiment API | `cr/env/sim_env.py::observe()` |
+| `simlab/search_core.py` | unchanged shared score | reused by deterministic search |
 
 `strategies/*.json` and `engine.py`'s threshold cascade survive untouched for the duration of step 1. The
 live bot must keep running on the old path while the new one is built, or step 1 cannot be validated.
@@ -242,6 +243,10 @@ Each is a script in `tools/`, runnable without the tablet.
 5. **Determinism.** Same seed, same action sequence → byte-identical `Obs` trace.
 6. **Old path intact.** `CRA_SEARCH_CELLS=0 python -m autoplay --version v6.3 --matches 1 --attended` behaves as
    before; the three `runs/` series logs remain reproducible.
+
+Implemented in `tools/test_contract.py` and exercised by `pytest tests/test_contract.py`. On 2026-12-07:
+tests 1-5 passed offline, and test 6 passed its import/legality checks plus the existing 23-test suite. A live
+device smoke run is still required before claiming full old-path runtime equivalence.
 
 ### 2.8 Kill conditions for step 1
 

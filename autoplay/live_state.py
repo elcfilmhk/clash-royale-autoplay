@@ -19,21 +19,13 @@ import royalesim
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "simlab"))
-import sim as S
+import sim as S  # noqa: E402
+from cr.contract import CARD_ALIASES  # noqa: E402
 
 TOWER_FULL = {"king": 4824, "princess": 3052}
 
 # Screen/OCR names -> RoyaleSim catalogue names (the catalogue says "Archer", the game says "Archers").
-ALIASES = {
-    "Archers": "Archer",
-    "Mini P.E.K.K.A": "MiniPekka",
-    "Mini Pekka": "MiniPekka",
-    "P.E.K.K.A": "Pekka",
-    "Mega Minion": "MegaMinion",
-    "Goblin Barrel": "GoblinBarrel",
-    "Skeleton Army": "SkeletonArmy",
-    "Baby Dragon": "BabyDragon",
-}
+ALIASES = CARD_ALIASES
 
 
 def _cid(name):

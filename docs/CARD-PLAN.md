@@ -6,9 +6,13 @@ RoyaleFish's `league_decks_web.json`; collection: `data/collection.json`).
 
 ## 1. Where the account is
 
-Owned (from the deck the bot plays): **Knight, Firecracker, Minions, Arrows, Fireball, Giant, MiniPekka,
-Valkyrie**. A battle hand also showed **Musketeer**, so the collection is probably larger than 8 — update
-`data/collection.json` from the Collection screen (level + copies) and re-run the planner.
+The collection data is not yet reconciled. `data/collection.json` identifies **10 owned cards and levels**,
+but copies are null. `data/decks.json` has newer per-deck level evidence and the live in-game deck:
+
+> Knight · Archers · Minions · Spear Goblins · Fireball · Giant · Mini P.E.K.K.A · Musketeer
+
+H4 remains open until one snapshot contains every owned card with `level` and `copies`, and the historical
+lab deck (`Firecracker`, `Valkyrie`) is no longer mistaken for the live deck.
 
 Meta decks: **358** loaded. The closest deck to this collection is **4 cards away**:
 
@@ -63,8 +67,8 @@ re-run after any collection change so the "closest deck" stays honest.
 ## 5. Honest limits
 
 - The meta list is **Nov 2026**; by the time the four unlocks happen it may have drifted. Re-run `--refresh`.
-- Card levels in `collection.json` are `null` until we read them from the game, so the gold estimate is a
-  floor, not a forecast.
+- `collection.json` and `decks.json` disagree on the owned set and some levels, so the gold estimate is still
+  a floor, not a forecast.
 - The planner optimises "fewest unlocks to a meta deck", not "strongest deck for our skill". A deck we can
   actually pilot (see the simulator results: simple cycle policies beat elaborate ones) may beat a
   technically-meta deck we play badly.
@@ -75,8 +79,8 @@ re-run after any collection change so the "closest deck" stays honest.
 | step | tool | state |
 |---|---|---|
 | levels + copy counts | `tools/read_collection.py` (Apple Vision OCR) | **works** — 6/6 cards on the deck view, `1級` / `25/4` tokens parsed |
-| card identity | `tools/label_cards.py` (numbered contact sheet → `data/card_labels.json`) | built, needs one pass over real crops |
-| writing `data/collection.json` | `read_collection.py --write` | wired, waiting on identity |
+| card identity | `tools/label_cards.py` / ORB matching | partially applied; 10 cards identified |
+| writing `data/collection.json` | `read_collection.py --write` | wired; needs a reconciled copies pass |
 
 **Blocker:** driving the game UI to the full Collection grid from a script is unreliable on this build — two
 attempts started unintended ladder matches (both played out and are in `runs/results.jsonl`), and the collection
@@ -90,9 +94,9 @@ Minions 3 · Arrows 3 · Fireball 4 · Giant 5 · Mini P.E.K.K.A 4 · Valkyrie 4
 
 ## What the account actually owns (read live 2026-12-04)
 
-Correction to an earlier reading in this session: the grid badges OCR as `1級`/`3級`, but the **card detail
-popup says `11級` / `13級`** — Vision drops the leading `1` on the badge. The account's cards are **level 11-13**,
-not level 1-3, and the earlier "all level 1-3" note was an OCR artifact, not a finding.
+The old "level 11-13" reading was withdrawn. The current files disagree on exact levels; `data/decks.json`
+contains the newer deck-badge corrections, while `data/collection.json` retains the earlier collection-screen
+snapshot. Do not quote either as final until H4 reconciles them.
 
 - **Cards collected: 10 of 123** (`已收集：10/123` in 我的牌庫 / card library).
 - Full library, resolved by ORB matching against RoyaleAPI card art (`tools/match_cards.py`): Knight, Archers,

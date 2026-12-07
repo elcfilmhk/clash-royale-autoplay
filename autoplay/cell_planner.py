@@ -29,15 +29,15 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "simlab"))
-import royalesim
+import royalesim  # noqa: E402
 
-import sim as S
-import search_core
-from . import live_state
+import sim as S  # noqa: E402
+import search_core  # noqa: E402
+from cr.contract import ARENA_H, ARENA_W, screen_to_tile, tile_to_screen  # noqa: E402
+from . import live_state  # noqa: E402
 
 HORIZON = int(os.environ.get("CRA_SEARCH_HORIZON", str(search_core.HORIZON)))
-SCREEN_W, SCREEN_H = 800.0, 1340.0
-TILES_X, TILES_Y = 18.0, 32.0
+TILES_X, TILES_Y = float(ARENA_W), float(ARENA_H)
 LEGACY = os.environ.get("CRA_PLANNER_LEGACY") == "1"
 _worker = None
 
@@ -74,11 +74,12 @@ def plan_stats():
 
 def to_sim(px, py):
     """Screen pixels -> sim tiles (y flipped: screen bottom is our side, sim low y is our side)."""
-    return (px / (SCREEN_W / TILES_X), TILES_Y - py / (SCREEN_H / TILES_Y))
+    return screen_to_tile(px, py)
 
 
 def to_screen(tx, ty):
-    return (int(tx * (SCREEN_W / TILES_X)), int((TILES_Y - ty) * (SCREEN_H / TILES_Y)))
+    px, py = tile_to_screen(tx, ty)
+    return int(px), int(py)
 
 
 def _score(blob, team, slot, x, y, horizon=HORIZON):
