@@ -109,9 +109,16 @@ def _decide(state, s) -> Optional[dict]:
     threats = sorted(state["threats"], key=lambda b: -b["y"])
     enemy_units = state["enemy_units"]
     our_units = [u for u in state["all_units"] if u["side"] == "ours"]
-    SPELLS = ("Arrows", "Fireball")
-    troops = [h for h in hand if h["name"] not in SPELLS] or hand
-    cheapest = min(troops, key=lambda h: h["cost"])
+    # One list for every spell in the game, not the two this deck happens to run: CYCLE must never pick any of
+    # them, and a future deck with Rocket or Poison must inherit that protection for free.
+    SPELLS = ("Arrows", "Fireball", "Rocket", "Zap", "Lightning", "Poison", "Freeze", "Mirror", "Tornado",
+              "Earthquake", "Snowball", "Giant Snowball", "Barbarian Barrel", "The Log", "Royal Delivery")
+    troops = [h for h in hand if h["name"] not in SPELLS]
+    # No `or hand` fallback: when the hand is all spells, `troops` is empty and that emptiness is the signal to
+    # hold. The fallback used to put the spells straight back in and let CYCLE spend a 4-elixir Fireball as a dump.
+    # `troops or hand` keeps this value defined when the hand is all spells; it only feeds the cycle THRESHOLD,
+    # never the choice of card. The CYCLE branch below returns before consuming it in that case.
+    cheapest = min(troops or hand, key=lambda h: h["cost"])
 
     # Defensive posture: how hurt are we? (sum of the princess-tower bars, each ~83 px at full)
     _ours = state.get("our_towers") or []
@@ -484,15 +491,14 @@ def _decide(state, s) -> Optional[dict]:
         _gap = float(getattr(s, "cycle_min_gap", 0.0) or 0.0)
         if _gap and (_elapsed - _LAST["t"]) < _gap:
             return None
-        # NEVER cycle a spell. This guard was written against `hand` (which contains Fireball) instead of
-        # `troops`, so a 4-elixir Fireball was chosen as "the cheap card to dump" 70+ times across recent runs -
-        # thrown at the enemy side with no target, never used as a spell. Spells are only correct on the cluster
-        # and tower-finish rules above, where a target has been measured.
+        # NEVER cycle a spell. The old guard selected from `hand`, which contains Fireball, so a 4-elixir Fireball
+        # was chosen as "the cheap card to dump" 70+ times and thrown at the enemy side with no target. The fix is
+        # structural - candidates come from `troops`, which excludes every spell - and the empty set is handled
+        # explicitly rather than falling back to the whole hand.
         _alt = [h for h in troops if h["cost"] <= e and h["name"] != _LAST["name"]]
-        if _alt:
-            cheapest = min(_alt, key=lambda h: h["cost"])
-        if cheapest["name"] in SPELLS:      # nothing but spells is playable: hold, do not waste one
-            return None
+        if not _alt:
+            return None                     # nothing but spells (or a repeat) is playable: bank, do not waste one
+        cheapest = min(_alt, key=lambda h: h["cost"])
         _LAST["name"] = cheapest["name"]
         _LAST["t"] = _elapsed
         target = getattr(s, "cycle_target", SAFE)

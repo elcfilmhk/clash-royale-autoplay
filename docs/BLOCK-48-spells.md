@@ -4,8 +4,12 @@ The observation was correct, and the cause was two defects stacked on top of eac
 
 ## Defect 1 — spells were switched off
 
-`spells_enabled=False` in every build from v6.3 onward. The cluster rule and the tower-finish rule never ran, so
-**nothing in the engine could spend a spell on a target**. No comment or doc records why it was turned off.
+`spells_enabled=False` from v7.21 onward — through 8.0, 9.0 and 9.1, i.e. every build that shipped a live ladder
+session. The cluster rule and the tower-finish rule never ran, so **nothing in the engine could spend a spell on a
+target**. No comment or doc records why it was turned off at 7.21.
+
+(Earlier correction: spells were ON for v7.0–7.5 and 7.11–7.20, so the first draft's claim of "off since v6.3 in
+every build" was wrong. The registry shows OFF in 6.3–6.9, 7.6, 7.8–7.10, 7.21–7.26, 8.0, 9.0, 9.1.)
 
 ## Defect 2 — the only path that could spend it was the cycle
 
