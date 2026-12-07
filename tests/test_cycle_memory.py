@@ -133,3 +133,48 @@ def test_defence_still_fires_while_memory_is_warm():
     st["all_units"] = [{"side": "theirs", "x": 400, "y": 800, "w": 60, "kind": "tank"}]
     chosen = play(s, st)
     assert chosen is not None, "no defender was chosen while a tank was on our side"
+
+
+# --- multi-match behaviour on the SHIPPED config ------------------------------------------------
+# Every other test here plays a single match on v9.0. The regression that cost a ladder block was
+# cross-match: state left over from match 1 starved match 2 onwards. With the clock bug, the second
+# match in a process produced ZERO decisions, not fewer - so a single-match test cannot see it.
+
+def simulate_match(strategy, seconds=120.0, step=2.0, start_elixir=5.0):
+    """Play one match against a faked clock. Returns how many cards were committed."""
+    st = state(elapsed=0.0)
+    st["elixir"] = start_elixir
+    played = 0
+    t = 0.0
+    while t < seconds:
+        t += step
+        st["elapsed"] = t
+        st["elixir"] = min(10.0, st["elixir"] + step / 2.8)      # 1 elixir per 2.8 s
+        d = engine.decide(st, strategy)
+        if d:
+            played += 1
+            st["elixir"] -= d["card"]["cost"]
+    return played
+
+
+@pytest.mark.parametrize("version", ["9.1", "9.0"])
+def test_second_match_in_a_process_is_not_starved(version):
+    """The shipped build must play match 2 as well as match 1 - this is the 4W-38L failure mode."""
+    _reset_engine()
+    s = REGISTRY[version]
+    first = simulate_match(s)
+    second = simulate_match(s)
+    third = simulate_match(s)
+    assert first >= 10, f"v{version}: fixture too weak, match 1 only committed {first} cards"
+    assert second >= first * 0.8, (
+        f"v{version}: match 2 collapsed - {second} deploys against {first} in match 1 "
+        f"(cross-match state leaking between games)")
+    assert third >= first * 0.8, f"v{version}: match 3 collapsed - {third} deploys vs {first}"
+
+
+def test_shipped_build_does_not_starve_across_a_series():
+    """A five-match series on the shipped config: no match may fall off a cliff."""
+    _reset_engine()
+    s = REGISTRY["9.1"]
+    counts = [simulate_match(s) for _ in range(5)]
+    assert min(counts) >= max(counts) * 0.8, f"deploy counts collapsed across the series: {counts}"
