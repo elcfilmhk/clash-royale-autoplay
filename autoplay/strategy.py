@@ -1433,13 +1433,16 @@ REGISTRY["9.0"] = V90
 
 
 # --- v9.1: cycle memory OFF after it measured as a regression ------------------------------------
-# v9.0's card-cycle memory was correct in principle and catastrophic in practice: 42 matches, 4W-38L, with deploys
-# per match falling to 4-14 over full 143-181 s matches (1.3-4.7/min against 8+/min before). The hand reader only
-# ever offers the same four cards, so blocking the last four played leaves the bot with almost nothing legal to do -
-# it stops defending and loses in the same 3-minute match it used to contest.
+# CORRECTION (after the fact): the 4W-38L that this version was built on is CONFOUNDED. Those 42 matches ran on a
+# build where _LAST (the v7.24 cycle gap) was never reset between matches, so from match 2 onwards the CYCLE rule
+# compared this match's clock against the previous match's and returned None every tick. Deploys fell to 4-14 and
+# the bot stopped defending - the exact signature attributed here to the card-cycle memory.
 #
-# The memory code stays in engine.decide() behind cycle_memory, because the idea is right; what it needs is a hand
-# reader that actually reflects the cycle, not a guess. Off until then.
+# With that bug fixed, v9.0 (memory ON) was re-run: deploys 10-51 per match, no starvation, 4W-6L. So the memory is
+# not the cause of the collapse. It is also not proven to help: that is a 10-match sample against ~40 % baseline.
+#
+# The flag therefore stays at 0 as the conservative default - NOT because the memory was shown to hurt. An A/B with
+# the clock fix in place is the honest way to settle it.
 V91 = Strategy(**{k: v for k, v in vars(REGISTRY["9.0"]).items() if not k.startswith("_")})
 V91.version = "9.1.0"
 V91.name = "cycle-memory-off"
