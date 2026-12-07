@@ -4,8 +4,9 @@
 > default is **v9.1** because the card-cycle memory has not earned promotion. The shared placement-score fix,
 > perception fixes, corpus placements, recording cleanup, and architecture plan are merged. V3 Step 1 is now
 > implemented in `cr/` with sim/live observation parity checks in `tools/test_contract.py`; the old live path
-> remains the production path. The next code step is the league/ELO layer. Sections below after `History` are
-> the chronological evidence log, not the current summary.
+> remains the production path. V3 Step 2 is implemented in `cr/league/` with paired side-swapped matches, ELO,
+> Wilson intervals, and promotion gates. The next plan step is the H4 collection reconciliation. Sections below
+> after `History` are the chronological evidence log, not the current summary.
 
 > **Rewards update — 2026-12-06.** The account was leaving real rewards unclaimed because the automation
 > tapped the **centre** `領取獎勵` on the Royale Pass (a *paid* chooser: `選擇獎勵` → `透過皇室通行券解鎖！`)
