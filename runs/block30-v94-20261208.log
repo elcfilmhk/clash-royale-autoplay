@@ -1,0 +1,1612 @@
+strategy v9.4.0 (low-confidence-slot-cycle)
+deck current-ladder: Knight · Archers · Minions · Spear Goblins · Fireball · Giant · Mini P.E.K.K.A · Musketeer
+  our trophies: 600
+
+=== match 1 (strategy v9.4.0) ===
+    [not-battle] elixir=None hand_conf=[0.0, 0.01, 0.0, 0.05]
+t=  2.0s DEFEND LOW-CONF slot 2 at 9.92 elixir -> Archers (3) @(393, 924) elixir_before=9.92
+t=  4.1s DEFEND LOW-CONF slot 4 at 7.6 elixir -> Knight (3) @(40, 798) elixir_before=7.6
+t=  6.8s OPENING CYCLE at 6.01 elixir [corpus 683,781] -> Minions (3) @(683, 781) elixir_before=6.01
+    [deploy] Minions slot 2: no spend - retry at x=414 (was 396)
+t= 11.5s LOW-CONF CYCLE slot 2 at 4.48 elixir -> Minions (3) @(330, 900) elixir_before=4.48
+t= 20.0s DEFEND LOW-CONF slot 2 at 4.45 elixir -> Knight (3) @(586, 844) elixir_before=4.45
+t= 27.8s LOW-CONF CYCLE slot 2 at 4.48 elixir -> Archers (3) @(470, 900) elixir_before=4.48
+    [opp] opp: unknown | units=0 elixir>=0 | 
+t= 32.9s LOW-CONF CYCLE slot 2 at 3.69 elixir -> Minions (3) @(330, 900) elixir_before=3.69
+t= 41.9s LOW-CONF CYCLE slot 2 at 4.48 elixir -> Minions (3) @(470, 900) elixir_before=4.48
+t= 53.1s LOW-CONF CYCLE slot 3 at 5.23 elixir -> Musketeer (4) @(330, 900) elixir_before=5.23
+    [opp] opp: unknown | units=0 elixir>=0 | 
+t= 61.9s LOW-CONF CYCLE slot 3 at 4.45 elixir -> Knight (3) @(470, 900) elixir_before=4.45
+t= 69.8s LOW-CONF CYCLE slot 3 at 4.63 elixir -> Archers (3) @(330, 900) elixir_before=4.63
+t= 74.7s LOW-CONF CYCLE slot 3 at 3.66 elixir -> Minions (3) @(470, 900) elixir_before=3.66
+    [deploy] Minions slot 3: no spend - retry at x=558 (was 540)
+t= 83.5s LOW-CONF CYCLE slot 3 at 4.43 elixir -> Minions (3) @(330, 900) elixir_before=4.43
+    [opp] opp: unknown | units=0 elixir>=0 | 
+t= 95.1s DEFEND LOW-CONF slot 2 at 5.22 elixir -> Fireball (4) @(393, 924) elixir_before=5.22
+t=104.0s LOW-CONF CYCLE slot 2 at 4.46 elixir -> Knight (3) @(470, 900) elixir_before=4.46
+t=111.7s LOW-CONF CYCLE slot 2 at 4.45 elixir -> Archers (3) @(330, 900) elixir_before=4.45
+t=115.0s LOW-CONF CYCLE slot 2 at 4.45 elixir -> Minions (3) @(470, 900) elixir_before=4.45
+    [deploy] Minions slot 2: no spend - retry at x=414 (was 396)
+t=119.3s LOW-CONF CYCLE slot 2 at 3.69 elixir -> Minions (3) @(330, 900) elixir_before=3.69
+    [deploy] Minions slot 2: no spend - retry at x=414 (was 396)
+t=123.1s LOW-CONF CYCLE slot 2 at 3.69 elixir -> Minions (3) @(470, 900) elixir_before=3.69
+    [deploy] Minions slot 2: no spend - retry at x=414 (was 396)
+    [opp] opp: unknown | units=0 elixir>=0 | 
+t=128.4s LOW-CONF CYCLE slot 2 at 4.45 elixir -> Knight (3) @(330, 900) elixir_before=4.45
+t=132.1s LOW-CONF CYCLE slot 2 at 4.45 elixir -> Archers (3) @(470, 900) elixir_before=4.45
+t=135.5s LOW-CONF CYCLE slot 2 at 3.68 elixir -> Minions (3) @(330, 900) elixir_before=3.68
+    [deploy] Minions slot 2: no spend - retry at x=414 (was 396)
+t=139.2s LOW-CONF CYCLE slot 2 at 3.69 elixir -> Minions (3) @(470, 900) elixir_before=3.69
+    [deploy] Minions slot 2: no spend - retry at x=414 (was 396)
+t=141.1s LOW-CONF CYCLE slot 2 at 3.21 elixir -> Minions (3) @(330, 900) elixir_before=3.21
+t=144.9s LOW-CONF CYCLE slot 3 at 5.23 elixir -> Musketeer (4) @(470, 900) elixir_before=5.23
+t=148.6s DEFEND LOW-CONF slot 3 at 4.45 elixir -> Knight (3) @(393, 937) elixir_before=4.45
+t=153.3s LOW-CONF CYCLE slot 3 at 4.45 elixir -> Archers (3) @(330, 900) elixir_before=4.45
+    [opp] opp: unknown | units=0 elixir>=0 | 
+t=156.7s LOW-CONF CYCLE slot 3 at 3.68 elixir -> Minions (3) @(470, 900) elixir_before=3.68
+    [deploy] Minions slot 3: no spend - retry at x=558 (was 540)
+t=160.2s LOW-CONF CYCLE slot 3 at 3.69 elixir -> Minions (3) @(330, 900) elixir_before=3.69
+    [deploy] Minions slot 3: no spend - retry at x=558 (was 540)
+t=164.1s LOW-CONF CYCLE slot 3 at 3.67 elixir -> Minions (3) @(470, 900) elixir_before=3.67
+t=169.1s LOW-CONF CYCLE slot 3 at 4.48 elixir -> Knight (3) @(330, 900) elixir_before=4.48
+t=174.0s LOW-CONF CYCLE slot 3 at 4.45 elixir -> Archers (3) @(470, 900) elixir_before=4.45
+  frame time: mean 663 ms over 126 frames
+  match over after 180s (4 unreadable frames)
+    screen at exit: runs/miss-223300.jpg tokens=['PRiMalCobRa', '加時賽', '1:5B', '無部落', '1725', '600', 'X2', '對戰結束 ！', '2a1427', '2904']
+  deploys: confirmed hand=14 elixir=11 | retried=9 gaveup=0 unknown=0 unaffordable=0
+  rejected: card_rest=0 slot_rest=0 learned_floor=0 slot_floor=0 affordability_margin=1 selection_failed=0
+  deploys/min: 8.3 (confirmed; attempts=32)
+  elixir: generated 83, spent 96 (115%), leaked at cap 1 (1%), unspent -15%
+  RESULT: win  (banner_y=537, trophy +30)  deploys=25 defends=5  streak=1
+  [!] defence-starved: 5 defends in 181s (threshold 8) - the threat gate is not winning the priority race
+
+=== match 2 (strategy v9.4.0) ===
+    [not-battle] elixir=None hand_conf=[0.0, 0.0, 0.0, 0.03]
+t=  2.1s DEFEND 1 threat(s) x=14 w=29 -> Knight (3) @(60, 798) elixir_before=10.0
+  opponent trophies: 634
+t=  4.7s DEFEND LOW-CONF slot 2 at 7.6 elixir -> Minions (3) @(393, 924) elixir_before=7.6
+    [deploy] Minions slot 2: no spend - retry at x=414 (was 396)
+t=  9.3s DEFEND 1 threat(s) x=388 w=22 -> Minions (3) @(388, 967) elixir_before=7.58
+t= 11.9s OPENING CYCLE at 6.8 elixir [corpus 381,1166] -> Archers (3) @(381, 1166) elixir_before=6.8
+    [deploy] Archers slot 2: no spend - retry at x=414 (was 396)
+t= 14.5s LOW-CONF CYCLE slot 1 at 7.6 elixir -> Fireball (4) @(330, 900) elixir_before=7.6
+t= 17.4s DEFEND LOW-CONF slot 2 at 5.24 elixir -> Archers (3) @(373, 905) elixir_before=5.24
+t= 20.8s LOW-CONF CYCLE slot 2 at 3.68 elixir -> Minions (3) @(470, 900) elixir_before=3.68
+    [deploy] Minions slot 2: no spend - retry at x=414 (was 396)
+t= 27.5s LOW-CONF CYCLE slot 2 at 4.48 elixir -> Knight (3) @(330, 900) elixir_before=4.48
+    [opp] opp: unknown | units=0 elixir>=0 | 
+t= 36.5s LOW-CONF CYCLE slot 2 at 4.48 elixir -> Minions (3) @(470, 900) elixir_before=4.48
+t= 47.8s LOW-CONF CYCLE slot 3 at 5.26 elixir -> Mini P.E.K.K.A (4) @(330, 900) elixir_before=5.26
+t= 57.0s LOW-CONF CYCLE slot 3 at 4.45 elixir -> Archers (3) @(470, 900) elixir_before=4.45
+    [opp] opp: unknown | units=0 elixir>=0 | 
+t= 62.0s LOW-CONF CYCLE slot 3 at 3.67 elixir -> Minions (3) @(330, 900) elixir_before=3.67
+    [deploy] Minions slot 3: no spend - retry at x=558 (was 540)
+t= 63.8s LOW-CONF CYCLE slot 3 at 3.03 elixir -> Minions (3) @(470, 900) elixir_before=3.03
+t= 70.6s LOW-CONF CYCLE slot 3 at 4.45 elixir -> Knight (3) @(330, 900) elixir_before=4.45
+t= 78.4s LOW-CONF CYCLE slot 3 at 3.67 elixir -> Minions (3) @(470, 900) elixir_before=3.67
+t= 90.5s LOW-CONF CYCLE slot 2 at 5.23 elixir -> Fireball (4) @(330, 900) elixir_before=5.23
+    [opp] opp: unknown | units=0 elixir>=0 | 
+t= 98.2s LOW-CONF CYCLE slot 2 at 4.48 elixir -> Archers (3) @(470, 900) elixir_before=4.48
+t=103.6s LOW-CONF CYCLE slot 2 at 3.69 elixir -> Minions (3) @(330, 900) elixir_before=3.69
+t=111.7s LOW-CONF CYCLE slot 2 at 4.54 elixir -> Knight (3) @(470, 900) elixir_before=4.54
+t=115.4s LOW-CONF CYCLE slot 2 at 4.48 elixir -> Minions (3) @(330, 900) elixir_before=4.48
+t=122.1s LOW-CONF CYCLE slot 3 at 5.23 elixir -> Mini P.E.K.K.A (4) @(470, 900) elixir_before=5.23
+    [opp] opp: unknown | units=0 elixir>=0 | 
+t=125.3s LOW-CONF CYCLE slot 3 at 4.63 elixir -> Archers (3) @(330, 900) elixir_before=4.63
+t=128.7s LOW-CONF CYCLE slot 3 at 3.69 elixir -> Minions (3) @(470, 900) elixir_before=3.69
+    [deploy] Minions slot 3: no spend - retry at x=558 (was 540)
+t=132.9s LOW-CONF CYCLE slot 3 at 4.48 elixir -> Knight (3) @(330, 900) elixir_before=4.48
+t=135.3s LOW-CONF CYCLE slot 3 at 3.66 elixir -> Minions (3) @(470, 900) elixir_before=3.66
+    [deploy] Minions slot 3: no spend - retry at x=558 (was 540)
+t=139.3s LOW-CONF CYCLE slot 3 at 4.45 elixir -> Minions (3) @(330, 900) elixir_before=4.45
+t=142.2s DEFEND LOW-CONF slot 2 at 5.23 elixir -> Fireball (4) @(388, 928) elixir_before=5.23
+t=146.0s LOW-CONF CYCLE slot 2 at 4.46 elixir -> Archers (3) @(470, 900) elixir_before=4.46
+t=149.3s LOW-CONF CYCLE slot 2 at 3.71 elixir -> Minions (3) @(330, 900) elixir_before=3.71
+    [deploy] Minions slot 2: no spend - retry at x=414 (was 396)
+t=153.3s LOW-CONF CYCLE slot 2 at 3.67 elixir -> Knight (3) @(470, 900) elixir_before=3.67
+    [opp] opp: unknown | units=0 elixir>=0 | 
+t=157.2s DEFEND LOW-CONF slot 2 at 4.48 elixir -> Minions (3) @(192, 844) elixir_before=4.48
+t=163.8s LOW-CONF CYCLE slot 3 at 5.23 elixir -> Mini P.E.K.K.A (4) @(330, 900) elixir_before=5.23
+t=167.5s LOW-CONF CYCLE slot 3 at 4.45 elixir -> Archers (3) @(470, 900) elixir_before=4.45
+  frame time: mean 664 ms over 121 frames
+  match over after 173s (4 unreadable frames)
+    screen at exit: runs/miss-223622.jpg tokens=['Hippo6l', '無部落', '3096', '634', '854', '4', '2A9A8', '798']
+  deploys: confirmed hand=14 elixir=15 | retried=7 gaveup=0 unknown=0 unaffordable=0
+  rejected: card_rest=0 slot_rest=0 learned_floor=0 slot_floor=0 affordability_margin=1 selection_failed=0
+  deploys/min: 10.0 (confirmed; attempts=33)
+  elixir: generated 77, spent 102 (132%), leaked at cap 1 (1%), unspent -32%
+  RESULT: win  (banner_y=537, trophy None)  deploys=29 defends=6  streak=2
+  [!] defence-starved: 6 defends in 175s (threshold 8) - the threat gate is not winning the priority race
+
+=== match 3 (strategy v9.4.0) ===
+    [not-battle] elixir=None hand_conf=[0.14, 0.21, 0.21, 0.19]
+t=  1.9s DEFEND 1 threat(s) x=393 w=18 -> Knight (3) @(393, 925) elixir_before=9.92
+t=  4.4s LOW-CONF CYCLE slot 1 at 7.6 elixir -> Minions (3) @(330, 900) elixir_before=7.6
+t=  7.3s LOW-CONF CYCLE slot 2 at 7.58 elixir -> Archers (3) @(470, 900) elixir_before=7.58
+t= 10.1s LOW-CONF CYCLE slot 1 at 6.01 elixir -> Knight (3) @(330, 900) elixir_before=6.01
+t= 12.9s OPENING CYCLE at 5.24 elixir [corpus 683,781] -> Minions (3) @(683, 781) elixir_before=5.24
+    [deploy] Minions slot 2: no spend - retry at x=414 (was 396)
+t= 17.2s LOW-CONF CYCLE slot 2 at 3.7 elixir -> Minions (3) @(470, 900) elixir_before=3.7
+t= 18.9s DEFEND LOW-CONF slot 1 at 5.26 elixir -> Musketeer (4) @(241, 780) elixir_before=5.26
+t= 27.9s LOW-CONF CYCLE slot 1 at 4.48 elixir -> Knight (3) @(330, 900) elixir_before=4.48
+    [opp] opp: unknown | units=0 elixir>=0 | 
+t= 37.0s DEFEND LOW-CONF slot 1 at 4.45 elixir -> Archers (3) @(572, 841) elixir_before=4.45
+t= 42.0s LOW-CONF CYCLE slot 1 at 3.67 elixir -> Minions (3) @(470, 900) elixir_before=3.67
+t= 51.1s DEFEND LOW-CONF slot 1 at 4.45 elixir -> Minions (3) @(247, 780) elixir_before=4.45
+    [opp] opp: unknown | units=0 elixir>=0 | 
+t= 61.9s LOW-CONF CYCLE slot 3 at 5.23 elixir -> Mini P.E.K.K.A (4) @(330, 900) elixir_before=5.23
+t= 70.7s LOW-CONF CYCLE slot 3 at 4.45 elixir -> Knight (3) @(470, 900) elixir_before=4.45
+t= 78.4s LOW-CONF CYCLE slot 3 at 4.46 elixir -> Archers (3) @(330, 900) elixir_before=4.46
+t= 83.4s DEFEND LOW-CONF slot 3 at 3.85 elixir -> Minions (3) @(576, 847) elixir_before=3.85
+    [opp] opp: unknown | units=0 elixir>=0 | 
+t= 93.4s LOW-CONF CYCLE slot 3 at 4.45 elixir -> Minions (3) @(470, 900) elixir_before=4.45
+t=104.3s LOW-CONF CYCLE slot 1 at 5.23 elixir -> Musketeer (4) @(330, 900) elixir_before=5.23
+t=111.0s DEFEND LOW-CONF slot 1 at 4.46 elixir -> Knight (3) @(396, 937) elixir_before=4.46
+t=114.8s LOW-CONF CYCLE slot 1 at 4.48 elixir -> Archers (3) @(470, 900) elixir_before=4.48
+t=118.2s LOW-CONF CYCLE slot 1 at 3.71 elixir -> Minions (3) @(330, 900) elixir_before=3.71
+    [deploy] Minions slot 1: no spend - retry at x=274 (was 256)
+    [deploy] Minions slot 1: still in hand after retry - giving up
+t=120.8s LOW-CONF CYCLE slot 1 at 4.48 elixir -> Minions (3) @(470, 900) elixir_before=4.48
+    [opp] opp: unknown | units=0 elixir>=0 | 
+t=125.3s SUPPORT Minions behind 2 advancing unit(s) at y=700 -> Minions (3) @(300, 700) elixir_before=6.04
+    [deploy] Minions slot 1: no spend - retry at x=274 (was 256)
+t=127.8s LOW-CONF CYCLE slot 3 at 4.45 elixir -> Mini P.E.K.K.A (4) @(330, 900) elixir_before=4.45
+t=131.6s LOW-CONF CYCLE slot 3 at 4.48 elixir -> Knight (3) @(470, 900) elixir_before=4.48
+t=135.6s LOW-CONF CYCLE slot 3 at 4.64 elixir -> Archers (3) @(330, 900) elixir_before=4.64
+t=138.9s LOW-CONF CYCLE slot 3 at 3.87 elixir -> Minions (3) @(470, 900) elixir_before=3.87
+    [deploy] Minions slot 3: no spend - retry at x=558 (was 540)
+t=143.8s LOW-CONF CYCLE slot 3 at 4.45 elixir -> Minions (3) @(330, 900) elixir_before=4.45
+    [deploy] Minions slot 3: no spend - retry at x=558 (was 540)
+t=147.6s LOW-CONF CYCLE slot 3 at 3.7 elixir -> Minions (3) @(470, 900) elixir_before=3.7
+    [opp] opp: unknown | units=0 elixir>=0 | 
+t=152.6s LOW-CONF CYCLE slot 3 at 4.48 elixir -> Knight (3) @(330, 900) elixir_before=4.48
+t=156.4s LOW-CONF CYCLE slot 3 at 3.97 elixir -> Archers (3) @(470, 900) elixir_before=3.97
+t=158.5s LOW-CONF CYCLE slot 3 at 3.2 elixir -> Minions (3) @(330, 900) elixir_before=3.2
+t=162.7s LOW-CONF CYCLE slot 1 at 5.26 elixir -> Musketeer (4) @(470, 900) elixir_before=5.26
+t=165.5s LOW-CONF CYCLE slot 3 at 3.68 elixir -> Minions (3) @(330, 900) elixir_before=3.68
+    [deploy] Minions slot 3: no spend - retry at x=558 (was 540)
+t=169.0s LOW-CONF CYCLE slot 1 at 3.97 elixir -> Minions (3) @(470, 900) elixir_before=3.97
+  frame time: mean 662 ms over 126 frames
+  match over after 174s (4 unreadable frames)
+    screen at exit: runs/miss-223946.jpg tokens=['1867', 'AusbildeR Silva', '無部落', 'VS', '¥1579', '123456', '¥130', '無部落']
+  deploys: confirmed hand=13 elixir=15 | retried=6 gaveup=1 unknown=0 unaffordable=0
+  rejected: card_rest=0 slot_rest=1 learned_floor=0 slot_floor=0 affordability_margin=1 selection_failed=0
+  deploys/min: 9.6 (confirmed; attempts=34)
+  elixir: generated 77, spent 101 (131%), leaked at cap 1 (1%), unspent -31%
+  RESULT: win  (banner_y=537, trophy None)  deploys=28 defends=6  streak=3
+  [!] defence-starved: 6 defends in 175s (threshold 8) - the threat gate is not winning the priority race
+
+=== match 4 (strategy v9.4.0) ===
+    [not-battle] elixir=None hand_conf=[0.0, 0.01, 0.0, 0.05]
+t=  2.0s DEFEND LOW-CONF slot 2 at 9.93 elixir -> Minions (3) @(393, 924) elixir_before=9.93
+  opponent trophies: 691
+t=  3.9s LOW-CONF CYCLE slot 3 at 8.37 elixir -> Knight (3) @(330, 900) elixir_before=8.37
+t=  7.4s SUPPORT Musketeer behind 1 advancing unit(s) at y=700 -> Musketeer (4) @(724, 700) elixir_before=6.01
+t= 10.0s LOW-CONF CYCLE slot 3 at 3.69 elixir -> Minions (3) @(470, 900) elixir_before=3.69
+t= 20.1s LOW-CONF CYCLE slot 4 at 4.45 elixir -> Archers (3) @(330, 900) elixir_before=4.45
+t= 23.4s LOW-CONF CYCLE slot 4 at 3.18 elixir -> Minions (3) @(470, 900) elixir_before=3.18
+t= 28.1s LOW-CONF CYCLE slot 4 at 4.48 elixir -> Minions (3) @(330, 900) elixir_before=4.48
+    [deploy] Minions slot 4: no spend - retry at x=694 (was 676)
+t= 32.3s DEFEND LOW-CONF slot 4 at 3.79 elixir -> Minions (3) @(396, 924) elixir_before=3.79
+    [opp] opp: unknown | units=0 elixir>=0 | 
+t= 45.6s DEFEND LOW-CONF slot 1 at 5.23 elixir -> Fireball (4) @(488, 908) elixir_before=5.23
+t= 53.5s LOW-CONF CYCLE slot 1 at 4.48 elixir -> Minions (3) @(470, 900) elixir_before=4.48
+t= 62.4s LOW-CONF CYCLE slot 1 at 4.45 elixir -> Archers (3) @(330, 900) elixir_before=4.45
+    [opp] opp: unknown | units=0 elixir>=0 | 
+t= 66.4s LOW-CONF CYCLE slot 1 at 3.76 elixir -> Minions (3) @(470, 900) elixir_before=3.76
+t= 76.4s LOW-CONF CYCLE slot 1 at 4.45 elixir -> Knight (3) @(330, 900) elixir_before=4.45
+t= 87.4s LOW-CONF CYCLE slot 3 at 5.23 elixir -> Mini P.E.K.K.A (4) @(470, 900) elixir_before=5.23
+    [opp] opp: unknown | units=0 elixir>=0 | 
+t= 95.4s LOW-CONF CYCLE slot 3 at 4.48 elixir -> Minions (3) @(330, 900) elixir_before=4.48
+t=104.4s LOW-CONF CYCLE slot 3 at 4.45 elixir -> Archers (3) @(470, 900) elixir_before=4.45
+t=109.6s LOW-CONF CYCLE slot 3 at 3.67 elixir -> Minions (3) @(330, 900) elixir_before=3.67
+    [deploy] Minions slot 3: no spend - retry at x=558 (was 540)
+t=114.2s LOW-CONF CYCLE slot 3 at 4.21 elixir -> Knight (3) @(470, 900) elixir_before=4.21
+t=117.0s LOW-CONF CYCLE slot 3 at 3.66 elixir -> Minions (3) @(330, 900) elixir_before=3.66
+t=118.7s LOW-CONF CYCLE slot 1 at 5.26 elixir -> Fireball (4) @(470, 900) elixir_before=5.26
+t=123.3s LOW-CONF CYCLE slot 3 at 4.48 elixir -> Minions (3) @(330, 900) elixir_before=4.48
+    [opp] opp: unknown | units=0 elixir>=0 | 
+t=127.1s LOW-CONF CYCLE slot 3 at 4.45 elixir -> Archers (3) @(470, 900) elixir_before=4.45
+t=129.3s LOW-CONF CYCLE slot 3 at 3.18 elixir -> Minions (3) @(330, 900) elixir_before=3.18
+t=134.0s LOW-CONF CYCLE slot 1 at 5.26 elixir -> Fireball (4) @(470, 900) elixir_before=5.26
+t=135.8s LOW-CONF CYCLE slot 3 at 3.67 elixir -> Minions (3) @(330, 900) elixir_before=3.67
+    [deploy] Minions slot 3: no spend - retry at x=558 (was 540)
+t=140.5s LOW-CONF CYCLE slot 1 at 4.46 elixir -> Knight (3) @(470, 900) elixir_before=4.46
+t=144.2s DEFEND LOW-CONF slot 1 at 4.48 elixir -> Minions (3) @(223, 845) elixir_before=4.48
+t=148.2s LOW-CONF CYCLE slot 1 at 3.67 elixir -> Archers (3) @(330, 900) elixir_before=3.67
+t=154.9s LOW-CONF CYCLE slot 3 at 5.26 elixir -> Mini P.E.K.K.A (4) @(470, 900) elixir_before=5.26
+    [opp] opp: unknown | units=0 elixir>=0 | 
+t=157.3s LOW-CONF CYCLE slot 3 at 3.81 elixir -> Minions (3) @(330, 900) elixir_before=3.81
+    [deploy] Minions slot 3: no spend - retry at x=558 (was 540)
+t=161.1s LOW-CONF CYCLE slot 3 at 4.45 elixir -> Minions (3) @(470, 900) elixir_before=4.45
+t=162.9s LOW-CONF CYCLE slot 1 at 5.23 elixir -> Fireball (4) @(330, 900) elixir_before=5.23
+t=166.7s LOW-CONF CYCLE slot 3 at 4.48 elixir -> Knight (3) @(470, 900) elixir_before=4.48
+t=170.6s LOW-CONF CYCLE slot 1 at 4.43 elixir -> Minions (3) @(330, 900) elixir_before=4.43
+  frame time: mean 665 ms over 126 frames
+  match over after 176s (4 unreadable frames)
+    screen at exit: runs/miss-224312.jpg tokens=['EMbER-AERITH★', '加時賚', '1:56', '無部落', '586', '691', 'X2', '對戰結束！', '458']
+  deploys: confirmed hand=11 elixir=19 | retried=4 gaveup=0 unknown=0 unaffordable=0
+  rejected: card_rest=0 slot_rest=0 learned_floor=0 slot_floor=0 affordability_margin=2 selection_failed=0
+  deploys/min: 10.1 (confirmed; attempts=34)
+  elixir: generated 80, spent 103 (129%), leaked at cap 1 (1%), unspent -29%
+  RESULT: win  (banner_y=538, trophy None)  deploys=30 defends=4  streak=4
+  [!] defence-starved: 4 defends in 178s (threshold 8) - the threat gate is not winning the priority race
+
+=== match 5 (strategy v9.4.0) ===
+    [not-battle] elixir=None hand_conf=[0.19, 0.23, 0.14, 0.2]
+    [not-battle] elixir=None hand_conf=[0.24, 0.18, 0.36, 0.22]
+    [not-battle] elixir=None hand_conf=[0.22, 0.21, 0.15, 0.15]
+    [not-battle] elixir=None hand_conf=[0.0, 0.0, 0.01, 0.05]
+t=  1.7s LOW-CONF CYCLE slot 2 at 9.92 elixir -> Knight (3) @(470, 900) elixir_before=9.92
+  opponent trophies: 721
+t=  4.9s OPENING CYCLE at 8.36 elixir [corpus 608,781] -> Knight (3) @(608, 781) elixir_before=8.36
+t=  6.7s DEFEND LOW-CONF slot 4 at 6.04 elixir -> Archers (3) @(40, 798) elixir_before=6.04
+t= 10.1s LOW-CONF CYCLE slot 4 at 4.45 elixir -> Minions (3) @(330, 900) elixir_before=4.45
+t= 19.7s LOW-CONF CYCLE slot 1 at 5.23 elixir -> Fireball (4) @(470, 900) elixir_before=5.23
+t= 24.7s LOW-CONF CYCLE slot 1 at 3.67 elixir -> Minions (3) @(330, 900) elixir_before=3.67
+    [opp] opp: unknown | units=0 elixir>=0 | 
+t= 33.6s LOW-CONF CYCLE slot 1 at 4.45 elixir -> Knight (3) @(470, 900) elixir_before=4.45
+t= 41.4s LOW-CONF CYCLE slot 1 at 4.63 elixir -> Archers (3) @(330, 900) elixir_before=4.63
+t= 50.4s DEFEND LOW-CONF slot 1 at 4.48 elixir -> Minions (3) @(227, 842) elixir_before=4.48
+t= 61.6s LOW-CONF CYCLE slot 3 at 5.25 elixir -> Mini P.E.K.K.A (4) @(470, 900) elixir_before=5.25
+    [opp] opp: unknown | units=0 elixir>=0 | 
+t= 66.7s LOW-CONF CYCLE slot 3 at 3.67 elixir -> Minions (3) @(330, 900) elixir_before=3.67
+t= 75.5s LOW-CONF CYCLE slot 3 at 4.48 elixir -> Knight (3) @(470, 900) elixir_before=4.48
+t= 84.3s LOW-CONF CYCLE slot 3 at 4.45 elixir -> Archers (3) @(330, 900) elixir_before=4.45
+t= 92.1s LOW-CONF CYCLE slot 3 at 4.63 elixir -> Minions (3) @(470, 900) elixir_before=4.63
+    [opp] opp: unknown | units=0 elixir>=0 | 
+t=103.1s LOW-CONF CYCLE slot 1 at 4.74 elixir -> Fireball (4) @(330, 900) elixir_before=4.74
+t=108.4s LOW-CONF CYCLE slot 1 at 3.7 elixir -> Minions (3) @(470, 900) elixir_before=3.7
+    [deploy] Minions slot 1: no spend - retry at x=274 (was 256)
+t=113.6s LOW-CONF CYCLE slot 1 at 4.48 elixir -> Knight (3) @(330, 900) elixir_before=4.48
+t=117.3s DEFEND LOW-CONF slot 1 at 4.48 elixir -> Archers (3) @(520, 807) elixir_before=4.48
+t=122.2s LOW-CONF CYCLE slot 1 at 4.45 elixir -> Minions (3) @(470, 900) elixir_before=4.45
+    [opp] opp: unknown | units=0 elixir>=0 | 
+t=127.0s DEFEND LOW-CONF slot 3 at 5.23 elixir -> Mini P.E.K.K.A (4) @(423, 780) elixir_before=5.23
+t=129.0s LOW-CONF CYCLE slot 3 at 3.18 elixir -> Minions (3) @(330, 900) elixir_before=3.18
+t=133.7s LOW-CONF CYCLE slot 1 at 5.26 elixir -> Fireball (4) @(470, 900) elixir_before=5.26
+t=135.5s LOW-CONF CYCLE slot 3 at 3.7 elixir -> Minions (3) @(330, 900) elixir_before=3.7
+    [deploy] Minions slot 3: no spend - retry at x=558 (was 540)
+t=140.3s LOW-CONF CYCLE slot 1 at 4.46 elixir -> Knight (3) @(470, 900) elixir_before=4.46
+t=144.3s LOW-CONF CYCLE slot 3 at 4.48 elixir -> Archers (3) @(330, 900) elixir_before=4.48
+t=147.9s LOW-CONF CYCLE slot 1 at 4.45 elixir -> Minions (3) @(470, 900) elixir_before=4.45
+t=154.7s LOW-CONF CYCLE slot 3 at 5.26 elixir -> Mini P.E.K.K.A (4) @(330, 900) elixir_before=5.26
+    [opp] opp: unknown | units=0 elixir>=0 | 
+t=158.1s LOW-CONF CYCLE slot 3 at 3.68 elixir -> Minions (3) @(470, 900) elixir_before=3.68
+    [deploy] Minions slot 3: no spend - retry at x=558 (was 540)
+t=161.8s LOW-CONF CYCLE slot 3 at 3.69 elixir -> Minions (3) @(330, 900) elixir_before=3.69
+    [deploy] Minions slot 3: no spend - retry at x=558 (was 540)
+t=165.7s LOW-CONF CYCLE slot 3 at 3.7 elixir -> Minions (3) @(470, 900) elixir_before=3.7
+    [deploy] Minions slot 3: no spend - retry at x=558 (was 540)
+    [deploy] Minions slot 3: still in hand after retry - giving up
+t=168.5s LOW-CONF CYCLE slot 3 at 4.48 elixir -> Minions (3) @(330, 900) elixir_before=4.48
+t=174.7s DEFEND 1 threat(s) x=9 w=18 -> Minions (3) @(60, 884) elixir_before=6.83
+    [deploy] Minions slot 3: no spend - retry at x=558 (was 540)
+t=177.3s LOW-CONF CYCLE slot 1 at 6.04 elixir -> Fireball (4) @(470, 900) elixir_before=6.04
+t=180.6s LOW-CONF CYCLE slot 1 at 4.45 elixir -> Minions (3) @(330, 900) elixir_before=4.45
+    [deploy] Minions slot 1: no spend - retry at x=274 (was 256)
+t=184.2s LOW-CONF CYCLE slot 1 at 4.48 elixir -> Minions (3) @(470, 900) elixir_before=4.48
+    [deploy] Minions slot 1: no spend - retry at x=274 (was 256)
+    [opp] opp: unknown | units=0 elixir>=0 | 
+t=187.7s DEFEND LOW-CONF slot 1 at 4.45 elixir -> Minions (3) @(388, 937) elixir_before=4.45
+    [deploy] Minions slot 1: no spend - retry at x=274 (was 256)
+t=191.3s LOW-CONF CYCLE slot 1 at 3.69 elixir -> Minions (3) @(330, 900) elixir_before=3.69
+    [deploy] Minions slot 1: no spend - retry at x=274 (was 256)
+t=194.9s DEFEND LOW-CONF slot 1 at 3.7 elixir -> Minions (3) @(450, 958) elixir_before=3.7
+t=199.0s DEFEND LOW-CONF slot 1 at 3.69 elixir -> Minions (3) @(504, 793) elixir_before=3.69
+    [deploy] Minions slot 1: no spend - retry at x=274 (was 256)
+  deploys: confirmed hand=9 elixir=19 | retried=11 gaveup=1 unknown=0 unaffordable=0
+  rejected: card_rest=0 slot_rest=1 learned_floor=0 slot_floor=0 affordability_margin=1 selection_failed=0
+  deploys/min: 8.4 (confirmed; attempts=39)
+  elixir: generated 108, spent 118 (110%), leaked at cap 1 (1%), unspent -10%
+  RESULT: loss  (banner_y=145, trophy -29)  deploys=28 defends=8  streak=0
+
+=== match 6 (strategy v9.4.0) ===
+    [not-battle] elixir=None hand_conf=[0.0, 0.0, 0.01, 0.05]
+t=  2.0s SUPPORT Musketeer behind 2 advancing unit(s) at y=700 -> Musketeer (4) @(525, 700) elixir_before=9.92
+  opponent trophies: 691
+t=  4.7s LOW-CONF CYCLE slot 1 at 6.83 elixir -> Minions (3) @(470, 900) elixir_before=6.83
+t=  6.4s LOW-CONF CYCLE slot 4 at 4.48 elixir -> Knight (3) @(330, 900) elixir_before=4.48
+t= 10.5s LOW-CONF CYCLE slot 1 at 3.69 elixir -> Minions (3) @(470, 900) elixir_before=3.69
+t= 19.5s LOW-CONF CYCLE slot 4 at 4.48 elixir -> Archers (3) @(330, 900) elixir_before=4.48
+t= 30.5s LOW-CONF CYCLE slot 1 at 5.26 elixir -> Fireball (4) @(470, 900) elixir_before=5.26
+    [opp] opp: unknown | units=0 elixir>=0 | 
+t= 39.4s LOW-CONF CYCLE slot 1 at 4.45 elixir -> Minions (3) @(330, 900) elixir_before=4.45
+t= 47.2s LOW-CONF CYCLE slot 1 at 4.21 elixir -> Knight (3) @(470, 900) elixir_before=4.21
+t= 52.4s LOW-CONF CYCLE slot 1 at 3.7 elixir -> Minions (3) @(330, 900) elixir_before=3.7
+t= 62.2s LOW-CONF CYCLE slot 1 at 4.45 elixir -> Archers (3) @(470, 900) elixir_before=4.45
+    [opp] opp: unknown | units=0 elixir>=0 | 
+t= 73.1s LOW-CONF CYCLE slot 3 at 5.23 elixir -> Mini P.E.K.K.A (4) @(330, 900) elixir_before=5.23
+t= 80.8s LOW-CONF CYCLE slot 3 at 4.57 elixir -> Minions (3) @(470, 900) elixir_before=4.57
+t= 89.8s LOW-CONF CYCLE slot 3 at 4.46 elixir -> Knight (3) @(330, 900) elixir_before=4.46
+    [opp] opp: unknown | units=0 elixir>=0 | 
+t= 94.8s LOW-CONF CYCLE slot 3 at 3.69 elixir -> Minions (3) @(470, 900) elixir_before=3.69
+t=103.9s LOW-CONF CYCLE slot 3 at 4.48 elixir -> Archers (3) @(330, 900) elixir_before=4.48
+t=104.9s LOW-CONF CYCLE slot 3 at 3.23 elixir -> Minions (3) @(470, 900) elixir_before=3.23
+t=112.8s LOW-CONF CYCLE slot 1 at 5.23 elixir -> Fireball (4) @(330, 900) elixir_before=5.23
+t=116.7s LOW-CONF CYCLE slot 1 at 4.45 elixir -> Minions (3) @(470, 900) elixir_before=4.45
+    [deploy] Minions slot 1: no spend - retry at x=274 (was 256)
+t=121.0s DEFEND LOW-CONF slot 1 at 3.67 elixir -> Minions (3) @(404, 1060) elixir_before=3.67
+t=123.8s CYCLE at 5.99 elixir [corpus 608,781] -> Knight (3) @(608, 781) elixir_before=5.99
+    [opp] opp: unknown | units=0 elixir>=0 | 
+t=125.6s LOW-CONF CYCLE slot 3 at 5.26 elixir -> Mini P.E.K.K.A (4) @(330, 900) elixir_before=5.26
+t=128.5s LOW-CONF CYCLE slot 1 at 3.71 elixir -> Minions (3) @(470, 900) elixir_before=3.71
+    [deploy] Minions slot 1: no spend - retry at x=274 (was 256)
+t=133.1s LOW-CONF CYCLE slot 3 at 4.45 elixir -> Archers (3) @(330, 900) elixir_before=4.45
+t=136.9s LOW-CONF CYCLE slot 3 at 4.48 elixir -> Minions (3) @(470, 900) elixir_before=4.48
+t=140.8s LOW-CONF CYCLE slot 3 at 3.67 elixir -> Knight (3) @(330, 900) elixir_before=3.67
+t=147.5s LOW-CONF CYCLE slot 1 at 5.25 elixir -> Fireball (4) @(470, 900) elixir_before=5.25
+t=150.8s LOW-CONF CYCLE slot 1 at 3.68 elixir -> Minions (3) @(330, 900) elixir_before=3.68
+    [deploy] Minions slot 1: no spend - retry at x=274 (was 256)
+t=154.8s DEFEND LOW-CONF slot 1 at 3.69 elixir -> Minions (3) @(40, 798) elixir_before=3.69
+    [deploy] Minions slot 1: no spend - retry at x=274 (was 256)
+    [opp] opp: unknown | units=0 elixir>=0 | 
+t=158.7s LOW-CONF CYCLE slot 1 at 3.69 elixir -> Minions (3) @(470, 900) elixir_before=3.69
+    [deploy] Minions slot 1: no spend - retry at x=274 (was 256)
+t=162.4s LOW-CONF CYCLE slot 1 at 3.81 elixir -> Minions (3) @(330, 900) elixir_before=3.81
+    [deploy] Minions slot 1: no spend - retry at x=274 (was 256)
+t=168.1s LOW-CONF CYCLE slot 3 at 5.23 elixir -> Mini P.E.K.K.A (4) @(470, 900) elixir_before=5.23
+t=171.4s LOW-CONF CYCLE slot 3 at 3.68 elixir -> Minions (3) @(330, 900) elixir_before=3.68
+    [deploy] Minions slot 3: no spend - retry at x=558 (was 540)
+t=175.4s LOW-CONF CYCLE slot 3 at 3.7 elixir -> Minions (3) @(470, 900) elixir_before=3.7
+    [deploy] Minions slot 3: no spend - retry at x=558 (was 540)
+    [deploy] Minions slot 3: still in hand after retry - giving up
+t=178.2s LOW-CONF CYCLE slot 3 at 4.48 elixir -> Minions (3) @(330, 900) elixir_before=4.48
+  frame time: mean 661 ms over 130 frames
+  match over after 186s (4 unreadable frames)
+    screen at exit: runs/miss-225130.jpg tokens=['KKECVViNN', '加時賽', '1:46', '無部落', '1746', '691', 'X2', '對戰結束！', '-149', '2586-']
+  deploys: confirmed hand=13 elixir=13 | retried=8 gaveup=1 unknown=0 unaffordable=0
+  rejected: card_rest=0 slot_rest=1 learned_floor=0 slot_floor=0 affordability_margin=1 selection_failed=0
+  deploys/min: 8.3 (confirmed; attempts=34)
+  elixir: generated 87, spent 103 (118%), leaked at cap 1 (1%), unspent -18%
+  RESULT: win  (banner_y=538, trophy -1746)  deploys=26 defends=2  streak=1
+  [!] defence-starved: 2 defends in 188s (threshold 8) - the threat gate is not winning the priority race
+
+=== match 7 (strategy v9.4.0) ===
+    [not-battle] elixir=None hand_conf=[0.0, 0.0, 0.01, 0.05]
+t=  2.1s OPENING CYCLE at 9.92 elixir [corpus 683,781] -> Minions (3) @(683, 781) elixir_before=9.92
+  opponent trophies: 721
+t=  4.8s LOW-CONF CYCLE slot 1 at 7.6 elixir -> Minions (3) @(470, 900) elixir_before=7.6
+t=  7.6s LOW-CONF CYCLE slot 4 at 6.0 elixir -> Knight (3) @(330, 900) elixir_before=6.0
+t= 10.4s LOW-CONF CYCLE slot 1 at 4.48 elixir -> Minions (3) @(470, 900) elixir_before=4.48
+t= 19.6s LOW-CONF CYCLE slot 2 at 5.23 elixir -> Mini P.E.K.K.A (4) @(330, 900) elixir_before=5.23
+t= 28.5s DEFEND LOW-CONF slot 2 at 4.45 elixir -> Minions (3) @(586, 846) elixir_before=4.45
+    [opp] opp: unknown | units=0 elixir>=0 | 
+t= 36.4s LOW-CONF CYCLE slot 2 at 4.48 elixir -> Archers (3) @(470, 900) elixir_before=4.48
+t= 45.3s DEFEND LOW-CONF slot 2 at 4.45 elixir -> Knight (3) @(191, 845) elixir_before=4.45
+t= 50.3s LOW-CONF CYCLE slot 2 at 3.67 elixir -> Minions (3) @(330, 900) elixir_before=3.67
+    [opp] opp: unknown | units=0 elixir>=0 | 
+t= 62.5s LOW-CONF CYCLE slot 3 at 5.23 elixir -> Fireball (4) @(470, 900) elixir_before=5.23
+t= 70.3s LOW-CONF CYCLE slot 3 at 4.48 elixir -> Minions (3) @(330, 900) elixir_before=4.48
+t= 79.1s LOW-CONF CYCLE slot 3 at 4.45 elixir -> Archers (3) @(470, 900) elixir_before=4.45
+t= 86.8s LOW-CONF CYCLE slot 3 at 4.45 elixir -> Knight (3) @(330, 900) elixir_before=4.45
+    [opp] opp: unknown | units=0 elixir>=0 | 
+t= 92.0s LOW-CONF CYCLE slot 3 at 3.69 elixir -> Minions (3) @(470, 900) elixir_before=3.69
+t=104.3s LOW-CONF CYCLE slot 2 at 5.23 elixir -> Mini P.E.K.K.A (4) @(330, 900) elixir_before=5.23
+t=110.9s DEFEND LOW-CONF slot 2 at 4.45 elixir -> Minions (3) @(261, 871) elixir_before=4.45
+t=114.7s LOW-CONF CYCLE slot 2 at 4.48 elixir -> Archers (3) @(470, 900) elixir_before=4.48
+t=119.5s LOW-CONF CYCLE slot 2 at 4.45 elixir -> Knight (3) @(330, 900) elixir_before=4.45
+    [opp] opp: unknown | units=0 elixir>=0 | 
+t=122.8s LOW-CONF CYCLE slot 2 at 3.68 elixir -> Minions (3) @(470, 900) elixir_before=3.68
+    [deploy] Minions slot 2: no spend - retry at x=414 (was 396)
+t=126.6s LOW-CONF CYCLE slot 2 at 3.7 elixir -> Minions (3) @(330, 900) elixir_before=3.7
+t=131.8s LOW-CONF CYCLE slot 2 at 4.48 elixir -> Minions (3) @(470, 900) elixir_before=4.48
+t=135.6s LOW-CONF CYCLE slot 2 at 4.45 elixir -> Archers (3) @(330, 900) elixir_before=4.45
+t=140.4s LOW-CONF CYCLE slot 2 at 4.45 elixir -> Knight (3) @(470, 900) elixir_before=4.45
+t=143.9s LOW-CONF CYCLE slot 2 at 3.68 elixir -> Minions (3) @(330, 900) elixir_before=3.68
+    [deploy] Minions slot 2: no spend - retry at x=414 (was 396)
+t=147.8s DEFEND LOW-CONF slot 2 at 3.69 elixir -> Minions (3) @(245, 780) elixir_before=3.69
+    [opp] opp: unknown | units=0 elixir>=0 | 
+t=152.7s LOW-CONF CYCLE slot 2 at 4.46 elixir -> Minions (3) @(470, 900) elixir_before=4.46
+t=156.6s LOW-CONF CYCLE slot 2 at 4.45 elixir -> Archers (3) @(330, 900) elixir_before=4.45
+t=161.4s LOW-CONF CYCLE slot 2 at 4.45 elixir -> Knight (3) @(470, 900) elixir_before=4.45
+t=164.7s DEFEND LOW-CONF slot 2 at 3.68 elixir -> Minions (3) @(572, 841) elixir_before=3.68
+    [deploy] Minions slot 2: no spend - retry at x=414 (was 396)
+t=168.4s DEFEND LOW-CONF slot 2 at 3.66 elixir -> Minions (3) @(393, 937) elixir_before=3.66
+  frame time: mean 657 ms over 128 frames
+  match over after 173s (4 unreadable frames)
+    screen at exit: runs/miss-225453.jpg tokens=['CRUNCHY SiRi', '無部落', 'VS', '2M277', '123456', '無部落']
+  deploys: confirmed hand=8 elixir=19 | retried=3 gaveup=0 unknown=0 unaffordable=0
+  rejected: card_rest=0 slot_rest=0 learned_floor=0 slot_floor=0 affordability_margin=0 selection_failed=0
+  deploys/min: 9.3 (confirmed; attempts=30)
+  elixir: generated 76, spent 93 (123%), leaked at cap 1 (1%), unspent -23%
+  RESULT: win  (banner_y=537, trophy None)  deploys=27 defends=6  streak=2
+  [!] defence-starved: 6 defends in 174s (threshold 8) - the threat gate is not winning the priority race
+
+=== match 8 (strategy v9.4.0) ===
+    [not-battle] elixir=None hand_conf=[0.16, 0.14, 0.12, 0.12]
+    [not-battle] elixir=None hand_conf=[0.01, 0.0, 0.06, 0.05]
+t=  2.1s SUPPORT Musketeer behind 1 advancing unit(s) at y=700 -> Musketeer (4) @(716, 700) elixir_before=9.92
+  opponent trophies: 751
+t=  4.0s LOW-CONF CYCLE slot 1 at 6.83 elixir -> Archers (3) @(330, 900) elixir_before=6.83
+t=  6.8s LOW-CONF CYCLE slot 2 at 4.45 elixir -> Knight (3) @(470, 900) elixir_before=4.45
+t= 10.7s DEFEND LOW-CONF slot 1 at 4.46 elixir -> Minions (3) @(586, 846) elixir_before=4.46
+t= 19.7s DEFEND LOW-CONF slot 2 at 4.45 elixir -> Knight (3) @(572, 841) elixir_before=4.45
+t= 30.7s DEFEND LOW-CONF slot 1 at 5.26 elixir -> Fireball (4) @(379, 1060) elixir_before=5.26
+    [deploy] Fireball slot 1: no spend - retry at x=274 (was 256)
+    [opp] opp: unknown | units=0 elixir>=0 | 
+t= 33.2s LOW-CONF CYCLE slot 2 at 5.22 elixir -> Musketeer (4) @(330, 900) elixir_before=5.22
+t= 39.9s LOW-CONF CYCLE slot 2 at 4.45 elixir -> Archers (3) @(470, 900) elixir_before=4.45
+t= 43.9s LOW-CONF CYCLE slot 2 at 3.67 elixir -> Minions (3) @(330, 900) elixir_before=3.67
+t= 53.0s LOW-CONF CYCLE slot 2 at 4.64 elixir -> Minions (3) @(470, 900) elixir_before=4.64
+t= 62.1s LOW-CONF CYCLE slot 2 at 4.45 elixir -> Knight (3) @(330, 900) elixir_before=4.45
+    [opp] opp: unknown | units=0 elixir>=0 | 
+t= 72.9s LOW-CONF CYCLE slot 1 at 5.25 elixir -> Fireball (4) @(470, 900) elixir_before=5.25
+t= 81.8s LOW-CONF CYCLE slot 1 at 4.45 elixir -> Archers (3) @(330, 900) elixir_before=4.45
+t= 87.0s LOW-CONF CYCLE slot 1 at 3.67 elixir -> Minions (3) @(470, 900) elixir_before=3.67
+    [opp] opp: unknown | units=0 elixir>=0 | 
+t= 95.1s DEFEND LOW-CONF slot 1 at 4.21 elixir -> Minions (3) @(493, 917) elixir_before=4.21
+t=104.2s LOW-CONF CYCLE slot 1 at 4.46 elixir -> Knight (3) @(330, 900) elixir_before=4.46
+t=113.0s LOW-CONF CYCLE slot 2 at 5.23 elixir -> Musketeer (4) @(470, 900) elixir_before=5.23
+t=116.4s LOW-CONF CYCLE slot 2 at 4.57 elixir -> Archers (3) @(330, 900) elixir_before=4.57
+t=120.0s LOW-CONF CYCLE slot 2 at 3.68 elixir -> Minions (3) @(470, 900) elixir_before=3.68
+    [deploy] Minions slot 2: no spend - retry at x=414 (was 396)
+t=123.7s LOW-CONF CYCLE slot 2 at 3.69 elixir -> Minions (3) @(330, 900) elixir_before=3.69
+    [deploy] Minions slot 2: no spend - retry at x=414 (was 396)
+    [opp] opp: unknown | units=0 elixir>=0 | 
+t=127.9s LOW-CONF CYCLE slot 2 at 4.48 elixir -> Knight (3) @(470, 900) elixir_before=4.48
+t=132.7s LOW-CONF CYCLE slot 1 at 5.2 elixir -> Fireball (4) @(330, 900) elixir_before=5.2
+t=137.6s LOW-CONF CYCLE slot 1 at 4.45 elixir -> Archers (3) @(470, 900) elixir_before=4.45
+t=140.9s LOW-CONF CYCLE slot 1 at 3.68 elixir -> Minions (3) @(330, 900) elixir_before=3.68
+    [deploy] Minions slot 1: no spend - retry at x=274 (was 256)
+t=144.7s LOW-CONF CYCLE slot 1 at 3.7 elixir -> Minions (3) @(470, 900) elixir_before=3.7
+    [deploy] Minions slot 1: no spend - retry at x=274 (was 256)
+t=148.8s LOW-CONF CYCLE slot 1 at 4.48 elixir -> Knight (3) @(330, 900) elixir_before=4.48
+t=153.7s LOW-CONF CYCLE slot 2 at 5.23 elixir -> Musketeer (4) @(470, 900) elixir_before=5.23
+    [opp] opp: unknown | units=0 elixir>=0 | 
+t=158.6s DEFEND LOW-CONF slot 2 at 4.45 elixir -> Archers (3) @(357, 789) elixir_before=4.45
+t=162.0s LOW-CONF CYCLE slot 2 at 3.68 elixir -> Minions (3) @(330, 900) elixir_before=3.68
+    [deploy] Minions slot 2: no spend - retry at x=414 (was 396)
+t=165.8s DEFEND LOW-CONF slot 2 at 3.69 elixir -> Minions (3) @(394, 938) elixir_before=3.69
+    [deploy] Minions slot 2: no spend - retry at x=414 (was 396)
+    [deploy] Minions slot 2: unreadable - no verdict, not retried
+  frame time: mean 665 ms over 122 frames
+  match over after 172s (4 unreadable frames)
+    screen at exit: runs/miss-225823.jpg tokens=['T1 2149', '858', '4', '681']
+  deploys: confirmed hand=9 elixir=16 | retried=7 gaveup=0 unknown=1 unaffordable=0
+  rejected: card_rest=0 slot_rest=0 learned_floor=0 slot_floor=0 affordability_margin=0 selection_failed=0
+  deploys/min: 8.6 (confirmed; attempts=30)
+  elixir: generated 77, spent 97 (126%), leaked at cap 1 (1%), unspent -26%
+  RESULT: loss  (banner_y=146, trophy None)  deploys=25 defends=6  streak=0
+  [!] defence-starved: 6 defends in 174s (threshold 8) - the threat gate is not winning the priority race
+
+=== match 9 (strategy v9.4.0) ===
+    [not-battle] elixir=None hand_conf=[0.02, 0.04, 0.01, 0.05]
+t=  2.1s DEFEND 1 threat(s) x=191 w=19 -> Knight (3) @(300, 844) elixir_before=9.92
+  opponent trophies: 721
+t=  4.6s LOW-CONF CYCLE slot 1 at 7.6 elixir -> Minions (3) @(470, 900) elixir_before=7.6
+    [deploy] Minions slot 1: no spend - retry at x=274 (was 256)
+t=  9.0s DEFEND 1 threat(s) x=17 w=34 tank -> Minions (3) @(60, 798) elixir_before=7.58
+t= 16.9s LOW-CONF CYCLE slot 4 at 4.48 elixir -> Archers (3) @(330, 900) elixir_before=4.48
+t= 22.0s LOW-CONF CYCLE slot 4 at 3.69 elixir -> Minions (3) @(470, 900) elixir_before=3.69
+t= 31.0s LOW-CONF CYCLE slot 4 at 4.48 elixir -> Knight (3) @(330, 900) elixir_before=4.48
+    [opp] opp: unknown | units=0 elixir>=0 | 
+t= 39.8s DEFEND LOW-CONF slot 4 at 4.45 elixir -> Minions (3) @(191, 845) elixir_before=4.45
+t= 50.7s DEFEND LOW-CONF slot 1 at 5.25 elixir -> Mini P.E.K.K.A (4) @(586, 843) elixir_before=5.25
+t= 59.4s LOW-CONF CYCLE slot 1 at 4.45 elixir -> Archers (3) @(470, 900) elixir_before=4.45
+    [opp] opp: unknown | units=0 elixir>=0 | 
+t= 64.4s LOW-CONF CYCLE slot 1 at 3.67 elixir -> Minions (3) @(330, 900) elixir_before=3.67
+t= 73.5s LOW-CONF CYCLE slot 1 at 4.45 elixir -> Knight (3) @(470, 900) elixir_before=4.45
+t= 81.2s LOW-CONF CYCLE slot 1 at 4.45 elixir -> Minions (3) @(330, 900) elixir_before=4.45
+t= 92.5s LOW-CONF CYCLE slot 2 at 5.23 elixir -> Fireball (4) @(470, 900) elixir_before=5.23
+    [opp] opp: unknown | units=0 elixir>=0 | 
+t=101.7s LOW-CONF CYCLE slot 2 at 4.45 elixir -> Archers (3) @(330, 900) elixir_before=4.45
+t=106.9s LOW-CONF CYCLE slot 2 at 3.67 elixir -> Minions (3) @(470, 900) elixir_before=3.67
+    [deploy] Minions slot 2: no spend - retry at x=414 (was 396)
+t=112.2s LOW-CONF CYCLE slot 2 at 4.45 elixir -> Knight (3) @(330, 900) elixir_before=4.45
+t=116.0s LOW-CONF CYCLE slot 2 at 4.48 elixir -> Minions (3) @(470, 900) elixir_before=4.48
+t=122.7s LOW-CONF CYCLE slot 1 at 5.23 elixir -> Mini P.E.K.K.A (4) @(330, 900) elixir_before=5.23
+    [opp] opp: unknown | units=0 elixir>=0 | 
+t=126.2s LOW-CONF CYCLE slot 1 at 4.21 elixir -> Archers (3) @(470, 900) elixir_before=4.21
+t=129.5s LOW-CONF CYCLE slot 1 at 3.68 elixir -> Minions (3) @(330, 900) elixir_before=3.68
+    [deploy] Minions slot 1: no spend - retry at x=274 (was 256)
+t=133.4s LOW-CONF CYCLE slot 1 at 3.66 elixir -> Minions (3) @(470, 900) elixir_before=3.66
+    [deploy] Minions slot 1: no spend - retry at x=274 (was 256)
+    [deploy] Minions slot 1: still in hand after retry - giving up
+t=136.3s LOW-CONF CYCLE slot 1 at 4.48 elixir -> Minions (3) @(330, 900) elixir_before=4.48
+t=140.3s SUPPORT Musketeer behind 1 advancing unit(s) at y=700 -> Musketeer (4) @(300, 700) elixir_before=6.02
+t=142.5s LOW-CONF CYCLE slot 3 at 3.69 elixir -> Minions (3) @(470, 900) elixir_before=3.69
+t=145.9s DEFEND 1 threat(s) x=388 w=22 -> Minions (3) @(388, 928) elixir_before=6.04
+    [deploy] Minions slot 1: no spend - retry at x=274 (was 256)
+t=149.7s LOW-CONF CYCLE slot 1 at 4.48 elixir -> Minions (3) @(330, 900) elixir_before=4.48
+    [deploy] Minions slot 1: no spend - retry at x=274 (was 256)
+t=153.3s LOW-CONF CYCLE slot 1 at 4.48 elixir -> Minions (3) @(470, 900) elixir_before=4.48
+    [deploy] Minions slot 1: no spend - retry at x=274 (was 256)
+    [opp] opp: unknown | units=0 elixir>=0 | 
+t=155.7s LOW-CONF CYCLE slot 2 at 5.23 elixir -> Fireball (4) @(330, 900) elixir_before=5.23
+  frame time: mean 662 ms over 113 frames
+  match over after 161s (4 unreadable frames)
+    screen at exit: runs/miss-230135.jpg tokens=['SICKBBQ', '無部落', '721', '對戰結束！', '2374']
+  deploys: confirmed hand=10 elixir=11 | retried=7 gaveup=1 unknown=0 unaffordable=0
+  rejected: card_rest=0 slot_rest=1 learned_floor=0 slot_floor=0 affordability_margin=0 selection_failed=0
+  deploys/min: 7.7 (confirmed; attempts=28)
+  elixir: generated 69, spent 86 (125%), leaked at cap 1 (1%), unspent -25%
+  RESULT: win  (banner_y=537, trophy None)  deploys=21 defends=5  streak=1
+  [!] defence-starved: 5 defends in 163s (threshold 8) - the threat gate is not winning the priority race
+
+=== match 10 (strategy v9.4.0) ===
+    [not-battle] elixir=None hand_conf=[0.15, 0.19, 0.09, 0.12]
+    [not-battle] elixir=None hand_conf=[0.0, 0.0, 0.01, 0.05]
+t=  1.9s DEFEND 1 threat(s) x=14 w=29 -> Minions (3) @(60, 798) elixir_before=9.93
+  opponent trophies: 751
+t=  3.7s LOW-CONF CYCLE slot 1 at 7.6 elixir -> Archers (3) @(470, 900) elixir_before=7.6
+t=  6.5s LOW-CONF CYCLE slot 4 at 5.24 elixir -> Knight (3) @(330, 900) elixir_before=5.24
+t= 10.3s LOW-CONF CYCLE slot 1 at 5.26 elixir -> Fireball (4) @(470, 900) elixir_before=5.26
+t= 19.0s DEFEND LOW-CONF slot 1 at 4.43 elixir -> Knight (3) @(253, 887) elixir_before=4.43
+t= 27.8s LOW-CONF CYCLE slot 1 at 4.48 elixir -> Minions (3) @(330, 900) elixir_before=4.48
+    [opp] opp: unknown | units=0 elixir>=0 | 
+t= 36.8s LOW-CONF CYCLE slot 1 at 4.45 elixir -> Archers (3) @(470, 900) elixir_before=4.45
+t= 41.9s LOW-CONF CYCLE slot 1 at 3.67 elixir -> Minions (3) @(330, 900) elixir_before=3.67
+t= 52.8s LOW-CONF CYCLE slot 3 at 5.43 elixir -> Mini P.E.K.K.A (4) @(470, 900) elixir_before=5.43
+    [opp] opp: unknown | units=0 elixir>=0 | 
+t= 62.0s DEFEND LOW-CONF slot 3 at 4.45 elixir -> Knight (3) @(237, 780) elixir_before=4.45
+t= 69.7s LOW-CONF CYCLE slot 3 at 4.48 elixir -> Minions (3) @(330, 900) elixir_before=4.48
+t= 78.7s LOW-CONF CYCLE slot 3 at 4.46 elixir -> Archers (3) @(470, 900) elixir_before=4.46
+t= 83.8s LOW-CONF CYCLE slot 3 at 3.67 elixir -> Minions (3) @(330, 900) elixir_before=3.67
+    [opp] opp: unknown | units=0 elixir>=0 | 
+t= 94.8s LOW-CONF CYCLE slot 1 at 4.45 elixir -> Fireball (4) @(470, 900) elixir_before=4.45
+t=103.9s LOW-CONF CYCLE slot 1 at 4.46 elixir -> Knight (3) @(330, 900) elixir_before=4.46
+t=111.6s LOW-CONF CYCLE slot 1 at 4.45 elixir -> Minions (3) @(470, 900) elixir_before=4.45
+    [deploy] Minions slot 1: no spend - retry at x=274 (was 256)
+t=116.1s LOW-CONF CYCLE slot 1 at 3.7 elixir -> Minions (3) @(330, 900) elixir_before=3.7
+    [deploy] Minions slot 1: no spend - retry at x=274 (was 256)
+t=120.6s LOW-CONF CYCLE slot 1 at 3.69 elixir -> Minions (3) @(470, 900) elixir_before=3.69
+    [deploy] Minions slot 1: no spend - retry at x=274 (was 256)
+    [opp] opp: unknown | units=0 elixir>=0 | 
+t=124.5s LOW-CONF CYCLE slot 1 at 4.48 elixir -> Minions (3) @(330, 900) elixir_before=4.48
+    [deploy] Minions slot 1: no spend - retry at x=274 (was 256)
+t=128.3s LOW-CONF CYCLE slot 1 at 3.69 elixir -> Minions (3) @(470, 900) elixir_before=3.69
+    [deploy] Minions slot 1: no spend - retry at x=274 (was 256)
+t=132.2s DEFEND LOW-CONF slot 1 at 3.67 elixir -> Minions (3) @(244, 781) elixir_before=3.67
+    [deploy] Minions slot 1: no spend - retry at x=274 (was 256)
+t=136.3s LOW-CONF CYCLE slot 1 at 4.48 elixir -> Archers (3) @(330, 900) elixir_before=4.48
+t=139.9s DEFEND LOW-CONF slot 1 at 3.68 elixir -> Minions (3) @(323, 847) elixir_before=3.68
+    [deploy] Minions slot 1: no spend - retry at x=274 (was 256)
+t=143.5s LOW-CONF CYCLE slot 1 at 3.69 elixir -> Minions (3) @(470, 900) elixir_before=3.69
+t=148.7s LOW-CONF CYCLE slot 1 at 4.46 elixir -> Knight (3) @(330, 900) elixir_before=4.46
+t=152.5s LOW-CONF CYCLE slot 1 at 4.48 elixir -> Minions (3) @(470, 900) elixir_before=4.48
+    [opp] opp: unknown | units=0 elixir>=0 | 
+t=157.4s DEFEND LOW-CONF slot 1 at 4.45 elixir -> Archers (3) @(215, 849) elixir_before=4.45
+t=160.7s LOW-CONF CYCLE slot 1 at 3.68 elixir -> Minions (3) @(330, 900) elixir_before=3.68
+    [deploy] Minions slot 1: no spend - retry at x=274 (was 256)
+t=164.4s LOW-CONF CYCLE slot 1 at 3.7 elixir -> Minions (3) @(470, 900) elixir_before=3.7
+  frame time: mean 659 ms over 118 frames
+  match over after 172s (4 unreadable frames)
+    screen at exit: runs/miss-230505.jpg tokens=['LSE', 'uber eats', '-3312', '751', '5-6コ', '820']
+  deploys: confirmed hand=12 elixir=10 | retried=8 gaveup=0 unknown=0 unaffordable=0
+  rejected: card_rest=0 slot_rest=0 learned_floor=0 slot_floor=0 affordability_margin=0 selection_failed=0
+  deploys/min: 7.6 (confirmed; attempts=29)
+  elixir: generated 77, spent 90 (116%), leaked at cap 1 (1%), unspent -16%
+  RESULT: win  (banner_y=537, trophy +30)  deploys=22 defends=6  streak=2
+  [!] defence-starved: 6 defends in 174s (threshold 8) - the threat gate is not winning the priority race
+
+=== match 11 (strategy v9.4.0) ===
+    [not-battle] elixir=None hand_conf=[0.0, 0.01, 0.0, 0.04]
+t=  2.0s PUSH Giant (elixir 9.93, their units 0) [corpus 192,781] -> Giant (5) @(192, 781) elixir_before=9.93
+  opponent trophies: 781
+t=  3.9s LOW-CONF CYCLE slot 2 at 6.04 elixir -> Knight (3) @(330, 900) elixir_before=6.04
+t=  7.3s LOW-CONF CYCLE slot 2 at 3.68 elixir -> Minions (3) @(470, 900) elixir_before=3.68
+    [deploy] Minions slot 2: no spend - retry at x=414 (was 396)
+t= 12.8s LOW-CONF CYCLE slot 2 at 4.63 elixir -> Archers (3) @(330, 900) elixir_before=4.63
+t= 22.8s LOW-CONF CYCLE slot 2 at 4.45 elixir -> Minions (3) @(470, 900) elixir_before=4.45
+    [opp] opp: unknown | units=0 elixir>=0 | 
+t= 33.7s LOW-CONF CYCLE slot 1 at 5.23 elixir -> Mini P.E.K.K.A (4) @(330, 900) elixir_before=5.23
+t= 41.5s LOW-CONF CYCLE slot 1 at 3.97 elixir -> Knight (3) @(470, 900) elixir_before=3.97
+t= 46.6s LOW-CONF CYCLE slot 1 at 3.85 elixir -> Minions (3) @(330, 900) elixir_before=3.85
+t= 55.7s LOW-CONF CYCLE slot 1 at 4.64 elixir -> Archers (3) @(470, 900) elixir_before=4.64
+    [opp] opp: unknown | units=0 elixir>=0 | 
+t= 64.8s DEFEND LOW-CONF slot 1 at 4.45 elixir -> Minions (3) @(192, 846) elixir_before=4.45
+t= 75.7s LOW-CONF CYCLE slot 3 at 5.25 elixir -> Fireball (4) @(330, 900) elixir_before=5.25
+t= 83.8s LOW-CONF CYCLE slot 3 at 3.97 elixir -> Knight (3) @(470, 900) elixir_before=3.97
+t= 89.1s LOW-CONF CYCLE slot 3 at 3.69 elixir -> Minions (3) @(330, 900) elixir_before=3.69
+    [opp] opp: unknown | units=0 elixir>=0 | 
+t= 98.2s LOW-CONF CYCLE slot 3 at 4.48 elixir -> Archers (3) @(470, 900) elixir_before=4.48
+t=106.2s LOW-CONF CYCLE slot 3 at 4.58 elixir -> Minions (3) @(330, 900) elixir_before=4.58
+t=114.0s LOW-CONF CYCLE slot 1 at 5.26 elixir -> Mini P.E.K.K.A (4) @(470, 900) elixir_before=5.26
+t=118.0s LOW-CONF CYCLE slot 1 at 4.48 elixir -> Knight (3) @(330, 900) elixir_before=4.48
+t=121.5s LOW-CONF CYCLE slot 1 at 3.68 elixir -> Minions (3) @(470, 900) elixir_before=3.68
+    [deploy] Minions slot 1: no spend - retry at x=274 (was 256)
+    [opp] opp: unknown | units=0 elixir>=0 | 
+t=125.4s LOW-CONF CYCLE slot 1 at 3.7 elixir -> Minions (3) @(330, 900) elixir_before=3.7
+    [deploy] Minions slot 1: no spend - retry at x=274 (was 256)
+    [deploy] Minions slot 1: still in hand after retry - giving up
+t=128.2s LOW-CONF CYCLE slot 1 at 4.48 elixir -> Minions (3) @(470, 900) elixir_before=4.48
+t=133.8s SUPPORT Musketeer behind 2 advancing unit(s) at y=728 -> Musketeer (4) @(300, 728) elixir_before=6.83
+t=136.2s LOW-CONF CYCLE slot 4 at 4.48 elixir -> Mini P.E.K.K.A (4) @(330, 900) elixir_before=4.48
+    [deploy] Mini P.E.K.K.A slot 4: no spend - retry at x=694 (was 676)
+t=139.5s DEFEND 1 threat(s) x=388 w=22 -> Minions (3) @(388, 941) elixir_before=6.01
+t=143.6s LOW-CONF CYCLE slot 1 at 3.67 elixir -> Minions (3) @(470, 900) elixir_before=3.67
+    [deploy] Minions slot 1: no spend - retry at x=274 (was 256)
+t=147.0s DEFEND LOW-CONF slot 4 at 4.43 elixir -> Knight (3) @(388, 945) elixir_before=4.43
+t=151.8s LOW-CONF CYCLE slot 1 at 4.45 elixir -> Archers (3) @(330, 900) elixir_before=4.45
+    [opp] opp: unknown | units=0 elixir>=0 | 
+t=156.8s LOW-CONF CYCLE slot 3 at 5.27 elixir -> Fireball (4) @(470, 900) elixir_before=5.27
+t=161.6s LOW-CONF CYCLE slot 3 at 4.45 elixir -> Minions (3) @(330, 900) elixir_before=4.45
+t=165.0s LOW-CONF CYCLE slot 3 at 3.68 elixir -> Minions (3) @(470, 900) elixir_before=3.68
+  frame time: mean 666 ms over 124 frames
+  match over after 170s (4 unreadable frames)
+    screen at exit: runs/miss-230825.jpg tokens=['Sedu', '無部落', 'VS', '123456', '1+30', '無部落']
+  deploys: confirmed hand=14 elixir=11 | retried=5 gaveup=1 unknown=0 unaffordable=0
+  rejected: card_rest=0 slot_rest=1 learned_floor=0 slot_floor=0 affordability_margin=0 selection_failed=0
+  deploys/min: 8.8 (confirmed; attempts=29)
+  elixir: generated 74, spent 92 (125%), leaked at cap 1 (1%), unspent -25%
+  RESULT: win  (banner_y=537, trophy None)  deploys=25 defends=3  streak=3
+  [!] defence-starved: 3 defends in 171s (threshold 8) - the threat gate is not winning the priority race
+
+=== match 12 (strategy v9.4.0) ===
+    [not-battle] elixir=None hand_conf=[0.15, 0.2, 0.09, 0.12]
+    [not-battle] elixir=None hand_conf=[0.0, 0.0, 0.01, 0.05]
+t=  2.0s DEFEND 1 threat(s) x=191 w=19 -> Knight (3) @(300, 844) elixir_before=9.93
+  opponent trophies: 813
+t=  4.0s LOW-CONF CYCLE slot 4 at 7.6 elixir -> Minions (3) @(330, 900) elixir_before=7.6
+t=  6.9s LOW-CONF CYCLE slot 1 at 5.24 elixir -> Mini P.E.K.K.A (4) @(470, 900) elixir_before=5.24
+t= 13.4s DEFEND LOW-CONF slot 4 at 4.43 elixir -> Archers (3) @(249, 781) elixir_before=4.43
+t= 20.1s LOW-CONF CYCLE slot 4 at 3.67 elixir -> Minions (3) @(330, 900) elixir_before=3.67
+    [deploy] Minions slot 4: no spend - retry at x=694 (was 676)
+t= 27.0s LOW-CONF CYCLE slot 4 at 4.48 elixir -> Knight (3) @(470, 900) elixir_before=4.48
+    [opp] opp: unknown | units=0 elixir>=0 | 
+t= 36.9s DEFEND LOW-CONF slot 4 at 4.45 elixir -> Minions (3) @(554, 793) elixir_before=4.45
+t= 47.8s DEFEND LOW-CONF slot 1 at 5.25 elixir -> Fireball (4) @(328, 871) elixir_before=5.25
+t= 55.7s LOW-CONF CYCLE slot 1 at 4.48 elixir -> Archers (3) @(330, 900) elixir_before=4.48
+t= 60.9s LOW-CONF CYCLE slot 1 at 3.81 elixir -> Minions (3) @(470, 900) elixir_before=3.81
+    [opp] opp: unknown | units=0 elixir>=0 | 
+t= 69.7s LOW-CONF CYCLE slot 1 at 4.42 elixir -> Knight (3) @(330, 900) elixir_before=4.42
+t= 78.8s LOW-CONF CYCLE slot 1 at 4.45 elixir -> Minions (3) @(470, 900) elixir_before=4.45
+t= 89.8s DEFEND LOW-CONF slot 2 at 5.25 elixir -> Musketeer (4) @(576, 847) elixir_before=5.25
+    [opp] opp: unknown | units=0 elixir>=0 | 
+t= 97.8s LOW-CONF CYCLE slot 2 at 3.96 elixir -> Archers (3) @(330, 900) elixir_before=3.96
+t=103.1s LOW-CONF CYCLE slot 2 at 3.7 elixir -> Minions (3) @(470, 900) elixir_before=3.7
+t=111.1s LOW-CONF CYCLE slot 2 at 4.51 elixir -> Knight (3) @(330, 900) elixir_before=4.51
+t=115.1s LOW-CONF CYCLE slot 2 at 4.48 elixir -> Minions (3) @(470, 900) elixir_before=4.48
+t=121.6s LOW-CONF CYCLE slot 1 at 5.23 elixir -> Fireball (4) @(330, 900) elixir_before=5.23
+    [opp] opp: unknown | units=0 elixir>=0 | 
+t=125.3s LOW-CONF CYCLE slot 1 at 4.45 elixir -> Archers (3) @(470, 900) elixir_before=4.45
+t=128.7s LOW-CONF CYCLE slot 1 at 3.68 elixir -> Minions (3) @(330, 900) elixir_before=3.68
+    [deploy] Minions slot 1: no spend - retry at x=274 (was 256)
+t=132.7s LOW-CONF CYCLE slot 1 at 3.69 elixir -> Minions (3) @(470, 900) elixir_before=3.69
+    [deploy] Minions slot 1: no spend - retry at x=274 (was 256)
+t=136.7s DEFEND LOW-CONF slot 1 at 3.7 elixir -> Minions (3) @(577, 847) elixir_before=3.7
+    [deploy] Minions slot 1: no spend - retry at x=274 (was 256)
+t=140.6s LOW-CONF CYCLE slot 1 at 3.67 elixir -> Minions (3) @(330, 900) elixir_before=3.67
+t=145.6s DEFEND LOW-CONF slot 1 at 4.48 elixir -> Archers (3) @(306, 895) elixir_before=4.48
+  frame time: mean 663 ms over 110 frames
+  match over after 151s (4 unreadable frames)
+    screen at exit: runs/miss-231133.jpg tokens=['-2545-', '1671043', 'ASTRONEZuKOY', '無部落', 'VS', '123456', '-29', '無部落']
+  deploys: confirmed hand=9 elixir=12 | retried=4 gaveup=0 unknown=0 unaffordable=0
+  rejected: card_rest=0 slot_rest=0 learned_floor=0 slot_floor=0 affordability_margin=0 selection_failed=0
+  deploys/min: 8.3 (confirmed; attempts=24)
+  elixir: generated 62, spent 76 (123%), leaked at cap 1 (1%), unspent -23%
+  RESULT: loss  (banner_y=145, trophy None)  deploys=21 defends=7  streak=0
+  [!] defence-starved: 7 defends in 153s (threshold 8) - the threat gate is not winning the priority race
+
+=== match 13 (strategy v9.4.0) ===
+    [not-battle] elixir=None hand_conf=[0.07, 0.0, 0.01, 0.04]
+t=  1.9s PUSH Giant (elixir 9.92, their units 0) [corpus 192,781] -> Giant (5) @(192, 781) elixir_before=9.92
+  opponent trophies: 782
+t=  3.7s LOW-CONF CYCLE slot 2 at 6.04 elixir -> Knight (3) @(470, 900) elixir_before=6.04
+t=  6.9s LOW-CONF CYCLE slot 2 at 3.68 elixir -> Minions (3) @(330, 900) elixir_before=3.68
+t=  9.7s LOW-CONF CYCLE slot 4 at 4.45 elixir -> Minions (3) @(470, 900) elixir_before=4.45
+t= 13.3s LOW-CONF CYCLE slot 4 at 3.67 elixir -> Minions (3) @(330, 900) elixir_before=3.67
+t= 21.8s LOW-CONF CYCLE slot 4 at 4.48 elixir -> Archers (3) @(470, 900) elixir_before=4.48
+    [opp] opp: unknown | units=0 elixir>=0 | 
+t= 33.6s LOW-CONF CYCLE slot 1 at 5.23 elixir -> Musketeer (4) @(330, 900) elixir_before=5.23
+t= 42.3s LOW-CONF CYCLE slot 1 at 4.45 elixir -> Knight (3) @(470, 900) elixir_before=4.45
+t= 50.1s DEFEND LOW-CONF slot 1 at 4.48 elixir -> Minions (3) @(396, 937) elixir_before=4.48
+t= 55.4s LOW-CONF CYCLE slot 1 at 3.69 elixir -> Minions (3) @(330, 900) elixir_before=3.69
+    [opp] opp: unknown | units=0 elixir>=0 | 
+t= 64.6s LOW-CONF CYCLE slot 1 at 4.48 elixir -> Archers (3) @(470, 900) elixir_before=4.48
+t= 75.7s LOW-CONF CYCLE slot 2 at 5.25 elixir -> Fireball (4) @(330, 900) elixir_before=5.25
+t= 84.6s LOW-CONF CYCLE slot 2 at 4.45 elixir -> Knight (3) @(470, 900) elixir_before=4.45
+    [opp] opp: unknown | units=0 elixir>=0 | 
+t= 92.4s LOW-CONF CYCLE slot 2 at 4.48 elixir -> Minions (3) @(330, 900) elixir_before=4.48
+t= 97.5s LOW-CONF CYCLE slot 2 at 3.69 elixir -> Minions (3) @(470, 900) elixir_before=3.69
+t=106.5s LOW-CONF CYCLE slot 2 at 4.48 elixir -> Archers (3) @(330, 900) elixir_before=4.48
+t=114.3s LOW-CONF CYCLE slot 1 at 5.23 elixir -> Musketeer (4) @(470, 900) elixir_before=5.23
+t=117.9s DEFEND LOW-CONF slot 1 at 4.48 elixir -> Knight (3) @(587, 844) elixir_before=4.48
+t=121.5s DEFEND LOW-CONF slot 1 at 4.48 elixir -> Minions (3) @(502, 860) elixir_before=4.48
+    [opp] opp: unknown | units=0 elixir>=0 | 
+t=124.9s LOW-CONF CYCLE slot 1 at 3.69 elixir -> Minions (3) @(330, 900) elixir_before=3.69
+    [deploy] Minions slot 1: no spend - retry at x=274 (was 256)
+t=128.8s LOW-CONF CYCLE slot 1 at 4.66 elixir -> Archers (3) @(470, 900) elixir_before=4.66
+t=135.2s LOW-CONF CYCLE slot 2 at 5.23 elixir -> Fireball (4) @(330, 900) elixir_before=5.23
+t=138.6s LOW-CONF CYCLE slot 2 at 3.68 elixir -> Knight (3) @(470, 900) elixir_before=3.68
+t=142.5s LOW-CONF CYCLE slot 2 at 4.48 elixir -> Minions (3) @(330, 900) elixir_before=4.48
+t=145.9s LOW-CONF CYCLE slot 2 at 3.69 elixir -> Minions (3) @(470, 900) elixir_before=3.69
+    [deploy] Minions slot 2: no spend - retry at x=414 (was 396)
+t=150.0s LOW-CONF CYCLE slot 2 at 4.48 elixir -> Archers (3) @(330, 900) elixir_before=4.48
+    [opp] opp: unknown | units=0 elixir>=0 | 
+t=155.0s LOW-CONF CYCLE slot 1 at 5.23 elixir -> Musketeer (4) @(470, 900) elixir_before=5.23
+t=159.6s LOW-CONF CYCLE slot 1 at 4.45 elixir -> Knight (3) @(330, 900) elixir_before=4.45
+t=163.6s LOW-CONF CYCLE slot 1 at 4.48 elixir -> Minions (3) @(470, 900) elixir_before=4.48
+t=166.8s LOW-CONF CYCLE slot 1 at 3.71 elixir -> Minions (3) @(330, 900) elixir_before=3.71
+    [deploy] Minions slot 1: no spend - retry at x=274 (was 256)
+t=171.0s LOW-CONF CYCLE slot 1 at 4.43 elixir -> Archers (3) @(470, 900) elixir_before=4.43
+t=175.9s LOW-CONF CYCLE slot 2 at 5.2 elixir -> Fireball (4) @(330, 900) elixir_before=5.2
+t=180.9s LOW-CONF CYCLE slot 2 at 4.45 elixir -> Knight (3) @(470, 900) elixir_before=4.45
+    [opp] opp: unknown | units=0 elixir>=0 | 
+t=184.4s LOW-CONF CYCLE slot 2 at 4.48 elixir -> Minions (3) @(330, 900) elixir_before=4.48
+t=187.8s DEFEND LOW-CONF slot 2 at 3.71 elixir -> Minions (3) @(40, 884) elixir_before=3.71
+    [deploy] Minions slot 2: no spend - retry at x=414 (was 396)
+t=192.1s LOW-CONF CYCLE slot 2 at 4.45 elixir -> Archers (3) @(470, 900) elixir_before=4.45
+t=197.2s LOW-CONF CYCLE slot 1 at 5.26 elixir -> Musketeer (4) @(330, 900) elixir_before=5.26
+t=201.2s LOW-CONF CYCLE slot 1 at 4.63 elixir -> Knight (3) @(470, 900) elixir_before=4.63
+  deploys: confirmed hand=13 elixir=24 | retried=4 gaveup=0 unknown=0 unaffordable=0
+  rejected: card_rest=0 slot_rest=0 learned_floor=0 slot_floor=0 affordability_margin=0 selection_failed=0
+  deploys/min: 11.0 (confirmed; attempts=38)
+  elixir: generated 107, spent 123 (115%), leaked at cap 1 (1%), unspent -15%
+  RESULT: win  (gold-fallback, trophy None)  deploys=37 defends=4  streak=1
+  [!] defence-starved: 4 defends in 202s (threshold 8) - the threat gate is not winning the priority race
+
+=== match 14 (strategy v9.4.0) ===
+    [not-battle] elixir=None hand_conf=[0.0, 0.01, 0.0, 0.05]
+t=  2.0s PUSH Giant (elixir 9.93, their units 0) [corpus 192,781] -> Giant (5) @(192, 781) elixir_before=9.93
+  opponent trophies: 812
+t=  3.8s LOW-CONF CYCLE slot 1 at 6.04 elixir -> Archers (3) @(330, 900) elixir_before=6.04
+t=  7.5s LOW-CONF CYCLE slot 2 at 4.48 elixir -> Minions (3) @(470, 900) elixir_before=4.48
+t= 17.0s DEFEND LOW-CONF slot 2 at 4.46 elixir -> Knight (3) @(154, 793) elixir_before=4.46
+t= 22.1s DEFEND LOW-CONF slot 2 at 3.67 elixir -> Minions (3) @(213, 844) elixir_before=3.67
+    [opp] opp: unknown | units=0 elixir>=0 | 
+t= 33.3s DEFEND LOW-CONF slot 1 at 5.2 elixir -> Fireball (4) @(191, 845) elixir_before=5.2
+t= 42.6s LOW-CONF CYCLE slot 1 at 4.45 elixir -> Archers (3) @(330, 900) elixir_before=4.45
+t= 50.3s LOW-CONF CYCLE slot 1 at 4.48 elixir -> Minions (3) @(470, 900) elixir_before=4.48
+t= 59.3s LOW-CONF CYCLE slot 1 at 4.45 elixir -> Knight (3) @(330, 900) elixir_before=4.45
+    [opp] opp: unknown | units=0 elixir>=0 | 
+t= 64.2s LOW-CONF CYCLE slot 1 at 3.67 elixir -> Minions (3) @(470, 900) elixir_before=3.67
+t= 75.5s LOW-CONF CYCLE slot 3 at 5.22 elixir -> Musketeer (4) @(330, 900) elixir_before=5.22
+t= 84.3s DEFEND LOW-CONF slot 3 at 4.46 elixir -> Archers (3) @(571, 841) elixir_before=4.46
+    [opp] opp: unknown | units=0 elixir>=0 | 
+t= 93.0s DEFEND LOW-CONF slot 3 at 4.45 elixir -> Minions (3) @(571, 841) elixir_before=4.45
+t=100.9s DEFEND LOW-CONF slot 3 at 4.48 elixir -> Knight (3) @(576, 847) elixir_before=4.48
+t=106.1s DEFEND LOW-CONF slot 3 at 3.69 elixir -> Minions (3) @(337, 894) elixir_before=3.69
+t=114.0s DEFEND LOW-CONF slot 1 at 5.26 elixir -> Fireball (4) @(576, 847) elixir_before=5.26
+t=118.1s DEFEND LOW-CONF slot 1 at 4.45 elixir -> Archers (3) @(576, 847) elixir_before=4.45
+t=122.0s LOW-CONF CYCLE slot 1 at 4.48 elixir -> Minions (3) @(470, 900) elixir_before=4.48
+    [opp] opp: unknown | units=0 elixir>=0 | 
+t=126.6s LOW-CONF CYCLE slot 1 at 4.45 elixir -> Knight (3) @(330, 900) elixir_before=4.45
+t=130.0s LOW-CONF CYCLE slot 1 at 3.68 elixir -> Minions (3) @(470, 900) elixir_before=3.68
+    [deploy] Minions slot 1: no spend - retry at x=274 (was 256)
+t=133.9s LOW-CONF CYCLE slot 1 at 3.69 elixir -> Minions (3) @(330, 900) elixir_before=3.69
+    [deploy] Minions slot 1: no spend - retry at x=274 (was 256)
+t=139.0s DEFEND LOW-CONF slot 1 at 4.43 elixir -> Archers (3) @(238, 799) elixir_before=4.43
+  frame time: mean 665 ms over 110 frames
+  match over after 145s (4 unreadable frames)
+    screen at exit: runs/miss-231822.jpg tokens=['RiiN', '無部落', '812', '對戰結束！']
+  deploys: confirmed hand=9 elixir=12 | retried=2 gaveup=0 unknown=0 unaffordable=0
+  rejected: card_rest=0 slot_rest=0 learned_floor=0 slot_floor=0 affordability_margin=0 selection_failed=0
+  deploys/min: 8.6 (confirmed; attempts=22)
+  elixir: generated 57, spent 71 (125%), leaked at cap 1 (2%), unspent -25%
+  RESULT: loss  (banner_y=143, trophy None)  deploys=21 defends=10  streak=0
+
+=== match 15 (strategy v9.4.0) ===
+    [not-battle] elixir=None hand_conf=[0.0, 0.0, 0.01, 0.05]
+t=  2.0s LOW-CONF CYCLE slot 1 at 9.92 elixir -> Archers (3) @(470, 900) elixir_before=9.92
+  opponent trophies: 782
+t=  4.0s LOW-CONF CYCLE slot 2 at 7.6 elixir -> Minions (3) @(330, 900) elixir_before=7.6
+t=  6.7s OPENING CYCLE at 6.01 elixir [corpus 608,781] -> Knight (3) @(608, 781) elixir_before=6.01
+t=  9.4s LOW-CONF CYCLE slot 3 at 4.48 elixir -> Minions (3) @(470, 900) elixir_before=4.48
+t= 11.1s LOW-CONF CYCLE slot 1 at 5.23 elixir -> Fireball (4) @(330, 900) elixir_before=5.23
+t= 19.6s LOW-CONF CYCLE slot 1 at 4.45 elixir -> Minions (3) @(470, 900) elixir_before=4.45
+    [deploy] Minions slot 1: no spend - retry at x=274 (was 256)
+t= 21.5s DEFEND LOW-CONF slot 1 at 3.08 elixir -> Minions (3) @(333, 891) elixir_before=3.08
+t= 28.1s LOW-CONF CYCLE slot 1 at 4.46 elixir -> Archers (3) @(330, 900) elixir_before=4.46
+    [opp] opp: unknown | units=0 elixir>=0 | 
+t= 33.2s LOW-CONF CYCLE slot 1 at 3.67 elixir -> Minions (3) @(470, 900) elixir_before=3.67
+t= 42.3s DEFEND LOW-CONF slot 1 at 4.46 elixir -> Knight (3) @(571, 840) elixir_before=4.46
+t= 53.1s LOW-CONF CYCLE slot 2 at 5.25 elixir -> Mini P.E.K.K.A (4) @(330, 900) elixir_before=5.25
+    [opp] opp: unknown | units=0 elixir>=0 | 
+t= 62.0s LOW-CONF CYCLE slot 2 at 4.45 elixir -> Minions (3) @(470, 900) elixir_before=4.45
+t= 69.8s LOW-CONF CYCLE slot 2 at 4.43 elixir -> Archers (3) @(330, 900) elixir_before=4.43
+t= 75.0s LOW-CONF CYCLE slot 2 at 3.69 elixir -> Minions (3) @(470, 900) elixir_before=3.69
+t= 83.8s LOW-CONF CYCLE slot 2 at 4.46 elixir -> Knight (3) @(330, 900) elixir_before=4.46
+    [opp] opp: unknown | units=0 elixir>=0 | 
+t= 95.0s DEFEND LOW-CONF slot 1 at 4.45 elixir -> Fireball (4) @(363, 902) elixir_before=4.45
+t=103.9s LOW-CONF CYCLE slot 1 at 4.48 elixir -> Minions (3) @(470, 900) elixir_before=4.48
+t=111.5s DEFEND LOW-CONF slot 1 at 4.45 elixir -> Archers (3) @(260, 880) elixir_before=4.45
+t=114.9s LOW-CONF CYCLE slot 1 at 4.28 elixir -> Minions (3) @(330, 900) elixir_before=4.28
+    [deploy] Minions slot 1: no spend - retry at x=274 (was 256)
+t=119.4s LOW-CONF CYCLE slot 1 at 3.69 elixir -> Minions (3) @(470, 900) elixir_before=3.69
+    [deploy] Minions slot 1: no spend - retry at x=274 (was 256)
+t=123.2s LOW-CONF CYCLE slot 1 at 3.69 elixir -> Minions (3) @(330, 900) elixir_before=3.69
+    [deploy] Minions slot 1: no spend - retry at x=274 (was 256)
+    [opp] opp: unknown | units=0 elixir>=0 | 
+t=128.5s DEFEND LOW-CONF slot 1 at 4.45 elixir -> Minions (3) @(388, 928) elixir_before=4.45
+    [deploy] Minions slot 1: no spend - retry at x=274 (was 256)
+t=132.4s LOW-CONF CYCLE slot 1 at 3.69 elixir -> Minions (3) @(470, 900) elixir_before=3.69
+    [deploy] Minions slot 1: no spend - retry at x=274 (was 256)
+t=136.4s LOW-CONF CYCLE slot 1 at 3.7 elixir -> Minions (3) @(330, 900) elixir_before=3.7
+    [deploy] Minions slot 1: no spend - retry at x=274 (was 256)
+t=140.3s LOW-CONF CYCLE slot 1 at 3.97 elixir -> Minions (3) @(470, 900) elixir_before=3.97
+    [deploy] Minions slot 1: no spend - retry at x=274 (was 256)
+t=144.1s LOW-CONF CYCLE slot 1 at 3.69 elixir -> Minions (3) @(330, 900) elixir_before=3.69
+    [deploy] Minions slot 1: no spend - retry at x=274 (was 256)
+t=149.4s DEFEND LOW-CONF slot 1 at 4.45 elixir -> Minions (3) @(388, 928) elixir_before=4.45
+    [deploy] Minions slot 1: no spend - retry at x=274 (was 256)
+t=153.3s LOW-CONF CYCLE slot 1 at 3.7 elixir -> Minions (3) @(470, 900) elixir_before=3.7
+    [deploy] Minions slot 1: no spend - retry at x=274 (was 256)
+    [opp] opp: unknown | units=0 elixir>=0 | 
+t=157.2s LOW-CONF CYCLE slot 1 at 3.81 elixir -> Minions (3) @(330, 900) elixir_before=3.81
+    [deploy] Minions slot 1: no spend - retry at x=274 (was 256)
+t=161.2s LOW-CONF CYCLE slot 1 at 3.69 elixir -> Minions (3) @(470, 900) elixir_before=3.69
+    [deploy] Minions slot 1: no spend - retry at x=274 (was 256)
+t=165.1s LOW-CONF CYCLE slot 1 at 3.69 elixir -> Minions (3) @(330, 900) elixir_before=3.69
+    [deploy] Minions slot 1: no spend - retry at x=274 (was 256)
+t=170.5s LOW-CONF CYCLE slot 1 at 4.45 elixir -> Minions (3) @(470, 900) elixir_before=4.45
+  frame time: mean 665 ms over 110 frames
+  match over after 175s (4 unreadable frames)
+    screen at exit: runs/miss-232147.jpg tokens=['加時餐', '1:59', 'B', '-2867', 'L71224', 'Mustata', '無部落', 'VS', '123456', '-30', '無部落']
+  deploys: confirmed hand=15 elixir=6 | retried=14 gaveup=0 unknown=0 unaffordable=0
+  rejected: card_rest=0 slot_rest=0 learned_floor=0 slot_floor=0 affordability_margin=1 selection_failed=0
+  deploys/min: 7.1 (confirmed; attempts=32)
+  elixir: generated 79, spent 96 (122%), leaked at cap 1 (1%), unspent -22%
+  RESULT: loss  (banner_y=146, trophy None)  deploys=21 defends=6  streak=0
+  [!] defence-starved: 6 defends in 176s (threshold 8) - the threat gate is not winning the priority race
+
+=== match 16 (strategy v9.4.0) ===
+    [not-battle] elixir=None hand_conf=[0.0, 0.0, 0.01, 0.05]
+t=  2.0s LOW-CONF CYCLE slot 2 at 9.92 elixir -> Knight (3) @(330, 900) elixir_before=9.92
+  opponent trophies: 752
+t=  3.9s LOW-CONF CYCLE slot 1 at 7.6 elixir -> Knight (3) @(470, 900) elixir_before=7.6
+t=  6.7s OPENING CYCLE at 6.01 elixir [corpus 683,781] -> Minions (3) @(683, 781) elixir_before=6.01
+    [deploy] Minions slot 4: no spend - retry at x=694 (was 676)
+t= 11.1s DEFEND LOW-CONF slot 4 at 4.48 elixir -> Minions (3) @(396, 924) elixir_before=4.48
+t= 12.2s LOW-CONF CYCLE slot 4 at 3.08 elixir -> Minions (3) @(330, 900) elixir_before=3.08
+t= 19.7s LOW-CONF CYCLE slot 4 at 4.45 elixir -> Archers (3) @(470, 900) elixir_before=4.45
+t= 28.4s LOW-CONF CYCLE slot 4 at 4.45 elixir -> Knight (3) @(330, 900) elixir_before=4.45
+    [opp] opp: unknown | units=0 elixir>=0 | 
+t= 33.3s LOW-CONF CYCLE slot 4 at 3.67 elixir -> Minions (3) @(470, 900) elixir_before=3.67
+t= 42.2s LOW-CONF CYCLE slot 4 at 4.46 elixir -> Minions (3) @(330, 900) elixir_before=4.46
+t= 53.0s LOW-CONF CYCLE slot 2 at 5.34 elixir -> Fireball (4) @(470, 900) elixir_before=5.34
+    [opp] opp: unknown | units=0 elixir>=0 | 
+t= 62.2s LOW-CONF CYCLE slot 2 at 4.45 elixir -> Archers (3) @(330, 900) elixir_before=4.45
+t= 69.9s LOW-CONF CYCLE slot 2 at 4.43 elixir -> Knight (3) @(470, 900) elixir_before=4.43
+t= 75.3s LOW-CONF CYCLE slot 2 at 3.69 elixir -> Minions (3) @(330, 900) elixir_before=3.69
+t= 84.0s LOW-CONF CYCLE slot 2 at 4.48 elixir -> Minions (3) @(470, 900) elixir_before=4.48
+    [opp] opp: unknown | units=0 elixir>=0 | 
+t= 95.0s LOW-CONF CYCLE slot 3 at 5.25 elixir -> Mini P.E.K.K.A (4) @(330, 900) elixir_before=5.25
+t=103.8s LOW-CONF CYCLE slot 3 at 4.48 elixir -> Archers (3) @(470, 900) elixir_before=4.48
+t=111.8s LOW-CONF CYCLE slot 3 at 4.45 elixir -> Knight (3) @(330, 900) elixir_before=4.45
+t=115.4s LOW-CONF CYCLE slot 3 at 4.48 elixir -> Minions (3) @(470, 900) elixir_before=4.48
+    [deploy] Minions slot 3: no spend - retry at x=558 (was 540)
+t=119.8s LOW-CONF CYCLE slot 3 at 3.69 elixir -> Minions (3) @(330, 900) elixir_before=3.69
+    [deploy] Minions slot 3: no spend - retry at x=558 (was 540)
+t=123.7s LOW-CONF CYCLE slot 3 at 4.58 elixir -> Minions (3) @(470, 900) elixir_before=4.58
+    [opp] opp: unknown | units=0 elixir>=0 | 
+t=127.5s DEFEND LOW-CONF slot 3 at 4.48 elixir -> Archers (3) @(40, 798) elixir_before=4.48
+t=131.4s LOW-CONF CYCLE slot 3 at 4.43 elixir -> Knight (3) @(330, 900) elixir_before=4.43
+t=134.9s LOW-CONF CYCLE slot 3 at 3.68 elixir -> Minions (3) @(470, 900) elixir_before=3.68
+    [deploy] Minions slot 3: no spend - retry at x=558 (was 540)
+    [deploy] Minions slot 3: still in hand after retry - giving up
+t=137.6s LOW-CONF CYCLE slot 3 at 4.57 elixir -> Minions (3) @(330, 900) elixir_before=4.57
+t=141.5s SUPPORT Musketeer behind 1 advancing unit(s) at y=700 -> Musketeer (4) @(525, 700) elixir_before=6.04
+t=143.7s LOW-CONF CYCLE slot 4 at 3.69 elixir -> Minions (3) @(470, 900) elixir_before=3.69
+t=147.1s LOW-CONF CYCLE slot 3 at 5.23 elixir -> Minions (3) @(330, 900) elixir_before=5.23
+    [deploy] Minions slot 3: no spend - retry at x=558 (was 540)
+t=150.9s LOW-CONF CYCLE slot 3 at 4.48 elixir -> Minions (3) @(470, 900) elixir_before=4.48
+    [deploy] Minions slot 3: no spend - retry at x=558 (was 540)
+t=154.7s LOW-CONF CYCLE slot 3 at 4.48 elixir -> Minions (3) @(330, 900) elixir_before=4.48
+    [deploy] Minions slot 3: no spend - retry at x=558 (was 540)
+    [opp] opp: unknown | units=0 elixir>=0 | 
+t=158.5s LOW-CONF CYCLE slot 3 at 3.67 elixir -> Minions (3) @(470, 900) elixir_before=3.67
+    [deploy] Minions slot 3: no spend - retry at x=558 (was 540)
+t=162.1s LOW-CONF CYCLE slot 3 at 4.48 elixir -> Minions (3) @(330, 900) elixir_before=4.48
+    [deploy] Minions slot 3: no spend - retry at x=558 (was 540)
+t=165.8s LOW-CONF CYCLE slot 3 at 3.7 elixir -> Minions (3) @(470, 900) elixir_before=3.7
+    [deploy] Minions slot 3: no spend - retry at x=558 (was 540)
+t=169.7s DEFEND LOW-CONF slot 3 at 4.48 elixir -> Archers (3) @(388, 941) elixir_before=4.48
+  frame time: mean 657 ms over 116 frames
+  match over after 174s (4 unreadable frames)
+    screen at exit: runs/miss-232511.jpg tokens=['加時餐', '2:00', 'B312', 'X2', 'CERbeRuS35', '無部落', 'VS', '1659', '123456', '¥130', '無部落']
+  deploys: confirmed hand=12 elixir=10 | retried=10 gaveup=1 unknown=0 unaffordable=0
+  rejected: card_rest=0 slot_rest=1 learned_floor=0 slot_floor=0 affordability_margin=1 selection_failed=0
+  deploys/min: 7.5 (confirmed; attempts=33)
+  elixir: generated 78, spent 96 (123%), leaked at cap 1 (1%), unspent -23%
+  RESULT: win  (banner_y=537, trophy +30)  deploys=22 defends=3  streak=1
+  [!] defence-starved: 3 defends in 176s (threshold 8) - the threat gate is not winning the priority race
+
+=== match 17 (strategy v9.4.0) ===
+    [not-battle] elixir=None hand_conf=[0.01, 0.0, 0.04, 0.05]
+t=  1.9s PUSH Giant (elixir 9.92, their units 0) [corpus 192,781] -> Giant (5) @(192, 781) elixir_before=9.92
+  opponent trophies: 782
+t=  3.9s LOW-CONF CYCLE slot 2 at 6.04 elixir -> Archers (3) @(330, 900) elixir_before=6.04
+t=  7.9s DEFEND LOW-CONF slot 1 at 4.45 elixir -> Knight (3) @(261, 915) elixir_before=4.45
+t= 13.2s LOW-CONF CYCLE slot 1 at 3.7 elixir -> Minions (3) @(470, 900) elixir_before=3.7
+t= 22.0s LOW-CONF CYCLE slot 4 at 4.43 elixir -> Minions (3) @(330, 900) elixir_before=4.43
+    [opp] opp: unknown | units=0 elixir>=0 | 
+t= 34.0s LOW-CONF CYCLE slot 1 at 5.23 elixir -> Musketeer (4) @(470, 900) elixir_before=5.23
+t= 41.9s LOW-CONF CYCLE slot 1 at 4.48 elixir -> Archers (3) @(330, 900) elixir_before=4.48
+t= 50.0s LOW-CONF CYCLE slot 1 at 4.45 elixir -> Knight (3) @(470, 900) elixir_before=4.45
+t= 55.1s LOW-CONF CYCLE slot 1 at 3.67 elixir -> Minions (3) @(330, 900) elixir_before=3.67
+    [opp] opp: unknown | units=0 elixir>=0 | 
+t= 63.9s LOW-CONF CYCLE slot 1 at 4.27 elixir -> Minions (3) @(470, 900) elixir_before=4.27
+t= 76.2s LOW-CONF CYCLE slot 2 at 5.23 elixir -> Fireball (4) @(330, 900) elixir_before=5.23
+t= 83.8s LOW-CONF CYCLE slot 2 at 4.48 elixir -> Archers (3) @(470, 900) elixir_before=4.48
+t= 92.6s LOW-CONF CYCLE slot 2 at 4.48 elixir -> Knight (3) @(330, 900) elixir_before=4.48
+    [opp] opp: unknown | units=0 elixir>=0 | 
+t= 97.7s LOW-CONF CYCLE slot 2 at 3.67 elixir -> Minions (3) @(470, 900) elixir_before=3.67
+t=106.5s DEFEND LOW-CONF slot 2 at 4.48 elixir -> Minions (3) @(393, 937) elixir_before=4.48
+t=113.5s LOW-CONF CYCLE slot 1 at 5.29 elixir -> Musketeer (4) @(330, 900) elixir_before=5.29
+t=117.5s LOW-CONF CYCLE slot 1 at 4.45 elixir -> Archers (3) @(470, 900) elixir_before=4.45
+t=121.4s LOW-CONF CYCLE slot 1 at 4.48 elixir -> Knight (3) @(330, 900) elixir_before=4.48
+t=124.8s LOW-CONF CYCLE slot 1 at 3.71 elixir -> Minions (3) @(470, 900) elixir_before=3.71
+    [deploy] Minions slot 1: no spend - retry at x=274 (was 256)
+    [opp] opp: unknown | units=0 elixir>=0 | 
+    [deploy] Minions slot 1: still in hand after retry - giving up
+t=127.6s DEFEND LOW-CONF slot 1 at 4.48 elixir -> Minions (3) @(388, 942) elixir_before=4.48
+t=132.3s SUPPORT Minions behind 3 advancing unit(s) at y=700 -> Minions (3) @(300, 700) elixir_before=6.02
+    [deploy] Minions slot 1: no spend - retry at x=274 (was 256)
+t=134.7s LOW-CONF CYCLE slot 2 at 5.26 elixir -> Fireball (4) @(330, 900) elixir_before=5.26
+t=138.7s LOW-CONF CYCLE slot 2 at 4.45 elixir -> Archers (3) @(470, 900) elixir_before=4.45
+t=142.5s LOW-CONF CYCLE slot 2 at 4.48 elixir -> Knight (3) @(330, 900) elixir_before=4.48
+t=145.8s LOW-CONF CYCLE slot 2 at 3.71 elixir -> Minions (3) @(470, 900) elixir_before=3.71
+    [deploy] Minions slot 2: no spend - retry at x=414 (was 396)
+    [deploy] Minions slot 2: still in hand after retry - giving up
+t=148.7s LOW-CONF CYCLE slot 2 at 4.48 elixir -> Minions (3) @(330, 900) elixir_before=4.48
+t=156.3s SUPPORT Musketeer behind 1 advancing unit(s) at y=700 -> Musketeer (4) @(525, 700) elixir_before=7.58
+    [deploy] Musketeer slot 1: no spend - retry at x=274 (was 256)
+    [opp] opp: unknown | units=0 elixir>=0 | 
+t=160.0s LOW-CONF CYCLE slot 1 at 6.04 elixir -> Musketeer (4) @(470, 900) elixir_before=6.04
+t=162.4s LOW-CONF CYCLE slot 2 at 5.43 elixir -> Minions (3) @(330, 900) elixir_before=5.43
+t=165.2s LOW-CONF CYCLE slot 1 at 4.45 elixir -> Archers (3) @(470, 900) elixir_before=4.45
+t=168.5s LOW-CONF CYCLE slot 1 at 3.68 elixir -> Minions (3) @(330, 900) elixir_before=3.68
+  frame time: mean 665 ms over 128 frames
+  match over after 173s (4 unreadable frames)
+    screen at exit: runs/miss-232834.jpg tokens=['ANdRej', '無部落', 'US', '2A78', '123456', '¥.30', '無部落']
+  deploys: confirmed hand=11 elixir=14 | retried=4 gaveup=2 unknown=0 unaffordable=0
+  rejected: card_rest=0 slot_rest=2 learned_floor=0 slot_floor=0 affordability_margin=0 selection_failed=0
+  deploys/min: 8.6 (confirmed; attempts=31)
+  elixir: generated 76, spent 95 (124%), leaked at cap 1 (1%), unspent -24%
+  RESULT: loss  (banner_y=146, trophy None)  deploys=25 defends=3  streak=0
+  [!] defence-starved: 3 defends in 174s (threshold 8) - the threat gate is not winning the priority race
+
+=== match 18 (strategy v9.4.0) ===
+    [not-battle] elixir=None hand_conf=[0.0, 0.01, 0.0, 0.05]
+t=  1.9s SUPPORT Musketeer behind 1 advancing unit(s) at y=700 -> Musketeer (4) @(525, 700) elixir_before=9.93
+  opponent trophies: 752
+t=  4.6s LOW-CONF CYCLE slot 1 at 6.83 elixir -> Minions (3) @(470, 900) elixir_before=6.83
+    [deploy] Minions slot 1: no spend - retry at x=274 (was 256)
+t=  7.1s LOW-CONF CYCLE slot 3 at 6.8 elixir -> Archers (3) @(330, 900) elixir_before=6.8
+t= 10.6s DEFEND LOW-CONF slot 3 at 3.68 elixir -> Minions (3) @(537, 797) elixir_before=3.68
+t= 22.8s LOW-CONF CYCLE slot 1 at 4.45 elixir -> Minions (3) @(470, 900) elixir_before=4.45
+t= 30.6s LOW-CONF CYCLE slot 4 at 4.48 elixir -> Knight (3) @(330, 900) elixir_before=4.48
+    [opp] opp: unknown | units=0 elixir>=0 | 
+t= 35.8s LOW-CONF CYCLE slot 4 at 3.69 elixir -> Minions (3) @(470, 900) elixir_before=3.69
+t= 44.6s LOW-CONF CYCLE slot 4 at 4.45 elixir -> Archers (3) @(330, 900) elixir_before=4.45
+t= 55.7s LOW-CONF CYCLE slot 1 at 5.26 elixir -> Musketeer (4) @(470, 900) elixir_before=5.26
+    [opp] opp: unknown | units=0 elixir>=0 | 
+t= 64.7s LOW-CONF CYCLE slot 1 at 4.45 elixir -> Minions (3) @(330, 900) elixir_before=4.45
+t= 73.3s LOW-CONF CYCLE slot 1 at 4.45 elixir -> Knight (3) @(470, 900) elixir_before=4.45
+t= 78.4s LOW-CONF CYCLE slot 1 at 3.67 elixir -> Minions (3) @(330, 900) elixir_before=3.67
+t= 87.2s LOW-CONF CYCLE slot 1 at 4.45 elixir -> Archers (3) @(470, 900) elixir_before=4.45
+    [opp] opp: unknown | units=0 elixir>=0 | 
+t= 98.0s LOW-CONF CYCLE slot 2 at 5.25 elixir -> Mini P.E.K.K.A (4) @(330, 900) elixir_before=5.25
+t=107.1s LOW-CONF CYCLE slot 2 at 4.45 elixir -> Minions (3) @(470, 900) elixir_before=4.45
+t=112.1s LOW-CONF CYCLE slot 2 at 4.48 elixir -> Knight (3) @(330, 900) elixir_before=4.48
+t=115.4s LOW-CONF CYCLE slot 2 at 3.69 elixir -> Minions (3) @(470, 900) elixir_before=3.69
+    [deploy] Minions slot 2: no spend - retry at x=414 (was 396)
+t=119.9s LOW-CONF CYCLE slot 2 at 4.48 elixir -> Archers (3) @(330, 900) elixir_before=4.48
+t=122.3s LOW-CONF CYCLE slot 2 at 3.66 elixir -> Minions (3) @(470, 900) elixir_before=3.66
+    [opp] opp: unknown | units=0 elixir>=0 | 
+t=125.0s LOW-CONF CYCLE slot 1 at 5.23 elixir -> Musketeer (4) @(330, 900) elixir_before=5.23
+t=129.0s LOW-CONF CYCLE slot 1 at 4.48 elixir -> Minions (3) @(470, 900) elixir_before=4.48
+t=132.8s LOW-CONF CYCLE slot 1 at 4.43 elixir -> Knight (3) @(330, 900) elixir_before=4.43
+t=136.3s DEFEND LOW-CONF slot 1 at 3.68 elixir -> Minions (3) @(393, 937) elixir_before=3.68
+    [deploy] Minions slot 1: no spend - retry at x=274 (was 256)
+t=140.4s LOW-CONF CYCLE slot 1 at 3.96 elixir -> Archers (3) @(470, 900) elixir_before=3.96
+t=146.7s LOW-CONF CYCLE slot 2 at 5.23 elixir -> Mini P.E.K.K.A (4) @(330, 900) elixir_before=5.23
+t=150.5s LOW-CONF CYCLE slot 2 at 4.45 elixir -> Minions (3) @(470, 900) elixir_before=4.45
+    [opp] opp: unknown | units=0 elixir>=0 | 
+t=154.3s LOW-CONF CYCLE slot 2 at 4.48 elixir -> Knight (3) @(330, 900) elixir_before=4.48
+t=157.6s LOW-CONF CYCLE slot 2 at 3.69 elixir -> Minions (3) @(470, 900) elixir_before=3.69
+    [deploy] Minions slot 2: no spend - retry at x=414 (was 396)
+t=159.4s LOW-CONF CYCLE slot 2 at 3.2 elixir -> Minions (3) @(330, 900) elixir_before=3.2
+    [deploy] Minions slot 2: unreadable - no verdict, not retried
+  frame time: mean 665 ms over 121 frames
+  match over after 164s (4 unreadable frames)
+    screen at exit: runs/miss-233148.jpg tokens=['11639', '2662']
+  deploys: confirmed hand=12 elixir=14 | retried=4 gaveup=0 unknown=1 unaffordable=0
+  rejected: card_rest=0 slot_rest=0 learned_floor=0 slot_floor=0 affordability_margin=1 selection_failed=0
+  deploys/min: 9.4 (confirmed; attempts=29)
+  elixir: generated 71, spent 89 (125%), leaked at cap 1 (1%), unspent -25%
+  RESULT: win  (banner_y=537, trophy +30)  deploys=26 defends=2  streak=1
+  [!] defence-starved: 2 defends in 165s (threshold 8) - the threat gate is not winning the priority race
+
+=== match 19 (strategy v9.4.0) ===
+    [not-battle] elixir=None hand_conf=[0.0, 0.01, 0.0, 0.05]
+t=  2.0s LOW-CONF CYCLE slot 1 at 9.93 elixir -> Archers (3) @(470, 900) elixir_before=9.93
+  opponent trophies: 782
+t=  3.9s DEFEND LOW-CONF slot 2 at 7.6 elixir -> Minions (3) @(40, 799) elixir_before=7.6
+t=  6.8s LOW-CONF CYCLE slot 3 at 5.24 elixir -> Minions (3) @(330, 900) elixir_before=5.24
+    [deploy] Minions slot 3: no spend - retry at x=558 (was 540)
+t= 11.2s LOW-CONF CYCLE slot 3 at 4.48 elixir -> Minions (3) @(470, 900) elixir_before=4.48
+t= 19.9s LOW-CONF CYCLE slot 1 at 5.23 elixir -> Fireball (4) @(330, 900) elixir_before=5.23
+t= 28.6s LOW-CONF CYCLE slot 1 at 4.45 elixir -> Archers (3) @(470, 900) elixir_before=4.45
+    [opp] opp: unknown | units=0 elixir>=0 | 
+t= 36.2s LOW-CONF CYCLE slot 1 at 4.48 elixir -> Minions (3) @(330, 900) elixir_before=4.48
+t= 41.4s LOW-CONF CYCLE slot 1 at 3.69 elixir -> Minions (3) @(470, 900) elixir_before=3.69
+t= 50.5s LOW-CONF CYCLE slot 1 at 4.48 elixir -> Knight (3) @(330, 900) elixir_before=4.48
+    [opp] opp: unknown | units=0 elixir>=0 | 
+t= 62.3s LOW-CONF CYCLE slot 3 at 5.23 elixir -> Mini P.E.K.K.A (4) @(470, 900) elixir_before=5.23
+t= 70.1s LOW-CONF CYCLE slot 3 at 4.48 elixir -> Archers (3) @(330, 900) elixir_before=4.48
+t= 78.8s LOW-CONF CYCLE slot 3 at 4.46 elixir -> Minions (3) @(470, 900) elixir_before=4.46
+t= 83.9s LOW-CONF CYCLE slot 3 at 3.69 elixir -> Minions (3) @(330, 900) elixir_before=3.69
+    [opp] opp: unknown | units=0 elixir>=0 | 
+t= 92.8s LOW-CONF CYCLE slot 3 at 4.48 elixir -> Knight (3) @(470, 900) elixir_before=4.48
+t=104.0s LOW-CONF CYCLE slot 1 at 5.26 elixir -> Fireball (4) @(330, 900) elixir_before=5.26
+t=105.1s LOW-CONF CYCLE slot 1 at 3.05 elixir -> Minions (3) @(470, 900) elixir_before=3.05
+t=111.9s LOW-CONF CYCLE slot 1 at 4.45 elixir -> Archers (3) @(330, 900) elixir_before=4.45
+t=115.3s LOW-CONF CYCLE slot 1 at 4.48 elixir -> Minions (3) @(470, 900) elixir_before=4.48
+t=118.8s LOW-CONF CYCLE slot 1 at 3.68 elixir -> Minions (3) @(330, 900) elixir_before=3.68
+    [deploy] Minions slot 1: no spend - retry at x=274 (was 256)
+t=123.2s LOW-CONF CYCLE slot 1 at 3.7 elixir -> Minions (3) @(470, 900) elixir_before=3.7
+    [deploy] Minions slot 1: no spend - retry at x=274 (was 256)
+    [opp] opp: unknown | units=0 elixir>=0 | 
+t=127.1s DEFEND LOW-CONF slot 1 at 3.69 elixir -> Minions (3) @(397, 796) elixir_before=3.69
+    [deploy] Minions slot 1: no spend - retry at x=274 (was 256)
+t=132.4s DEFEND LOW-CONF slot 1 at 4.46 elixir -> Archers (3) @(388, 824) elixir_before=4.46
+t=136.1s LOW-CONF CYCLE slot 1 at 4.48 elixir -> Minions (3) @(330, 900) elixir_before=4.48
+t=139.5s LOW-CONF CYCLE slot 1 at 3.69 elixir -> Minions (3) @(470, 900) elixir_before=3.69
+    [deploy] Minions slot 1: no spend - retry at x=274 (was 256)
+t=141.4s LOW-CONF CYCLE slot 1 at 3.2 elixir -> Minions (3) @(330, 900) elixir_before=3.2
+t=145.3s LOW-CONF CYCLE slot 3 at 5.23 elixir -> Mini P.E.K.K.A (4) @(470, 900) elixir_before=5.23
+t=149.3s LOW-CONF CYCLE slot 1 at 4.45 elixir -> Knight (3) @(330, 900) elixir_before=4.45
+t=153.1s LOW-CONF CYCLE slot 1 at 4.45 elixir -> Archers (3) @(470, 900) elixir_before=4.45
+    [opp] opp: unknown | units=0 elixir>=0 | 
+t=157.1s LOW-CONF CYCLE slot 1 at 4.48 elixir -> Minions (3) @(330, 900) elixir_before=4.48
+t=160.4s DEFEND LOW-CONF slot 1 at 3.71 elixir -> Minions (3) @(192, 844) elixir_before=3.71
+    [deploy] Minions slot 1: no spend - retry at x=274 (was 256)
+t=165.0s LOW-CONF CYCLE slot 3 at 5.29 elixir -> Fireball (4) @(470, 900) elixir_before=5.29
+t=169.9s LOW-CONF CYCLE slot 3 at 4.45 elixir -> Knight (3) @(330, 900) elixir_before=4.45
+t=173.7s LOW-CONF CYCLE slot 3 at 4.48 elixir -> Archers (3) @(470, 900) elixir_before=4.48
+t=178.7s LOW-CONF CYCLE slot 3 at 4.45 elixir -> Minions (3) @(330, 900) elixir_before=4.45
+t=182.0s LOW-CONF CYCLE slot 3 at 3.68 elixir -> Minions (3) @(470, 900) elixir_before=3.68
+    [deploy] Minions slot 3: no spend - retry at x=558 (was 540)
+t=185.7s DEFEND LOW-CONF slot 3 at 3.69 elixir -> Minions (3) @(191, 843) elixir_before=3.69
+    [opp] opp: unknown | units=0 elixir>=0 | 
+t=190.6s LOW-CONF CYCLE slot 3 at 4.48 elixir -> Knight (3) @(330, 900) elixir_before=4.48
+t=195.4s LOW-CONF CYCLE slot 3 at 4.45 elixir -> Archers (3) @(470, 900) elixir_before=4.45
+t=199.3s DEFEND LOW-CONF slot 3 at 4.46 elixir -> Minions (3) @(40, 884) elixir_before=4.46
+  deploys: confirmed hand=11 elixir=22 | retried=7 gaveup=0 unknown=0 unaffordable=0
+  rejected: card_rest=0 slot_rest=0 learned_floor=0 slot_floor=0 affordability_margin=2 selection_failed=0
+  deploys/min: 9.9 (confirmed; attempts=39)
+  elixir: generated 107, spent 116 (108%), leaked at cap 1 (1%), unspent -8%
+  RESULT: loss  (banner_y=146, trophy None)  deploys=33 defends=6  streak=0
+  [!] defence-starved: 6 defends in 201s (threshold 8) - the threat gate is not winning the priority race
+
+=== match 20 (strategy v9.4.0) ===
+    [not-battle] elixir=None hand_conf=[0.01, 0.0, 0.04, 0.05]
+t=  2.1s LOW-CONF CYCLE slot 2 at 9.92 elixir -> Minions (3) @(330, 900) elixir_before=9.92
+  opponent trophies: 752
+t=  4.0s LOW-CONF CYCLE slot 4 at 8.37 elixir -> Knight (3) @(470, 900) elixir_before=8.37
+t=  6.9s OPENING CYCLE at 6.01 elixir [corpus 683,781] -> Minions (3) @(683, 781) elixir_before=6.01
+    [deploy] Minions slot 2: no spend - retry at x=414 (was 396)
+t= 11.2s LOW-CONF CYCLE slot 2 at 4.48 elixir -> Minions (3) @(330, 900) elixir_before=4.48
+t= 20.0s LOW-CONF CYCLE slot 2 at 4.45 elixir -> Archers (3) @(470, 900) elixir_before=4.45
+t= 25.1s DEFEND LOW-CONF slot 2 at 3.67 elixir -> Minions (3) @(301, 889) elixir_before=3.67
+    [opp] opp: unknown | units=0 elixir>=0 | 
+t= 34.1s LOW-CONF CYCLE slot 2 at 4.45 elixir -> Knight (3) @(330, 900) elixir_before=4.45
+t= 41.7s LOW-CONF CYCLE slot 2 at 4.48 elixir -> Minions (3) @(470, 900) elixir_before=4.48
+t= 53.7s LOW-CONF CYCLE slot 3 at 5.23 elixir -> Mini P.E.K.K.A (4) @(330, 900) elixir_before=5.23
+t= 61.4s LOW-CONF CYCLE slot 3 at 4.58 elixir -> Archers (3) @(470, 900) elixir_before=4.58
+    [opp] opp: unknown | units=0 elixir>=0 | 
+t= 66.8s LOW-CONF CYCLE slot 3 at 3.7 elixir -> Minions (3) @(330, 900) elixir_before=3.7
+t= 75.9s LOW-CONF CYCLE slot 3 at 4.48 elixir -> Knight (3) @(470, 900) elixir_before=4.48
+  frame time: mean 662 ms over 60 frames
+  match over after 81s (4 unreadable frames)
+    screen at exit: runs/miss-233804.jpg tokens=['1922', 'SHiNYPERSeUS', '無部落', 'VS', '123456', '-30', '無部落']
+  deploys: confirmed hand=5 elixir=6 | retried=1 gaveup=0 unknown=0 unaffordable=0
+  rejected: card_rest=0 slot_rest=0 learned_floor=0 slot_floor=0 affordability_margin=0 selection_failed=0
+  deploys/min: 8.1 (confirmed; attempts=12)
+  elixir: generated 26, spent 37 (140%), leaked at cap 1 (4%), unspent -40%
+  RESULT: loss  (banner_y=144, trophy None)  deploys=11 defends=1  streak=0
+
+=== match 21 (strategy v9.4.0) ===
+    [not-battle] elixir=None hand_conf=[0.0, 0.0, 0.01, 0.04]
+t=  1.9s LOW-CONF CYCLE slot 2 at 9.92 elixir -> Minions (3) @(330, 900) elixir_before=9.92
+  opponent trophies: 722
+t=  4.9s LOW-CONF CYCLE slot 3 at 7.59 elixir -> Knight (3) @(470, 900) elixir_before=7.59
+t=  8.3s DEFEND 1 threat(s) x=192 w=19 -> Knight (3) @(300, 846) elixir_before=6.83
+t= 10.0s LOW-CONF CYCLE slot 1 at 5.2 elixir -> Musketeer (4) @(330, 900) elixir_before=5.2
+t= 19.8s DEFEND LOW-CONF slot 3 at 4.45 elixir -> Archers (3) @(218, 927) elixir_before=4.45
+t= 27.7s LOW-CONF CYCLE slot 3 at 4.48 elixir -> Minions (3) @(470, 900) elixir_before=4.48
+    [opp] opp: unknown | units=0 elixir>=0 | 
+t= 32.8s LOW-CONF CYCLE slot 3 at 3.7 elixir -> Minions (3) @(330, 900) elixir_before=3.7
+t= 41.6s LOW-CONF CYCLE slot 3 at 4.45 elixir -> Knight (3) @(470, 900) elixir_before=4.45
+t= 52.8s DEFEND LOW-CONF slot 2 at 5.22 elixir -> Mini P.E.K.K.A (4) @(191, 845) elixir_before=5.22
+t= 61.7s LOW-CONF CYCLE slot 2 at 4.48 elixir -> Archers (3) @(330, 900) elixir_before=4.48
+    [opp] opp: unknown | units=0 elixir>=0 | 
+t= 70.6s DEFEND LOW-CONF slot 2 at 4.45 elixir -> Minions (3) @(393, 924) elixir_before=4.45
+t= 74.7s LOW-CONF CYCLE slot 2 at 3.66 elixir -> Minions (3) @(470, 900) elixir_before=3.66
+t= 84.5s LOW-CONF CYCLE slot 2 at 4.45 elixir -> Knight (3) @(330, 900) elixir_before=4.45
+    [opp] opp: unknown | units=0 elixir>=0 | 
+t= 95.6s LOW-CONF CYCLE slot 3 at 5.23 elixir -> Musketeer (4) @(470, 900) elixir_before=5.23
+t=103.5s LOW-CONF CYCLE slot 3 at 4.45 elixir -> Archers (3) @(330, 900) elixir_before=4.45
+t=111.4s LOW-CONF CYCLE slot 3 at 4.46 elixir -> Minions (3) @(470, 900) elixir_before=4.46
+    [deploy] Minions slot 3: no spend - retry at x=558 (was 540)
+t=115.8s LOW-CONF CYCLE slot 3 at 3.66 elixir -> Minions (3) @(330, 900) elixir_before=3.66
+    [deploy] Minions slot 3: no spend - retry at x=558 (was 540)
+t=120.2s LOW-CONF CYCLE slot 3 at 4.48 elixir -> Minions (3) @(470, 900) elixir_before=4.48
+    [deploy] Minions slot 3: no spend - retry at x=558 (was 540)
+t=124.0s LOW-CONF CYCLE slot 3 at 4.48 elixir -> Minions (3) @(330, 900) elixir_before=4.48
+    [deploy] Minions slot 3: no spend - retry at x=558 (was 540)
+    [opp] opp: unknown | units=0 elixir>=0 | 
+t=127.8s LOW-CONF CYCLE slot 3 at 3.7 elixir -> Minions (3) @(470, 900) elixir_before=3.7
+    [deploy] Minions slot 3: no spend - retry at x=558 (was 540)
+    [deploy] Minions slot 3: still in hand after retry - giving up
+t=130.6s LOW-CONF CYCLE slot 3 at 4.48 elixir -> Minions (3) @(330, 900) elixir_before=4.48
+t=137.9s SUPPORT Minions behind 1 advancing unit(s) at y=700 -> Minions (3) @(721, 700) elixir_before=6.8
+    [deploy] Minions slot 3: no spend - retry at x=558 (was 540)
+t=140.3s LOW-CONF CYCLE slot 2 at 6.96 elixir -> Mini P.E.K.K.A (4) @(470, 900) elixir_before=6.96
+t=143.1s LOW-CONF CYCLE slot 3 at 5.24 elixir -> Minions (3) @(330, 900) elixir_before=5.24
+    [deploy] Minions slot 3: no spend - retry at x=558 (was 540)
+t=145.8s DEFEND LOW-CONF slot 2 at 4.48 elixir -> Knight (3) @(393, 937) elixir_before=4.48
+t=149.1s LOW-CONF CYCLE slot 2 at 4.48 elixir -> Archers (3) @(470, 900) elixir_before=4.48
+t=152.9s DEFEND LOW-CONF slot 2 at 4.45 elixir -> Minions (3) @(536, 919) elixir_before=4.45
+    [opp] opp: unknown | units=0 elixir>=0 | 
+t=159.5s LOW-CONF CYCLE slot 3 at 5.23 elixir -> Musketeer (4) @(330, 900) elixir_before=5.23
+t=163.0s LOW-CONF CYCLE slot 3 at 4.48 elixir -> Minions (3) @(470, 900) elixir_before=4.48
+    [deploy] Minions slot 3: no spend - retry at x=558 (was 540)
+t=166.9s LOW-CONF CYCLE slot 3 at 3.69 elixir -> Minions (3) @(330, 900) elixir_before=3.69
+    [deploy] Minions slot 3: no spend - retry at x=558 (was 540)
+t=170.6s LOW-CONF CYCLE slot 3 at 3.69 elixir -> Minions (3) @(470, 900) elixir_before=3.69
+  frame time: mean 664 ms over 119 frames
+  match over after 175s (4 unreadable frames)
+    screen at exit: runs/miss-234129.jpg tokens=['加時餐', '1:59', 'x2', 'DaNia NavaRRo', '無部落', 'VE', '123456', '+30', '無部落']
+  deploys: confirmed hand=11 elixir=10 | retried=9 gaveup=1 unknown=0 unaffordable=0
+  rejected: card_rest=0 slot_rest=1 learned_floor=0 slot_floor=0 affordability_margin=0 selection_failed=0
+  deploys/min: 7.1 (confirmed; attempts=31)
+  elixir: generated 78, spent 95 (121%), leaked at cap 1 (1%), unspent -21%
+  RESULT: win  (banner_y=538, trophy None)  deploys=21 defends=6  streak=1
+  [!] defence-starved: 6 defends in 177s (threshold 8) - the threat gate is not winning the priority race
+
+=== match 22 (strategy v9.4.0) ===
+    [not-battle] elixir=None hand_conf=[0.13, 0.19, 0.09, 0.12]
+    [not-battle] elixir=None hand_conf=[0.0, 0.0, 0.01, 0.05]
+t=  2.0s LOW-CONF CYCLE slot 1 at 9.93 elixir -> Minions (3) @(330, 900) elixir_before=9.93
+  opponent trophies: 752
+t=  4.0s LOW-CONF CYCLE slot 2 at 7.6 elixir -> Minions (3) @(470, 900) elixir_before=7.6
+t=  6.8s SUPPORT Archers behind 1 advancing unit(s) at y=700 -> Archers (3) @(716, 700) elixir_before=6.01
+t=  9.4s LOW-CONF CYCLE slot 1 at 4.48 elixir -> Minions (3) @(330, 900) elixir_before=4.48
+t= 19.3s LOW-CONF CYCLE slot 4 at 4.45 elixir -> Knight (3) @(470, 900) elixir_before=4.45
+t= 28.4s DEFEND LOW-CONF slot 4 at 4.45 elixir -> Minions (3) @(586, 844) elixir_before=4.45
+    [opp] opp: unknown | units=0 elixir>=0 | 
+t= 31.8s LOW-CONF CYCLE slot 4 at 3.44 elixir -> Minions (3) @(330, 900) elixir_before=3.44
+t= 36.4s LOW-CONF CYCLE slot 4 at 4.48 elixir -> Minions (3) @(470, 900) elixir_before=4.48
+    [deploy] Minions slot 4: no spend - retry at x=694 (was 676)
+t= 38.3s LOW-CONF CYCLE slot 4 at 3.18 elixir -> Minions (3) @(330, 900) elixir_before=3.18
+t= 42.1s LOW-CONF CYCLE slot 4 at 4.45 elixir -> Archers (3) @(470, 900) elixir_before=4.45
+t= 53.9s LOW-CONF CYCLE slot 2 at 5.23 elixir -> Mini P.E.K.K.A (4) @(330, 900) elixir_before=5.23
+t= 61.1s LOW-CONF CYCLE slot 2 at 3.67 elixir -> Knight (3) @(470, 900) elixir_before=3.67
+    [opp] opp: unknown | units=0 elixir>=0 | 
+t= 70.0s DEFEND LOW-CONF slot 2 at 4.48 elixir -> Minions (3) @(400, 941) elixir_before=4.48
+  frame time: mean 664 ms over 57 frames
+  match over after 75s (4 unreadable frames)
+    screen at exit: runs/miss-234321.jpg tokens=['EpicSquid', '無部落', 'VS', '123456', '¥.30', '無部落']
+  deploys: confirmed hand=6 elixir=5 | retried=1 gaveup=0 unknown=0 unaffordable=0
+  rejected: card_rest=0 slot_rest=0 learned_floor=0 slot_floor=0 affordability_margin=2 selection_failed=0
+  deploys/min: 8.7 (confirmed; attempts=13)
+  elixir: generated 24, spent 34 (140%), leaked at cap 1 (4%), unspent -40%
+  RESULT: loss  (banner_y=144, trophy None)  deploys=11 defends=2  streak=0
+
+=== match 23 (strategy v9.4.0) ===
+    [not-battle] elixir=None hand_conf=[0.0, 0.0, 0.01, 0.04]
+t=  2.0s LOW-CONF CYCLE slot 2 at 9.92 elixir -> Minions (3) @(330, 900) elixir_before=9.92
+  opponent trophies: 725
+t=  4.0s LOW-CONF CYCLE slot 1 at 7.6 elixir -> Minions (3) @(470, 900) elixir_before=7.6
+t=  7.0s SUPPORT Musketeer behind 1 advancing unit(s) at y=700 -> Musketeer (4) @(525, 700) elixir_before=6.01
+t=  9.7s LOW-CONF CYCLE slot 4 at 3.69 elixir -> Minions (3) @(330, 900) elixir_before=3.69
+t= 11.3s DEFEND LOW-CONF slot 3 at 4.45 elixir -> Knight (3) @(196, 780) elixir_before=4.45
+t= 19.7s LOW-CONF CYCLE slot 3 at 4.46 elixir -> Archers (3) @(470, 900) elixir_before=4.46
+t= 28.5s DEFEND LOW-CONF slot 3 at 4.45 elixir -> Minions (3) @(321, 850) elixir_before=4.45
+    [opp] opp: unknown | units=0 elixir>=0 | 
+t= 31.8s LOW-CONF CYCLE slot 3 at 3.44 elixir -> Minions (3) @(330, 900) elixir_before=3.44
+t= 36.3s LOW-CONF CYCLE slot 3 at 4.48 elixir -> Minions (3) @(470, 900) elixir_before=4.48
+t= 45.0s LOW-CONF CYCLE slot 1 at 5.23 elixir -> Fireball (4) @(330, 900) elixir_before=5.23
+t= 52.9s LOW-CONF CYCLE slot 1 at 3.97 elixir -> Knight (3) @(470, 900) elixir_before=3.97
+    [opp] opp: unknown | units=0 elixir>=0 | 
+t= 61.8s LOW-CONF CYCLE slot 1 at 4.45 elixir -> Archers (3) @(330, 900) elixir_before=4.45
+t= 70.6s LOW-CONF CYCLE slot 1 at 4.45 elixir -> Minions (3) @(470, 900) elixir_before=4.45
+t= 74.0s LOW-CONF CYCLE slot 1 at 3.42 elixir -> Minions (3) @(330, 900) elixir_before=3.42
+t= 78.5s LOW-CONF CYCLE slot 1 at 4.48 elixir -> Minions (3) @(470, 900) elixir_before=4.48
+t= 87.1s LOW-CONF CYCLE slot 3 at 5.25 elixir -> Musketeer (4) @(330, 900) elixir_before=5.25
+    [opp] opp: unknown | units=0 elixir>=0 | 
+t= 95.9s LOW-CONF CYCLE slot 3 at 4.45 elixir -> Knight (3) @(470, 900) elixir_before=4.45
+t=103.7s LOW-CONF CYCLE slot 3 at 4.43 elixir -> Archers (3) @(330, 900) elixir_before=4.43
+t=111.5s LOW-CONF CYCLE slot 3 at 4.45 elixir -> Minions (3) @(470, 900) elixir_before=4.45
+    [deploy] Minions slot 3: no spend - retry at x=558 (was 540)
+t=116.0s LOW-CONF CYCLE slot 3 at 3.69 elixir -> Minions (3) @(330, 900) elixir_before=3.69
+    [deploy] Minions slot 3: no spend - retry at x=558 (was 540)
+t=120.5s LOW-CONF CYCLE slot 3 at 4.48 elixir -> Minions (3) @(470, 900) elixir_before=4.48
+    [deploy] Minions slot 3: no spend - retry at x=558 (was 540)
+    [opp] opp: unknown | units=0 elixir>=0 | 
+t=124.5s LOW-CONF CYCLE slot 3 at 3.69 elixir -> Minions (3) @(330, 900) elixir_before=3.69
+    [deploy] Minions slot 3: no spend - retry at x=558 (was 540)
+t=128.4s LOW-CONF CYCLE slot 3 at 3.69 elixir -> Minions (3) @(470, 900) elixir_before=3.69
+    [deploy] Minions slot 3: no spend - retry at x=558 (was 540)
+t=132.4s LOW-CONF CYCLE slot 3 at 3.69 elixir -> Minions (3) @(330, 900) elixir_before=3.69
+    [deploy] Minions slot 3: no spend - retry at x=558 (was 540)
+t=136.4s LOW-CONF CYCLE slot 3 at 3.7 elixir -> Minions (3) @(470, 900) elixir_before=3.7
+    [deploy] Minions slot 3: no spend - retry at x=558 (was 540)
+t=140.3s LOW-CONF CYCLE slot 3 at 4.64 elixir -> Minions (3) @(330, 900) elixir_before=4.64
+t=144.2s DEFEND LOW-CONF slot 3 at 4.48 elixir -> Knight (3) @(577, 833) elixir_before=4.48
+t=149.0s LOW-CONF CYCLE slot 3 at 4.45 elixir -> Archers (3) @(470, 900) elixir_before=4.45
+t=152.9s DEFEND LOW-CONF slot 3 at 4.45 elixir -> Minions (3) @(256, 780) elixir_before=4.45
+    [opp] opp: unknown | units=0 elixir>=0 | 
+t=156.3s LOW-CONF CYCLE slot 3 at 3.68 elixir -> Minions (3) @(330, 900) elixir_before=3.68
+    [deploy] Minions slot 3: no spend - retry at x=558 (was 540)
+t=160.2s LOW-CONF CYCLE slot 3 at 3.69 elixir -> Minions (3) @(470, 900) elixir_before=3.69
+  frame time: mean 663 ms over 109 frames
+  match over after 165s (4 unreadable frames)
+    screen at exit: runs/miss-234636.jpg tokens=['StORMMoUssika', '無部落', 'VS', '123456', '1+30', '無部落', '獎勵', '2 ×5', '21', '0/10']
+  deploys: confirmed hand=7 elixir=14 | retried=8 gaveup=0 unknown=0 unaffordable=0
+  rejected: card_rest=0 slot_rest=0 learned_floor=0 slot_floor=0 affordability_margin=2 selection_failed=0
+  deploys/min: 7.6 (confirmed; attempts=31)
+  elixir: generated 71, spent 90 (127%), leaked at cap 1 (1%), unspent -27%
+  RESULT: win  (banner_y=537, trophy +30)  deploys=21 defends=4  streak=1
+  [!] defence-starved: 4 defends in 166s (threshold 8) - the threat gate is not winning the priority race
+
+=== match 24 (strategy v9.4.0) ===
+    [not-battle] elixir=None hand_conf=[0.11, 0.19, 0.12, 0.13]
+    [not-battle] elixir=None hand_conf=[0.0, 0.01, 0.0, 0.05]
+t=  2.0s LOW-CONF CYCLE slot 1 at 9.93 elixir -> Knight (3) @(330, 900) elixir_before=9.93
+  opponent trophies: 752
+t=  5.0s SPELL Fireball on 4 dense units (unknown) -> Fireball (4) @(595, 594) elixir_before=8.36
+t=  6.8s DEFEND LOW-CONF slot 2 at 5.25 elixir -> Minions (3) @(40, 798) elixir_before=5.25
+t= 10.7s LOW-CONF CYCLE slot 2 at 4.46 elixir -> Knight (3) @(470, 900) elixir_before=4.46
+t= 19.8s LOW-CONF CYCLE slot 2 at 4.45 elixir -> Archers (3) @(330, 900) elixir_before=4.45
+t= 24.9s LOW-CONF CYCLE slot 2 at 3.67 elixir -> Minions (3) @(470, 900) elixir_before=3.67
+    [opp] opp: unknown | units=0 elixir>=0 | 
+t= 36.2s LOW-CONF CYCLE slot 1 at 5.26 elixir -> Mini P.E.K.K.A (4) @(330, 900) elixir_before=5.26
+t= 44.9s LOW-CONF CYCLE slot 1 at 4.46 elixir -> Minions (3) @(470, 900) elixir_before=4.46
+t= 53.4s LOW-CONF CYCLE slot 1 at 4.45 elixir -> Knight (3) @(330, 900) elixir_before=4.45
+t= 61.2s LOW-CONF CYCLE slot 1 at 3.67 elixir -> Archers (3) @(470, 900) elixir_before=3.67
+    [opp] opp: unknown | units=0 elixir>=0 | 
+t= 66.6s LOW-CONF CYCLE slot 1 at 3.7 elixir -> Minions (3) @(330, 900) elixir_before=3.7
+t= 78.4s LOW-CONF CYCLE slot 2 at 5.26 elixir -> Fireball (4) @(470, 900) elixir_before=5.26
+t= 87.4s LOW-CONF CYCLE slot 2 at 4.45 elixir -> Minions (3) @(330, 900) elixir_before=4.45
+    [opp] opp: unknown | units=0 elixir>=0 | 
+t= 95.2s LOW-CONF CYCLE slot 2 at 4.48 elixir -> Knight (3) @(470, 900) elixir_before=4.48
+t=104.3s DEFEND LOW-CONF slot 2 at 4.45 elixir -> Archers (3) @(604, 803) elixir_before=4.45
+t=109.3s DEFEND LOW-CONF slot 2 at 3.67 elixir -> Minions (3) @(223, 836) elixir_before=3.67
+    [deploy] Minions slot 2: no spend - retry at x=414 (was 396)
+t=115.0s LOW-CONF CYCLE slot 1 at 5.25 elixir -> Mini P.E.K.K.A (4) @(330, 900) elixir_before=5.25
+t=119.0s LOW-CONF CYCLE slot 1 at 4.48 elixir -> Minions (3) @(470, 900) elixir_before=4.48
+t=122.7s LOW-CONF CYCLE slot 1 at 3.67 elixir -> Knight (3) @(330, 900) elixir_before=3.67
+    [opp] opp: unknown | units=0 elixir>=0 | 
+t=127.8s LOW-CONF CYCLE slot 1 at 4.45 elixir -> Archers (3) @(470, 900) elixir_before=4.45
+t=131.2s LOW-CONF CYCLE slot 1 at 3.68 elixir -> Minions (3) @(330, 900) elixir_before=3.68
+    [deploy] Minions slot 1: no spend - retry at x=274 (was 256)
+t=135.1s LOW-CONF CYCLE slot 1 at 3.7 elixir -> Minions (3) @(470, 900) elixir_before=3.7
+t=140.2s LOW-CONF CYCLE slot 1 at 4.48 elixir -> Minions (3) @(330, 900) elixir_before=4.48
+t=144.8s LOW-CONF CYCLE slot 1 at 4.45 elixir -> Knight (3) @(470, 900) elixir_before=4.45
+t=148.7s LOW-CONF CYCLE slot 1 at 4.46 elixir -> Archers (3) @(330, 900) elixir_before=4.46
+t=152.3s LOW-CONF CYCLE slot 1 at 3.69 elixir -> Minions (3) @(470, 900) elixir_before=3.69
+    [deploy] Minions slot 1: no spend - retry at x=274 (was 256)
+    [opp] opp: unknown | units=0 elixir>=0 | 
+t=156.2s LOW-CONF CYCLE slot 1 at 3.7 elixir -> Minions (3) @(330, 900) elixir_before=3.7
+    [deploy] Minions slot 1: no spend - retry at x=274 (was 256)
+t=161.5s DEFEND LOW-CONF slot 1 at 4.43 elixir -> Minions (3) @(388, 928) elixir_before=4.43
+t=165.2s LOW-CONF CYCLE slot 1 at 4.48 elixir -> Knight (3) @(470, 900) elixir_before=4.48
+t=169.0s LOW-CONF CYCLE slot 1 at 3.97 elixir -> Archers (3) @(330, 900) elixir_before=3.97
+  frame time: mean 668 ms over 129 frames
+  match over after 174s (4 unreadable frames)
+    screen at exit: runs/miss-235007.jpg tokens=['MacaMaRks', '無部落', '752', 'き', '2205', 'B7-JE83', '1704', '2904']
+  deploys: confirmed hand=12 elixir=16 | retried=4 gaveup=0 unknown=0 unaffordable=0
+  rejected: card_rest=0 slot_rest=0 learned_floor=0 slot_floor=0 affordability_margin=0 selection_failed=0
+  deploys/min: 9.6 (confirmed; attempts=30)
+  elixir: generated 77, spent 94 (122%), leaked at cap 1 (1%), unspent -22%
+  RESULT: loss  (banner_y=146, trophy None)  deploys=28 defends=4  streak=0
+  [!] defence-starved: 4 defends in 175s (threshold 8) - the threat gate is not winning the priority race
+
+=== match 25 (strategy v9.4.0) ===
+    [not-battle] elixir=None hand_conf=[0.0, 0.0, 0.0, 0.03]
+t=  2.1s LOW-CONF CYCLE slot 2 at 9.93 elixir -> Archers (3) @(470, 900) elixir_before=9.93
+  opponent trophies: 723
+t=  4.1s LOW-CONF CYCLE slot 4 at 7.6 elixir -> Knight (3) @(330, 900) elixir_before=7.6
+t=  6.9s OPENING CYCLE at 6.01 elixir [corpus 608,781] -> Knight (3) @(608, 781) elixir_before=6.01
+t=  9.4s DEFEND LOW-CONF slot 2 at 4.48 elixir -> Mini P.E.K.K.A (4) @(596, 861) elixir_before=4.48
+t= 11.3s LOW-CONF CYCLE slot 4 at 5.23 elixir -> Minions (3) @(470, 900) elixir_before=5.23
+t= 19.7s LOW-CONF CYCLE slot 1 at 5.25 elixir -> Musketeer (4) @(330, 900) elixir_before=5.25
+t= 28.6s LOW-CONF CYCLE slot 1 at 4.45 elixir -> Archers (3) @(470, 900) elixir_before=4.45
+    [opp] opp: unknown | units=0 elixir>=0 | 
+t= 32.6s LOW-CONF CYCLE slot 1 at 3.7 elixir -> Minions (3) @(330, 900) elixir_before=3.7
+t= 42.4s LOW-CONF CYCLE slot 1 at 4.45 elixir -> Knight (3) @(470, 900) elixir_before=4.45
+t= 50.2s LOW-CONF CYCLE slot 1 at 4.46 elixir -> Minions (3) @(330, 900) elixir_before=4.46
+    [opp] opp: unknown | units=0 elixir>=0 | 
+t= 62.5s LOW-CONF CYCLE slot 3 at 5.23 elixir -> Fireball (4) @(470, 900) elixir_before=5.23
+t= 70.2s LOW-CONF CYCLE slot 3 at 4.46 elixir -> Archers (3) @(330, 900) elixir_before=4.46
+t= 75.4s LOW-CONF CYCLE slot 3 at 3.67 elixir -> Minions (3) @(470, 900) elixir_before=3.67
+t= 84.6s LOW-CONF CYCLE slot 3 at 4.45 elixir -> Knight (3) @(330, 900) elixir_before=4.45
+t= 92.2s LOW-CONF CYCLE slot 3 at 4.48 elixir -> Minions (3) @(470, 900) elixir_before=4.48
+    [opp] opp: unknown | units=0 elixir>=0 | 
+t=104.2s LOW-CONF CYCLE slot 1 at 5.23 elixir -> Musketeer (4) @(330, 900) elixir_before=5.23
+t=112.1s LOW-CONF CYCLE slot 1 at 4.45 elixir -> Archers (3) @(470, 900) elixir_before=4.45
+t=115.4s LOW-CONF CYCLE slot 1 at 4.46 elixir -> Minions (3) @(330, 900) elixir_before=4.46
+    [deploy] Minions slot 1: no spend - retry at x=274 (was 256)
+t=119.7s LOW-CONF CYCLE slot 1 at 3.69 elixir -> Minions (3) @(470, 900) elixir_before=3.69
+    [deploy] Minions slot 1: no spend - retry at x=274 (was 256)
+t=123.2s DEFEND LOW-CONF slot 1 at 3.69 elixir -> Minions (3) @(586, 843) elixir_before=3.69
+    [deploy] Minions slot 1: no spend - retry at x=274 (was 256)
+    [opp] opp: unknown | units=0 elixir>=0 | 
+t=127.1s LOW-CONF CYCLE slot 1 at 3.69 elixir -> Minions (3) @(330, 900) elixir_before=3.69
+t=132.2s LOW-CONF CYCLE slot 1 at 4.45 elixir -> Archers (3) @(470, 900) elixir_before=4.45
+t=135.6s LOW-CONF CYCLE slot 1 at 3.68 elixir -> Minions (3) @(330, 900) elixir_before=3.68
+    [deploy] Minions slot 1: no spend - retry at x=274 (was 256)
+t=139.3s LOW-CONF CYCLE slot 1 at 3.67 elixir -> Minions (3) @(470, 900) elixir_before=3.67
+    [deploy] Minions slot 1: no spend - retry at x=274 (was 256)
+    [deploy] Minions slot 1: still in hand after retry - giving up
+t=142.1s LOW-CONF CYCLE slot 1 at 4.63 elixir -> Minions (3) @(330, 900) elixir_before=4.63
+t=148.1s SUPPORT Minions behind 1 advancing unit(s) at y=700 -> Minions (3) @(525, 700) elixir_before=6.01
+    [deploy] Minions slot 1: no spend - retry at x=274 (was 256)
+t=150.6s LOW-CONF CYCLE slot 3 at 6.01 elixir -> Fireball (4) @(470, 900) elixir_before=6.01
+t=153.9s LOW-CONF CYCLE slot 3 at 4.45 elixir -> Archers (3) @(330, 900) elixir_before=4.45
+    [opp] opp: unknown | units=0 elixir>=0 | 
+t=157.4s LOW-CONF CYCLE slot 3 at 3.97 elixir -> Minions (3) @(470, 900) elixir_before=3.97
+    [deploy] Minions slot 3: no spend - retry at x=558 (was 540)
+t=161.3s LOW-CONF CYCLE slot 3 at 3.69 elixir -> Minions (3) @(330, 900) elixir_before=3.69
+    [deploy] Minions slot 3: no spend - retry at x=558 (was 540)
+t=165.2s LOW-CONF CYCLE slot 3 at 3.7 elixir -> Minions (3) @(470, 900) elixir_before=3.7
+    [deploy] Minions slot 3: no spend - retry at x=558 (was 540)
+t=168.9s LOW-CONF CYCLE slot 3 at 3.7 elixir -> Minions (3) @(330, 900) elixir_before=3.7
+  frame time: mean 663 ms over 116 frames
+  match over after 174s (4 unreadable frames)
+    screen at exit: runs/miss-235330.jpg tokens=['1170', 'US', '1566']
+  deploys: confirmed hand=10 elixir=12 | retried=9 gaveup=1 unknown=0 unaffordable=0
+  rejected: card_rest=0 slot_rest=1 learned_floor=0 slot_floor=0 affordability_margin=0 selection_failed=0
+  deploys/min: 7.5 (confirmed; attempts=32)
+  elixir: generated 77, spent 98 (127%), leaked at cap 1 (1%), unspent -27%
+  RESULT: win  (banner_y=537, trophy -1170)  deploys=22 defends=2  streak=1
+  [!] defence-starved: 2 defends in 175s (threshold 8) - the threat gate is not winning the priority race
+
+=== match 26 (strategy v9.4.0) ===
+    [not-battle] elixir=None hand_conf=[0.14, 0.21, 0.09, 0.14]
+    [not-battle] elixir=None hand_conf=[0.0, 0.07, 0.01, 0.05]
+t=  2.0s SUPPORT Archers behind 1 advancing unit(s) at y=700 -> Archers (3) @(300, 700) elixir_before=9.92
+t=  4.0s LOW-CONF CYCLE slot 1 at 7.6 elixir -> Knight (3) @(470, 900) elixir_before=7.6
+t=  6.9s LOW-CONF CYCLE slot 4 at 5.24 elixir -> Minions (3) @(330, 900) elixir_before=5.24
+    [deploy] Minions slot 4: no spend - retry at x=694 (was 676)
+t= 11.5s LOW-CONF CYCLE slot 4 at 4.48 elixir -> Minions (3) @(470, 900) elixir_before=4.48
+t= 19.1s DEFEND LOW-CONF slot 4 at 4.43 elixir -> Minions (3) @(290, 976) elixir_before=4.43
+t= 28.1s DEFEND LOW-CONF slot 4 at 4.48 elixir -> Archers (3) @(576, 847) elixir_before=4.48
+    [opp] opp: unknown | units=0 elixir>=0 | 
+t= 36.1s DEFEND LOW-CONF slot 4 at 4.63 elixir -> Knight (3) @(278, 870) elixir_before=4.63
+t= 41.3s LOW-CONF CYCLE slot 4 at 3.69 elixir -> Minions (3) @(330, 900) elixir_before=3.69
+t= 53.1s DEFEND LOW-CONF slot 1 at 5.26 elixir -> Musketeer (4) @(393, 937) elixir_before=5.26
+    [opp] opp: unknown | units=0 elixir>=0 | 
+t= 61.9s LOW-CONF CYCLE slot 1 at 4.46 elixir -> Minions (3) @(470, 900) elixir_before=4.46
+t= 70.6s LOW-CONF CYCLE slot 1 at 4.45 elixir -> Archers (3) @(330, 900) elixir_before=4.45
+t= 78.3s LOW-CONF CYCLE slot 1 at 4.43 elixir -> Knight (3) @(470, 900) elixir_before=4.43
+t= 83.4s LOW-CONF CYCLE slot 1 at 3.7 elixir -> Minions (3) @(330, 900) elixir_before=3.7
+    [opp] opp: unknown | units=0 elixir>=0 | 
+t= 95.3s LOW-CONF CYCLE slot 2 at 5.26 elixir -> Mini P.E.K.K.A (4) @(470, 900) elixir_before=5.26
+t=104.3s LOW-CONF CYCLE slot 2 at 4.45 elixir -> Minions (3) @(330, 900) elixir_before=4.45
+t=111.0s LOW-CONF CYCLE slot 2 at 4.61 elixir -> Archers (3) @(470, 900) elixir_before=4.61
+t=114.8s LOW-CONF CYCLE slot 2 at 4.48 elixir -> Knight (3) @(330, 900) elixir_before=4.48
+t=118.2s LOW-CONF CYCLE slot 2 at 3.69 elixir -> Minions (3) @(470, 900) elixir_before=3.69
+    [deploy] Minions slot 2: no spend - retry at x=414 (was 396)
+t=120.0s LOW-CONF CYCLE slot 2 at 3.42 elixir -> Minions (3) @(330, 900) elixir_before=3.42
+    [opp] opp: unknown | units=0 elixir>=0 | 
+t=123.8s DEFEND LOW-CONF slot 1 at 5.23 elixir -> Musketeer (4) @(258, 780) elixir_before=5.23
+t=127.5s DEFEND LOW-CONF slot 1 at 4.45 elixir -> Minions (3) @(329, 846) elixir_before=4.45
+t=131.4s DEFEND LOW-CONF slot 1 at 4.45 elixir -> Archers (3) @(216, 797) elixir_before=4.45
+t=136.3s LOW-CONF CYCLE slot 1 at 4.45 elixir -> Knight (3) @(470, 900) elixir_before=4.45
+t=139.7s DEFEND LOW-CONF slot 1 at 3.68 elixir -> Minions (3) @(219, 849) elixir_before=3.68
+    [deploy] Minions slot 1: no spend - retry at x=274 (was 256)
+t=143.5s DEFEND LOW-CONF slot 1 at 3.69 elixir -> Minions (3) @(572, 841) elixir_before=3.69
+    [deploy] Minions slot 1: no spend - retry at x=274 (was 256)
+t=145.2s DEFEND LOW-CONF slot 1 at 3.08 elixir -> Minions (3) @(386, 889) elixir_before=3.08
+t=149.1s DEFEND LOW-CONF slot 1 at 4.45 elixir -> Minions (3) @(576, 847) elixir_before=4.45
+    [deploy] Minions slot 1: no spend - retry at x=274 (was 256)
+    [opp] opp: unknown | units=0 elixir>=0 | 
+t=153.1s DEFEND LOW-CONF slot 1 at 4.46 elixir -> Archers (3) @(577, 847) elixir_before=4.46
+t=157.0s DEFEND LOW-CONF slot 1 at 4.46 elixir -> Knight (3) @(255, 780) elixir_before=4.46
+t=160.3s DEFEND LOW-CONF slot 1 at 3.69 elixir -> Minions (3) @(393, 937) elixir_before=3.69
+    [deploy] Minions slot 1: no spend - retry at x=274 (was 256)
+t=164.1s DEFEND LOW-CONF slot 1 at 3.67 elixir -> Minions (3) @(584, 845) elixir_before=3.67
+t=169.3s LOW-CONF CYCLE slot 1 at 4.48 elixir -> Minions (3) @(330, 900) elixir_before=4.48
+t=173.3s DEFEND LOW-CONF slot 1 at 4.63 elixir -> Archers (3) @(760, 870) elixir_before=4.63
+t=178.2s DEFEND LOW-CONF slot 1 at 4.45 elixir -> Knight (3) @(572, 841) elixir_before=4.45
+    [opp] opp: unknown | units=0 elixir>=0 | 
+  frame time: mean 660 ms over 133 frames
+  match over after 183s (4 unreadable frames)
+    screen at exit: runs/miss-235711.jpg tokens=['加時賽', '1:50', '2837', 'X2', 'VS', 'AAT50']
+  deploys: confirmed hand=12 elixir=17 | retried=6 gaveup=0 unknown=0 unaffordable=0
+  rejected: card_rest=0 slot_rest=0 learned_floor=0 slot_floor=0 affordability_margin=2 selection_failed=0
+  deploys/min: 9.5 (confirmed; attempts=34)
+  elixir: generated 84, spent 99 (118%), leaked at cap 1 (1%), unspent -18%
+  RESULT: win  (banner_y=537, trophy +29)  deploys=29 defends=17  streak=2
+
+=== match 27 (strategy v9.4.0) ===
+    [not-battle] elixir=None hand_conf=[0.0, 0.0, 0.01, 0.05]
+t=  2.1s PUSH Giant (elixir 9.92, their units 0) [corpus 192,781] -> Giant (5) @(192, 781) elixir_before=9.92
+  opponent trophies: 784
+t=  4.0s LOW-CONF CYCLE slot 3 at 6.04 elixir -> Knight (3) @(470, 900) elixir_before=6.04
+t=  7.9s LOW-CONF CYCLE slot 4 at 4.48 elixir -> Minions (3) @(330, 900) elixir_before=4.48
+t= 13.0s LOW-CONF CYCLE slot 4 at 3.69 elixir -> Minions (3) @(470, 900) elixir_before=3.69
+t= 23.0s LOW-CONF CYCLE slot 4 at 4.45 elixir -> Archers (3) @(330, 900) elixir_before=4.45
+    [opp] opp: unknown | units=0 elixir>=0 | 
+t= 33.8s LOW-CONF CYCLE slot 1 at 5.25 elixir -> Fireball (4) @(470, 900) elixir_before=5.25
+t= 42.5s LOW-CONF CYCLE slot 1 at 4.45 elixir -> Knight (3) @(330, 900) elixir_before=4.45
+t= 50.4s DEFEND LOW-CONF slot 1 at 4.48 elixir -> Minions (3) @(559, 851) elixir_before=4.48
+t= 55.4s DEFEND LOW-CONF slot 1 at 3.7 elixir -> Minions (3) @(438, 895) elixir_before=3.7
+    [opp] opp: unknown | units=0 elixir>=0 | 
+t= 64.4s LOW-CONF CYCLE slot 1 at 4.48 elixir -> Archers (3) @(470, 900) elixir_before=4.48
+t= 75.3s LOW-CONF CYCLE slot 2 at 4.45 elixir -> Mini P.E.K.K.A (4) @(330, 900) elixir_before=4.45
+t= 84.4s LOW-CONF CYCLE slot 2 at 4.45 elixir -> Knight (3) @(470, 900) elixir_before=4.45
+  frame time: mean 667 ms over 71 frames
+  match over after 90s (4 unreadable frames)
+    screen at exit: runs/miss-235911.jpg tokens=['EvilSaaRa', 'Gooners CR', 'G', '3186=', '784', '1549', '敵方']
+  deploys: confirmed hand=6 elixir=6 | retried=0 gaveup=0 unknown=0 unaffordable=0
+  rejected: card_rest=0 slot_rest=0 learned_floor=0 slot_floor=0 affordability_margin=0 selection_failed=0
+  deploys/min: 7.9 (confirmed; attempts=12)
+  elixir: generated 30, spent 40 (132%), leaked at cap 1 (3%), unspent -32%
+  RESULT: loss  (banner_y=145, trophy -29)  deploys=12 defends=2  streak=0
+
+=== match 28 (strategy v9.4.0) ===
+    [not-battle] elixir=None hand_conf=[0.01, 0.0, 0.05, 0.04]
+t=  2.0s DEFEND 1 threat(s) x=191 w=19 -> Knight (3) @(300, 843) elixir_before=9.92
+  opponent trophies: 792
+t=  4.0s LOW-CONF CYCLE slot 2 at 7.6 elixir -> Minions (3) @(330, 900) elixir_before=7.6
+t=  6.9s LOW-CONF CYCLE slot 1 at 5.24 elixir -> Musketeer (4) @(470, 900) elixir_before=5.24
+t= 10.9s LOW-CONF CYCLE slot 1 at 3.67 elixir -> Minions (3) @(330, 900) elixir_before=3.67
+t= 19.7s LOW-CONF CYCLE slot 1 at 4.48 elixir -> Archers (3) @(470, 900) elixir_before=4.48
+t= 28.1s LOW-CONF CYCLE slot 1 at 4.46 elixir -> Knight (3) @(330, 900) elixir_before=4.46
+    [opp] opp: unknown | units=0 elixir>=0 | 
+t= 36.8s LOW-CONF CYCLE slot 1 at 4.45 elixir -> Minions (3) @(470, 900) elixir_before=4.45
+t= 47.6s DEFEND LOW-CONF slot 2 at 5.25 elixir -> Mini P.E.K.K.A (4) @(571, 841) elixir_before=5.25
+t= 52.5s LOW-CONF CYCLE slot 2 at 3.7 elixir -> Minions (3) @(330, 900) elixir_before=3.7
+    [opp] opp: unknown | units=0 elixir>=0 | 
+t= 62.2s LOW-CONF CYCLE slot 2 at 4.45 elixir -> Archers (3) @(470, 900) elixir_before=4.45
+t= 70.1s LOW-CONF CYCLE slot 2 at 4.48 elixir -> Knight (3) @(330, 900) elixir_before=4.48
+t= 79.0s LOW-CONF CYCLE slot 2 at 4.45 elixir -> Minions (3) @(470, 900) elixir_before=4.45
+t= 89.9s LOW-CONF CYCLE slot 1 at 5.25 elixir -> Musketeer (4) @(330, 900) elixir_before=5.25
+    [opp] opp: unknown | units=0 elixir>=0 | 
+t= 94.9s LOW-CONF CYCLE slot 1 at 3.69 elixir -> Minions (3) @(470, 900) elixir_before=3.69
+t=104.1s LOW-CONF CYCLE slot 1 at 4.48 elixir -> Archers (3) @(330, 900) elixir_before=4.48
+t=110.9s LOW-CONF CYCLE slot 1 at 4.63 elixir -> Knight (3) @(470, 900) elixir_before=4.63
+t=114.9s LOW-CONF CYCLE slot 1 at 4.48 elixir -> Minions (3) @(330, 900) elixir_before=4.48
+t=121.5s DEFEND LOW-CONF slot 2 at 5.23 elixir -> Mini P.E.K.K.A (4) @(215, 924) elixir_before=5.23
+    [opp] opp: unknown | units=0 elixir>=0 | 
+t=125.0s LOW-CONF CYCLE slot 2 at 4.48 elixir -> Minions (3) @(470, 900) elixir_before=4.48
+    [deploy] Minions slot 2: no spend - retry at x=414 (was 396)
+t=128.9s LOW-CONF CYCLE slot 2 at 3.69 elixir -> Minions (3) @(330, 900) elixir_before=3.69
+    [deploy] Minions slot 2: no spend - retry at x=414 (was 396)
+t=132.7s DEFEND LOW-CONF slot 2 at 3.69 elixir -> Minions (3) @(388, 929) elixir_before=3.69
+    [deploy] Minions slot 2: no spend - retry at x=414 (was 396)
+t=136.5s LOW-CONF CYCLE slot 2 at 3.69 elixir -> Minions (3) @(470, 900) elixir_before=3.69
+    [deploy] Minions slot 2: no spend - retry at x=414 (was 396)
+t=140.3s LOW-CONF CYCLE slot 2 at 3.7 elixir -> Minions (3) @(330, 900) elixir_before=3.7
+t=144.4s LOW-CONF CYCLE slot 2 at 3.69 elixir -> Minions (3) @(470, 900) elixir_before=3.69
+    [deploy] Minions slot 2: no spend - retry at x=414 (was 396)
+t=149.7s LOW-CONF CYCLE slot 2 at 4.45 elixir -> Archers (3) @(330, 900) elixir_before=4.45
+t=153.0s LOW-CONF CYCLE slot 2 at 4.48 elixir -> Knight (3) @(470, 900) elixir_before=4.48
+    [opp] opp: unknown | units=0 elixir>=0 | 
+t=156.8s LOW-CONF CYCLE slot 2 at 4.48 elixir -> Minions (3) @(330, 900) elixir_before=4.48
+t=163.4s LOW-CONF CYCLE slot 1 at 5.23 elixir -> Musketeer (4) @(470, 900) elixir_before=5.23
+t=166.7s LOW-CONF CYCLE slot 1 at 3.68 elixir -> Minions (3) @(330, 900) elixir_before=3.68
+    [deploy] Minions slot 1: no spend - retry at x=274 (was 256)
+t=170.5s LOW-CONF CYCLE slot 1 at 3.69 elixir -> Minions (3) @(470, 900) elixir_before=3.69
+  frame time: mean 664 ms over 124 frames
+  match over after 175s (4 unreadable frames)
+    screen at exit: runs/miss-000240.jpg tokens=['獲勝者！', '4日7', 'oddMaNout', '無部落', 'VS', '16', '123456', '2-26', '無部落', '獎勵', '22', '2/10']
+  deploys: confirmed hand=10 elixir=15 | retried=6 gaveup=0 unknown=0 unaffordable=0
+  rejected: card_rest=0 slot_rest=0 learned_floor=0 slot_floor=0 affordability_margin=0 selection_failed=0
+  deploys/min: 8.5 (confirmed; attempts=30)
+  elixir: generated 77, spent 95 (123%), leaked at cap 1 (1%), unspent -23%
+  RESULT: loss  (banner_y=145, trophy -26)  deploys=25 defends=4  streak=0
+  [!] defence-starved: 4 defends in 177s (threshold 8) - the threat gate is not winning the priority race
+
+=== match 29 (strategy v9.4.0) ===
+    [not-battle] elixir=None hand_conf=[0.03, 0.04, 0.01, 0.05]
+t=  1.9s LOW-CONF CYCLE slot 1 at 9.92 elixir -> Minions (3) @(330, 900) elixir_before=9.92
+t=  3.8s DEFEND LOW-CONF slot 3 at 8.37 elixir -> Knight (3) @(40, 798) elixir_before=8.37
+t=  6.4s OPENING CYCLE at 6.01 elixir [corpus 381,1166] -> Archers (3) @(381, 1166) elixir_before=6.01
+    [deploy] Archers slot 1: no spend - retry at x=274 (was 256)
+t=  9.1s OPENING CYCLE at 6.8 elixir [corpus 192,781] -> Mini P.E.K.K.A (4) @(192, 781) elixir_before=6.8
+t= 11.3s LOW-CONF CYCLE slot 1 at 4.48 elixir -> Archers (3) @(470, 900) elixir_before=4.48
+t= 19.8s LOW-CONF CYCLE slot 2 at 4.45 elixir -> Minions (3) @(330, 900) elixir_before=4.45
+t= 24.8s DEFEND LOW-CONF slot 2 at 3.67 elixir -> Minions (3) @(40, 811) elixir_before=3.67
+    [opp] opp: unknown | units=0 elixir>=0 | 
+t= 33.8s LOW-CONF CYCLE slot 2 at 4.45 elixir -> Knight (3) @(470, 900) elixir_before=4.45
+  frame time: mean 670 ms over 35 frames
+  match over after 46s (4 unreadable frames)
+    screen at exit: runs/miss-000355.jpg tokens=['厲害！', 'SCCRINgeSHaRk', '無部落', 'VS', 'I5E', '123456', '+30', '無部落']
+  deploys: confirmed hand=2 elixir=5 | retried=1 gaveup=0 unknown=0 unaffordable=0
+  rejected: card_rest=0 slot_rest=0 learned_floor=0 slot_floor=0 affordability_margin=0 selection_failed=0
+  deploys/min: 8.9 (confirmed; attempts=8)
+  elixir: generated 14, spent 25 (173%), leaked at cap 1 (6%), unspent -73%
+  RESULT: win  (banner_y=538, trophy +30)  deploys=7 defends=2  streak=1
+
+=== match 30 (strategy v9.4.0) ===
+    [not-battle] elixir=None hand_conf=[0.05, 0.11, 0.1, 0.0]
+    [not-battle] elixir=None hand_conf=[0.03, 0.12, 0.1, 0.0]
+    [not-battle] elixir=None hand_conf=[0.03, 0.09, 0.1, 0.0]
+    [not-battle] elixir=None hand_conf=[0.03, 0.06, 0.1, 0.0]
+    [not-battle] elixir=None hand_conf=[0.0, 0.14, 0.02, 0.02]
+    [not-battle] elixir=None hand_conf=[0.03, 0.03, 0.18, 0.02]
+    [not-battle] elixir=None hand_conf=[0.2, 0.18, 0.12, 0.1]
+    [not-battle] elixir=None hand_conf=[0.01, 0.0, 0.01, 0.05]
+t=  1.9s LOW-CONF CYCLE slot 1 at 9.92 elixir -> Archers (3) @(330, 900) elixir_before=9.92
+  opponent trophies: 756
+t=  4.8s DEFEND LOW-CONF slot 3 at 7.59 elixir -> Knight (3) @(610, 780) elixir_before=7.59
+t=  8.1s OPENING CYCLE at 6.83 elixir [corpus 608,781] -> Knight (3) @(608, 781) elixir_before=6.83
+t=  9.8s LOW-CONF CYCLE slot 2 at 4.45 elixir -> Fireball (4) @(470, 900) elixir_before=4.45
+t= 19.5s LOW-CONF CYCLE slot 3 at 4.46 elixir -> Minions (3) @(330, 900) elixir_before=4.46
+t= 28.5s DEFEND LOW-CONF slot 3 at 4.45 elixir -> Archers (3) @(484, 900) elixir_before=4.45
+    [opp] opp: unknown | units=0 elixir>=0 | 
+t= 32.7s LOW-CONF CYCLE slot 3 at 3.67 elixir -> Minions (3) @(470, 900) elixir_before=3.67
+t= 42.4s LOW-CONF CYCLE slot 3 at 4.45 elixir -> Knight (3) @(330, 900) elixir_before=4.45
+t= 53.6s LOW-CONF CYCLE slot 2 at 5.23 elixir -> Musketeer (4) @(470, 900) elixir_before=5.23
+t= 61.4s LOW-CONF CYCLE slot 2 at 4.48 elixir -> Minions (3) @(330, 900) elixir_before=4.48
+    [opp] opp: unknown | units=0 elixir>=0 | 
+t= 70.4s LOW-CONF CYCLE slot 2 at 4.45 elixir -> Archers (3) @(470, 900) elixir_before=4.45
+t= 75.4s LOW-CONF CYCLE slot 2 at 3.67 elixir -> Minions (3) @(330, 900) elixir_before=3.67
+t= 84.3s LOW-CONF CYCLE slot 2 at 4.45 elixir -> Knight (3) @(470, 900) elixir_before=4.45
+    [opp] opp: unknown | units=0 elixir>=0 | 
+t= 95.4s LOW-CONF CYCLE slot 3 at 5.25 elixir -> Fireball (4) @(330, 900) elixir_before=5.25
+t=104.2s DEFEND LOW-CONF slot 3 at 4.45 elixir -> Minions (3) @(393, 937) elixir_before=4.45
+t=111.1s LOW-CONF CYCLE slot 3 at 4.48 elixir -> Archers (3) @(470, 900) elixir_before=4.48
+t=114.6s LOW-CONF CYCLE slot 3 at 3.68 elixir -> Minions (3) @(330, 900) elixir_before=3.68
+    [deploy] Minions slot 3: no spend - retry at x=558 (was 540)
+t=119.0s LOW-CONF CYCLE slot 3 at 3.69 elixir -> Minions (3) @(470, 900) elixir_before=3.69
+    [deploy] Minions slot 3: no spend - retry at x=558 (was 540)
+t=122.8s DEFEND LOW-CONF slot 3 at 3.69 elixir -> Minions (3) @(370, 821) elixir_before=3.69
+    [deploy] Minions slot 3: no spend - retry at x=558 (was 540)
+    [opp] opp: unknown | units=0 elixir>=0 | 
+t=128.0s LOW-CONF CYCLE slot 3 at 4.48 elixir -> Minions (3) @(330, 900) elixir_before=4.48
+    [deploy] Minions slot 3: no spend - retry at x=558 (was 540)
+t=131.8s LOW-CONF CYCLE slot 3 at 3.81 elixir -> Minions (3) @(470, 900) elixir_before=3.81
+    [deploy] Minions slot 3: no spend - retry at x=558 (was 540)
+    [deploy] Minions slot 3: still in hand after retry - giving up
+t=134.8s LOW-CONF CYCLE slot 3 at 4.45 elixir -> Minions (3) @(330, 900) elixir_before=4.45
+t=138.5s LOW-CONF CYCLE slot 2 at 6.04 elixir -> Musketeer (4) @(470, 900) elixir_before=6.04
+t=141.9s LOW-CONF CYCLE slot 2 at 4.48 elixir -> Knight (3) @(330, 900) elixir_before=4.48
+t=143.9s LOW-CONF CYCLE slot 3 at 3.68 elixir -> Minions (3) @(470, 900) elixir_before=3.68
+t=148.6s LOW-CONF CYCLE slot 2 at 5.23 elixir -> Fireball (4) @(330, 900) elixir_before=5.23
+t=149.7s LOW-CONF CYCLE slot 3 at 3.69 elixir -> Minions (3) @(470, 900) elixir_before=3.69
+t=153.5s LOW-CONF CYCLE slot 2 at 5.76 elixir -> Minions (3) @(330, 900) elixir_before=5.76
+    [opp] opp: unknown | units=0 elixir>=0 | 
+t=157.1s LOW-CONF CYCLE slot 3 at 4.74 elixir -> Knight (3) @(470, 900) elixir_before=4.74
+t=159.9s LOW-CONF CYCLE slot 2 at 5.24 elixir -> Archers (3) @(330, 900) elixir_before=5.24
+t=163.2s LOW-CONF CYCLE slot 2 at 4.45 elixir -> Knight (3) @(470, 900) elixir_before=4.45
+t=168.1s LOW-CONF CYCLE slot 3 at 5.25 elixir -> Musketeer (4) @(330, 900) elixir_before=5.25
+  frame time: mean 664 ms over 124 frames
+  match over after 173s (4 unreadable frames)
+    screen at exit: runs/miss-000800.jpg tokens=['加時賽', '2:00', '3312', 'X2', 'SoNic66', '無部落', 'US', '123456', '無部落']
+  deploys: confirmed hand=10 elixir=15 | retried=5 gaveup=1 unknown=0 unaffordable=0
+  rejected: card_rest=0 slot_rest=1 learned_floor=0 slot_floor=2 affordability_margin=0 selection_failed=0
+  deploys/min: 8.6 (confirmed; attempts=32)
+  elixir: generated 78, spent 93 (120%), leaked at cap 1 (1%), unspent -20%
+  RESULT: win  (banner_y=538, trophy None)  deploys=25 defends=4  streak=2
+  [!] defence-starved: 4 defends in 174s (threshold 8) - the threat gate is not winning the priority race
+
+summary:
+  win   deploys=25  defends=5   gold ours=9594 theirs=4742
+  win   deploys=29  defends=6   gold ours=4618 theirs=0
+  win   deploys=28  defends=6   gold ours=9595 theirs=4742
+  win   deploys=30  defends=4   gold ours=9434 theirs=4743
+  loss  deploys=28  defends=8   gold ours=4621 theirs=14697
+  win   deploys=26  defends=2   gold ours=9594 theirs=4739
+  win   deploys=27  defends=6   gold ours=9407 theirs=4739
+  loss  deploys=25  defends=6   gold ours=4622 theirs=9896
+  win   deploys=21  defends=5   gold ours=13811 theirs=4665
+  win   deploys=22  defends=6   gold ours=9600 theirs=4896
+  win   deploys=25  defends=3   gold ours=14225 theirs=4603
+  loss  deploys=21  defends=7   gold ours=4377 theirs=14694
+  win   deploys=37  defends=4   gold ours=9545 theirs=2354
+  loss  deploys=21  defends=10  gold ours=0 theirs=14696
+  loss  deploys=21  defends=6   gold ours=4621 theirs=14679
+  win   deploys=22  defends=3   gold ours=9599 theirs=4744
+  loss  deploys=25  defends=3   gold ours=0 theirs=4803
+  win   deploys=26  defends=2   gold ours=14227 theirs=471
+  loss  deploys=33  defends=6   gold ours=4621 theirs=9911
+  loss  deploys=11  defends=1   gold ours=0 theirs=14696
+  win   deploys=21  defends=6   gold ours=9517 theirs=4741
+  loss  deploys=11  defends=2   gold ours=0 theirs=14245
+  win   deploys=21  defends=4   gold ours=14221 theirs=4744
+  loss  deploys=28  defends=4   gold ours=1 theirs=4796
+  win   deploys=22  defends=2   gold ours=4056 theirs=0
+  win   deploys=29  defends=17  gold ours=9602 theirs=4596
+  loss  deploys=12  defends=2   gold ours=4622 theirs=14700
+  loss  deploys=25  defends=4   gold ours=0 theirs=9940
+  win   deploys=7   defends=2   gold ours=14221 theirs=4743
+  win   deploys=25  defends=4   gold ours=9595 theirs=4736

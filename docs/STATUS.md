@@ -1,6 +1,6 @@
 # STATUS
 
-> **Current checkpoint — 2026-12-07.** Best live streak remains **4**; M1 is not reached. The conservative
+> **Current checkpoint — 2026-12-08.** Best live streak remains **4**; M1 is not reached. The conservative
 > default is **v9.1** because the card-cycle memory has not earned promotion. The shared placement-score fix,
 > perception fixes, corpus placements, recording cleanup, and architecture plan are merged. V3 Step 1 is now
 > implemented in `cr/` with sim/live observation parity checks in `tools/test_contract.py`; the old live path
@@ -8,13 +8,13 @@
 > Wilson intervals, and promotion gates. H4 is complete in `data/collection.json` with all 19 owned cards and
 > copy counters. V3 Step 3 is implemented in `cr/belief.py`; its 200-match acceptance measured worst elixir
 > error 0.001. Step 4 still needs sampled hidden hands materialised into a rollout that lets the existing
-> reactive archetype opponents act. The v9.3 ten-match live block finished **4W–6L** with confirmed deploys
-> averaging 22.7 against 57.2 attempts. Diagnosis showed name-dependent decisions running on ambiguous hand
-> identity; v9.4 bypasses those rules and keys low-confidence learning by slot. The final 15-match validation
-> finished **8W–7L** with **430 confirmed deploys from 509 attempts**: 28.7 confirmed and 33.9 attempts per match,
-> or 84.5% confirmed. Failed attempts fell from 34.5 to 5.3 per match, `learned_floor` rejects fell to zero, and
-> defence averaged 5.0 per match. Full evidence: `docs/BLOCK-52-v94-spear-giant-15-match.md`. The remaining
-> blocker is the 79 residual unconfirmed attempts, dominated by no-spend gestures that retry at adjacent x.
+> reactive archetype opponents act. The v9.4 thirty-match live block finished **18W–12L (60%)**, Wilson
+> **42.3–75.4%**, with 23.5 confirmed deploys and 4.9 defends per match. The interval includes 50%, so this does
+> not establish a better-than-even deck. Fireball was attempted 49 times; 40 came from low-confidence CYCLE and
+> 45 targets were on our own half. That spell leak is the largest observed lever. The ledger does not contain
+> end-of-match tower HP, so crown state is the only available finish proxy. Full review:
+> `docs/BLOCK-53-thirty-match-review.md`. No viable B deck exists yet; Goblin Hut must reach level 5 before a fair
+> A/B series. Upgrade order: `docs/UPGRADE-PLAN.md`.
 > Sections below after `History` are the chronological evidence log, not the current summary.
 
 > **Rewards update — 2026-12-06.** The account was leaving real rewards unclaimed because the automation
