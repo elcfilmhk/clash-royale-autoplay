@@ -558,6 +558,10 @@ def decide(state, s) -> Optional[dict]:
         log.append((t, is_def))
 
     _LASTDEPLOY["name"], _LASTDEPLOY["t"] = name, t
+    if mem:
+        _RECENT.append(name)
+        if len(_RECENT) > 16:
+            del _RECENT[:8]
     return d
 
 
@@ -594,7 +598,22 @@ def corpus_placement(name):
     return tuple(_CORPUS[key]["px"])
 
 
+_RECENT = []          # v9.0: the last 4 cards played - an 8-card deck cannot return a card before then
+
+
 def decide(state, s) -> Optional[dict]:          # noqa: F811 - deliberate re-wrap, see below
+    # v9.0 card-cycle memory. The hand reader reports hand_conf 0.0-0.28, and block 44-45 logs show it calling the
+    # same card 6-8 times in ten seconds ("SUPPORT Archers" eight times in 30 s, "DEFEND Minions" five times in
+    # 20 s). With an 8-card deck that is impossible: after a card is played you must play four others before it
+    # returns. Enforcing that model costs nothing and removes a whole class of wasted elixir.
+    mem = float(getattr(s, "cycle_memory", 0.0) or 0.0)
+    if mem:
+        blocked = set(_RECENT[-int(mem):])
+        hand = state.get("hand") or []
+        allow = [h for h in hand if h.get("name") not in blocked]
+        if allow and len(allow) < len(hand):
+            state = dict(state)
+            state["hand"] = allow
     d = _decide(state, s)
     if not d:
         return d

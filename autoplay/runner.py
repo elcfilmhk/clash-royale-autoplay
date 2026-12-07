@@ -136,9 +136,15 @@ class Runner:
         joined = " ".join(toks)
         # The end screen differs by locale and by win/loss: accept any of the markers a result screen can
         # carry, otherwise a win can be missed and the series silently restarts.
-        RESULT_MARKERS = ("確定", "獲勝者", "勝利", "失敗", "再來一局", "平局", "繼續")
+        # "確定" and "繼續" are NOT result markers. They appear mid-match on tip bubbles, the trophy-milestone
+        # panel and chest popups, so a match was being "read" as finished at 48-57 s (losses of 6-7 deploys against
+        # wins that run the full 141-167 s). Require something that only an end screen carries.
+        RESULT_MARKERS = ("對戰結束", "獲勝者", "再來一局", "再來一場", "平局")
+        WEAK_MARKERS = ("勝利", "失敗")
         if not any(m in joined for m in RESULT_MARKERS):
-            return None, img
+            # "勝利"/"失敗" alone are also used by event banners; accept them only with a crown figure present
+            if not (any(m in joined for m in WEAK_MARKERS) and any(ch.isdigit() for ch in joined)):
+                return None, img
 
         # Primary: where the 獲勝者 banner sits. Bottom half = our side, top half = theirs.
         banner_y = None

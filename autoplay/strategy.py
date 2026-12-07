@@ -45,6 +45,7 @@ class Strategy:
     max_defends_per_min: float = 16.0    # v7.26: separate, looser cap for DEFEND deploys
     use_corpus_placement: bool = False   # v8.0: PUSH/CYCLE use the fitted per-card tile
     one_crown_hold: bool = False         # v8.0: after taking a tower, defend instead of pushing
+    cycle_memory: int = 0                # v9.0: a card cannot return for this many plays (deck cycles 8)
     # counterpush
     counterpush: bool = False
     support_gap: int = 90               # how far behind an advancing unit the support is placed
@@ -1403,3 +1404,28 @@ V80.max_deploys_per_min = 0.0
 V80.use_corpus_placement = True
 V80.one_crown_hold = True
 REGISTRY["8.0"] = V80
+
+
+
+# --- v9.0: card-cycle memory ---------------------------------------------------------------------
+# Every log this session shows the bot replaying one card far faster than an 8-card deck allows: "SUPPORT Archers"
+# eight times in 30 s, "DEFEND Minions" five times in 20 s, "SUPPORT Minions" six times in 10 s. The hand reader
+# reports hand_conf 0.0-0.28, so a spent slot keeps reading as available. Four other cards must be played before a
+# card returns; enforcing that is a correctness fix, not a tuning knob.
+#
+# Also drops the one-crown hold (v8.0 measured 1W-5L: handing over tempo after one tower loses more than it saves)
+# and keeps the corpus placements for PUSH/CYCLE, which are the one part of the fit with real evidence behind them.
+V90 = Strategy(**{k: v for k, v in vars(REGISTRY["8.0"]).items() if not k.startswith("_")})
+V90.version = "9.0.0"
+V90.name = "card-cycle-memory"
+V90.notes = ("v8.0 with the one-crown hold removed and a 4-card cycle memory added: a card cannot be replayed until "
+             "four other cards have been played. The bot had been replaying one card 6-8x in ten seconds because the "
+             "hand reader cannot see a spent slot. Corpus placements stay; the rate cap stays off.")
+V90.cycle_at = 5.0
+V90.cycle_min_gap = 2.5
+V90.same_card_gap = 2.0
+V90.max_deploys_per_min = 0.0
+V90.use_corpus_placement = True
+V90.one_crown_hold = False
+V90.cycle_memory = 4
+REGISTRY["9.0"] = V90
