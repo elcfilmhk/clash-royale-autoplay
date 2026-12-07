@@ -560,11 +560,20 @@ def decide(state, s) -> Optional[dict]:
     # returns. Enforcing that model costs nothing and removes a whole class of wasted elixir.
     mem = float(getattr(s, "cycle_memory", 0.0) or 0.0)
     t = float(state.get("elapsed") or 0.0)          # the match clock; also the key for resetting the memory
+
+    # A new match resets `elapsed` to 0. Every clock-based guard below compares against a stored timestamp, and
+    # carrying those across matches means the FIRST match poisons every later one: `_LAST["t"]` of 182 s makes
+    # "elapsed - _LAST[\"t\"] < cycle_min_gap" true for the whole of the next game, so CYCLE never fires again.
+    # Reset all of them together, as soon as the clock goes backwards.
+    if t < _MEMT["last"] - 5.0:
+        _RECENT.clear()
+        _LAST["name"], _LAST["t"] = None, -1e9
+        _LASTDEPLOY["name"], _LASTDEPLOY["t"] = None, -1e9
+        _RATE["log"].clear()
+        _HOLD["start"] = None
+    _MEMT["last"] = t
+
     if mem:
-        # A new match resets elapsed, so a backwards jump means the memory belongs to the previous game.
-        if t < _MEMT["last"] - 5.0:
-            _RECENT.clear()
-        _MEMT["last"] = t
         blocked = set(_RECENT[-int(mem):])
         hand = state.get("hand") or []
         allow = [h for h in hand if h.get("name") not in blocked]

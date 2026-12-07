@@ -1,6 +1,6 @@
 """Result-screen detection, exercised against the end screens this bot actually recorded.
 
-runs/results.jsonl is a free fixture set: 715 real OCR token lists, each the screen the runner was looking at when
+runs/results.jsonl is a free fixture set: the real OCR token lists recorded during ladder runs, each the screen the runner was looking at when
 it decided whether a match had ended. The bug this guards against was expensive and silent - "確定" and "繼續"
 were accepted as end-of-match markers, but both appear mid-match (tip bubbles, trophy panel, chest popups), so
 matches were booked as finished at 48-57 s with 6-8 deploys while real wins ran 141-174 s.
@@ -15,6 +15,9 @@ import pytest
 from autoplay.runner import END_MARKERS, is_result_screen, is_winner_banner
 
 RESULTS = os.path.join(os.path.dirname(__file__), "..", "runs", "results.jsonl")
+
+
+MIN_SCREENS = 600          # floor, not an exact count: the fixture file grows with every run
 
 
 def load_tokens():
@@ -43,9 +46,17 @@ def screens():
     return load_tokens()
 
 
-def test_every_recorded_end_screen_is_recognised(screens):
-    """A genuine end screen carries 對戰結束 or the winner banner; none of them may be missed."""
-    end_screens = [t for t in screens if any(m in " ".join(t) for m in END_MARKERS)]
+# Independent of is_winner_banner()'s implementation: these are the glyph strings actually observed in the corpus.
+# Selecting with is_winner_banner() and then asserting is_result_screen() would be tautological, because
+# is_result_screen() calls it.
+BANNER_GLYPHS = ("獲勝", "獲塍", "獲責", "獲煮", "獲百", "獲貴", "ご勝")
+
+
+def test_every_recorded_banner_screen_is_recognised(screens):
+    """Select on the observed glyphs, then assert the predicate accepts them."""
+    end_screens = [t for t in screens
+                   if any(any(g in tok for g in BANNER_GLYPHS) for tok in t)
+                   or any(m in " ".join(t) for m in ("再來一局", "再來一場", "平局"))]
     assert end_screens, "fixture set should contain end screens"
     missed = [t for t in end_screens if not is_result_screen(t)]
     assert not missed, f"{len(missed)} end screen(s) not recognised, e.g. {missed[0]}"
@@ -102,4 +113,5 @@ def test_weak_markers_require_the_battle_hud_to_be_gone():
 def test_no_regression_on_the_real_corpus(screens):
     """The whole recorded set: everything with a strong marker is accepted, nothing else is forced."""
     accepted = sum(1 for t in screens if is_result_screen(t))
-    assert accepted >= 600, f"only {accepted}/{len(screens)} screens accepted - detection may have regressed"
+    assert accepted >= MIN_SCREENS, (
+        f"only {accepted}/{len(screens)} screens accepted (floor {MIN_SCREENS}) - detection may have regressed")
