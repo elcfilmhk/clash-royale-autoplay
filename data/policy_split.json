@@ -1,0 +1,22 @@
+{
+ "win": {
+  "battles": null,
+  "plays": 2847339,
+  "alone_rate": 0.49,
+  "forward_share": 0.851,
+  "combo_rate": 0.444,
+  "tanks": 297418,
+  "defence_lag_s": 2.7,
+  "play_span_s": 186.2
+ },
+ "loss": {
+  "battles": null,
+  "plays": 2409810,
+  "alone_rate": 0.49,
+  "forward_share": 0.878,
+  "combo_rate": 0.452,
+  "tanks": 254085,
+  "defence_lag_s": 2.75,
+  "play_span_s": 184.2
+ }
+}

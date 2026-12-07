@@ -1,0 +1,12 @@
+# Recorded frames are large binaries and regenerate on every run: keep them out of git.
+runs/frames/
+runs/videos/
+runs/ind/
+shots/
+__pycache__/
+*.pyc
+
+# Recordings and per-match screenshots stay out of the repo (they are ~2 MB each and regenerate per run).
+runs/*.mp4
+runs/*.jpg
+runs/*.png

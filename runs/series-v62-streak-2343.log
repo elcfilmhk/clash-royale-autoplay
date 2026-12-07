@@ -1,0 +1,32 @@
+strategy v6.2.0 (surplus-pressure)
+
+=== match 1 (strategy v6.2.0) ===
+    [not-battle] elixir=None hand_conf=[0.02, 0.02, 0.02, 0.03]
+t=  4.1s PRESSURE Mini P.E.K.K.A at bridge lane 0 (elixir 10.0, no threats) -> Mini P.E.K.K.A (4) @(330, 690) elixir_before=10.0
+t= 15.2s SPELL Fireball on 2 clustered units -> Fireball (4) @(610, 584) elixir_before=8.44
+t= 26.5s DEFEND 1 threat(s) x=512 w=29 tank -> Valkyrie (4) @(512, 800) elixir_before=8.38
+t= 30.4s DEFEND 1 threat(s) x=483 w=39 tank -> Minions (3) @(483, 800) elixir_before=6.08
+t= 34.4s DEFEND 1 threat(s) x=491 w=30 tank -> Minions (3) @(491, 800) elixir_before=5.3
+t= 38.4s DEFEND 1 threat(s) x=486 w=51 tank -> Minions (3) @(486, 800) elixir_before=3.71
+  match over after 43s
+  deploys/min: 8.4
+  RESULT: win  (banner_y=537, trophy +30)  deploys=6 defends=4  streak=1
+
+=== match 2 (strategy v6.2.0) ===
+    [not-battle] elixir=None hand_conf=[0.15, 0.28, 0.13, 0.11]
+    [not-battle] elixir=None hand_conf=[0.02, 0.02, 0.02, 0.03]
+t=  4.3s PUSH Giant (elixir 10.0, their units 0) -> Giant (5) @(400, 900) elixir_before=10.0
+t= 10.5s DEFEND 2 threat(s) x=376 w=64 tank -> Mini P.E.K.K.A (4) @(376, 800) elixir_before=6.05
+t= 32.6s COUNTERPUSH support 1 advancing unit(s) -> Minions (3) @(130, 425) elixir_before=9.22
+t= 36.7s COUNTERPUSH support 1 advancing unit(s) -> Minions (3) @(525, 422) elixir_before=7.66
+t= 56.5s DEFEND 1 threat(s) x=586 w=18 -> Knight (3) @(525, 800) elixir_before=9.22
+t= 65.5s PUSH Giant (elixir 8.42, their units 0) -> Giant (5) @(400, 900) elixir_before=8.42
+t= 71.8s DEFEND 1 threat(s) x=375 w=64 tank -> Mini P.E.K.K.A (4) @(375, 800) elixir_before=6.05
+t= 85.1s DEFEND 1 threat(s) x=396 w=18 -> Firecracker (3) @(396, 800) elixir_before=6.86
+t= 93.9s COUNTERPUSH support 1 advancing unit(s) -> Minions (3) @(300, 410) elixir_before=6.85
+t=111.3s SPELL Fireball on 2 clustered units -> Fireball (4) @(329, 604) elixir_before=9.22
+  match over after 116s
+  deploys/min: 5.2
+  RESULT: win  (banner_y=537, trophy +30)  deploys=10 defends=4  streak=2
+
+=== match 3 (strategy v6.2.0) ===

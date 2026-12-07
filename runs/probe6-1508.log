@@ -1,0 +1,57 @@
+strategy v7.3.0 (giant-first)
+deck current-ladder: Knight · Archers · Minions · Arrows · Fireball · Giant · Mini P.E.K.K.A · Musketeer
+
+=== match 1 (strategy v7.3.0) ===
+    [deploy] Musketeer slot 4: NOT PLAYED (card still in hand)
+    [probe] Musketeer cost 4: elixir 10.0 -> 10.0  => NOT PLAYED (elixir unchanged)
+    [probe] Musketeer aimed (330,1047) nearest unit (387,1078) off by 65px = 1.5 tiles
+t=  5.4s CYCLE at 10.0 elixir (lane 0, y=1047 for cost 4) -> Musketeer (4) @(330, 1047) elixir_before=10.0
+    [deploy] Musketeer slot 4: played (hand advanced)
+    [probe] Musketeer cost 4: elixir 10.0 -> 6.8  => PLAYED
+    [probe] Musketeer aimed (130,800) nearest unit (116,1033) off by 233px = 5.6 tiles
+t= 12.0s DEFEND 1 threat(s) x=131 w=19 -> Musketeer (4) @(130, 800) elixir_before=10.0
+    [deploy] Arrows slot 3: played (hand advanced)
+    [probe] Arrows cost 3: elixir 7.6 -> 6.8  => NOT PLAYED (elixir unchanged)
+    [probe] Arrows aimed (216,547) nearest unit (96,676) off by 176px = 4.2 tiles
+t= 20.1s SPELL Arrows on 3 clustered units -> Arrows (3) @(216, 547) elixir_before=7.64
+    [deploy] Knight slot 4: played (hand advanced)
+    [probe] Knight cost 3: elixir 8.5 -> 7.6  => NOT PLAYED (elixir unchanged)
+    [probe] Knight aimed (470,838) nearest unit (219,509) off by 414px = 9.9 tiles
+t= 26.5s CYCLE at 8.47 elixir (lane 1, y=838 for cost 3) -> Knight (3) @(470, 838) elixir_before=8.47
+    [deploy] Archers slot 4: NOT PLAYED (card still in hand)
+    [probe] Archers cost 3: elixir 8.4 -> 10.0  => NOT PLAYED (elixir unchanged)
+    [probe] Archers aimed (330,1047) nearest unit (116,1033) off by 214px = 5.1 tiles
+t= 33.0s CYCLE at 8.42 elixir (lane 0, y=1047 for cost 3) -> Archers (3) @(330, 1047) elixir_before=8.42
+    [deploy] Giant slot 1: played (hand advanced)
+    [probe] Giant cost 5: elixir 10.0 -> 6.0  => NOT PLAYED (elixir unchanged)
+    [probe] Giant aimed (400,940) nearest unit (583,441) off by 531px = 12.7 tiles
+t= 39.6s PUSH Giant (elixir 10.0, their units 0) -> Giant (5) @(400, 940) elixir_before=10.0
+    [deploy] Minions slot 1: played (hand advanced)
+    [probe] Minions cost 3: elixir 7.2 -> 7.6  => NOT PLAYED (elixir unchanged)
+    [probe] Minions aimed (353,800) nearest unit (267,700) off by 132px = 3.1 tiles
+t= 46.3s DEFEND 1 threat(s) x=353 w=60 tank -> Minions (3) @(353, 800) elixir_before=7.19
+    [deploy] Archers slot 4: NOT PLAYED (card still in hand)
+    [probe] Archers cost 3: elixir 8.4 -> 10.0  => NOT PLAYED (elixir unchanged)
+    [probe] Archers aimed (470,1047) nearest unit (116,1033) off by 354px = 8.5 tiles
+t= 52.8s CYCLE at 8.42 elixir (lane 1, y=1047 for cost 3) -> Archers (3) @(470, 1047) elixir_before=8.42
+    [deploy] Archers slot 4: NOT PLAYED (card still in hand)
+    [probe] Archers cost 3: elixir 10.0 -> 10.0  => NOT PLAYED (elixir unchanged)
+    [probe] Archers aimed (330,1047) nearest unit (103,393) off by 692px = 16.5 tiles
+t= 59.6s CYCLE at 10.0 elixir (lane 0, y=1047 for cost 3) -> Archers (3) @(330, 1047) elixir_before=10.0
+    [deploy] Archers slot 4: played (hand advanced)
+    [probe] Archers cost 3: elixir 10.0 -> 7.6  => PLAYED
+    [probe] Archers aimed (129,800) nearest unit (155,617) off by 185px = 4.4 tiles
+t= 66.0s DEFEND 1 threat(s) x=129 w=23 -> Archers (3) @(129, 800) elixir_before=10.0
+    [deploy] Arrows slot 4: played (hand advanced)
+    [probe] Arrows cost 3: elixir 8.4 -> 7.9  => NOT PLAYED (elixir unchanged)
+    [probe] Arrows aimed (216,628) nearest unit (215,692) off by 64px = 1.5 tiles
+t= 71.9s SPELL Arrows on 3 clustered units -> Arrows (3) @(216, 628) elixir_before=8.42
+    [deploy] Knight slot 4: played (hand advanced)
+    [probe] Knight aimed (470,838) nearest unit (559,401) off by 446px = 10.7 tiles
+t= 78.6s CYCLE at 9.22 elixir (lane 1, y=838 for cost 3) -> Knight (3) @(470, 838) elixir_before=9.22
+  match over after 85s (4 unreadable frames)
+    screen at exit: runs/miss-151011.jpg tokens=['獲勝者！', '每725g', 'BalaNcedYuRi', '無部落', 'VS', '123456', '無部落', '獎勵', '35', '3/10', '再來一場', '確定']
+  deploys/min: 8.3
+  RESULT: loss  (banner_y=143, trophy None)  deploys=12 defends=3  streak=0
+
+=== match 2 (strategy v7.3.0) ===

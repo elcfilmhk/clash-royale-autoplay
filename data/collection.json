@@ -1,0 +1,62 @@
+{
+ "observed": "2026-12-04, tablet R83W90N98RB, Traditional-Chinese UI",
+ "method": "Card identity resolved against RoyaleAPI card art (cr-api-assets/cards-150) with ORB feature matching; scores 60-140 good matches with margins 10-79. Levels from the collection badges, cross-checked against the card-detail popup (騎士 2級, 弓箭手 2級, 亡靈 1級, 萬箭齊發 1級).",
+ "owned_count": "10/123 (已收集：10/123)",
+ "cards": {
+  "Knight": {
+   "level": 2,
+   "copies": null,
+   "zh": "騎士"
+  },
+  "Archers": {
+   "level": 1,
+   "copies": null,
+   "zh": "弓箭手"
+  },
+  "Goblins": {
+   "level": 1,
+   "copies": null,
+   "zh": "哥布林"
+  },
+  "Minions": {
+   "level": 1,
+   "copies": null,
+   "zh": "亡靈"
+  },
+  "Arrows": {
+   "level": 1,
+   "copies": null,
+   "zh": "萬箭齊發"
+  },
+  "Giant": {
+   "level": 3,
+   "copies": null,
+   "zh": "巨人"
+  },
+  "Musketeer": {
+   "level": 3,
+   "copies": null,
+   "zh": "火槍手"
+  },
+  "Fireball": {
+   "level": 3,
+   "copies": null,
+   "zh": "火球"
+  },
+  "Mini P.E.K.K.A": {
+   "level": 3,
+   "copies": null,
+   "zh": "迷你皮卡"
+  },
+  "Goblin Hut": {
+   "level": 3,
+   "copies": null,
+   "zh": "哥布林小屋"
+  }
+ },
+ "notes": [
+  "No card above level 3 — the earlier 11級/13級 reading was an OCR artifact (withdrawn).",
+  "Firecracker and Valkyrie are NOT owned; the engine's DECK still lists them.",
+  "Giant and Mini P.E.K.K.A ARE owned, contrary to the first pass."
+ ]
+}

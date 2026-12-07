@@ -1,0 +1,351 @@
+# STATUS
+
+> **Rewards update — 2026-12-06.** The account was leaving real rewards unclaimed because the automation
+> tapped the **centre** `領取獎勵` on the Royale Pass (a *paid* chooser: `選擇獎勵` → `透過皇室通行券解鎖！`)
+> while the **free claim is the small `領取` on the LEFT of each tier (x ≈ 141)**. One corrected pass claimed
+> **+1,688 gold, +15 gems, Spear Goblins cards and 稀有魔法外卡 ×100**, and moved collection level **48 → 49**
+> (gold 62,016 → 63,704, gems 270 → 285, crown badge 90 → 84). Full map, traps and verification rules:
+> **`docs/REWARDS-MAP.md`**. That wildcard set is what unblocks Mini P.E.K.K.A, which gold alone could not.
+
+## History
+
+# STATUS — 2026-12-03 (evening)
+
+One page of where this project is, what has been measured, and what is known to be unreliable.
+Supersedes nothing — `docs/PLAN-v2.md` is the plan, `docs/experiments/2026-12-02-sim-lab.md` the raw log.
+
+## 1. Headline
+
+**3 consecutive wins on the ladder, achieved 2026-12-03** with `v6.3.0 cycle-only` + ONNX enemy-unit sensing:
+
+| match | result | deploys | defends | damage (us / them) |
+|---|---|---|---|---|
+| 1 | win | 32 | 0 | 14,231 / 4,752 |
+| 2 | win (+31 trophies) | 31 | 0 | 14,254 / 1,674 |
+| 3 | win (+32 trophies) | 34 | 0 | 13,930 / 4,746 |
+
+Log: `runs/series-v63-three-wins.log`. Cumulative live record: **12W–29L** (`runs/results.jsonl`), up from
+3W–18L at the start of the work.
+
+**Milestones (set 2026-12-03):** M1 = **5 consecutive wins** (best so far **3**), M2 = **7 consecutive wins**
+after M1, with a weekly review between attempts. Live record per version now: v3.0.0 3W/6L, v5.0.0 1W/7L,
+v6.1.0 1W/3L, v6.2.0 4W/1L, **v6.3.0 10W/4L** — 19W–33L overall.
+
+The three wins came **without a single defensive play**. Cheap churn at 6 elixir beat every elaborate rule
+set — which the simulator had predicted before it was tried live.
+
+**Opponent-adaptive strategy: measured and rejected (2026-12-05).** With a new *reactive* archetype
+opponent model, the deck read from revealed cards is accurate (92-100%, 100% coverage), and every
+archetype-conditioned switch was still neutral or negative: cycle-only 76.7% → adaptive 62.0% vs beatdown
+(p≈0.006), 85.3% → 82.0% vs air, 62.0% → 53.3% vs spellbait, 93.3% → 87.3% vs siege, 98.0% → 98.0% vs
+cycle. Full table: `docs/experiments/2026-12-05-adaptive-opponents.md`.
+
+## 2. What is in the repo now
+
+| path | what it is |
+|---|---|
+| `autoplay/` | the pixel bot: `senses.py` (elixir/hand/HP bars), `onnx_units.py` (unit detection + side), `engine.py` (decision cascade), `strategy.py` (v1.0.0 → v6.3.0), `runner.py` (match loop), `__main__.py` (requires `--attended`) |
+| `strategies/` | one JSON per version, v1.0.0 … v6.3.0 |
+| `simlab/` | offline lab: `sim.py` (RoyaleSim wrapper), `runner.py`, `strategies.py`, `leaderboard.py` (+ history), `replay_opponents.py`, `search_policy.py`, `distill.py`, `exp1`–`exp5`, `review.sh` |
+| `tools/` | `read_collection.py` (Vision OCR → card levels + copy counts), `collection_plan.py`, `export_strategies.py`, `replay_check.py`, `tower_probe.py` |
+| `autoplay/live_state.py` | pixel state → RoyaleSim snapshot (`reset(spawns=, tower_hp=, elixir_milli=)`); 38 ms build, 0.5 ms/60 ticks |
+| `autoplay/cell_planner.py` | rules pick the card, the simulator picks the cell — on by default in **v6.4.0** |
+| `simlab/archetypes.py` | win rate per opponent deck type (air/swarm/building/beatdown/cycle/spellbait) |
+| `data/` | `collection.json` (owned cards), `meta_decks.json` (358 Nov-2026 decks), plan outputs |
+| `docs/` | `PLAN-v2.md`, `CARD-PLAN.md`, `LANDSCAPE.md`, `experiments/2026-12-02-sim-lab.md`, this file |
+| `runs/` | every result row and series log, including the losses |
+
+## 3. Findings that changed the approach (with the number that proves it)
+
+1. **The live bot was blind.** On 35 frames recorded from a real match, `Senses.read` reported **0–1 enemy
+   units** while the frame contained a P.E.K.K.A, a Musketeer and Goblins. Swapping in BuildABot's
+   `unit.onnx` + `side.onnx` (16 classes, 416×416, onnxruntime) gives 5–13 troops/frame with a side each;
+   the opponent's tower row is masked because it is reliably misread as a Knight/Giant.
+2. **Speed mattered more than cleverness.** Three screencaps per action (decide + before + after) at ~1.0 s
+   each, plus 1.4–1.6 s sleeps, capped the bot at **4.0 deploys/min** with elixir pinned at the cap. One frame
+   per decision and 0.25 s pauses → **7–12 deploys/min**.
+3. **The elaborate strategies lost to plain cycling.** Against 60 real human attack sequences in RoyaleSim:
+   cycle-only **66.7%**, v5.0.0 **45.0%**, v6/v6.1/v6.2 **40.0%**. The live ladder agreed: v6.2 reached streak 2
+   three times, v6.3 (cycle-only) reached 3.
+4. **1-ply search is the strongest policy measured offline.** `simlab/search_policy.py` snapshots the battle
+   (`Battle.save()`, 41 KB), reloads it into a worker `Battle`, rolls each candidate play 3 s forward, and
+   scores tower damage + board presence. vs replay opponents: **86.7% at N=60** (5,519 damage dealt /
+   2,320 conceded) against cycle 66.7% and v5 45.0%. **Never run on the tablet.**
+5. **Distillation works for card choice, not placement.** 98.9% card agreement, 0.25 → 25% win rate, because
+   regressing continuous x/y averages between lanes (4.6-tile error, lands on tower footprints).
+   Fix direction: classify over legal tiles instead.
+6. **Language models lose as players.** Local A3B 35B (0.58 s/decision) 0W–4L; 9B (2.3 s) 0W–3L; both with
+   100% valid JSON. They are usable as offline critics/labellers, not as the live brain.
+7. **"Adapt to the opponent's deck" does not pay on this deck.** Against five reactive archetypes (spread
+   **36 pp** for cycle-only, 62.0-98.0 — versus 8 pp for the replay harness), a cost-weighted read of
+   revealed cards is right 92-100% of the time, yet every tempo-neutral switch lost or tied. The oracle
+   arm (true archetype from tick 0) is **worse** than the online read vs beatdown (50.7 vs 62.0): acting
+   early on a deck read withholds the card that wins the midgame. Instrument: `simlab/opponents.py`,
+   `simlab/exp6_adapt.py`.
+
+## 4. Retractions — numbers that must not be quoted
+
+- **Every simulator result measured before `fd8e078` is invalid.** `Sim.state()` was putting the engine's
+  entity enum in `kind` where policies expect the card kind, so troops were invisible to every policy. That
+  manufactured "the cascade collapses to cycling", "defence never fires" and "v6 beats v5 by 15 pp". After the
+  fix, v5 ≈ v6 (69.2% vs 67.5%) and cycle-only scores 98.3% against the hand-written reference — which says
+  more about the reference than about the policies.
+- The "win rate" column in `replay_opponents.py` was meaningless until the `kind` fix; the damage-conceded
+  column was always usable.
+
+## 5. Known weaknesses / open issues
+
+- **v6.8.0 clean live series: 9W/10L (47%), best streak 3.** Search-chosen placement works mechanically now
+  (targets land at (200,837); the earlier 1W/9L is void — double-scaled coordinates). It is +7 pp on v6.3's
+  40% but n=19, so it is **inside the noise band** and the all-or-nothing pattern is unchanged: wins deal
+  ~14,240, losses deal exactly 0.
+- **H1 (search survivability) passed offline**: score now includes HP still alive at the horizon;
+  N=60 replay opponents gives 91.7% (55/1/4) with 5,495 dealt / 2,224 conceded, against 86.7% / 5,519 / 2,320
+  before. Promoted as **v6.8.0** for a 40-match live test (see `docs/NEXT-STEPS.md`).
+- **v6.7.0 fast-cycle (5.0 elixir) — rejected: 2W/5L.** Faster cycling did not lift the result above v6.3's 40%,
+  so the rule family is treated as exhausted (see `docs/NEXT-STEPS.md`).
+- **v6.5.0 (cycle + one-card emergency defence) — clean series 4W/10L, best streak 1.** The defence gate does
+  not hold: `defends` ran at 70-80% of all deploys and the damage table shows why it matters — **every loss
+  dealt 0 tower damage** (0 vs 4,746-14,698) while every win dealt 4,628-14,126. A policy that spends its
+  elixir defending never builds the push that wins. v6.3 (no defence) remains the best live policy.
+- **v6.5.0 first series, pre-fix: 2W/4L, but three of the six "matches" ended
+  after 14-20 s with 4-5 deploys because the runner declared the match over on the FIRST frame with an
+  unreadable elixir bar.** A deploy animation or a troop over the bar is enough to blank it, so `play_match`
+  now needs four consecutive unreadable frames before it ends the match. That bug was silently shortening
+  every defensive series, not just this one.
+- **v6.4.0 cell search FAILED its first live match (0W/1L, 12 deploys, 0 damage dealt vs 14,667).** The
+  planner collapsed onto a single forward cell (286,630) for every card, and the troops died before reaching a
+  tower. Offline the same scoring scored 86.7% — against opponents that never punish — so the missing term is
+  **survivability/time-to-tower**, not the search itself. M1 attempts continue on **v6.3.0** until that is fixed.
+- **Search planner on the device is unproven**: it needs a simulator snapshot of a *pixel-sensed* state, and
+  it only finds ~0.4 legal candidates per decision, so much of its edge is "concedes little".
+- **Opponents in the replay harness cannot react** — they replay a human's sequence; the defence fallback is
+  crude. Win rates there are a proxy, not a forecast. `simlab/opponents.py` now supplies reactive
+  archetypes; use those for anything that claims to be opponent-aware.
+- **Three harness bugs found 2026-12-05, fixed in `main`**: team 1's deploy band was clamped to `y >= 17.0`,
+  which is water (`check_deploy` → 6), so those defence deploys were silently dropped (measured bands:
+  team 0 `y 2-14`, team 1 `y 20-29`, `simlab/probe_legal.py`); two evaluation scripts counted the other
+  team's win in the swap branch (`simlab/evalutil.py` is now the single implementation); and the engine has
+  a side bias (same policy both sides: team 0 14/40, team 1 25/40), so only paired, side-swapped numbers
+  count. Per-version tables recorded before this date may move by a few points.
+- **Card levels**: Vision OCR reads the *numbers* (`tools/read_collection.py` — 6/6 cards on screen), but the
+  grid renders card *names* as art only, so identity needs a one-time labelling of the crops in `shots/cards/`.
+  Levels stay `null` in `data/collection.json` until that pass is done.
+- **The account owns 8 cards**; the closest meta deck is 4 unlocks away
+  (Giant/MiniPekka/Minions/Arrows + Witch/Bowler/Snowball/Graveyard) — see `docs/CARD-PLAN.md`.
+- **ToS**: ranked automation is against Supercell's terms; `python -m autoplay` refuses to run without
+  `--attended`, and there is deliberately no unattended/cron entry point.
+
+## 6. How to reproduce / continue
+
+```bash
+# strategy review (paired, Wilson CI, appends history) — also the Monday 09:00 cron job
+cd simlab && N_MATCHES=200 DELAY=30 python leaderboard.py
+
+# real human opponents from the HuggingFace corpus
+cd simlab && N_MATCHES=60 python replay_opponents.py
+
+# the strongest offline policy
+cd simlab && N_MATCHES=60 python search_policy.py
+
+# the card plan
+python tools/collection_plan.py            # --refresh to re-pull the 358-deck meta list
+
+# live series (attended only)
+CRA_ONNX_UNITS=1 python -m autoplay --version v6.3 --matches 3 --max-matches 8 --attended
+```
+
+## 7. Suggested next three moves
+
+1. **Fix the cell score** before trying v6.4.0 again: add survivability (does the placed unit live past the
+   horizon?) and forbid a single cell winning every card; then re-measure against v6.3.0's 10W/4L.
+2. **Confirm the search planner at N=150** and inspect what it actually plays; keep it behind the flag until
+   it earns its place on the paired interval.
+3. **Label the collection crops once**, then levels flow into `data/collection.json` automatically.
+4. **Start the card path**: unlock Witch/Bowler/Snowball/Graveyard (chests, not requests), then request
+   BarbLog/Zap/Bowler every 7 h; upgrade win condition → spells → shared supports.
+
+## Hand reading (2026-12-04)
+
+Card **identity** in the battle hand is unresolved and is the current blocker, and the number below is worse than
+the earlier note claimed.
+
+Slot **positions** are fixed: card centres are 256/396/540/676 (card body y 1112-1268), measured by profiling the
+recorded frames — NOT by tapping. A tap sweep cannot find centres, because any tap inside a card plays it. The old
+constants 200/340/480/620 were the cards' left edges.
+
+With the corrected geometry the reader produces four DISTINCT names in 7 of 12 frames (1/12 before). **Distinctness
+is not correctness**: it is guaranteed by the injective decoder, and a separately measured ambiguity test shows
+**9 of 12 frames are ambiguous** — the best and second-best injective assignments are within 0.15 of each other
+(the assignment scores 0.5-2.2 out of a possible 4.0). So on most frames the identity is close to a coin flip, and
+there is no ground-truth accuracy number for it anywhere. Numbers: [`docs/HAND-READER.md`](HAND-READER.md).
+
+## 2026-12-04 — the actuator is fixed; the strategy question is answered by re-measurement
+
+Three things were measured today, in this order, one match or one invariant at a time.
+
+**1. Deploy reliability (the actual "you cannot put the card down" bug).** Slot centres were the cards' left
+edges (200/340/480/620) instead of their centres (256/396/540/676, card body y 1112-1268). Identity validity on
+12 recorded frames went 1/12 -> 7/12 with the same matcher; the injective decoder then makes four distinct names
+certain by construction, which is a property of the decoder, not an accuracy measurement (see the ambiguity result
+above: 9/12 frames are ambiguous). Deploy verification was rewritten: hand-advanced -> elixir-drop -> one retry at
+x+-18 -> give up; unreadable elixir no longer retries blind (it used to spend a second card when the first had
+already played), and a pending created with tries=1 had been disabling the retry entirely.
+
+Honest status of that verification: the elixir-drop branch has fired on only 8 of 434 logged verdicts, so in
+practice 98% of "confirmed" deploys rest on the slot's name changing — i.e. on the identity reader, which is the
+weak part. Best measured match: 25/25 confirmed, 0 give-ups; worst in the same folder: 5 give-ups, and one run
+retried 3 of 4 deploys.
+
+**2. Placement is aligned to the instruction.** Per-deploy audit (aim vs nearest genuinely-new unit, with role
+checks): lane 25/25 correct, depth 25/25 within 120px. Raw pixel offsets (median ~90-140px) are dominated by
+walk-off during the 0.7s frame and by multi-unit cards, and are not a misplacement figure. Video of what the bot
+saw, annotated with aim and landing: runs/review-*.mp4.
+
+**3. The strategy was the other half of the problem, and v7.5 is a negative result.** Measured from the dumped
+frames: v7.3 put our units on the enemy half in 1 of 102 and 2 of 117 frames - it never contested, so 0 damage
+was structural, not bad luck. v7.5 moved the ranged cycle cards from y=1047 to y=760 to fix that and made it
+worse: one match, 13 deploys, 0 frames across the river, 14,691 conceded (three towers). Reverted.
+
+**Re-measured with the fixed actuator: v6.3 (cycle-only, no defence) wins again** - 25 deploys, 0 defends, 4,616
+dealt and 0 conceded, lane 25/25. That is consistent with the whole session's evidence: every defence-heavy
+variant loses, and the churn policy is the only one that has ever produced a live streak.
+
+## 2026-12-05 — defence was the lever; placement, elixir and idle time were not
+
+Five-match ladder series, one change at a time, with the same deck and the verified actuator.
+
+**v7.6 with the review fixes — 1W-4L, and the fixes all worked.** Giant depth 16/16 pushes at (400,754) instead of
+(400,940) behind our tower; idle reduced to a single 13.5 s gap (was 12-40 s silences covering 43% of every match);
+elixir 80 generated / 80 spent (100%), 3% leaked. Three of the four losses still scored **zero crowns** and every
+loss logged `defends=0` — not because sensing failed, but because `defence_enabled=False` in the strategy.
+
+**v7.8 (defence on, one change) — 3W-2L, defence firing 8-21 times per match.**
+
+| # | result | defends | crowns ours / theirs |
+|---|---|---|---|
+| 1 | win | 21 | 2 / 1 |
+| 2 | loss | 11 | 0 / 1 |
+| 3 | loss | 14 | 1 / 2 |
+| 4 | win | 8 | 2 / 1 |
+| 5 | win | 10 | 1 / 0 |
+
+Zero-crown losses went from 3 of 5 to 1 of 5. n=5, so this is a promising single series, not proof — but it is the
+first change this session that moved the outcome after four that did not (placement depth, hand geometry,
+elixir accounting, idle/wincon hold).
+
+**Retractions carried forward:** `gold ours/theirs` is a crown-PIXEL count (~4,800 per crown), not damage; the
+simulator is not a usable gate at level 11 versus the account's levels 1-3 (it produces 0/60 zero-damage matches
+where live produces 8/13).
+
+### Retraction: defence is NOT confirmed as the lever
+
+The 5-match v7.8 series (3W-2L) did not replicate. A 10-match confirmation run of the same config came back
+**3W-7L**, so the combined record is **6W-9L = 40%, 95% CI [15%, 65%]** — statistically indistinguishable from
+v6.3's ~50%, and the interval is wide enough that neither "defence helps" nor "defence hurts" is supported.
+
+Defence did fire throughout (6-21 per match in every series), so this is not the earlier `defends=0` config bug.
+What persisted is the real signature: **6 of the 7 losses in the confirmation run scored ZERO crowns** while
+conceding one to three towers.
+
+Standing conclusion after five changes this session: hand geometry, placement accuracy, elixir accounting, idle
+time and defence have each been fixed or enabled and verified, and none of them moved the win rate beyond noise.
+The constant across every loss is that the bot's units die before reaching a tower.
+
+### v7.10 was a regression: 0W-5L, zero crowns in every match
+
+The defensive-posture rule (suppress attack when a princess tower is below 75%) was added because both v7.9 losses
+were 3-crown losses while pushing. It went **0W-5L** and scored **ZERO crowns in all five matches** (conceded 1-3
+each): with the attack modes suppressed the bot still lost the tower trades, it just stopped contesting anything.
+
+That is a clean falsification: for this deck at these levels, defending-only does not hold a tower. The rule is kept
+in the registry as a documented negative result and v7.9 is the default again.
+
+Sequence for the adaptive line, all measured: v7.9 3W-2L -> v7.10 0W-5L. Neither is a 5-win streak; v7.9 remains the
+best adaptive config and needs replication with recordings.
+
+### Three additions from replay review measured WORSE, and the reason is the account, not the policy
+
+Jerry reviewed three replays and asked for: Arrows on swarms, spells to finish a low tower, and grouping the push
+when troops are already across the river. Each exposed a genuine perception bug and each was implemented:
+
+  Arrows on swarms   -> spells were off only by inheritance from v6.3; ONNX finds 17-20 units on single frames
+  finish spells      -> senses discarded every tower with a bar < 40 px, i.e. every tower worth finishing
+  combo across river -> support target was clamped to y >= 700, so reinforcements landed 270 px behind the push
+  (found later)      -> the tower detector reported FOUR bars on a three-tower board, incl. an 88 px bar
+
+Measured, six matches each, recording on:
+
+  v7.9  (modes + support)          3W-3L   (and 3W-2L, 3W-2L earlier)  = 9W-7L = 56%
+  v7.13 (+ spells + finish + combo) 1W-5L
+  v7.14 (v7.13, real tower bars)    0W-6L
+
+So the behaviours Jerry correctly identified as missing made the bot worse when enabled. Reverted to v7.9.
+
+**Why: the account owns 10 of 123 cards, at levels 1-3** (data/collection.json, observed 2026-12-04). The deck runs
+Archers 1, Minions 1, Arrows 1, Knight 2, Giant 3, Musketeer 3, Fireball 3, Mini P.E.K.K.A 3. A level-1 Arrows does
+not clear a level-9 swarm, and a level-1 Minions dies to any tower shot. At ~2,900 trophies the opposition is far
+past this.
+
+The loss signature has never changed across seven configurations: **0 crowns, one tower conceded.** The bot defends
+to roughly par and cannot convert, which is what a 3-6 level gap does. No decision-layer change fixes it.
+
+### Closed-loop control measured as a loss, and the placement alarm was a phantom
+
+The placement audit reported median 292 px (7 tiles) and 51% lane=WRONG across 135 deploys, which looked like the
+explanation for seven configurations failing to score. It is not - the audit's "land" reading was detecting the
+KING TOWER BAR at (397,1077) as a freshly spawned unit, on card after card, and comparing it with the aim point.
+Two different cards reported landing at exactly the same coordinates, which is impossible for a real spawn.
+
+Root cause fixed: unit detections are now bounded to 260 <= y <= 1030. The king tower bar sits at y~1077.
+
+Closed-loop control (CRA_CLOSED_LOOP=1), which previously measured 0.24 tiles of placement error, ran six matches
+under the same strategy: **0W-6L**, with deploys down to 9-13 per match and **45-50% of generated elixir left
+unspent** - the control loop spends frames refining a gesture while the elixir bar caps. So accurate placement does
+not help if the bot cannot afford to act often enough.
+
+Reverted to open-loop v7.9: 12W-10L = 55% [34,75] over 22 matches, the best measured configuration.
+
+### Deck swap attempt failed and left the deck one card short - manual fix needed
+
+Goal was Arrows (level 1) -> Goblin Hut (level 3) to test the only remaining lever with a mechanism behind it.
+
+What worked: reading the deck grid by ORB against official art (tools/match_cards.py named all 8 slots, 42-117
+matches, margins 12-82), locating the Arrows slot and opening its detail panel.
+
+What did not: the card picker. It exposes no text (art only), its tiles are cut off at the bottom edge (126x113
+visible) so ORB matching scores below threshold, and OCR reads only tab labels. Tapping blind added nothing and
+removed the card instead: the deck is now SEVEN cards and the game silently refuses to start a battle - tapping
+對戰 does nothing, no warning. The bot reports "could not start a battle".
+
+Lesson for the tooling: deck editing needs its own capture path (scroll the picker fully into view, then match), not
+blind taps. Do not tap positions inside the picker without first identifying the card.
+
+Restore by hand in-game (收藏 -> 牌組 -> the empty slot -> pick any owned card), or say which card to slot in.
+
+### Upgrade pass (partial) and the deck blocker, 2026-12-05
+
+Upgrades applied through tools/upgrade_deck.py: **2 cards**, gold 61,436 -> 61,236 (reward gold from the 皇室分紅
+claim made the spend possible). Verified only what is verifiable - the gold delta and the deck-grid badges (one slot
+now reads 5級). The tool's per-card report is NOT trustworthy: it printed "level 4 -> 4 UNVERIFIED" and
+"level 1 -> 5 OK", which cannot both be right; its verification path misreads the screen and needs fixing before the
+next card upgrade.
+
+Deck is still SEVEN cards, so the game refuses to start any battle: tapping 對戰 raises
+`你的出戰牌組中需要有8張卡牌！` and the bot logs "could not start a battle". This is my error from the earlier swap
+attempt and it needs one manual tap in game (收藏 -> 牌組 -> empty slot -> pick any card).
+
+Also learned: the card picker rendered a completely blank list until the app was force-stopped and relaunched, so a
+blank picker is a rendering bug, not an empty collection. Even after the restart the picker's thumbnails are ~70 px,
+too small for the ORB matcher (best template score 0.51) - deck editing needs a dedicated capture at native scale.
+
+### 10-match v7.9 series with the restored deck: 5W-5L (games 3-5 were a 3-win streak)
+
+Crowns per match (gold ours/theirs, ~4800/crown): 0/1, 0/1, 2/1, 3/2, 1/0, 0/1, 2/1, 0/3, 0/3, 2/1.
+Every loss again scored ZERO crowns; every win scored 1-3. Aggregate v7.9 is now 22W-18L over 40 = 55% [40,70].
+
+Mode mix separated the losses from the wins: the two opening losses had ZERO Giant pushes (24 and 22 deploys, all
+defence and cycling), while every win contained at least one push or a heavy defensive match. Game 8 lost 0-3 with
+only 14 deploys and game 9 collapsed at 4 deploys - a stall, not a strategy loss.
+
+P(5 straight wins) at 55% = 5.0% per 5 games, so the streak requirement is a lottery until the win rate moves.

@@ -1,0 +1,22 @@
+strategy v6.3.0 (cycle-only)
+
+=== match 1 (strategy v6.3.0) ===
+    [not-battle] elixir=None hand_conf=[0.04, 0.02, 0.02, 0.01]
+t=  4.3s CYCLE at 10.0 elixir [cell:search] -> Minions (3) @(286, 630) elixir_before=10.0
+t=  8.2s CYCLE at 7.66 elixir [cell:search] -> Minions (3) @(286, 630) elixir_before=7.66
+t= 12.3s CYCLE at 6.08 elixir [cell:search] -> Minions (3) @(286, 630) elixir_before=6.08
+t= 25.7s CYCLE at 6.05 elixir [cell:search] -> Mini P.E.K.K.A (4) @(286, 630) elixir_before=6.05
+t= 36.7s CYCLE at 6.05 elixir [cell:search] -> Knight (3) @(286, 630) elixir_before=6.05
+t= 43.0s CYCLE at 6.17 elixir [cell:search] -> Minions (3) @(286, 630) elixir_before=6.17
+t= 52.0s CYCLE at 6.04 elixir [cell:search] -> Firecracker (3) @(286, 630) elixir_before=6.04
+t= 60.8s CYCLE at 6.08 elixir [cell:search] -> Valkyrie (4) @(286, 630) elixir_before=6.08
+t= 71.7s CYCLE at 6.08 elixir [cell:search] -> Mini P.E.K.K.A (4) @(286, 630) elixir_before=6.08
+t= 85.0s CYCLE at 6.05 elixir [cell:search] -> Knight (3) @(286, 630) elixir_before=6.05
+t= 91.0s CYCLE at 6.08 elixir [cell:search] -> Minions (3) @(286, 630) elixir_before=6.08
+t=100.0s CYCLE at 6.08 elixir [cell:search] -> Firecracker (3) @(286, 630) elixir_before=6.08
+  match over after 102s
+  deploys/min: 7.1
+  RESULT: loss  (banner_y=144, trophy -14)  deploys=12 defends=0  streak=0
+
+summary:
+  loss  deploys=12  defends=0   gold ours=0 theirs=14667

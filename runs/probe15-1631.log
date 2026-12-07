@@ -1,0 +1,13 @@
+strategy v7.3.0 (giant-first)
+deck current-ladder: Knight · Archers · Minions · Arrows · Fireball · Giant · Mini P.E.K.K.A · Musketeer
+
+=== match 1 (strategy v7.3.0) ===
+    [clock] t=0s elixir_rate=1x elixir=5.23 conf=0.69 hand: Mini3@138.3/86.2 Mini4@75.1/99.4 Mini4@61.4/100.3 Musk4@52.5/121.0
+    [skip] hand read not unique: ['Minions', 'Mini P.E.K.K.A', 'Mini P.E.K.K.A', 'Musketeer'] - frame dropped
+    [skip] hand read not unique: ['Minions', 'Mini P.E.K.K.A', 'Mini P.E.K.K.A', 'Musketeer'] - frame dropped
+  frame time: mean 647 ms over 9 frames
+  match over after 9s (4 unreadable frames)
+    screen at exit: runs/miss-163121.jpg tokens=['加時費', 'DO', '4', '2013', 'X3', 'VS']
+  RESULT: loss  (banner_y=146, trophy -15)  deploys=0 defends=0  streak=0
+
+=== match 2 (strategy v7.3.0) ===

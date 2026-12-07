@@ -1,0 +1,435 @@
+strategy v6.5.0 (cycle+emergency-defence)
+
+=== match 1 (strategy v6.5.0) ===
+    [not-battle] elixir=None hand_conf=[0.04, 0.03, 0.02, 0.02]
+t=  4.2s CYCLE at 10.0 elixir -> Knight (3) @(250, 900) elixir_before=10.0
+t=  8.2s CYCLE at 7.66 elixir -> Minions (3) @(250, 900) elixir_before=7.66
+t= 17.3s DEFEND 2 threat(s) x=131 w=19 -> Firecracker (3) @(130, 800) elixir_before=6.05
+t= 23.6s CYCLE at 6.08 elixir -> Minions (3) @(250, 900) elixir_before=6.08
+t= 27.6s DEFEND 2 threat(s) x=130 w=26 -> Knight (3) @(130, 800) elixir_before=4.5
+t= 38.6s DEFEND 1 threat(s) x=539 w=20 -> Knight (3) @(525, 800) elixir_before=4.47
+t= 42.5s DEFEND 6 threat(s) x=389 w=47 tank -> Minions (3) @(389, 800) elixir_before=3.66
+t= 46.3s DEFEND 1 threat(s) x=314 w=30 tank -> Knight (3) @(314, 800) elixir_before=4.47
+t= 61.9s DEFEND 1 threat(s) x=228 w=20 -> Knight (3) @(300, 800) elixir_before=5.27
+t= 68.0s DEFEND 1 threat(s) x=512 w=44 tank -> Knight (3) @(512, 800) elixir_before=3.72
+t= 76.9s DEFEND 1 threat(s) x=192 w=20 -> Knight (3) @(130, 800) elixir_before=3.27
+t= 86.0s DEFEND 1 threat(s) x=192 w=18 -> Minions (3) @(130, 800) elixir_before=6.08
+t= 94.9s DEFEND 2 threat(s) x=130 w=26 -> Knight (3) @(130, 800) elixir_before=6.05
+t= 98.6s DEFEND 1 threat(s) x=393 w=18 -> Minions (3) @(393, 800) elixir_before=5.27
+t=104.7s DEFEND 1 threat(s) x=131 w=19 -> Knight (3) @(130, 800) elixir_before=3.71
+t=110.9s DEFEND 2 threat(s) x=295 w=30 tank -> Valkyrie (4) @(300, 800) elixir_before=5.27
+t=114.8s DEFEND 1 threat(s) x=393 w=18 -> Knight (3) @(393, 800) elixir_before=4.5
+t=123.7s CYCLE at 6.08 elixir -> Minions (3) @(250, 900) elixir_before=6.08
+t=127.8s DEFEND 1 threat(s) x=460 w=19 -> Firecracker (3) @(460, 800) elixir_before=6.08
+t=131.8s DEFEND 2 threat(s) x=131 w=19 -> Knight (3) @(130, 800) elixir_before=6.08
+t=135.8s CYCLE at 6.08 elixir -> Minions (3) @(250, 900) elixir_before=6.08
+t=139.7s DEFEND 1 threat(s) x=130 w=26 -> Knight (3) @(130, 800) elixir_before=5.3
+t=145.9s DEFEND 1 threat(s) x=97 w=34 tank -> Minions (3) @(97, 800) elixir_before=4.47
+t=152.0s DEFEND 1 threat(s) x=131 w=19 -> Firecracker (3) @(130, 800) elixir_before=5.27
+t=155.9s DEFEND 1 threat(s) x=130 w=23 -> Minions (3) @(130, 800) elixir_before=5.29
+t=162.1s CYCLE at 6.83 elixir -> Valkyrie (4) @(250, 900) elixir_before=6.83
+t=165.9s DEFEND 1 threat(s) x=130 w=26 -> Minions (3) @(130, 800) elixir_before=5.3
+t=171.8s DEFEND 2 threat(s) x=788 w=23 -> Minions (3) @(740, 800) elixir_before=5.3
+t=175.7s DEFEND 3 threat(s) x=167 w=29 -> Knight (3) @(130, 800) elixir_before=4.5
+t=179.8s DEFEND 2 threat(s) x=430 w=18 -> Knight (3) @(430, 800) elixir_before=3.71
+t=185.7s DEFEND 2 threat(s) x=130 w=26 -> Knight (3) @(130, 800) elixir_before=5.24
+t=191.9s DEFEND 1 threat(s) x=787 w=25 -> Valkyrie (4) @(740, 800) elixir_before=6.08
+t=195.9s DEFEND 2 threat(s) x=130 w=26 -> Knight (3) @(130, 800) elixir_before=5.29
+t=204.8s DEFEND 1 threat(s) x=130 w=26 -> Minions (3) @(130, 800) elixir_before=6.08
+t=208.8s CYCLE at 6.08 elixir -> Minions (3) @(250, 900) elixir_before=6.08
+t=212.8s DEFEND 1 threat(s) x=130 w=26 -> Minions (3) @(130, 800) elixir_before=6.08
+t=216.6s DEFEND 4 threat(s) x=789 w=21 -> Minions (3) @(740, 800) elixir_before=6.08
+t=220.6s DEFEND 2 threat(s) x=130 w=26 -> Knight (3) @(130, 800) elixir_before=4.5
+t=224.6s DEFEND 1 threat(s) x=788 w=24 -> Knight (3) @(740, 800) elixir_before=3.71
+t=230.9s DEFEND 2 threat(s) x=130 w=26 -> Knight (3) @(130, 800) elixir_before=3.71
+t=237.1s CYCLE at 6.82 elixir -> Knight (3) @(250, 900) elixir_before=6.82
+t=241.1s DEFEND 2 threat(s) x=239 w=36 tank -> Minions (3) @(300, 800) elixir_before=7.66
+t=245.2s DEFEND 2 threat(s) x=788 w=24 -> Firecracker (3) @(740, 800) elixir_before=6.86
+t=249.1s CYCLE at 6.88 elixir -> Minions (3) @(250, 900) elixir_before=6.88
+t=253.2s DEFEND 1 threat(s) x=248 w=30 tank -> Minions (3) @(300, 800) elixir_before=6.08
+t=257.0s DEFEND 4 threat(s) x=12 w=24 -> Minions (3) @(60, 800) elixir_before=6.08
+t=260.9s CYCLE at 6.88 elixir -> Minions (3) @(250, 900) elixir_before=6.88
+t=264.9s CYCLE at 6.88 elixir -> Minions (3) @(250, 900) elixir_before=6.88
+t=268.9s DEFEND 2 threat(s) x=385 w=42 tank -> Minions (3) @(385, 800) elixir_before=6.88
+t=272.8s DEFEND 1 threat(s) x=131 w=19 -> Minions (3) @(130, 800) elixir_before=6.05
+t=276.9s DEFEND 1 threat(s) x=12 w=24 -> Minions (3) @(60, 800) elixir_before=6.08
+t=280.8s DEFEND 1 threat(s) x=789 w=21 -> Minions (3) @(740, 800) elixir_before=6.85
+t=284.8s DEFEND 1 threat(s) x=131 w=19 -> Minions (3) @(130, 800) elixir_before=6.86
+t=288.8s DEFEND 1 threat(s) x=412 w=26 -> Minions (3) @(412, 800) elixir_before=6.88
+t=292.6s DEFEND 3 threat(s) x=393 w=43 tank -> Mini P.E.K.K.A (4) @(393, 800) elixir_before=8.42
+  match over after 301s (4 unreadable frames)
+  deploys/min: 11.0
+  RESULT: loss  (banner_y=144, trophy -14)  deploys=55 defends=44  streak=0
+
+=== match 2 (strategy v6.5.0) ===
+    [not-battle] elixir=None hand_conf=[0.04, 0.02, 0.07, 0.01]
+t=  4.3s DEFEND 1 threat(s) x=191 w=19 -> Knight (3) @(130, 800) elixir_before=10.0
+t=  8.3s CYCLE at 7.66 elixir -> Minions (3) @(250, 900) elixir_before=7.66
+t= 12.1s DEFEND 1 threat(s) x=237 w=39 tank -> Minions (3) @(300, 800) elixir_before=6.08
+t= 16.2s DEFEND 3 threat(s) x=274 w=33 tank -> Minions (3) @(300, 800) elixir_before=3.71
+t= 25.1s DEFEND 1 threat(s) x=393 w=18 -> Firecracker (3) @(393, 800) elixir_before=6.04
+t= 31.3s DEFEND 1 threat(s) x=384 w=28 -> Knight (3) @(384, 800) elixir_before=5.27
+t= 37.2s DEFEND 1 threat(s) x=381 w=59 tank -> Knight (3) @(381, 800) elixir_before=3.72
+t= 54.8s CYCLE at 6.08 elixir -> Minions (3) @(250, 900) elixir_before=6.08
+t= 61.0s DEFEND 1 threat(s) x=131 w=19 -> Valkyrie (4) @(130, 800) elixir_before=5.27
+t= 69.9s DEFEND 2 threat(s) x=130 w=26 -> Knight (3) @(130, 800) elixir_before=4.47
+t= 81.0s DEFEND 2 threat(s) x=130 w=26 -> Knight (3) @(130, 800) elixir_before=4.47
+t= 92.2s DEFEND 1 threat(s) x=131 w=19 -> Knight (3) @(130, 800) elixir_before=3.69
+t=101.0s DEFEND 1 threat(s) x=191 w=18 -> Knight (3) @(130, 800) elixir_before=3.69
+t=112.2s DEFEND 2 threat(s) x=130 w=26 -> Firecracker (3) @(130, 800) elixir_before=5.3
+t=116.1s DEFEND 2 threat(s) x=236 w=20 -> Minions (3) @(300, 800) elixir_before=5.29
+t=120.1s DEFEND 2 threat(s) x=333 w=18 -> Knight (3) @(333, 800) elixir_before=4.5
+t=124.0s DEFEND 2 threat(s) x=130 w=26 -> Knight (3) @(130, 800) elixir_before=3.72
+t=135.0s DEFEND 2 threat(s) x=130 w=26 -> Knight (3) @(130, 800) elixir_before=5.27
+t=139.0s DEFEND 1 threat(s) x=392 w=24 -> Minions (3) @(392, 800) elixir_before=5.29
+t=142.8s DEFEND 1 threat(s) x=130 w=26 -> Minions (3) @(130, 800) elixir_before=5.29
+t=151.8s DEFEND 1 threat(s) x=308 w=66 tank -> Minions (3) @(308, 800) elixir_before=6.86
+t=155.8s DEFEND 2 threat(s) x=130 w=26 -> Minions (3) @(130, 800) elixir_before=6.88
+t=162.1s CYCLE at 6.05 elixir -> Knight (3) @(250, 900) elixir_before=6.05
+t=165.9s DEFEND 1 threat(s) x=130 w=26 -> Minions (3) @(130, 800) elixir_before=6.08
+  match over after 175s (4 unreadable frames)
+  deploys/min: 8.2
+  RESULT: loss  (banner_y=143, trophy -14)  deploys=24 defends=21  streak=0
+
+=== match 3 (strategy v6.5.0) ===
+    [not-battle] elixir=None hand_conf=[0.04, 0.03, 0.02, 0.02]
+t=  4.2s CYCLE at 10.0 elixir -> Minions (3) @(250, 900) elixir_before=10.0
+t=  8.0s DEFEND 1 threat(s) x=235 w=39 tank -> Minions (3) @(300, 800) elixir_before=7.66
+t= 12.0s DEFEND 4 threat(s) x=274 w=33 tank -> Minions (3) @(300, 800) elixir_before=5.29
+t= 16.0s DEFEND 2 threat(s) x=536 w=27 -> Knight (3) @(525, 800) elixir_before=3.71
+t= 20.1s DEFEND 2 threat(s) x=267 w=18 -> Knight (3) @(300, 800) elixir_before=4.77
+  match over after 35s (4 unreadable frames)
+  deploys/min: 8.5
+  RESULT: loss  (banner_y=143, trophy -14)  deploys=5 defends=4  streak=0
+
+=== match 4 (strategy v6.5.0) ===
+    [not-battle] elixir=None hand_conf=[0.04, 0.02, 0.02, 0.01]
+t=  4.0s CYCLE at 10.0 elixir -> Knight (3) @(250, 900) elixir_before=10.0
+t=  8.1s DEFEND 1 threat(s) x=246 w=29 -> Firecracker (3) @(300, 800) elixir_before=7.66
+t= 12.1s DEFEND 1 threat(s) x=319 w=29 -> Minions (3) @(319, 800) elixir_before=6.08
+t= 16.1s DEFEND 2 threat(s) x=130 w=26 -> Knight (3) @(130, 800) elixir_before=3.71
+t= 20.1s DEFEND 1 threat(s) x=295 w=30 tank -> Mini P.E.K.K.A (4) @(300, 800) elixir_before=5.3
+t= 29.0s DEFEND 1 threat(s) x=300 w=58 tank -> Minions (3) @(300, 800) elixir_before=4.67
+t= 35.2s DEFEND 1 threat(s) x=308 w=32 tank -> Knight (3) @(308, 800) elixir_before=3.69
+  match over after 44s (4 unreadable frames)
+  deploys/min: 9.6
+  RESULT: loss  (banner_y=144, trophy None)  deploys=7 defends=6  streak=0
+
+=== match 5 (strategy v6.5.0) ===
+    [not-battle] elixir=None hand_conf=[0.27, 0.27, 0.28, 0.28]
+    [not-battle] elixir=None hand_conf=[0.04, 0.03, 0.02, 0.02]
+t=  4.3s CYCLE at 10.0 elixir -> Minions (3) @(250, 900) elixir_before=10.0
+t=  8.0s DEFEND 1 threat(s) x=235 w=31 tank -> Minions (3) @(300, 800) elixir_before=7.66
+t= 11.9s DEFEND 1 threat(s) x=274 w=33 tank -> Minions (3) @(300, 800) elixir_before=5.3
+t= 18.1s DEFEND 1 threat(s) x=268 w=20 -> Knight (3) @(300, 800) elixir_before=4.47
+t= 24.1s DEFEND 1 threat(s) x=301 w=34 tank -> Knight (3) @(301, 800) elixir_before=3.69
+t= 30.3s DEFEND 2 threat(s) x=523 w=35 tank -> Mini P.E.K.K.A (4) @(523, 800) elixir_before=5.27
+t= 43.6s CYCLE at 6.08 elixir -> Firecracker (3) @(250, 900) elixir_before=6.08
+t= 47.4s DEFEND 1 threat(s) x=242 w=31 tank -> Minions (3) @(300, 800) elixir_before=4.5
+t= 56.2s DEFEND 1 threat(s) x=129 w=24 -> Knight (3) @(129, 800) elixir_before=3.69
+t= 62.3s DEFEND 1 threat(s) x=295 w=30 tank -> Minions (3) @(300, 800) elixir_before=6.04
+t= 66.3s DEFEND 1 threat(s) x=310 w=43 tank -> Minions (3) @(310, 800) elixir_before=4.5
+t= 81.6s CYCLE at 6.05 elixir -> Mini P.E.K.K.A (4) @(250, 900) elixir_before=6.05
+t= 87.7s DEFEND 2 threat(s) x=396 w=18 -> Knight (3) @(396, 800) elixir_before=5.26
+t= 98.8s DEFEND 1 threat(s) x=393 w=18 -> Knight (3) @(393, 800) elixir_before=3.69
+t=114.2s CYCLE at 6.05 elixir -> Minions (3) @(250, 900) elixir_before=6.05
+t=118.3s CYCLE at 6.08 elixir -> Minions (3) @(250, 900) elixir_before=6.08
+t=122.2s DEFEND 1 threat(s) x=271 w=25 -> Firecracker (3) @(300, 800) elixir_before=6.08
+t=126.1s DEFEND 3 threat(s) x=432 w=54 tank -> Mini P.E.K.K.A (4) @(432, 800) elixir_before=6.08
+t=132.2s CYCLE at 6.05 elixir -> Valkyrie (4) @(250, 900) elixir_before=6.05
+t=135.9s DEFEND 1 threat(s) x=236 w=26 -> Knight (3) @(300, 800) elixir_before=5.3
+t=139.7s DEFEND 2 threat(s) x=129 w=25 -> Knight (3) @(129, 800) elixir_before=3.71
+t=145.7s DEFEND 1 threat(s) x=451 w=24 -> Knight (3) @(451, 800) elixir_before=3.69
+t=149.4s DEFEND 4 threat(s) x=100 w=27 -> Knight (3) @(100, 800) elixir_before=3.72
+t=158.4s DEFEND 1 threat(s) x=130 w=26 -> Knight (3) @(130, 800) elixir_before=6.05
+t=162.4s CYCLE at 6.08 elixir -> Minions (3) @(250, 900) elixir_before=6.08
+t=166.4s DEFEND 2 threat(s) x=271 w=27 -> Knight (3) @(300, 800) elixir_before=4.5
+  match over after 175s (4 unreadable frames)
+  deploys/min: 8.9
+  RESULT: loss  (banner_y=145, trophy None)  deploys=26 defends=19  streak=0
+
+=== match 6 (strategy v6.5.0) ===
+    [not-battle] elixir=None hand_conf=[0.27, 0.27, 0.28, 0.28]
+    [not-battle] elixir=None hand_conf=[0.04, 0.03, 0.02, 0.02]
+t=  4.2s CYCLE at 10.0 elixir -> Knight (3) @(250, 900) elixir_before=10.0
+t=  8.2s DEFEND 1 threat(s) x=311 w=31 tank -> Minions (3) @(311, 800) elixir_before=7.66
+t= 12.2s DEFEND 1 threat(s) x=167 w=29 -> Firecracker (3) @(130, 800) elixir_before=6.08
+t= 16.1s DEFEND 1 threat(s) x=270 w=24 -> Knight (3) @(300, 800) elixir_before=4.5
+t= 33.8s CYCLE at 6.05 elixir -> Minions (3) @(250, 900) elixir_before=6.05
+t= 37.7s DEFEND 2 threat(s) x=235 w=41 tank -> Mini P.E.K.K.A (4) @(300, 800) elixir_before=5.29
+t= 48.9s DEFEND 1 threat(s) x=702 w=31 tank -> Knight (3) @(702, 800) elixir_before=5.44
+t= 60.1s DEFEND 1 threat(s) x=130 w=26 -> Knight (3) @(130, 800) elixir_before=4.28
+t= 71.3s DEFEND 3 threat(s) x=130 w=26 -> Knight (3) @(130, 800) elixir_before=4.28
+t= 80.3s DEFEND 1 threat(s) x=130 w=26 -> Knight (3) @(130, 800) elixir_before=3.71
+t= 89.4s DEFEND 3 threat(s) x=508 w=25 -> Knight (3) @(508, 800) elixir_before=3.69
+t= 93.2s DEFEND 1 threat(s) x=502 w=42 tank -> Minions (3) @(502, 800) elixir_before=5.3
+t=108.5s CYCLE at 6.04 elixir -> Minions (3) @(250, 900) elixir_before=6.04
+t=114.6s DEFEND 1 threat(s) x=131 w=19 -> Knight (3) @(130, 800) elixir_before=6.85
+t=118.6s CYCLE at 6.88 elixir -> Minions (3) @(250, 900) elixir_before=6.88
+t=122.4s DEFEND 1 threat(s) x=130 w=26 -> Minions (3) @(130, 800) elixir_before=6.05
+t=126.4s DEFEND 1 threat(s) x=251 w=26 -> Knight (3) @(300, 800) elixir_before=5.29
+t=130.4s DEFEND 1 threat(s) x=131 w=19 -> Knight (3) @(130, 800) elixir_before=3.71
+t=139.3s DEFEND 2 threat(s) x=130 w=26 -> Knight (3) @(130, 800) elixir_before=6.05
+t=143.2s CYCLE at 6.08 elixir -> Minions (3) @(250, 900) elixir_before=6.08
+t=147.2s DEFEND 2 threat(s) x=237 w=45 tank -> Minions (3) @(300, 800) elixir_before=6.08
+t=151.3s DEFEND 1 threat(s) x=131 w=19 -> Minions (3) @(130, 800) elixir_before=6.08
+t=160.2s DEFEND 1 threat(s) x=130 w=26 -> Valkyrie (4) @(130, 800) elixir_before=6.86
+t=164.2s CYCLE at 6.08 elixir -> Minions (3) @(250, 900) elixir_before=6.08
+t=168.2s DEFEND 1 threat(s) x=130 w=26 -> Minions (3) @(130, 800) elixir_before=6.08
+t=172.1s DEFEND 1 threat(s) x=789 w=22 -> Minions (3) @(740, 800) elixir_before=6.08
+t=176.2s DEFEND 2 threat(s) x=130 w=26 -> Minions (3) @(130, 800) elixir_before=6.22
+t=180.2s DEFEND 1 threat(s) x=788 w=24 -> Knight (3) @(740, 800) elixir_before=3.71
+t=186.3s DEFEND 3 threat(s) x=787 w=25 -> Knight (3) @(740, 800) elixir_before=5.29
+t=192.6s DEFEND 1 threat(s) x=788 w=24 -> Minions (3) @(740, 800) elixir_before=6.05
+t=196.5s DEFEND 1 threat(s) x=704 w=20 -> Minions (3) @(704, 800) elixir_before=6.08
+t=200.5s DEFEND 2 threat(s) x=787 w=25 -> Minions (3) @(740, 800) elixir_before=6.08
+t=206.7s DEFEND 1 threat(s) x=702 w=65 tank -> Mini P.E.K.K.A (4) @(702, 800) elixir_before=5.27
+  match over after 215s (4 unreadable frames)
+  deploys/min: 9.2
+  RESULT: win  (banner_y=538, trophy +30)  deploys=33 defends=27  streak=1
+
+=== match 7 (strategy v6.5.0) ===
+    [not-battle] elixir=None hand_conf=[0.04, 0.02, 0.03, 0.01]
+t=  4.2s DEFEND 1 threat(s) x=191 w=19 -> Knight (3) @(130, 800) elixir_before=10.0
+t=  8.3s DEFEND 1 threat(s) x=221 w=30 tank -> Minions (3) @(300, 800) elixir_before=7.66
+t= 12.0s DEFEND 2 threat(s) x=130 w=26 -> Minions (3) @(130, 800) elixir_before=6.08
+t= 16.0s DEFEND 1 threat(s) x=171 w=22 -> Knight (3) @(130, 800) elixir_before=4.5
+t= 27.3s DEFEND 1 threat(s) x=128 w=23 -> Knight (3) @(128, 800) elixir_before=4.47
+t= 31.0s DEFEND 1 threat(s) x=190 w=23 -> Knight (3) @(130, 800) elixir_before=6.1
+t= 37.1s DEFEND 4 threat(s) x=660 w=18 -> Knight (3) @(695, 800) elixir_before=3.72
+t= 48.5s DEFEND 1 threat(s) x=571 w=19 -> Knight (3) @(525, 800) elixir_before=3.69
+t= 54.5s DEFEND 1 threat(s) x=181 w=26 -> Knight (3) @(130, 800) elixir_before=3.69
+  match over after 63s (4 unreadable frames)
+  deploys/min: 8.6
+  RESULT: loss  (banner_y=141, trophy -14)  deploys=9 defends=9  streak=0
+
+=== match 8 (strategy v6.5.0) ===
+    [not-battle] elixir=None hand_conf=[0.04, 0.02, 0.03, 0.01]
+t=  4.1s DEFEND 1 threat(s) x=668 w=33 tank -> Minions (3) @(695, 800) elixir_before=10.0
+t=  8.1s DEFEND 2 threat(s) x=129 w=25 -> Minions (3) @(129, 800) elixir_before=7.66
+t= 12.1s CYCLE at 6.08 elixir -> Minions (3) @(250, 900) elixir_before=6.08
+t= 18.2s DEFEND 2 threat(s) x=131 w=19 -> Knight (3) @(130, 800) elixir_before=3.69
+t= 27.1s DEFEND 2 threat(s) x=130 w=26 -> Knight (3) @(130, 800) elixir_before=3.69
+t= 38.2s DEFEND 2 threat(s) x=130 w=26 -> Knight (3) @(130, 800) elixir_before=3.69
+t= 49.4s DEFEND 2 threat(s) x=130 w=26 -> Knight (3) @(130, 800) elixir_before=4.47
+t= 58.3s DEFEND 4 threat(s) x=130 w=26 -> Knight (3) @(130, 800) elixir_before=4.47
+t= 62.3s DEFEND 1 threat(s) x=191 w=18 -> Knight (3) @(130, 800) elixir_before=6.1
+t= 68.4s DEFEND 3 threat(s) x=130 w=26 -> Knight (3) @(130, 800) elixir_before=3.69
+t= 77.3s DEFEND 1 threat(s) x=130 w=26 -> Knight (3) @(130, 800) elixir_before=3.69
+t= 88.5s DEFEND 4 threat(s) x=297 w=18 -> Knight (3) @(300, 800) elixir_before=3.71
+t=101.8s DEFEND 1 threat(s) x=576 w=20 -> Knight (3) @(525, 800) elixir_before=4.47
+t=107.9s DEFEND 1 threat(s) x=576 w=20 -> Knight (3) @(525, 800) elixir_before=4.47
+t=117.0s DEFEND 1 threat(s) x=174 w=20 -> Knight (3) @(130, 800) elixir_before=4.47
+t=121.1s DEFEND 2 threat(s) x=313 w=25 -> Knight (3) @(313, 800) elixir_before=4.23
+t=130.1s DEFEND 2 threat(s) x=130 w=26 -> Firecracker (3) @(130, 800) elixir_before=5.56
+t=134.1s DEFEND 1 threat(s) x=139 w=30 tank -> Minions (3) @(130, 800) elixir_before=6.08
+t=138.1s DEFEND 1 threat(s) x=576 w=20 -> Minions (3) @(525, 800) elixir_before=6.08
+t=147.1s CYCLE at 6.82 elixir -> Minions (3) @(250, 900) elixir_before=6.82
+t=151.1s CYCLE at 6.88 elixir -> Minions (3) @(250, 900) elixir_before=6.88
+t=155.1s DEFEND 1 threat(s) x=235 w=30 tank -> Mini P.E.K.K.A (4) @(300, 800) elixir_before=6.08
+t=159.0s DEFEND 2 threat(s) x=361 w=18 -> Firecracker (3) @(361, 800) elixir_before=5.3
+t=162.9s DEFEND 2 threat(s) x=131 w=19 -> Knight (3) @(130, 800) elixir_before=4.5
+t=169.1s CYCLE at 6.08 elixir -> Minions (3) @(250, 900) elixir_before=6.08
+  match over after 177s (4 unreadable frames)
+  deploys/min: 8.5
+  RESULT: loss  (banner_y=146, trophy -14)  deploys=25 defends=21  streak=0
+
+=== match 9 (strategy v6.5.0) ===
+    [not-battle] elixir=None hand_conf=[0.28, 0.29, 0.28, 0.32]
+    [not-battle] elixir=None hand_conf=[0.04, 0.02, 0.02, 0.01]
+t=  4.2s DEFEND 1 threat(s) x=309 w=35 tank -> Valkyrie (4) @(309, 800) elixir_before=10.0
+t=  8.2s DEFEND 2 threat(s) x=167 w=29 -> Knight (3) @(130, 800) elixir_before=6.88
+t= 12.0s DEFEND 1 threat(s) x=586 w=19 -> Knight (3) @(525, 800) elixir_before=5.3
+t= 23.0s DEFEND 3 threat(s) x=130 w=26 -> Knight (3) @(130, 800) elixir_before=3.69
+t= 29.0s DEFEND 2 threat(s) x=274 w=18 -> Knight (3) @(300, 800) elixir_before=3.71
+t= 32.9s DEFEND 2 threat(s) x=487 w=29 -> Knight (3) @(487, 800) elixir_before=4.47
+t= 41.9s DEFEND 2 threat(s) x=709 w=18 -> Knight (3) @(709, 800) elixir_before=3.69
+t= 62.1s CYCLE at 6.05 elixir -> Knight (3) @(250, 900) elixir_before=6.05
+t= 68.2s DEFEND 2 threat(s) x=167 w=29 -> Firecracker (3) @(130, 800) elixir_before=6.08
+t= 72.1s DEFEND 2 threat(s) x=419 w=29 -> Knight (3) @(419, 800) elixir_before=4.5
+t= 75.9s DEFEND 1 threat(s) x=131 w=19 -> Minions (3) @(130, 800) elixir_before=5.27
+t= 84.5s DEFEND 1 threat(s) x=393 w=18 -> Knight (3) @(393, 800) elixir_before=3.69
+t=102.0s CYCLE at 6.25 elixir -> Minions (3) @(250, 900) elixir_before=6.25
+t=108.3s DEFEND 2 threat(s) x=488 w=24 -> Knight (3) @(488, 800) elixir_before=5.27
+t=114.4s CYCLE at 6.04 elixir -> Firecracker (3) @(250, 900) elixir_before=6.04
+t=120.6s DEFEND 2 threat(s) x=167 w=29 -> Valkyrie (4) @(130, 800) elixir_before=6.85
+t=124.5s CYCLE at 6.08 elixir -> Minions (3) @(250, 900) elixir_before=6.08
+t=128.4s DEFEND 1 threat(s) x=130 w=26 -> Knight (3) @(130, 800) elixir_before=5.3
+t=137.3s DEFEND 2 threat(s) x=393 w=18 -> Knight (3) @(393, 800) elixir_before=6.22
+t=141.2s DEFEND 1 threat(s) x=131 w=19 -> Minions (3) @(130, 800) elixir_before=6.08
+t=145.2s DEFEND 1 threat(s) x=125 w=37 tank -> Minions (3) @(125, 800) elixir_before=6.17
+t=151.3s CYCLE at 6.08 elixir -> Firecracker (3) @(250, 900) elixir_before=6.08
+t=155.2s DEFEND 1 threat(s) x=95 w=29 -> Minions (3) @(95, 800) elixir_before=6.08
+  match over after 168s (4 unreadable frames)
+  deploys/min: 8.2
+  RESULT: win  (banner_y=538, trophy None)  deploys=23 defends=18  streak=1
+
+=== match 10 (strategy v6.5.0) ===
+    [not-battle] elixir=None hand_conf=[0.04, 0.02, 0.07, 0.01]
+t=  4.2s CYCLE at 10.0 elixir -> Minions (3) @(250, 900) elixir_before=10.0
+t=  8.3s CYCLE at 7.66 elixir -> Minions (3) @(250, 900) elixir_before=7.66
+t= 14.4s DEFEND 1 threat(s) x=131 w=19 -> Knight (3) @(130, 800) elixir_before=5.56
+t= 18.4s DEFEND 1 threat(s) x=556 w=25 -> Knight (3) @(525, 800) elixir_before=4.49
+t= 36.4s DEFEND 1 threat(s) x=702 w=29 -> Firecracker (3) @(702, 800) elixir_before=6.05
+t= 40.4s DEFEND 4 threat(s) x=698 w=22 -> Knight (3) @(698, 800) elixir_before=5.29
+t= 51.6s DEFEND 1 threat(s) x=576 w=20 -> Knight (3) @(525, 800) elixir_before=4.46
+t= 64.9s DEFEND 1 threat(s) x=576 w=20 -> Knight (3) @(525, 800) elixir_before=4.47
+t= 68.8s DEFEND 1 threat(s) x=608 w=20 -> Knight (3) @(525, 800) elixir_before=3.71
+t= 86.8s CYCLE at 6.05 elixir -> Firecracker (3) @(250, 900) elixir_before=6.05
+t= 93.1s DEFEND 2 threat(s) x=608 w=18 -> Knight (3) @(525, 800) elixir_before=5.27
+t= 99.0s DEFEND 1 threat(s) x=520 w=53 tank -> Knight (3) @(520, 800) elixir_before=3.71
+t=105.0s DEFEND 1 threat(s) x=239 w=25 -> Minions (3) @(300, 800) elixir_before=5.27
+t=109.0s DEFEND 3 threat(s) x=482 w=20 -> Knight (3) @(482, 800) elixir_before=3.71
+t=120.3s DEFEND 1 threat(s) x=129 w=24 -> Knight (3) @(129, 800) elixir_before=7.03
+t=124.1s CYCLE at 6.88 elixir -> Minions (3) @(250, 900) elixir_before=6.88
+t=128.1s DEFEND 2 threat(s) x=130 w=26 -> Minions (3) @(130, 800) elixir_before=6.82
+t=132.0s DEFEND 1 threat(s) x=342 w=19 -> Knight (3) @(342, 800) elixir_before=4.5
+t=135.8s DEFEND 2 threat(s) x=485 w=26 -> Knight (3) @(485, 800) elixir_before=3.71
+t=139.7s DEFEND 3 threat(s) x=480 w=24 -> Knight (3) @(480, 800) elixir_before=3.71
+t=143.5s DEFEND-AIR x=524 -> anti-air Minions -> Minions (3) @(524, 800) elixir_before=3.72
+t=152.4s CYCLE at 6.04 elixir -> Knight (3) @(250, 900) elixir_before=6.04
+t=156.4s DEFEND 3 threat(s) x=636 w=18 -> Minions (3) @(695, 800) elixir_before=6.08
+t=160.4s DEFEND 2 threat(s) x=131 w=19 -> Knight (3) @(130, 800) elixir_before=5.3
+t=166.4s DEFEND 2 threat(s) x=310 w=38 tank -> Minions (3) @(310, 800) elixir_before=4.47
+  match over after 175s (4 unreadable frames)
+  deploys/min: 8.6
+  RESULT: loss  (banner_y=145, trophy -14)  deploys=25 defends=20  streak=0
+
+=== match 11 (strategy v6.5.0) ===
+    [not-battle] elixir=None hand_conf=[0.04, 0.02, 0.02, 0.01]
+t=  4.3s CYCLE at 10.0 elixir -> Firecracker (3) @(250, 900) elixir_before=10.0
+t=  8.3s DEFEND 1 threat(s) x=240 w=34 tank -> Minions (3) @(300, 800) elixir_before=7.66
+t= 17.3s DEFEND 1 threat(s) x=309 w=27 -> Knight (3) @(309, 800) elixir_before=6.05
+t= 21.2s DEFEND 1 threat(s) x=707 w=20 -> Knight (3) @(707, 800) elixir_before=5.29
+t= 36.8s DEFEND 1 threat(s) x=271 w=26 -> Minions (3) @(300, 800) elixir_before=5.27
+t= 40.8s DEFEND 1 threat(s) x=310 w=46 tank -> Minions (3) @(310, 800) elixir_before=4.5
+t= 56.3s CYCLE at 6.05 elixir -> Mini P.E.K.K.A (4) @(250, 900) elixir_before=6.05
+t= 62.5s DEFEND 1 threat(s) x=131 w=19 -> Knight (3) @(130, 800) elixir_before=5.24
+t= 71.4s DEFEND 2 threat(s) x=130 w=26 -> Knight (3) @(130, 800) elixir_before=5.38
+t= 82.3s DEFEND 2 threat(s) x=130 w=26 -> Knight (3) @(130, 800) elixir_before=3.69
+t= 97.7s CYCLE at 6.05 elixir -> Firecracker (3) @(250, 900) elixir_before=6.05
+t=103.8s DEFEND 1 threat(s) x=131 w=19 -> Minions (3) @(130, 800) elixir_before=5.27
+t=112.7s DEFEND 2 threat(s) x=130 w=26 -> Knight (3) @(130, 800) elixir_before=6.05
+t=116.7s CYCLE at 6.08 elixir -> Minions (3) @(250, 900) elixir_before=6.08
+t=120.4s DEFEND 2 threat(s) x=242 w=36 tank -> Minions (3) @(300, 800) elixir_before=4.5
+t=124.4s DEFEND 1 threat(s) x=131 w=19 -> Knight (3) @(130, 800) elixir_before=4.5
+t=128.4s DEFEND 1 threat(s) x=393 w=18 -> Knight (3) @(393, 800) elixir_before=3.71
+t=132.1s DEFEND 1 threat(s) x=131 w=19 -> Knight (3) @(130, 800) elixir_before=3.81
+t=141.2s DEFEND 1 threat(s) x=131 w=19 -> Knight (3) @(130, 800) elixir_before=5.27
+t=145.1s DEFEND 1 threat(s) x=420 w=67 tank -> Minions (3) @(420, 800) elixir_before=4.5
+t=148.9s DEFEND 1 threat(s) x=426 w=64 tank -> Minions (3) @(426, 800) elixir_before=3.99
+t=160.1s CYCLE at 6.86 elixir -> Firecracker (3) @(250, 900) elixir_before=6.86
+t=164.1s CYCLE at 6.88 elixir -> Minions (3) @(250, 900) elixir_before=6.88
+t=168.1s DEFEND 1 threat(s) x=100 w=27 -> Knight (3) @(100, 800) elixir_before=6.88
+  match over after 177s (4 unreadable frames)
+  deploys/min: 8.1
+  RESULT: loss  (banner_y=145, trophy -14)  deploys=24 defends=18  streak=0
+
+=== match 12 (strategy v6.5.0) ===
+    [not-battle] elixir=None hand_conf=[0.04, 0.03, 0.02, 0.02]
+t=  4.2s CYCLE at 10.0 elixir -> Minions (3) @(250, 900) elixir_before=10.0
+t=  8.2s DEFEND 2 threat(s) x=230 w=35 tank -> Mini P.E.K.K.A (4) @(300, 800) elixir_before=7.66
+t= 14.5s DEFEND 1 threat(s) x=455 w=34 tank -> Valkyrie (4) @(455, 800) elixir_before=5.27
+t= 27.9s CYCLE at 6.05 elixir -> Knight (3) @(250, 900) elixir_before=6.05
+t= 32.0s DEFEND 1 threat(s) x=247 w=28 -> Firecracker (3) @(300, 800) elixir_before=5.29
+t= 40.9s DEFEND 2 threat(s) x=130 w=26 -> Knight (3) @(130, 800) elixir_before=5.29
+t= 49.7s DEFEND 1 threat(s) x=130 w=26 -> Knight (3) @(130, 800) elixir_before=3.69
+t= 67.4s DEFEND 1 threat(s) x=269 w=20 -> Minions (3) @(300, 800) elixir_before=5.27
+t= 71.1s DEFEND 1 threat(s) x=304 w=35 tank -> Minions (3) @(304, 800) elixir_before=4.5
+t= 86.5s CYCLE at 6.05 elixir -> Firecracker (3) @(250, 900) elixir_before=6.05
+t= 92.7s DEFEND 1 threat(s) x=131 w=19 -> Knight (3) @(130, 800) elixir_before=5.27
+t= 98.8s DEFEND 1 threat(s) x=213 w=20 -> Knight (3) @(130, 800) elixir_before=3.72
+t=102.7s DEFEND 3 threat(s) x=451 w=25 -> Knight (3) @(451, 800) elixir_before=4.47
+t=116.1s CYCLE at 6.05 elixir -> Minions (3) @(250, 900) elixir_before=6.05
+t=120.0s CYCLE at 6.82 elixir -> Minions (3) @(250, 900) elixir_before=6.82
+t=124.0s CYCLE at 6.08 elixir -> Minions (3) @(250, 900) elixir_before=6.08
+t=128.0s DEFEND 1 threat(s) x=249 w=26 -> Minions (3) @(300, 800) elixir_before=6.08
+t=132.1s DEFEND 1 threat(s) x=131 w=19 -> Knight (3) @(130, 800) elixir_before=4.5
+t=138.1s DEFEND 2 threat(s) x=417 w=31 tank -> Minions (3) @(417, 800) elixir_before=5.3
+t=142.0s DEFEND 2 threat(s) x=130 w=26 -> Knight (3) @(130, 800) elixir_before=4.5
+t=150.9s DEFEND 2 threat(s) x=130 w=26 -> Knight (3) @(130, 800) elixir_before=6.05
+t=154.9s CYCLE at 6.59 elixir -> Firecracker (3) @(250, 900) elixir_before=6.59
+t=158.9s CYCLE at 6.08 elixir -> Minions (3) @(250, 900) elixir_before=6.08
+t=162.8s DEFEND 1 threat(s) x=130 w=26 -> Knight (3) @(130, 800) elixir_before=5.29
+t=166.7s DEFEND 1 threat(s) x=215 w=18 -> Knight (3) @(300, 800) elixir_before=3.71
+  match over after 175s (4 unreadable frames)
+  deploys/min: 8.6
+  RESULT: win  (banner_y=539, trophy None)  deploys=25 defends=17  streak=1
+
+=== match 13 (strategy v6.5.0) ===
+    [not-battle] elixir=None hand_conf=[0.05, 0.03, 0.02, 0.02]
+t=  4.2s DEFEND 1 threat(s) x=393 w=18 -> Firecracker (3) @(393, 800) elixir_before=10.0
+t=  8.4s CYCLE at 7.66 elixir -> Minions (3) @(250, 900) elixir_before=7.66
+t= 12.2s DEFEND 2 threat(s) x=236 w=38 tank -> Minions (3) @(300, 800) elixir_before=6.08
+t= 16.1s DEFEND 3 threat(s) x=336 w=18 -> Knight (3) @(336, 800) elixir_before=3.71
+t= 20.0s DEFEND 1 threat(s) x=344 w=25 -> Knight (3) @(344, 800) elixir_before=5.3
+t= 26.1s DEFEND 1 threat(s) x=295 w=30 tank -> Knight (3) @(300, 800) elixir_before=3.72
+t= 30.1s DEFEND 2 threat(s) x=527 w=19 -> Knight (3) @(525, 800) elixir_before=4.47
+t= 41.3s DEFEND 1 threat(s) x=585 w=18 -> Knight (3) @(525, 800) elixir_before=4.47
+t= 47.4s DEFEND 1 threat(s) x=533 w=35 tank -> Knight (3) @(525, 800) elixir_before=3.69
+t= 63.1s CYCLE at 6.22 elixir -> Minions (3) @(250, 900) elixir_before=6.22
+t= 69.3s DEFEND 1 threat(s) x=131 w=19 -> Knight (3) @(130, 800) elixir_before=5.27
+t= 78.3s DEFEND 2 threat(s) x=130 w=26 -> Knight (3) @(130, 800) elixir_before=3.69
+t= 89.6s DEFEND 4 threat(s) x=511 w=27 -> Knight (3) @(511, 800) elixir_before=3.69
+t=102.8s DEFEND 1 threat(s) x=214 w=18 -> Firecracker (3) @(130, 800) elixir_before=5.27
+t=111.6s DEFEND 2 threat(s) x=130 w=26 -> Minions (3) @(130, 800) elixir_before=5.27
+t=115.7s DEFEND 1 threat(s) x=395 w=36 tank -> Minions (3) @(395, 800) elixir_before=5.57
+t=119.8s DEFEND 1 threat(s) x=523 w=21 -> Knight (3) @(523, 800) elixir_before=3.71
+t=131.1s CYCLE at 6.85 elixir -> Knight (3) @(250, 900) elixir_before=6.85
+t=135.0s DEFEND 1 threat(s) x=245 w=31 tank -> Minions (3) @(300, 800) elixir_before=6.88
+t=138.9s DEFEND 3 threat(s) x=132 w=21 -> Minions (3) @(130, 800) elixir_before=6.88
+t=142.8s CYCLE at 6.82 elixir -> Minions (3) @(250, 900) elixir_before=6.82
+t=146.8s DEFEND 1 threat(s) x=248 w=27 -> Knight (3) @(300, 800) elixir_before=4.5
+t=150.8s DEFEND 1 threat(s) x=241 w=40 tank -> Minions (3) @(300, 800) elixir_before=3.71
+t=154.6s DEFEND 2 threat(s) x=379 w=30 tank -> Minions (3) @(379, 800) elixir_before=3.71
+t=158.5s DEFEND 3 threat(s) x=390 w=27 -> Knight (3) @(390, 800) elixir_before=3.71
+t=169.4s CYCLE at 6.05 elixir -> Minions (3) @(250, 900) elixir_before=6.05
+  match over after 178s (4 unreadable frames)
+  deploys/min: 8.8
+  RESULT: loss  (banner_y=144, trophy -14)  deploys=26 defends=21  streak=0
+
+=== match 14 (strategy v6.5.0) ===
+    [not-battle] elixir=None hand_conf=[0.04, 0.03, 0.02, 0.02]
+t=  4.2s DEFEND 2 threat(s) x=393 w=18 -> Firecracker (3) @(393, 800) elixir_before=10.0
+t=  8.2s CYCLE at 7.66 elixir -> Minions (3) @(250, 900) elixir_before=7.66
+t= 16.9s CYCLE at 6.05 elixir -> Mini P.E.K.K.A (4) @(250, 900) elixir_before=6.05
+t= 23.0s DEFEND 1 threat(s) x=167 w=29 -> Knight (3) @(130, 800) elixir_before=5.35
+t= 34.2s DEFEND 1 threat(s) x=631 w=35 tank -> Knight (3) @(695, 800) elixir_before=3.69
+t= 43.0s DEFEND 2 threat(s) x=393 w=18 -> Knight (3) @(393, 800) elixir_before=3.69
+t= 56.2s DEFEND 1 threat(s) x=586 w=18 -> Minions (3) @(525, 800) elixir_before=5.27
+t= 60.2s DEFEND 1 threat(s) x=519 w=39 tank -> Minions (3) @(519, 800) elixir_before=4.5
+t= 77.9s CYCLE at 6.05 elixir -> Valkyrie (4) @(250, 900) elixir_before=6.05
+t= 81.7s DEFEND 1 threat(s) x=271 w=27 -> Knight (3) @(300, 800) elixir_before=3.71
+t= 97.2s DEFEND 2 threat(s) x=174 w=32 tank -> Knight (3) @(130, 800) elixir_before=5.27
+t=101.0s DEFEND 1 threat(s) x=396 w=18 -> Knight (3) @(396, 800) elixir_before=3.71
+t=114.4s CYCLE at 6.05 elixir -> Minions (3) @(250, 900) elixir_before=6.05
+t=118.2s DEFEND 1 threat(s) x=234 w=37 tank -> Minions (3) @(300, 800) elixir_before=6.08
+t=122.1s DEFEND 1 threat(s) x=131 w=19 -> Knight (3) @(130, 800) elixir_before=5.29
+t=130.8s DEFEND 1 threat(s) x=130 w=26 -> Knight (3) @(130, 800) elixir_before=6.08
+t=134.8s CYCLE at 6.08 elixir -> Minions (3) @(250, 900) elixir_before=6.08
+t=138.7s DEFEND 1 threat(s) x=130 w=26 -> Minions (3) @(130, 800) elixir_before=6.08
+t=142.8s DEFEND 1 threat(s) x=665 w=32 tank -> Mini P.E.K.K.A (4) @(695, 800) elixir_before=6.08
+t=146.7s DEFEND 1 threat(s) x=131 w=19 -> Minions (3) @(130, 800) elixir_before=5.24
+t=155.6s DEFEND 1 threat(s) x=130 w=26 -> Knight (3) @(130, 800) elixir_before=6.22
+t=159.4s CYCLE at 6.08 elixir -> Minions (3) @(250, 900) elixir_before=6.08
+t=163.2s DEFEND 1 threat(s) x=130 w=26 -> Minions (3) @(130, 800) elixir_before=5.29
+t=169.3s CYCLE at 6.88 elixir -> Mini P.E.K.K.A (4) @(250, 900) elixir_before=6.88
+  match over after 178s (4 unreadable frames)
+  deploys/min: 8.1
+  RESULT: win  (banner_y=539, trophy None)  deploys=24 defends=17  streak=1
+
+summary:
+  loss  deploys=55  defends=44  gold ours=4602 theirs=9967
+  loss  deploys=24  defends=21  gold ours=0 theirs=4746
+  loss  deploys=5   defends=4   gold ours=0 theirs=14506
+  loss  deploys=7   defends=6   gold ours=0 theirs=14698
+  loss  deploys=26  defends=19  gold ours=0 theirs=4825
+  win   deploys=33  defends=27  gold ours=9606 theirs=4742
+  loss  deploys=9   defends=9   gold ours=0 theirs=14697
+  loss  deploys=25  defends=21  gold ours=0 theirs=4789
+  win   deploys=23  defends=18  gold ours=14126 theirs=4743
+  loss  deploys=25  defends=20  gold ours=0 theirs=14698
+  loss  deploys=24  defends=18  gold ours=0 theirs=9956
+  win   deploys=25  defends=17  gold ours=4628 theirs=0
+  loss  deploys=26  defends=21  gold ours=0 theirs=4796
+  win   deploys=24  defends=17  gold ours=4622 theirs=0

@@ -1,0 +1,24 @@
+strategy v7.3.0 (giant-first)
+deck current-ladder: Knight · Archers · Minions · Arrows · Fireball · Giant · Mini P.E.K.K.A · Musketeer
+
+=== match 1 (strategy v7.3.0) ===
+    [probe] Fireball aimed (515,637) nearest unit (561,618) off by 50px = 1.2 tiles
+t=  5.0s SPELL Fireball on 3 clustered units -> Fireball (4) @(515, 637) elixir_before=10.0
+    [probe] Mini P.E.K.K.A aimed (376,800) nearest unit (454,671) off by 151px = 3.6 tiles
+t= 10.4s DEFEND 2 threat(s) x=376 w=20 -> Mini P.E.K.K.A (4) @(376, 800) elixir_before=6.85
+    [probe] Knight aimed (467,771) nearest unit (461,698) off by 73px = 1.7 tiles
+t= 15.7s DEFEND 1 threat(s) x=467 w=27 -> Knight (3) @(467, 771) elixir_before=5.27
+    [probe] Minions aimed (451,800) nearest unit (540,852) off by 103px = 2.5 tiles
+t= 40.4s DEFEND 1 threat(s) x=451 w=25 -> Minions (3) @(451, 800) elixir_before=9.17
+    [probe] Knight aimed (496,800) nearest unit (518,1078) off by 279px = 6.7 tiles
+t= 45.9s DEFEND 1 threat(s) x=496 w=30 tank -> Knight (3) @(496, 800) elixir_before=7.64
+    [probe] Archers aimed (488,780) nearest unit (564,629) off by 169px = 4.0 tiles
+t= 51.3s DEFEND 1 threat(s) x=488 w=44 tank -> Archers (3) @(488, 780) elixir_before=7.64
+    [probe] Arrows aimed (464,617) nearest unit (387,622) off by 77px = 1.8 tiles
+t= 56.7s SPELL Arrows on 4 clustered units -> Arrows (3) @(464, 617) elixir_before=7.64
+    [probe] Mini P.E.K.K.A aimed (312,774) nearest unit (383,736) off by 81px = 1.9 tiles
+t= 62.1s DEFEND 1 threat(s) x=312 w=33 tank -> Mini P.E.K.K.A (4) @(312, 774) elixir_before=7.64
+    [probe] Fireball aimed (504,620) nearest unit (455,596) off by 55px = 1.3 tiles
+t= 70.5s SPELL Fireball on 2 clustered units -> Fireball (4) @(504, 620) elixir_before=8.42
+    [probe] Knight aimed (130,800) nearest unit (92,738) off by 73px = 1.7 tiles
+t= 77.9s DEFEND 2 threat(s) x=130 w=26 -> Knight (3) @(130, 800) elixir_before=7.64

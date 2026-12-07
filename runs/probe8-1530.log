@@ -1,0 +1,197 @@
+strategy v7.3.0 (giant-first)
+deck current-ladder: Knight · Archers · Minions · Arrows · Fireball · Giant · Mini P.E.K.K.A · Musketeer
+
+=== match 1 (strategy v7.3.0) ===
+    [not-battle] elixir=None hand_conf=[0.05, 0.04, 0.04, 0.07]
+t=  2.0s CYCLE at 9.22 elixir (lane 0, y=1047 for cost 3) -> Archers (3) @(330, 1047) elixir_before=9.22
+    [deploy] Archers slot 1: no spend - retry at nominal x=200
+t=  4.7s CYCLE at 10.0 elixir (lane 1, y=1047 for cost 3) -> Archers (3) @(470, 1047) elixir_before=10.0
+    [deploy] Archers slot 1: no spend - retry at nominal x=200
+t=  7.1s CYCLE at 10.0 elixir (lane 0, y=1047 for cost 3) -> Archers (3) @(330, 1047) elixir_before=10.0
+    [deploy] Archers slot 1: no spend - retry at nominal x=200
+t=  9.8s CYCLE at 10.0 elixir (lane 1, y=1047 for cost 3) -> Archers (3) @(470, 1047) elixir_before=10.0
+    [deploy] Archers slot 1: no spend - retry at nominal x=200
+t= 12.3s SPELL Arrows on 3 clustered units -> Arrows (3) @(223, 501) elixir_before=10.0
+    [deploy] Arrows slot 4: played (hand advanced)
+t= 14.0s DEFEND 1 threat(s) x=131 w=19 -> Knight (3) @(130, 800) elixir_before=7.66
+    [deploy] Knight slot 2: played (hand advanced)
+t= 17.7s DEFEND 1 threat(s) x=139 w=33 tank -> Mini P.E.K.K.A (4) @(130, 778) elixir_before=6.08
+    [deploy] Mini P.E.K.K.A slot 2: played (hand advanced)
+t= 21.7s DEFEND 2 threat(s) x=130 w=26 -> Knight (3) @(130, 800) elixir_before=3.68
+    [deploy] Knight slot 1: played (hand advanced)
+t= 23.4s DEFEND 2 threat(s) x=555 w=22 -> Minions (3) @(525, 800) elixir_before=4.5
+    [deploy] Minions slot 3: no spend - retry at nominal x=480
+    [deploy] Minions slot 3: played (hand advanced)
+t= 47.1s CYCLE at 8.42 elixir (lane 0, y=1047 for cost 3) -> Archers (3) @(330, 1047) elixir_before=8.42
+    [deploy] Archers slot 1: no spend - retry at nominal x=200
+t= 49.8s CYCLE at 9.22 elixir (lane 1, y=1047 for cost 3) -> Archers (3) @(470, 1047) elixir_before=9.22
+    [deploy] Archers slot 1: no spend - retry at nominal x=200
+t= 52.4s CYCLE at 10.0 elixir (lane 0, y=1047 for cost 3) -> Archers (3) @(330, 1047) elixir_before=10.0
+    [deploy] Archers slot 1: no spend - retry at nominal x=200
+t= 55.0s CYCLE at 10.0 elixir (lane 1, y=1047 for cost 3) -> Archers (3) @(470, 1047) elixir_before=10.0
+    [deploy] Archers slot 1: no spend - retry at nominal x=200
+t= 57.4s PUSH Giant (elixir 10.0, their units 0) -> Giant (5) @(400, 940) elixir_before=10.0
+    [deploy] Giant slot 4: played (hand advanced)
+t= 59.1s DEFEND 1 threat(s) x=302 w=24 -> Archers (3) @(302, 792) elixir_before=6.08
+    [deploy] Archers slot 1: played (hand advanced)
+t= 63.1s DEFEND 1 threat(s) x=388 w=21 -> Knight (3) @(388, 794) elixir_before=4.5
+    [deploy] Knight slot 1: played (hand advanced)
+t= 73.3s DEFEND 1 threat(s) x=393 w=18 -> Knight (3) @(393, 800) elixir_before=4.47
+    [deploy] Knight slot 1: played (hand advanced)
+t= 77.1s DEFEND 1 threat(s) x=388 w=22 -> Mini P.E.K.K.A (4) @(388, 779) elixir_before=6.07
+    [deploy] Mini P.E.K.K.A slot 1: played (hand advanced)
+t= 80.8s DEFEND 1 threat(s) x=586 w=19 -> Knight (3) @(525, 794) elixir_before=3.68
+    [deploy] Knight slot 1: played (hand advanced)
+t= 83.6s SPELL Arrows on 3 clustered units -> Arrows (3) @(238, 518) elixir_before=4.47
+    [deploy] Arrows slot 4: played (hand advanced)
+t= 92.4s DEFEND 2 threat(s) x=233 w=26 -> Knight (3) @(300, 800) elixir_before=4.47
+    [deploy] Knight slot 3: played (hand advanced)
+t= 94.3s DEFEND 2 threat(s) x=130 w=26 -> Minions (3) @(130, 800) elixir_before=5.27
+    [deploy] Minions slot 1: no spend - retry at nominal x=200
+    [deploy] Minions slot 1: played (hand advanced)
+t= 98.8s DEFEND 2 threat(s) x=130 w=26 -> Knight (3) @(130, 800) elixir_before=3.68
+    [deploy] Knight slot 1: played (hand advanced)
+t=101.4s DEFEND 1 threat(s) x=388 w=22 -> Knight (3) @(388, 779) elixir_before=4.47
+    [deploy] Knight slot 3: played (hand advanced)
+t=111.7s DEFEND 1 threat(s) x=572 w=20 -> Knight (3) @(525, 791) elixir_before=4.49
+    [deploy] Knight slot 3: played (hand advanced)
+t=114.5s DEFEND 2 threat(s) x=517 w=18 -> Knight (3) @(517, 800) elixir_before=3.68
+    [deploy] Knight slot 1: played (hand advanced)
+t=123.3s CYCLE at 8.42 elixir (lane 0, y=1047 for cost 3) -> Archers (3) @(330, 1047) elixir_before=8.42
+    [deploy] Archers slot 1: no spend - retry at nominal x=200
+t=125.8s CYCLE at 10.0 elixir (lane 1, y=1047 for cost 3) -> Archers (3) @(470, 1047) elixir_before=10.0
+    [deploy] Archers slot 1: no spend - retry at nominal x=200
+t=128.4s CYCLE at 10.0 elixir (lane 0, y=1047 for cost 3) -> Archers (3) @(330, 1047) elixir_before=10.0
+    [deploy] Archers slot 1: no spend - retry at nominal x=200
+t=131.0s CYCLE at 10.0 elixir (lane 1, y=1047 for cost 3) -> Archers (3) @(470, 1047) elixir_before=10.0
+    [deploy] Archers slot 1: no spend - retry at nominal x=200
+t=133.6s CYCLE at 10.0 elixir (lane 0, y=1047 for cost 3) -> Archers (3) @(330, 1047) elixir_before=10.0
+    [deploy] Archers slot 1: no spend - retry at nominal x=200
+t=136.2s CYCLE at 10.0 elixir (lane 1, y=1047 for cost 3) -> Archers (3) @(470, 1047) elixir_before=10.0
+    [deploy] Archers slot 1: no spend - retry at nominal x=200
+t=138.8s CYCLE at 10.0 elixir (lane 0, y=1047 for cost 3) -> Archers (3) @(330, 1047) elixir_before=10.0
+    [deploy] Archers slot 1: no spend - retry at nominal x=200
+t=141.2s CYCLE at 10.0 elixir (lane 1, y=1047 for cost 3) -> Archers (3) @(470, 1047) elixir_before=10.0
+    [deploy] Archers slot 1: no spend - retry at nominal x=200
+t=143.9s PUSH Giant (elixir 10.0, their units 0) -> Giant (5) @(400, 940) elixir_before=10.0
+    [deploy] Giant slot 4: played (hand advanced)
+t=145.5s DEFEND 1 threat(s) x=302 w=24 -> Archers (3) @(302, 792) elixir_before=6.08
+    [deploy] Archers slot 1: played (hand advanced)
+t=148.2s DEFEND 1 threat(s) x=363 w=65 tank -> Minions (3) @(363, 800) elixir_before=4.5
+    [deploy] Minions slot 1: no spend - retry at nominal x=200
+    [deploy] Minions slot 1: played (hand advanced)
+t=151.8s DEFEND 1 threat(s) x=315 w=24 -> Knight (3) @(315, 778) elixir_before=3.68
+    [deploy] Knight slot 1: played (hand advanced)
+t=154.6s DEFEND 1 threat(s) x=382 w=34 tank -> Mini P.E.K.K.A (4) @(382, 795) elixir_before=5.27
+    [deploy] Mini P.E.K.K.A slot 3: played (hand advanced)
+t=157.5s DEFEND 1 threat(s) x=396 w=18 -> Knight (3) @(396, 800) elixir_before=3.68
+    [deploy] Knight slot 1: played (hand advanced)
+t=165.2s CYCLE at 8.56 elixir (lane 0, y=838 for cost 3) -> Knight (3) @(330, 838) elixir_before=8.56
+    [deploy] Knight slot 3: played (hand advanced)
+t=166.9s DEFEND 1 threat(s) x=393 w=18 -> Musketeer (4) @(393, 800) elixir_before=6.88
+    [deploy] Musketeer slot 2: played (hand advanced)
+t=168.7s SPELL Arrows on 3 clustered units -> Arrows (3) @(381, 722) elixir_before=4.5
+    [deploy] Arrows slot 4: played (hand advanced)
+  frame time: mean 681 ms over 116 frames
+  match over after 173s (4 unreadable frames)
+    screen at exit: runs/miss-153347.jpg tokens=['BalaNcedYURi', '無部落', '300', '33', '1624', '1361', '2 2808']
+  deploys/min: 14.8
+  RESULT: loss  (banner_y=140, trophy None)  deploys=43 defends=21  streak=0
+
+=== match 2 (strategy v7.3.0) ===
+    [not-battle] elixir=None hand_conf=[0.04, 0.04, 0.04, 0.01]
+t=  2.0s PUSH Giant (elixir 9.22, their units 0) -> Giant (5) @(400, 940) elixir_before=9.22
+    [deploy] Giant slot 3: played (hand advanced)
+t=  3.6s DEFEND 1 threat(s) x=302 w=24 -> Knight (3) @(302, 792) elixir_before=6.08
+    [deploy] Knight slot 4: played (hand advanced)
+t=  5.5s DEFEND 1 threat(s) x=375 w=21 -> Knight (3) @(375, 774) elixir_before=3.71
+    [deploy] Knight slot 1: no spend - retry at nominal x=200
+    [deploy] Knight slot 1: still in hand after retry - giving up
+t= 10.3s DEFEND 1 threat(s) x=307 w=30 tank -> Mini P.E.K.K.A (4) @(307, 790) elixir_before=5.26
+    [deploy] Mini P.E.K.K.A slot 2: played (hand advanced)
+t= 13.0s DEFEND 1 threat(s) x=191 w=19 -> Knight (3) @(130, 793) elixir_before=3.24
+    [deploy] Knight slot 1: no spend - retry at nominal x=200
+    [deploy] Knight slot 1: played (hand advanced)
+t= 17.5s DEFEND 1 threat(s) x=518 w=25 -> Knight (3) @(518, 800) elixir_before=3.68
+    [deploy] Knight slot 1: no spend - retry at nominal x=200
+t= 19.6s DEFEND 1 threat(s) x=452 w=39 tank -> Minions (3) @(452, 800) elixir_before=4.49
+    [deploy] Minions slot 2: no spend - retry at nominal x=340
+    [deploy] Minions slot 2: played (hand advanced)
+t= 28.2s DEFEND 1 threat(s) x=129 w=24 -> Knight (3) @(129, 800) elixir_before=3.71
+    [deploy] Knight slot 1: no spend - retry at nominal x=200
+t= 30.7s DEFEND 1 threat(s) x=608 w=18 -> Knight (3) @(525, 795) elixir_before=4.52
+    [deploy] Knight slot 1: no spend - retry at nominal x=200
+    [deploy] Knight slot 1: still in hand after retry - giving up
+t= 35.3s DEFEND 1 threat(s) x=131 w=19 -> Knight (3) @(130, 800) elixir_before=3.72
+    [deploy] Knight slot 1: no spend - retry at nominal x=200
+    [deploy] Knight slot 1: still in hand after retry - giving up
+t= 40.2s SPELL Arrows on 3 clustered units -> Arrows (3) @(209, 672) elixir_before=4.47
+    [deploy] Arrows slot 3: played (hand advanced)
+t= 43.0s SPELL Arrows on 4 clustered units -> Arrows (3) @(210, 660) elixir_before=5.27
+    [deploy] Arrows slot 3: played (hand advanced)
+t= 48.1s DEFEND 2 threat(s) x=130 w=26 -> Knight (3) @(130, 800) elixir_before=4.47
+    [deploy] Knight slot 1: played (hand advanced)
+t= 56.1s DEFEND 2 threat(s) x=130 w=26 -> Knight (3) @(130, 800) elixir_before=3.71
+    [deploy] Knight slot 2: no spend - retry at nominal x=340
+    [deploy] Knight slot 2: still in hand after retry - giving up
+t= 60.7s DEFEND 1 threat(s) x=295 w=30 tank -> Mini P.E.K.K.A (4) @(300, 799) elixir_before=5.45
+    [deploy] Mini P.E.K.K.A slot 1: no spend - retry at nominal x=200
+t= 63.2s DEFEND 1 threat(s) x=562 w=23 -> Knight (3) @(525, 800) elixir_before=5.27
+    [deploy] Knight slot 3: no spend - retry at nominal x=480
+    [deploy] Knight slot 3: still in hand after retry - giving up
+t= 67.0s DEFEND 1 threat(s) x=349 w=18 -> Knight (3) @(349, 777) elixir_before=3.69
+    [deploy] Knight slot 1: no spend - retry at nominal x=200
+    [deploy] Knight slot 1: still in hand after retry - giving up
+t= 91.5s DEFEND 1 threat(s) x=381 w=42 tank -> Knight (3) @(381, 779) elixir_before=5.3
+    [deploy] Knight slot 3: no spend - retry at nominal x=480
+    [deploy] Knight slot 3: still in hand after retry - giving up
+t= 96.2s DEFEND 1 threat(s) x=380 w=31 tank -> Knight (3) @(380, 794) elixir_before=4.47
+    [deploy] Knight slot 1: played (hand advanced)
+t= 99.8s DEFEND 1 threat(s) x=388 w=22 -> Musketeer (4) @(388, 773) elixir_before=5.27
+    [deploy] Musketeer slot 1: played (hand advanced)
+t=116.0s SPELL Fireball on 2 clustered units -> Fireball (4) @(268, 659) elixir_before=8.39
+    [deploy] Fireball slot 3: played (hand advanced)
+t=117.9s CYCLE at 9.22 elixir (lane 1, y=1047 for cost 3) -> Archers (3) @(470, 1047) elixir_before=9.22
+    [deploy] Archers slot 4: played (hand advanced)
+t=119.6s CYCLE at 10.0 elixir (lane 0, y=754 for cost 4) -> Mini P.E.K.K.A (4) @(330, 754) elixir_before=10.0
+    [deploy] Mini P.E.K.K.A slot 1: played (hand advanced)
+t=121.6s DEFEND 1 threat(s) x=382 w=34 tank -> Minions (3) @(382, 792) elixir_before=6.88
+    [deploy] Minions slot 1: played (hand advanced)
+t=125.4s DEFEND 2 threat(s) x=428 w=40 tank -> Minions (3) @(428, 800) elixir_before=6.08
+    [deploy] Minions slot 1: no spend - retry at nominal x=200
+    [deploy] Minions slot 1: still in hand after retry - giving up
+t=130.9s DEFEND 1 threat(s) x=388 w=22 -> Giant (5) @(388, 783) elixir_before=6.86
+    [deploy] Giant slot 2: played (hand advanced)
+t=146.7s CYCLE at 8.42 elixir (lane 1, y=754 for cost 4) -> Mini P.E.K.K.A (4) @(470, 754) elixir_before=8.42
+    [deploy] Mini P.E.K.K.A slot 3: played (hand advanced)
+t=148.6s CYCLE at 9.22 elixir (lane 0, y=1047 for cost 4) -> Musketeer (4) @(330, 1047) elixir_before=9.22
+    [deploy] Musketeer slot 3: played (hand advanced)
+t=150.6s DEFEND 1 threat(s) x=381 w=19 -> Mini P.E.K.K.A (4) @(381, 800) elixir_before=10.0
+    [deploy] Mini P.E.K.K.A slot 3: played (hand advanced)
+t=152.6s SPELL Arrows on 3 clustered units -> Arrows (3) @(319, 663) elixir_before=10.0
+    [deploy] Arrows slot 1: no spend - retry at nominal x=200
+t=155.4s CYCLE at 10.0 elixir (lane 1, y=1047 for cost 4) -> Musketeer (4) @(470, 1047) elixir_before=10.0
+    [deploy] Musketeer slot 2: played (hand advanced)
+t=157.2s SPELL Arrows on 3 clustered units -> Arrows (3) @(429, 614) elixir_before=10.0
+    [deploy] Arrows slot 1: no spend - retry at nominal x=200
+t=160.0s CYCLE at 10.0 elixir (lane 0, y=1047 for cost 4) -> Musketeer (4) @(330, 1047) elixir_before=10.0
+    [deploy] Musketeer slot 2: played (hand advanced)
+t=161.8s DEFEND 1 threat(s) x=389 w=35 tank -> Mini P.E.K.K.A (4) @(389, 800) elixir_before=10.0
+    [deploy] Mini P.E.K.K.A slot 3: played (hand advanced)
+t=164.9s SPELL Arrows on 3 clustered units -> Arrows (3) @(379, 633) elixir_before=6.85
+    [deploy] Arrows slot 1: no spend - retry at nominal x=200
+    [deploy] Arrows slot 1: still in hand after retry - giving up
+t=168.3s SPELL Arrows on 3 clustered units -> Arrows (3) @(414, 659) elixir_before=9.2
+    [deploy] Arrows slot 1: no spend - retry at nominal x=200
+t=170.9s CYCLE at 10.0 elixir (lane 1, y=838 for cost 3) -> Knight (3) @(470, 838) elixir_before=10.0
+    [deploy] Knight slot 3: no spend - retry at nominal x=480
+    [deploy] Knight slot 3: still in hand after retry - giving up
+  frame time: mean 721 ms over 120 frames
+  match over after 177s (4 unreadable frames)
+    screen at exit: runs/miss-153716.jpg tokens=['2547', 'Itzel', '無部落', 'VS', '123456', '0', '無部落', '獎勵', 'HX2', '36', '1/10']
+  deploys/min: 12.5
+  RESULT: loss  (banner_y=144, trophy None)  deploys=37 defends=22  streak=0
+
+summary:
+  loss  deploys=43  defends=21  gold ours=0 theirs=4809
+  loss  deploys=37  defends=22  gold ours=4635 theirs=9629

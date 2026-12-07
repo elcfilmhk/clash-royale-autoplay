@@ -1,0 +1,35 @@
+14:45:34 device online: R83W90N98RB
+14:45:34 adb usb -> restarting in USB mode
+14:45:34 clear tcpip persistence: error: closed
+14:45:34 stay awake while charging: adb: device 'R83W90N98RB' not found
+14:45:34 screen timeout 30 min: adb: device 'R83W90N98RB' not found
+14:45:34 verify: model= stay_on=
+14:45:34 guard: configured but verification failed; retrying
+14:45:39 device online: R83W90N98RB
+14:45:39 adb usb -> restarting in USB mode
+14:45:40 clear tcpip persistence: error: closed
+14:45:40 stay awake while charging: adb: device 'R83W90N98RB' not found
+14:45:40 screen timeout 30 min: adb: device 'R83W90N98RB' not found
+14:45:40 verify: model= stay_on=
+14:45:40 guard: configured but verification failed; retrying
+14:45:45 device online: R83W90N98RB
+14:45:45 adb usb -> restarting in USB mode
+14:45:45 clear tcpip persistence: error: closed
+14:45:45 stay awake while charging: adb: device 'R83W90N98RB' not found
+14:45:45 screen timeout 30 min: adb: device 'R83W90N98RB' not found
+14:45:45 verify: model= stay_on=
+14:45:45 guard: configured but verification failed; retrying
+14:45:51 device online: R83W90N98RB
+14:45:51 adb usb -> ok
+14:45:51 clear tcpip persistence: adb: device 'R83W90N98RB' not found
+14:45:51 stay awake while charging: adb: device 'R83W90N98RB' not found
+14:45:51 screen timeout 30 min: adb: device 'R83W90N98RB' not found
+14:45:51 verify: model= stay_on=
+14:45:51 guard: configured but verification failed; retrying
+14:45:56 device online: R83W90N98RB
+14:45:56 adb usb -> restarting in USB mode
+14:45:57 clear tcpip persistence: error: closed
+14:45:57 stay awake while charging: adb: device still authorizing
+14:45:57 screen timeout 30 min: ok
+14:45:57 verify: model=SM-X115 stay_on=7
+14:45:57 guard: done — safe to run the bot
