@@ -22,15 +22,15 @@
   "Archers"
  ],
  "levels": {
-  "Goblins": 1,
-  "Cannon": 1,
+  "Goblins": 6,
+  "Cannon": 6,
   "Barbarians": 1,
   "Skeletons": 1,
   "Bomber": 1,
   "Arrows": 2,
   "Goblin Cage": 3,
-  "Valkyrie": 3,
-  "Battle Ram": 3,
+  "Valkyrie": 6,
+  "Battle Ram": 6,
   "Goblin Hut": 3,
   "Tombstone": 3,
   "Fireball": 5,
@@ -107,6 +107,32 @@
     "Goblins"
    ]
   },
+  "battle-ram-bridge": {
+   "title": "Battle Ram bridge spam (B team)",
+   "purpose": "Pressure with Battle Ram while Valkyrie and Goblins support the surviving push. Cannon anchors defence; Musketeer, Archers and Minions provide ranged and air cover.",
+   "when": "B-team comparison series only. It is a different win condition and tempo plan from spear-giant.",
+   "weak_vs": "Building-heavy defences and an uncommitted Battle Ram; the deck intentionally has no spell because no owned spell can reach level 6.",
+   "cards": [
+    "Battle Ram",
+    "Valkyrie",
+    "Goblins",
+    "Cannon",
+    "Musketeer",
+    "Archers",
+    "Minions",
+    "Spear Goblins"
+   ],
+   "card_levels": {
+    "Battle Ram": 6,
+    "Valkyrie": 6,
+    "Goblins": 6,
+    "Cannon": 6,
+    "Musketeer": 6,
+    "Archers": 6,
+    "Minions": 6,
+    "Spear Goblins": 6
+   }
+  },
   "current-ladder": [
    "Knight",
    "Archers",
@@ -129,7 +155,8 @@
   ]
  },
  "titles": {
-  "spear-giant": "Spear Goblins + Giant (the live in-game deck)"
+  "spear-giant": "Spear Goblins + Giant (the live in-game A deck)",
+  "battle-ram-bridge": "Battle Ram bridge spam (level-6 B deck)"
  },
- "levels_note": "Measured on device 2026-12-07: seven of eight live-deck cards are 6級; Fireball is 5級 and copy-blocked at 2/10. data/collection.json now carries the full 19-card census and copy counters."
+ "levels_note": "Measured on device 2026-12-08: the A deck has seven level-6 cards and Fireball at 5級; the B deck is eight level-6 cards. data/collection.json carries the current levels and copy counters."
 }
