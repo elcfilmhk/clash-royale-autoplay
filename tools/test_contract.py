@@ -132,6 +132,24 @@ def test_no_fabrication() -> None:
           and obs.quality.get("units", 1.0) < 1.0)
 
 
+def test_non_battle_frame_does_not_publish_a_hand() -> None:
+    obs = observation_from_senses({
+        "elixir": None,
+        "hand": [
+            {"slot": 1, "name": "Mini P.E.K.K.A", "cost": 4, "conf": 0.24, "amb": True, "ready": False},
+            {"slot": 2, "name": "Archers", "cost": 3, "conf": 0.18, "amb": True, "ready": False},
+            {"slot": 3, "name": "Minions", "cost": 3, "conf": 0.36, "amb": True, "ready": False},
+            {"slot": 4, "name": "Giant", "cost": 5, "conf": 0.22, "amb": True, "ready": True},
+        ],
+        "all_units": [],
+        "enemy_units": [],
+        "our_towers": [{"slot": 1, "x": 200, "w": 83}, {"slot": 2, "x": 600, "w": 83}],
+        "enemy_towers": [],
+    })
+    check("non-battle frames do not publish phantom hands",
+          obs.my_hand == () and obs.my_elixir is None and obs.quality.get("battle") == 0.0)
+
+
 def test_legality_parity() -> None:
     env = SimEnv(seed=5, degrade="live")
     env.step(None, ticks=100)
@@ -211,6 +229,7 @@ TEST_FUNCTIONS = [
     test_round_trip,
     test_schema_parity,
     test_no_fabrication,
+    test_non_battle_frame_does_not_publish_a_hand,
     test_legality_parity,
     test_determinism,
     test_old_path_imports,

@@ -245,8 +245,9 @@ Each is a script in `tools/`, runnable without the tablet.
    before; the three `runs/` series logs remain reproducible.
 
 Implemented in `tools/test_contract.py` and exercised by `pytest tests/test_contract.py`. On 2026-12-07:
-tests 1-5 passed offline, and test 6 passed its import/legality checks plus the existing 23-test suite. A live
-device smoke run is still required before claiming full old-path runtime equivalence.
+tests 1-5 passed offline, and test 6 passed its import/legality checks plus the full 29-test suite. A read-only
+device smoke test verified that lobby/deck/card-detail frames are rejected without publishing phantom hands. A
+real in-battle smoke run is still required before claiming full old-path runtime equivalence.
 
 ### 2.8 Kill conditions for step 1
 

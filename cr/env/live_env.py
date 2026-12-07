@@ -96,24 +96,35 @@ def observation_from_senses(
         if unit is not None:
             units.append(unit)
     units = _dedupe(units)
+    elixir = senses.get("elixir")
+    our_towers = senses.get("our_towers") or ()
+    foe_towers = senses.get("enemy_towers") or ()
+    # Card-detail and deck screens can produce a phantom hand and tower-like UI artwork. A real battle frame
+    # must have readable elixir or at least one tracked unit; decorative bars alone are not enough.
+    battle_active = bool(elixir is not None or units)
+    if not battle_active:
+        units = []
 
     seen = set(foe_deck_seen)
     seen.update(u.card for u in units if u.team != team)
     elapsed = float(senses.get("elapsed") or 0.0)
+    quality = dict(LIVE_QUALITY)
+    quality["battle"] = 1.0 if battle_active else 0.0
     return Obs(
         tick=int(round(elapsed * 20) if tick is None else tick),
-        overtime=bool(senses.get("overtime", False)),
-        my_elixir=None if senses.get("elixir") is None else float(senses["elixir"]),
-        my_hand=tuple(canonical_card_name(h.get("name")) or h.get("name") for h in hand if h.get("name")),
+        overtime=bool(senses.get("overtime", False)) if battle_active else False,
+        my_elixir=None if elixir is None else float(elixir),
+        my_hand=(tuple(canonical_card_name(h.get("name")) or h.get("name")
+                       for h in hand if h.get("name")) if battle_active else ()),
         my_next=None,
-        my_tower_hp=_tower_row(senses.get("our_towers"), max_hp=tower_max_hp),
-        foe_tower_hp=_tower_row(senses.get("enemy_towers"), max_hp=tower_max_hp),
+        my_tower_hp=_tower_row(our_towers, max_hp=tower_max_hp) if battle_active else (None, None, None),
+        foe_tower_hp=_tower_row(foe_towers, max_hp=tower_max_hp) if battle_active else (None, None, None),
         units=tuple(units),
         foe_elixir=None,
         foe_hand=None,
         foe_deck_seen=tuple(sorted(seen)),
         source="live",
-        quality=dict(LIVE_QUALITY),
+        quality=quality,
     )
 
 

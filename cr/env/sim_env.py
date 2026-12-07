@@ -25,6 +25,7 @@ from cr.contract import (  # noqa: E402
 from cr.env.base import filter_legal_actions, grid_candidates, is_noop  # noqa: E402
 
 LIVE_QUALITY = {
+    "battle": 1.0,
     "elixir": 0.9,
     "units": 0.6,
     "tower_hp": 0.8,
@@ -32,6 +33,7 @@ LIVE_QUALITY = {
     "foe_hand": 0.0,
 }
 FULL_QUALITY = {
+    "battle": 1.0,
     "elixir": 1.0,
     "units": 1.0,
     "tower_hp": 1.0,
