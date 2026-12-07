@@ -27,6 +27,36 @@ def verbose_unknown(st):
     return False
 
 
+# --- result-screen predicates -------------------------------------------------------------------
+# Kept at module level so they can be exercised against the recorded end screens in runs/results.jsonl
+# without a device attached. "確定" and "繼續" are deliberately NOT markers: they appear mid-match on tip
+# bubbles, the trophy-milestone panel and chest popups, which is how matches were booked as finished at
+# 48-57 s with 6-8 deploys against wins that run the full 141-174 s.
+END_MARKERS = ("對戰結束", "再來一局", "再來一場", "平局")
+WEAK_MARKERS = ("勝利", "失敗")
+BATTLE_HUD = "剩餘時間"
+
+
+def is_winner_banner(tok: str) -> bool:
+    """The winner banner, tolerant of the usual OCR damage.
+
+    獲勝者 is recorded as 獲塍者 / 獲勝責 / 獲勝煮 / ご勝者 / 獲勝百 / 獲勝貴. Match the 獲 prefix instead of the
+    exact glyphs, but exclude 獲取 ("obtain"), which is ordinary UI and appears on reward screens.
+    """
+    return ("獲" in tok and "取" not in tok) or "ご勝" in tok
+
+
+def is_result_screen(toks) -> bool:
+    joined = " ".join(toks)
+    if any(m in joined for m in END_MARKERS):
+        return True
+    if any(is_winner_banner(t) for t in toks):
+        return True
+    # 勝利/失敗 also label event banners; only trust them once the battle HUD is gone. A digit test is useless
+    # here - the mid-match HUD is full of digits (timer, elixir, crowns, player tag).
+    return any(m in joined for m in WEAK_MARKERS) and BATTLE_HUD not in joined
+
+
 class Runner:
     DISMISS = ("確定", "繼續", "領取", "收集", "下一步", "關閉", "稍後", "OK")
 
@@ -134,30 +164,14 @@ class Runner:
         lines = ocr(path)
         toks = [t["text"] for t in lines]
         joined = " ".join(toks)
-        # The end screen differs by locale and by win/loss: accept any of the markers a result screen can
-        # carry, otherwise a win can be missed and the series silently restarts.
-        # "確定" and "繼續" are NOT result markers. They appear mid-match on tip bubbles, the trophy-milestone
-        # panel and chest popups, so a match was being "read" as finished at 48-57 s (losses of 6-7 deploys against
-        # wins that run the full 141-167 s). Require something that only an end screen carries.
-        # End-screen evidence. "確定"/"繼續" are NOT markers: they appear mid-match on tip bubbles, the trophy
-        # panel and chest popups, which is how matches were being declared over at 48-57 s with 6-8 deploys.
-        END_STRONG = ("對戰結束", "再來一局", "再來一場", "平局")
-        # 獲勝者 is mangled by OCR often enough to matter (獲勝責 / 獲勝煮 / ご勝者 / 獲勝百 / 獲勝貴 in the committed
-        # records), so match the shape rather than the exact string.
-        # 獲勝者 OCRs as 獲塍者 / 獲勝責 / 獲勝煮 / ご勝者 / 獲勝百 / 獲勝貴 in the committed records, so match on the
-        # 獲 prefix (excluding 獲取 "obtain", which is ordinary UI) rather than on the exact glyphs.
-        winner_banner = any(("獲" in t and "取" not in t) or "ご勝" in t for t in toks)
-        # 勝利/失敗 also label event banners; only trust them once the battle HUD is gone. A digit test is useless
-        # here - the mid-match HUD is full of digits (timer, elixir, crowns, player tag).
-        in_battle = "剩餘時間" in joined
-        weak = any(m in joined for m in ("勝利", "失敗")) and not in_battle
-        if not (any(m in joined for m in END_STRONG) or winner_banner or weak):
+        if not is_result_screen(toks):
             return None, img
 
-        # Primary: where the 獲勝者 banner sits. Bottom half = our side, top half = theirs.
+        # Primary: where the winner banner sits. Bottom half = our side, top half = theirs. Match the shape, not
+        # the exact glyph: the banner OCRs as 獲勝者 / 獲塍者 / 獲勝責 / ご勝者 / 獲勝百 in the recorded screens.
         banner_y = None
         for t in lines:
-            if "獲勝者" in t["text"]:
+            if is_winner_banner(t["text"]):
                 banner_y = int((t["y0"] + t["y1"]) / 2)
                 break
         gold_top, gold_bottom = self.crowns(img)
