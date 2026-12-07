@@ -40,6 +40,13 @@ above 0.15. The reader almost never supports the identity-based SUPPORT/DEFEND/C
 The runner now also carries `hand_gap` into the decision state and reports pre-gesture rejection causes:
 `card_rest`, `learned_floor`, `affordability_margin`, and `selection_failed`.
 
+The first instrumented live validation exposed the dominant silent mode directly: one v9.4 match made 61
+attempts with only 20 confirmations, and **31 attempts were rejected by `learned_floor`**. The learned floor was
+stored under the guessed card name, so the same wrong label could block every slot containing the real card.
+
+The final fix keys low-confidence floors/rests by **hand slot**, exposes blocked slots to the strategy, and uses
+a conservative pending verification cost. Confident reads keep the existing per-card learning.
+
 ## Regression test
 
 `tests/test_low_confidence_cycle.py` fails against the v9.3 behavior because v9.3 cannot emit
@@ -48,5 +55,6 @@ defence.
 
 ## Live smoke
 
-The final v9.4 code completed **25 confirmed deploys from 30 attempts** in its verification match, versus the
-v9.3 average of 22.7 from 57.2. The larger 15-match validation follows in the next block.
+The final v9.4 code completed **25 confirmed deploys from 30 attempts** before the learned-floor fix, versus the
+v9.3 average of 22.7 from 57.2. The instrumented run then found the slot/name keying bug; the larger 15-match
+validation restarted after that fix.

@@ -69,6 +69,16 @@ def test_low_gap_still_answers_a_threat():
     assert d["target"][1] >= 800
 
 
+def test_low_gap_avoids_slot_learned_to_refuse():
+    reset()
+    st = state()
+    st["low_conf_blocked_slots"] = [1, 2]
+    d = engine.decide(st, REGISTRY["9.4"])
+    assert d is not None
+    assert d["card"]["slot"] in (3, 4)
+    assert d["card"]["low_conf"] is True
+
+
 def test_committed_hand_keeps_normal_policy():
     reset()
     st = state(gap=0.8)

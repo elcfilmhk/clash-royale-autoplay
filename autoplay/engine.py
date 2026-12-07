@@ -95,8 +95,13 @@ def _low_confidence_cycle(state, s, playable):
     gap = float(getattr(s, "cycle_min_gap", 0.0) or 0.0)
     if gap and t - _LOWCONF["t"] < gap:
         return None
+    blocked_slots = set(state.get("low_conf_blocked_slots") or ())
+    awaitable = [h for h in playable if h.get("slot") not in blocked_slots]
+    if awaitable:
+        playable = awaitable
     pool = [h for h in playable if h.get("slot") != _LOWCONF["slot"]] or playable
-    card = min(pool, key=lambda h: (float(h.get("cost", 99)), int(h.get("slot", 99))))
+    card = dict(min(pool, key=lambda h: (float(h.get("cost", 99)), int(h.get("slot", 99)))))
+    card["low_conf"] = True
     threats = state.get("threats") or []
     if threats:
         threat = max(threats, key=lambda u: float(u.get("y", 0)))

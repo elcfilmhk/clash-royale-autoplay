@@ -68,12 +68,15 @@ class Runner:
         self.sen = Senses(deck_png=os.path.join(os.path.dirname(__file__), "deck1.png"))
         self.deploys = 0
         self.deploy_attempts = 0
-        self.deploy_rejections = {"card_rest": 0, "learned_floor": 0,
-                                  "affordability_margin": 0, "selection_failed": 0}
+        self.deploy_rejections = {"card_rest": 0, "slot_rest": 0, "learned_floor": 0,
+                                  "slot_floor": 0, "affordability_margin": 0,
+                                  "selection_failed": 0}
         self.low_conf_decisions = 0
         self._last_deploy_reject = None
         self._fails = {}          # consecutive deploy failures per card name (drives the escalating rest)
         self._name_need = {}      # per-CARD elixir floor below which the game refused a play (learned)
+        self._slot_need = {}      # low-confidence fallback: card names are not trustworthy
+        self._slot_rest = {}
         self.elix_gen = self.elix_spent = self.elix_leak = 0.0
         self._elix_last = None
         self._elix_t = None
@@ -295,7 +298,7 @@ class Runner:
         h = [x for x in st["hand"] if x.get("slot") == p["slot"]]
         advanced = not h or h[0].get("name") != p["name"]
         e_now = st.get("elixir")
-        cost = self._pending_cost.get(p["name"])
+        cost = p.get("cost") if p.get("low_conf") else self._pending_cost.get(p["name"])
         # Elixir is checked BEFORE the name change, because the name change is the weak signal: the reader is a
         # coin flip on 9 of 12 frames, so a spurious different name was being accepted as proof of a play - and
         # that made the elixir branch unreachable in practice (0 of 553 per-match verdicts).
@@ -335,11 +338,18 @@ class Runner:
             try:
                 _e = float(self._pre_elixir or 0.0)
                 if _e:
-                    self._name_need[p["name"]] = max(self._name_need.get(p["name"], 0.0), _e + 0.8)
+                    if p.get("low_conf"):
+                        self._slot_need[p["slot"]] = max(self._slot_need.get(p["slot"], 0.0), _e + 0.8)
+                    else:
+                        self._name_need[p["name"]] = max(self._name_need.get(p["name"], 0.0), _e + 0.8)
             except Exception:
                 pass
             self._fails[p["name"]] = _fails
-            self._card_rest[p["name"]] = time.time() + (4.0 if _fails == 1 else (10.0 if _fails == 2 else 20.0))
+            rest = 4.0 if _fails == 1 else (10.0 if _fails == 2 else 20.0)
+            if p.get("low_conf"):
+                self._slot_rest[p["slot"]] = time.time() + rest
+            else:
+                self._card_rest[p["name"]] = time.time() + rest
             self.played_by["gaveup"] += 1
             self._pending = None
             return
@@ -362,7 +372,8 @@ class Runner:
             self._slot_used[slot] = time.time()
             self.played_by["retried"] += 1
             self._pending = {"slot": slot, "name": name, "target": p["target"],
-                             "x": alt_x, "tries": p["tries"] + 1}
+                             "x": alt_x, "tries": p["tries"] + 1, "low_conf": bool(p.get("low_conf")),
+                             "cost": p.get("cost")}
         except Exception:
             pass
 
@@ -372,6 +383,20 @@ class Runner:
         el = (time.time() - _t0b) if _t0b else 0.0
         open_s = getattr(self.strategy, "opening_seconds", 0.0) or 0.0
         return getattr(self.strategy, "opening_margin", 0.15) if (open_s and el < open_s) else 0.45
+
+    def _deploy_block_reason(self, card, elixir):
+        """Return the learned rest/floor reason blocking this card before any gesture."""
+        slot = card["slot"]
+        now = time.time()
+        if card.get("low_conf"):
+            if self._slot_rest.get(slot, 0) > now:
+                return "slot_rest"
+            need = self._slot_need.get(slot, 0.0)
+            return "slot_floor" if need and elixir is not None and elixir < need else None
+        if self._card_rest.get(card["name"], 0) > now:
+            return "card_rest"
+        need = self._name_need.get(card["name"], 0.0)
+        return "learned_floor" if need and elixir is not None and elixir < need else None
 
     def _probe_deploy(self, card, target, wait=0.30, before=None, elixir_before=None):
         """Did the card actually land where we aimed? Measures the gesture, not the intention.
@@ -547,7 +572,8 @@ class Runner:
         print(f"  deploys: confirmed hand={b['hand']} elixir={b['elixir']} | retried={b['retried']} "
               f"gaveup={b['gaveup']} unknown={b['unknown']} unaffordable={b['unaffordable']}")
         r = self.deploy_rejections
-        print(f"  rejected: card_rest={r.get('card_rest', 0)} learned_floor={r.get('learned_floor', 0)} "
+        print(f"  rejected: card_rest={r.get('card_rest', 0)} slot_rest={r.get('slot_rest', 0)} "
+              f"learned_floor={r.get('learned_floor', 0)} slot_floor={r.get('slot_floor', 0)} "
               f"affordability_margin={r.get('affordability_margin', 0)} "
               f"selection_failed={r.get('selection_failed', 0)}")
 
@@ -821,18 +847,12 @@ class Runner:
         # Affordability guard. Every un-playable card in the logs was a 3-cost Knight attempted at 3.1-5.3
         # elixir: the bar is read with a ~0.5 elixir error, so ">= cost" is not enough and the game refuses the
         # play with no feedback. Only attempt when there is a margin, and rest a card that failed twice.
-        now = time.time()
-        if self._card_rest.get(card["name"], 0) > now:
-            self._last_deploy_reject = "card_rest"
-            return False
-        # LEARNED COST FLOOR. A "no spend" means the game refused the play, and the usual cause is that the card
-        # costs MORE than the hand reader believes (measured: every failure was labelled "Minions" 3 at ~3.7
-        # elixir - a 5-cost card misread as a 3-cost one). Remember the elixir at which that slot was refused and
-        # refuse to tap it again below that, instead of burning another select-tap-retry cycle.
+        # Learned rest and cost floors are keyed by card name for confident reads. Low-confidence fallback
+        # cannot use guessed names, so it keys the same learning by hand slot instead.
         e = self._pre_elixir
-        _need = self._name_need.get(card["name"], 0.0)
-        if _need and e is not None and e < _need:
-            self._last_deploy_reject = "learned_floor"
+        blocked = self._deploy_block_reason(card, e)
+        if blocked:
+            self._last_deploy_reject = blocked
             return False
         # Opening window: use a smaller margin so the first card goes down while we still have elixir. The 0.45
         # margin exists because the bar reads with ~0.5 error, but at 0-20 s the cost of not playing (conceding
@@ -872,9 +892,13 @@ class Runner:
             self._slot_failed[slot] = False
             self._card_rest.pop(card["name"], None)
             self._fails.pop(card["name"], None)
+            self._slot_rest.pop(slot, None)
+            self._slot_need.pop(slot, None)
             self._pending_cost = getattr(self, '_pending_cost', {})
             self._pending_cost[card["name"]] = card["cost"]
-            self._pending = {"slot": slot, "name": card["name"], "target": target, "x": ax, "tries": 0}
+            self._pending = {"slot": slot, "name": card["name"], "target": target, "x": ax, "tries": 0,
+                             "low_conf": bool(card.get("low_conf")),
+                             "cost": min(float(card["cost"]), 2.0) if card.get("low_conf") else card["cost"]}
             if os.environ.get("CRA_PROBE") == "1":
                 print(f"    [deploy] {card['name']} slot {slot} via {mode} @x={ax} "
                       f"sat={card.get('sat')} val={card.get('val')} elixir={self._pre_elixir}")
@@ -961,6 +985,13 @@ class Runner:
             st["elapsed"] = elapsed
             st["elixir_mult"] = mult
             st["hand_gap"] = getattr(self.sen, "hand_gap", None)
+            _now = time.time()
+            _elixir = st.get("elixir")
+            st["low_conf_blocked_slots"] = [
+                h.get("slot") for h in (st.get("hand") or [])
+                if self._slot_rest.get(h.get("slot"), 0) > _now
+                or (_elixir is not None and self._slot_need.get(h.get("slot"), 0) > _elixir)
+            ]
             # Opponent model: every enemy unit first sighted is one card he played, so the model can say what
             # archetype he is running and how much elixir he has already committed (a floor, not an estimate).
             try:
@@ -1224,9 +1255,12 @@ class Runner:
             self.ind_before = []
             self.ind_shift = []
             self.deploy_attempts = 0      # per-match: the summary was reporting a cumulative count (20,41,80,102,130)
-            self.deploy_rejections = {"card_rest": 0, "learned_floor": 0,
-                                      "affordability_margin": 0, "selection_failed": 0}
+            self.deploy_rejections = {"card_rest": 0, "slot_rest": 0, "learned_floor": 0,
+                                      "slot_floor": 0, "affordability_margin": 0,
+                                      "selection_failed": 0}
             self.low_conf_decisions = 0
+            self._slot_need.clear()
+            self._slot_rest.clear()
             self.elix_gen = self.elix_spent = self.elix_leak = 0.0
             self._elix_last = None
             self._elix_t = None
