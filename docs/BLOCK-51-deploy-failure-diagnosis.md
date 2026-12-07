@@ -53,8 +53,9 @@ a conservative pending verification cost. Confident reads keep the existing per-
 `LOW-CONF CYCLE`/`DEFEND LOW-CONF`. The same states pass with v9.4, including slot rotation and low-confidence
 defence.
 
-## Live smoke
+## Live validation
 
-The final v9.4 code completed **25 confirmed deploys from 30 attempts** before the learned-floor fix, versus the
-v9.3 average of 22.7 from 57.2. The instrumented run then found the slot/name keying bug; the larger 15-match
-validation restarted after that fix.
+The final 15-match v9.4 block measured **430 confirmed deploys from 509 attempts**: 28.7 confirmed and 33.9
+attempts per match, versus v9.3's 22.7 from 57.2. Failed attempts fell from 34.5 to 5.3 per match, and
+`learned_floor` was zero after the slot-keyed fix. Full evidence:
+`docs/BLOCK-52-v94-spear-giant-15-match.md`.
