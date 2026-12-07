@@ -176,8 +176,8 @@ runs/              results.jsonl + every series log
 - **Search-chosen placement is new and unmeasured live.** Offline it is the strongest policy (86.7% vs real
   replay opponents), but the snapshot is approximate: unit HP is assumed full, the opponent's hand and elixir
   are unknown, and missed detections are missed.
-- **Collection data is still being reconciled** between `collection.json` and `decks.json`, so the upgrade
-  plan remains a floor rather than a budget.
+- **The owned-card census is reconciled** at 19/124 with levels and copy counters; the Nov-2026 meta plan is
+  still directional rather than a guarantee.
 - Replay opponents **do not react** — their win rates are a proxy, not a forecast; the archetype screen
   (74–82% across deck types) shows the harness cannot test adaptation.
 - No opponent-elixir estimate, so "safe to push" is a proxy.

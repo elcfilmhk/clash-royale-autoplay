@@ -77,6 +77,7 @@ react; do not spend device matches on it.
 
 1. ~~`cr/contract.py` and the sim/live observation adapters (v3 Step 1).~~
 2. ~~League + ELO (v3 Step 2).~~
-3. Finish H4's reconciled collection snapshot.
-4. Run H1's controlled live promotion test when the tablet is available.
-5. Re-evaluate M1 only when a policy holds >50% over 40 live matches.
+3. ~~Finish H4's reconciled collection snapshot.~~
+4. Implement v3 Step 3's opponent belief state.
+5. Run H1's controlled live promotion test when the tablet is available.
+6. Re-evaluate M1 only when a policy holds >50% over 40 live matches.

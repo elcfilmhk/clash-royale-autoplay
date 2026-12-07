@@ -7,9 +7,10 @@ Supersedes `docs/PLAN-v2.md` §3 (workstream list). Keeps its evidence base; cha
 `docs/STATUS.md` remains the state-of-the-project. `docs/NEXT-STEPS.md` remains the live-policy plan and is
 **not** cancelled — v3 sits above it and reorders the work.
 
-Status: **Steps 1-2 implemented; steps 3-6 remain proposals.** Step 1 keeps the old live path in production;
-Step 2 adds a paired offline league with ELO and Wilson intervals. Every later step still carries an acceptance
-test and kill condition, in the same spirit as `NEXT-STEPS.md`.
+Status: **Steps 1-2 and H4 implemented; steps 3-6 remain proposals.** Step 1 keeps the old live path in
+production; Step 2 adds a paired offline league with ELO and Wilson intervals; H4 now has a reconciled 19-card
+collection snapshot. Every later step still carries an acceptance test and kill condition, in the same spirit
+as `NEXT-STEPS.md`.
 
 ---
 
@@ -245,7 +246,7 @@ Each is a script in `tools/`, runnable without the tablet.
    before; the three `runs/` series logs remain reproducible.
 
 Implemented in `tools/test_contract.py` and exercised by `pytest tests/test_contract.py`. On 2026-12-07:
-tests 1-5 passed offline, and test 6 passed its import/legality checks plus the full 29-test suite. A read-only
+tests 1-5 passed offline, and test 6 passed its import/legality checks plus the full 33-test suite. A read-only
 device smoke test verified that lobby/deck/card-detail frames are rejected without publishing phantom hands. A
 real in-battle smoke run is still required before claiming full old-path runtime equivalence.
 
@@ -314,8 +315,8 @@ three reward variants → stop; the deck (H2) is the constraint, as five experim
 
 ## 4. Order of work and what stops
 
-**Do, in order:** ~~step 1~~ → ~~step 2~~ → H4 collection reconciliation (cheap, needs no tablet, unblocks the
-deck) → step 3 → step 4 → step 5 → step 6. Deck (H2) runs in parallel once levels are readable; it gates step 6.
+**Do, in order:** ~~step 1~~ → ~~step 2~~ → ~~H4 collection reconciliation~~ → step 3 → step 4 → step 5 →
+step 6. Deck (H2) runs in parallel now that levels are readable; it gates step 6.
 
 **Stop:**
 - Threshold tuning in the rule cascade. `CONCLUSION-2026-12-03.md`: v6.7 2W/5L, v6.6 1W/12L, v6.5 6W/14L.
