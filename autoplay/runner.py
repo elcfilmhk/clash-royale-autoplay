@@ -139,12 +139,20 @@ class Runner:
         # "確定" and "繼續" are NOT result markers. They appear mid-match on tip bubbles, the trophy-milestone
         # panel and chest popups, so a match was being "read" as finished at 48-57 s (losses of 6-7 deploys against
         # wins that run the full 141-167 s). Require something that only an end screen carries.
-        RESULT_MARKERS = ("對戰結束", "獲勝者", "再來一局", "再來一場", "平局")
-        WEAK_MARKERS = ("勝利", "失敗")
-        if not any(m in joined for m in RESULT_MARKERS):
-            # "勝利"/"失敗" alone are also used by event banners; accept them only with a crown figure present
-            if not (any(m in joined for m in WEAK_MARKERS) and any(ch.isdigit() for ch in joined)):
-                return None, img
+        # End-screen evidence. "確定"/"繼續" are NOT markers: they appear mid-match on tip bubbles, the trophy
+        # panel and chest popups, which is how matches were being declared over at 48-57 s with 6-8 deploys.
+        END_STRONG = ("對戰結束", "再來一局", "再來一場", "平局")
+        # 獲勝者 is mangled by OCR often enough to matter (獲勝責 / 獲勝煮 / ご勝者 / 獲勝百 / 獲勝貴 in the committed
+        # records), so match the shape rather than the exact string.
+        # 獲勝者 OCRs as 獲塍者 / 獲勝責 / 獲勝煮 / ご勝者 / 獲勝百 / 獲勝貴 in the committed records, so match on the
+        # 獲 prefix (excluding 獲取 "obtain", which is ordinary UI) rather than on the exact glyphs.
+        winner_banner = any(("獲" in t and "取" not in t) or "ご勝" in t for t in toks)
+        # 勝利/失敗 also label event banners; only trust them once the battle HUD is gone. A digit test is useless
+        # here - the mid-match HUD is full of digits (timer, elixir, crowns, player tag).
+        in_battle = "剩餘時間" in joined
+        weak = any(m in joined for m in ("勝利", "失敗")) and not in_battle
+        if not (any(m in joined for m in END_STRONG) or winner_banner or weak):
+            return None, img
 
         # Primary: where the 獲勝者 banner sits. Bottom half = our side, top half = theirs.
         banner_y = None

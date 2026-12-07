@@ -10,4 +10,3 @@ __pycache__/
 runs/*.mp4
 runs/*.jpg
 runs/*.png
-runs/miss-*.jpg

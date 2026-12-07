@@ -522,6 +522,8 @@ def _decide(state, s) -> Optional[dict]:
 # in hand and every rule - SUPPORT, COMBO, CYCLE - replays it. Guarding CYCLE alone was not enough: the card was
 # re-entering through the support path. This is the last gate before a deploy is committed, so it covers every rule.
 _LASTDEPLOY = {"name": None, "t": -1e9}
+_MEMT = {"last": -1e9}      # v9.0: match clock at the last memory check, so a new match clears _RECENT
+_RECENT = []                 # v9.0: the last cards actually deployed (8-card deck, 4-card cycle)
 # v7.26: a deploy-rate budget. Every build measured here plays 11.6-17.2 cards/min; a human plays ~5. Spending each
 # card the moment it is affordable is why elixir never banks into a push that survives a defence - 40-50 deploys of
 # chip damage feed the counterpush. Defence is exempt (a late defence is simply lost tower HP); everything else is
@@ -529,68 +531,21 @@ _LASTDEPLOY = {"name": None, "t": -1e9}
 _RATE = {"log": []}
 
 
-def decide(state, s) -> Optional[dict]:
-    d = _decide(state, s)
-    if not d:
-        return d
-    name = d["card"]["name"]
-    t = float(state.get("elapsed") or 0.0)
-    gap = float(getattr(s, "same_card_gap", 2.0) or 0.0)
-    if t < _LASTDEPLOY["t"] - 5.0:          # new match, elapsed restarted
-        _LASTDEPLOY["name"], _LASTDEPLOY["t"] = None, -1e9
-    if gap and name == _LASTDEPLOY["name"] and (t - _LASTDEPLOY["t"]) < gap:
-        return None
-
-    # --- rate budget -------------------------------------------------------------------------------
-    cap = float(getattr(s, "max_deploys_per_min", 0.0) or 0.0)
-    if cap:
-        is_def = str(d.get("reason", "")).startswith("DEFEND")
-        log = _RATE["log"]
-        log[:] = [(tt, dd) for tt, dd in log if t - tt < 60.0]
-        total = len(log)
-        defends = sum(1 for _, dd in log if dd)
-        if is_def:
-            # defence may exceed the offensive budget, but not without limit - 16/min is still 3x a human
-            if defends >= float(getattr(s, "max_defends_per_min", 16.0)):
-                return None
-        elif total >= cap:
-            return None
-        log.append((t, is_def))
-
-    _LASTDEPLOY["name"], _LASTDEPLOY["t"] = name, t
-    if mem:
-        _RECENT.append(name)
-        if len(_RECENT) > 16:
-            del _RECENT[:8]
-    return d
-
-
-# --- v8.0: corpus placements + one-crown discipline -----------------------------------------------
-# Fitted on 155,706 IL battles. Two things came out of the fit that the bot can actually use:
-#
-#   * Placements. Per-card modal tile for winning teams, converted to screen px with the orientation the data
-#     actually has (team = TOP half: 86.3 % of team plays at y<16, opponent 13.3 %).
-#   * One-crown discipline. 58,263 of 83,045 wins (70 %) finish 1-0, 10,347 are 2-crown and 14,435 are 3-crown.
-#     The winning habit is to take ONE tower and then hold, not to keep trading into a second push.
-#
-# What the fit did NOT give: a rate or tempo rule. Winners and losers play at 8.33 vs 8.23 plays/min, the same
-# 4.0 s median gap, alone-rate 0.49 both, combo-rate 0.444 vs 0.452, defence lag 2.70 vs 2.75 s. Aggregate
-# behaviour does not separate them, which is why every rate-based build (v7.23-v7.26) landed in the same band.
 _CORPUS = None
 _POLICY_NAME = {"Giant": "giant", "Knight": "knight", "Musketeer": "musketeer", "Mini P.E.K.K.A": "mini-pekka",
                 "Archers": "archers", "Minions": "minions", "Spear Goblins": "spear-goblins", "Fireball": "fireball"}
 
 
 def corpus_placement(name):
-    """Back-of-house screen position for a card, from the corpus. None when unfitted."""
+    """Back-of-house screen position for a card, from the 155k-battle fit. None when unfitted."""
     global _CORPUS
     if _CORPUS is None:
         try:
-            import os
             path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data", "policy_il.json")
             with open(path) as fh:
                 _CORPUS = json.load(fh).get("placements", {})
-        except Exception:
+        except Exception as e:                      # a renamed key must not silently disable placements
+            print(f"[corpus] placement fit unavailable: {e}")
             _CORPUS = {}
     key = _POLICY_NAME.get(name)
     if not key or key not in _CORPUS:
@@ -598,27 +553,39 @@ def corpus_placement(name):
     return tuple(_CORPUS[key]["px"])
 
 
-_RECENT = []          # v9.0: the last 4 cards played - an 8-card deck cannot return a card before then
-
-
-def decide(state, s) -> Optional[dict]:          # noqa: F811 - deliberate re-wrap, see below
+def decide(state, s) -> Optional[dict]:
     # v9.0 card-cycle memory. The hand reader reports hand_conf 0.0-0.28, and block 44-45 logs show it calling the
     # same card 6-8 times in ten seconds ("SUPPORT Archers" eight times in 30 s, "DEFEND Minions" five times in
     # 20 s). With an 8-card deck that is impossible: after a card is played you must play four others before it
     # returns. Enforcing that model costs nothing and removes a whole class of wasted elixir.
     mem = float(getattr(s, "cycle_memory", 0.0) or 0.0)
+    t = float(state.get("elapsed") or 0.0)          # the match clock; also the key for resetting the memory
     if mem:
+        # A new match resets elapsed, so a backwards jump means the memory belongs to the previous game.
+        if t < _MEMT["last"] - 5.0:
+            _RECENT.clear()
+        _MEMT["last"] = t
         blocked = set(_RECENT[-int(mem):])
         hand = state.get("hand") or []
         allow = [h for h in hand if h.get("name") not in blocked]
-        if allow and len(allow) < len(hand):
-            state = dict(state)
+        if not allow and hand:
+            # every card blocked: the model has drifted (deck reshuffle, missed deploy, or a bad hand read).
+            # Clearing is safer than freezing - a frozen bot leaks elixir, which is what lost block 45.
+            _RECENT.clear()
+            allow = hand
+        # Mutate the live state dict and restore the hand afterwards: a shallow copy would silently drop the
+        # side effects _decide writes back (state["_hurt"], state["_last_play"], ...).
+        if allow is not hand:
             state["hand"] = allow
-    d = _decide(state, s)
+            d = _decide(state, s)
+            state["hand"] = hand
+        else:
+            d = _decide(state, s)
+    else:
+        d = _decide(state, s)
     if not d:
         return d
     name = d["card"]["name"]
-    t = float(state.get("elapsed") or 0.0)
     gap = float(getattr(s, "same_card_gap", 2.0) or 0.0)
     if t < _LASTDEPLOY["t"] - 5.0:
         _LASTDEPLOY["name"], _LASTDEPLOY["t"] = None, -1e9
@@ -658,4 +625,8 @@ def decide(state, s) -> Optional[dict]:          # noqa: F811 - deliberate re-wr
         log.append((t, is_def))
 
     _LASTDEPLOY["name"], _LASTDEPLOY["t"] = name, t
+    if mem:
+        _RECENT.append(name)
+        if len(_RECENT) > 16:
+            del _RECENT[:8]
     return d
