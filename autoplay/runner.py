@@ -68,6 +68,10 @@ class Runner:
         self.sen = Senses(deck_png=os.path.join(os.path.dirname(__file__), "deck1.png"))
         self.deploys = 0
         self.deploy_attempts = 0
+        self.deploy_rejections = {"card_rest": 0, "learned_floor": 0,
+                                  "affordability_margin": 0, "selection_failed": 0}
+        self.low_conf_decisions = 0
+        self._last_deploy_reject = None
         self._fails = {}          # consecutive deploy failures per card name (drives the escalating rest)
         self._name_need = {}      # per-CARD elixir floor below which the game refused a play (learned)
         self.elix_gen = self.elix_spent = self.elix_leak = 0.0
@@ -542,6 +546,10 @@ class Runner:
             return
         print(f"  deploys: confirmed hand={b['hand']} elixir={b['elixir']} | retried={b['retried']} "
               f"gaveup={b['gaveup']} unknown={b['unknown']} unaffordable={b['unaffordable']}")
+        r = self.deploy_rejections
+        print(f"  rejected: card_rest={r.get('card_rest', 0)} learned_floor={r.get('learned_floor', 0)} "
+              f"affordability_margin={r.get('affordability_margin', 0)} "
+              f"selection_failed={r.get('selection_failed', 0)}")
 
     def elixir_report(self):
         if not self.elix_gen:
@@ -807,6 +815,7 @@ class Runner:
             just missed. There is no drag fallback: tap-tap is the only modality (drag was removed on request).
         """
         slot = card["slot"]
+        self._last_deploy_reject = None
         nx, ny = SLOTS[slot - 1]
         x, y = card.get("x", nx), card.get("y", ny)
         # Affordability guard. Every un-playable card in the logs was a 3-cost Knight attempted at 3.1-5.3
@@ -814,6 +823,7 @@ class Runner:
         # play with no feedback. Only attempt when there is a margin, and rest a card that failed twice.
         now = time.time()
         if self._card_rest.get(card["name"], 0) > now:
+            self._last_deploy_reject = "card_rest"
             return False
         # LEARNED COST FLOOR. A "no spend" means the game refused the play, and the usual cause is that the card
         # costs MORE than the hand reader believes (measured: every failure was labelled "Minions" 3 at ~3.7
@@ -822,6 +832,7 @@ class Runner:
         e = self._pre_elixir
         _need = self._name_need.get(card["name"], 0.0)
         if _need and e is not None and e < _need:
+            self._last_deploy_reject = "learned_floor"
             return False
         # Opening window: use a smaller margin so the first card goes down while we still have elixir. The 0.45
         # margin exists because the bar reads with ~0.5 error, but at 0-20 s the cost of not playing (conceding
@@ -835,6 +846,7 @@ class Runner:
         _base_margin = getattr(self.strategy, "opening_margin", 0.15) if _open_s and _el < _open_s else 0.45
         margin = _base_margin if getattr(self, "_mult", 1.0) <= 1.0 else 0.28
         if e is not None and e < card["cost"] + margin:
+            self._last_deploy_reject = "affordability_margin"
             return False
         gap = (1.15 / self._mult) - (time.time() - self._slot_used.get(slot, 0.0))
         if gap > 0:
@@ -868,6 +880,7 @@ class Runner:
                       f"sat={card.get('sat')} val={card.get('val')} elixir={self._pre_elixir}")
             return True
         self._pending = None
+        self._last_deploy_reject = "selection_failed"
         print(f"    [deploy] {card['name']} slot {slot}: all attempts failed")
         return False
 
@@ -973,6 +986,11 @@ class Runner:
             if st.get("elixir") is not None:
                 self._elix_last = st["elixir"]
                 self._elix_t = time.time()
+            hand = st.get("hand") or []
+            gap = st.get("hand_gap")
+            if (hand and all(h.get("amb", False) for h in hand)) or (
+                    gap is not None and float(gap) < 0.15):
+                self.low_conf_decisions += 1
             self._mult = mult
             _now = time.time()
             if os.environ.get("CRA_PROBE") == "1" and _now - getattr(self, "_last_status", 0) >= 8.0:
@@ -1041,8 +1059,12 @@ class Runner:
                 self._pre_elixir = st.get("elixir")
                 self._pre_elixir_conf = st.get("elixir_conf")
                 _t_dep = time.time()
-                if self.deploy(act["card"], act["target"]):
+                deployed = self.deploy(act["card"], act["target"])
+                if deployed:
                     self.elix_spent += float(act["card"]["cost"])     # definitive: the card was consumed
+                else:
+                    reason = self._last_deploy_reject or "unknown"
+                    self.deploy_rejections[reason] = self.deploy_rejections.get(reason, 0) + 1
                 self.deploy_attempts += 1
                 if os.environ.get("CRA_PROBE") == "1":
                     # before-list from the SAME detector the audit uses, on the decision frame. Using the
@@ -1135,6 +1157,8 @@ class Runner:
                 res["strategy"] = self.strategy.version
                 res["deploys"] = self.deploys
                 res["deploy_attempts"] = self.deploy_attempts
+                res["deploy_rejections"] = dict(self.deploy_rejections)
+                res["low_conf_decisions"] = self.low_conf_decisions
                 res["defends"] = self.defends
                 res["log"] = log
                 if videos:
@@ -1200,6 +1224,9 @@ class Runner:
             self.ind_before = []
             self.ind_shift = []
             self.deploy_attempts = 0      # per-match: the summary was reporting a cumulative count (20,41,80,102,130)
+            self.deploy_rejections = {"card_rest": 0, "learned_floor": 0,
+                                      "affordability_margin": 0, "selection_failed": 0}
+            self.low_conf_decisions = 0
             self.elix_gen = self.elix_spent = self.elix_leak = 0.0
             self._elix_last = None
             self._elix_t = None
