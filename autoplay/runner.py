@@ -27,6 +27,36 @@ def verbose_unknown(st):
     return False
 
 
+# --- result-screen predicates -------------------------------------------------------------------
+# Kept at module level so they can be exercised against the recorded end screens in runs/results.jsonl
+# without a device attached. "確定" and "繼續" are deliberately NOT markers: they appear mid-match on tip
+# bubbles, the trophy-milestone panel and chest popups, which is how matches were booked as finished at
+# 48-57 s with 6-8 deploys against wins that run the full 141-174 s.
+END_MARKERS = ("對戰結束", "再來一局", "再來一場", "平局")
+WEAK_MARKERS = ("勝利", "失敗")
+BATTLE_HUD = "剩餘時間"
+
+
+def is_winner_banner(tok: str) -> bool:
+    """The winner banner, tolerant of the usual OCR damage.
+
+    獲勝者 is recorded as 獲塍者 / 獲勝責 / 獲勝煮 / ご勝者 / 獲勝百 / 獲勝貴. Match those banner shapes, but
+    do not accept every token containing 獲: 獲取/獲得 ("obtain") are ordinary reward-screen text.
+    """
+    return any(marker in tok for marker in ("獲勝", "獲塍", "ご勝"))
+
+
+def is_result_screen(toks) -> bool:
+    joined = " ".join(toks)
+    if any(m in joined for m in END_MARKERS):
+        return True
+    if any(is_winner_banner(t) for t in toks):
+        return True
+    # 勝利/失敗 also label event banners; only trust them once the battle HUD is gone. A digit test is useless
+    # here - the mid-match HUD is full of digits (timer, elixir, crowns, player tag).
+    return any(m in joined for m in WEAK_MARKERS) and BATTLE_HUD not in joined
+
+
 class Runner:
     DISMISS = ("確定", "繼續", "領取", "收集", "下一步", "關閉", "稍後", "OK")
 
@@ -134,16 +164,14 @@ class Runner:
         lines = ocr(path)
         toks = [t["text"] for t in lines]
         joined = " ".join(toks)
-        # The end screen differs by locale and by win/loss: accept any of the markers a result screen can
-        # carry, otherwise a win can be missed and the series silently restarts.
-        RESULT_MARKERS = ("確定", "獲勝者", "勝利", "失敗", "再來一局", "平局", "繼續")
-        if not any(m in joined for m in RESULT_MARKERS):
+        if not is_result_screen(toks):
             return None, img
 
-        # Primary: where the 獲勝者 banner sits. Bottom half = our side, top half = theirs.
+        # Primary: where the winner banner sits. Bottom half = our side, top half = theirs. Match the shape, not
+        # the exact glyph: the banner OCRs as 獲勝者 / 獲塍者 / 獲勝責 / ご勝者 / 獲勝百 in the recorded screens.
         banner_y = None
         for t in lines:
-            if "獲勝者" in t["text"]:
+            if is_winner_banner(t["text"]):
                 banner_y = int((t["y0"] + t["y1"]) / 2)
                 break
         gold_top, gold_bottom = self.crowns(img)
@@ -1113,8 +1141,11 @@ class Runner:
         """Press 確定 / 再來一場 until we are back in the lobby. A stale result screen is what produced the
         1-deploy and 5-deploy "losses": the bot read the previous match's verdict as its own."""
         try:
-            p = self.snap("runs/stale.png")
-            toks = ocr(p)
+            # snap() RETURNS the frame and saves it only as a side effect; passing the return value to ocr() is
+            # what raised "expected str, bytes or os.PathLike object, not ndarray" and left the bot parked on the
+            # result screen for whole matches (0 deploys, 100 % elixir leaked). Save, then OCR the path.
+            self.snap("runs/stale.png")
+            toks = ocr("runs/stale.png")
             for t in toks:
                 if t["text"] in ("確定", "再來一場"):
                     x = int((t["x0"] + t["x1"]) / 2)
