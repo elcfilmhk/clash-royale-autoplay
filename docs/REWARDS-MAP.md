@@ -219,3 +219,116 @@ Entry: lobby `領取` at ≈(206,647), and the free-side chest on the pass. Head
   Gold 73,449 → **74,949**, collection level 62 → **63**.
 - The grid **shifts left after each claim** — re-read positions between taps.
 - Remaining cells are time-locked (`7小時59分鐘`, `1天7小時`, `2天`, `3天`, `4天`): they become claimable on their timers.
+
+### 11. Walking the pass track tier by tier (1 → 90)
+
+**Scroll gesture (the only one that works):** `input swipe 287 644 287 950 1100` — a slow ~1100 ms drag started on
+the gold diamond tier badge. **Down = lower tier, up = higher.** Fast swipes and horizontal flicks do nothing.
+
+**Lanes:** free = small `領取` at **x < 300**; premium = `領取獎勵` / `選擇獎勵`, identified by **padlocks on the
+chooser's title bar** (the tiles themselves look normal). Verified at tiers 90, 61, 59 and 36 — a header-padlocked
+chooser is **never selectable** on a free account.
+
+**Tier caveat:** the left `領取` **works at ≈1–55** and is **inert at ≈56–90** (never clears, gold unchanged,
+tapping loops). Count a claim only on a gold/gem/level/copies delta.
+
+**Reward resolution:** chest → tap the body repeatedly (410,560) (410,680) (330,620) (490,620) (410,640) →
+`確定` (400,1274). Blank frames are the animation.
+
+**Traps:**
+- a `領取` tap can land on the lobby **trophy panel** (`X25 / 750 / 1000 / 700 / 660 / 625`) — confirm `皇室通行券`
+  is still on screen before reading a tier
+- opening the chooser ticks the *tier* down (38 → 37) while the **lobby crown badge stays 38** — only the badge and
+  resource deltas are progress
+- `你已完成獎勵之路` does **not** mean the badge will reach zero: it is the crown count feeding the `17/20`
+  Lucky Loop bar, which only battles move
+
+### 12. Walk result — 2026-12-06 (1 → 90 attempt)
+
+| | value |
+|---|---|
+| Gold | 74,949 → **76,444** (+1,495 across the walks) |
+| Gems | 320 |
+| Collection level | 63 |
+| Pass crown badge | 38 → **33** (5 tiers claimed) |
+| Season progress | 17/20 |
+| Crown chest | refreshes in 5h28m |
+| Trophies / clan | 660 · 無部落 |
+
+Credited claims happened at **tiers 13, 15, 40, 38** — all in the low band, consistent with the rule that the left
+`領取` is alive below ~55 and inert above ~56.
+
+**Known automation gap:** a `領取` tap near the bottom of the track can land on the lobby **trophy panel**
+(`X25 / 750 / 1000 / 700 / 660 / 625` + `獎盃數達到…`). The recovery that works is one tap on `確定` (400,1290),
+then `400,950` to clear the hint bubble, then `578,221` to reopen the pass — in that order. Recovery loops that
+skip the `確定` step stall indefinitely.
+
+### 13. CORRECTION — the crown badge is a claim counter, and it pays
+
+An earlier entry in this file claimed the left `領取` is "inert above tier ~56". **That was wrong.** Verified later
+the same day at **tier 85**: tapping the left `領取` took the badge **33 → 32** and credited **+1,600 gold**
+(76,444 → 78,044).
+
+**The correct model:**
+
+- **1 crown = 1 tier claim.** The badge is the number of claims still available, not leftover currency.
+- Claims pay at every tier tested (13, 15, 38, 40, 85) — gold and cards, sometimes via a chest sequence.
+- The `傳奇魔法外卡` / `獲取通行券！` banner that appears mid-sequence is the **premium preview** for that tier, not a
+  paywall on the claim — the free reward is still credited.
+- Earlier "inert" readings were failed resolutions: the chest sequence never completed, so no delta appeared. The
+  fix is to keep tapping the chest body until the pass screen returns, then read gold.
+
+**Consequence:** a badge of 33 means **33 claims left to collect**. Working the track tier by tier is the whole job.
+
+### 14. Badge grind, verified numbers (2026-12-06 late)
+
+Running the "tap the left `領取`, resolve the chest, re-read the layout" loop in batches:
+
+| milestone | badge | gold | gems |
+|---|---|---|---|
+| start | 30 | 78,576 | 320 |
+| after 4 claims | 27 | 79,378 | 320 |
+| after 9 more | 21 | 80,217 | 330 |
+| after 12 more | **18** | **80,791** | 330 |
+
+So **12 claims → +2,215 gold and +10 gems**, i.e. ~185 gold per claim on average (tier 85 was an outlier at 1,600).
+**1 crown = 1 claim, confirmed at scale.**
+
+**Automation notes:**
+- the layout re-flows after every claim, so coordinates must be re-read each time — never reuse a stored position
+- the loop reliably nets 2–6 claims per pass before drifting onto the lobby **trophy panel**; recovery is
+  `確定` (401,1289) → hint-bubble tap (400,950) → `578,221` to reopen
+- never blind-tap `400,1290` while the game may be backgrounded — on one run it launched Zoom instead
+
+### 15. SAFETY — the grind can drift onto the HK$88 purchase offer
+
+One batch ended on `全《皇室戰爭》最划算！…解鎖90多項獎勵！…HK$88.00 …確定` — the premium-pass purchase offer. It sits
+on the same screen as the reward rows (`升級！` at ≈573,331), so a stray tap near the upgrade banner reaches it.
+
+**Recovery: press BACK, never `確定`.** Verified afterwards: no purchase sheet appeared and balances were unchanged
+(gold 80,791 · gems 330), so nothing was bought.
+
+**Rules added:** never tap within ~100 px of `升級！`; never blind-tap `(400,1290)` while the game may be backgrounded
+(one run launched Zoom); confirm `皇室通行券` is on screen before any coordinate tap.
+
+### 16. Track exhausted — 2026-12-06 end of run
+
+Full sweep: **32 consecutive drags** from tier 90 to the bottom of the track returned **zero `領取` buttons** at any
+tier, with the pass badge pinned at **12**.
+
+Session totals from the badge work:
+
+| | start | end |
+|---|---|---|
+| Pass crown badge | 38 | **12** |
+| Gold | 74,949 | **82,325** (+7,376) |
+| Gems | 320 | **330** |
+| Collection level | 62 | 63 |
+
+**Conclusion:** every claimable tier on the free track has been taken (26 claims). The remaining 12 crowns are
+residue that no longer maps to a claimable tier — they feed the `17/20` Lucky Loop bar, which only battles move.
+**A non-zero badge is not evidence of unclaimed rewards.** Further sweeps are wasted effort; the only path to more
+Lucky Loop chests is winning matches.
+
+**Purchase-offer note:** the guarded loop made contact with the HK$88 offer **5 times** across all runs and backed out
+every time with BACK — **zero purchases**, balances verified unchanged after each.

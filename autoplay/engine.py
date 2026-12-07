@@ -1,3 +1,4 @@
+import json
 import os
 """Decision engine: interprets a Strategy against a Senses state."""
 from typing import Optional
@@ -8,9 +9,20 @@ _HOLD = {"start": None, "last": 0.0}   # when the win-condition hold began, so i
 
 
 def clear_of_towers(x: int) -> int:
+    """Move a deploy off a tower WITHOUT pushing it into the map corner.
+
+    Block 43 logged SUPPORT placing Musketeer, Archers, Minions and Mini P.E.K.K.A at x=695-724 - the far right
+    edge - because a unit walking at x=640 is inside 85 px of the 620 tower and the old rule answered "tx + 85",
+    i.e. further out. A card dropped at the corner walks the length of the arena before it joins the push, so the
+    support arrives alone and dies. When both sides of the tower are legal, take the one nearer the lane centre.
+    """
     for tx in TOWER_X:
         if abs(x - tx) < 85:
-            return tx + 85 if x >= tx else tx - 85
+            out = tx + 85 if x >= tx else tx - 85
+            inw = tx - 85 if x >= tx else tx + 85
+            if 60 <= out <= 740 and 60 <= inw <= 740:
+                return inw if abs(inw - 400) <= abs(out - 400) else out
+            return max(60, min(740, out if 60 <= out <= 740 else inw))
     return max(60, min(740, x))
 
 
@@ -70,9 +82,11 @@ def _cluster(points, radius):
 
 
 _LANE = {"flip": 0}
+# v7.24: remember the last card the CYCLE rule played, so it cannot dump the same one back-to-back.
+_LAST = {"name": None, "t": -1e9}
 
 
-def decide(state, s) -> Optional[dict]:
+def _decide(state, s) -> Optional[dict]:
     """Return {card, target, reason} or None."""
     e = state["elixir"]
     hand = state["hand"]
@@ -415,7 +429,10 @@ def decide(state, s) -> Optional[dict]:
     # Elixir arrives 1x/2x/3x as the match clock runs; the cycle threshold is a share of the bar, so scale it
     # with the rate or the bot keeps hoarding while the opponent doubles up.
     _m = state.get("elixir_mult", 1.0) or 1.0
-    _thresh = s.cycle_at / _m
+    # A doubled bar must not halve the threshold below the card we are about to play: cycle_at 3.0 / 2 = 1.5
+    # meant the bot "cycled" at 1.5 elixir with a 3-cost Minions in hand, which is how block 40 logged 45 deploys
+    # and elixir spent 192% of what it generated. The floor is the card cost plus a small buffer.
+    _thresh = max(s.cycle_at / _m, float(cheapest["cost"]) + 0.5)
     # Opening: inside the first opening_seconds the bot deploys as soon as the cheapest card is affordable.
     # Waiting for a near-full bar at 0-20 s is what produced the 7-deploy, 0-damage losses: the opponent's
     # first push lands while we are still holding elixir, and the match is decided before the cycle starts.
@@ -462,6 +479,16 @@ def decide(state, s) -> Optional[dict]:
                     and e < (9.4 if _m2 < 2 else 9.9)):
                 return None
             _HOLD["start"] = None
+        # v7.24: a mono-repeat is not a cycle. Prefer any other affordable card, and refuse to re-enter
+        # inside cycle_min_gap seconds of the previous cycle deploy (defence is resolved earlier and is unaffected).
+        _gap = float(getattr(s, "cycle_min_gap", 0.0) or 0.0)
+        if _gap and (_elapsed - _LAST["t"]) < _gap:
+            return None
+        _alt = [h for h in hand if h["cost"] <= e and h["name"] != _LAST["name"]]
+        if _alt:
+            cheapest = min(_alt, key=lambda h: h["cost"])
+        _LAST["name"] = cheapest["name"]
+        _LAST["t"] = _elapsed
         target = getattr(s, "cycle_target", SAFE)
         why = f"{'OPENING ' if _opening else ''}CYCLE at {e} elixir"
         # v6.9: placement by role instead of one constant. A tank is worth sending to the bridge; a
@@ -487,3 +514,128 @@ def decide(state, s) -> Optional[dict]:
         return {"card": cheapest, "target": target, "reason": why}
 
     return None
+
+
+# --- v7.25: the same card cannot be deployed twice in a row --------------------------------------
+# Block 41 logged "SUPPORT Minions" six times in ten seconds (t=187.8 189.2 193.7 198.4 199.4 200.9) on 4.45
+# elixir. The hand reader reports hand_conf as low as 0.0-0.28, so after a deploy it still believes that slot is
+# in hand and every rule - SUPPORT, COMBO, CYCLE - replays it. Guarding CYCLE alone was not enough: the card was
+# re-entering through the support path. This is the last gate before a deploy is committed, so it covers every rule.
+_LASTDEPLOY = {"name": None, "t": -1e9}
+_MEMT = {"last": -1e9}      # v9.0: match clock at the last memory check, so a new match clears _RECENT
+_RECENT = []                 # v9.0: the last cards actually deployed (8-card deck, 4-card cycle)
+# v7.26: a deploy-rate budget. Every build measured here plays 11.6-17.2 cards/min; a human plays ~5. Spending each
+# card the moment it is affordable is why elixir never banks into a push that survives a defence - 40-50 deploys of
+# chip damage feed the counterpush. Defence is exempt (a late defence is simply lost tower HP); everything else is
+# rationed inside a rolling 60 s window.
+_RATE = {"log": []}
+
+
+_CORPUS = None
+_POLICY_NAME = {"Giant": "giant", "Knight": "knight", "Musketeer": "musketeer", "Mini P.E.K.K.A": "mini-pekka",
+                "Archers": "archers", "Minions": "minions", "Spear Goblins": "spear-goblins", "Fireball": "fireball"}
+
+
+def corpus_placement(name):
+    """Back-of-house screen position for a card, from the 155k-battle fit. None when unfitted."""
+    global _CORPUS
+    if _CORPUS is None:
+        try:
+            path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data", "policy_il.json")
+            with open(path) as fh:
+                _CORPUS = json.load(fh).get("placements", {})
+        except Exception as e:                      # a renamed key must not silently disable placements
+            print(f"[corpus] placement fit unavailable: {e}")
+            _CORPUS = {}
+    key = _POLICY_NAME.get(name)
+    if not key or key not in _CORPUS:
+        return None
+    return tuple(_CORPUS[key]["px"])
+
+
+def decide(state, s) -> Optional[dict]:
+    # v9.0 card-cycle memory. The hand reader reports hand_conf 0.0-0.28, and block 44-45 logs show it calling the
+    # same card 6-8 times in ten seconds ("SUPPORT Archers" eight times in 30 s, "DEFEND Minions" five times in
+    # 20 s). With an 8-card deck that is impossible: after a card is played you must play four others before it
+    # returns. Enforcing that model costs nothing and removes a whole class of wasted elixir.
+    mem = float(getattr(s, "cycle_memory", 0.0) or 0.0)
+    t = float(state.get("elapsed") or 0.0)          # the match clock; also the key for resetting the memory
+
+    # A new match resets `elapsed` to 0. Every clock-based guard below compares against a stored timestamp, and
+    # carrying those across matches means the FIRST match poisons every later one: `_LAST["t"]` of 182 s makes
+    # "elapsed - _LAST[\"t\"] < cycle_min_gap" true for the whole of the next game, so CYCLE never fires again.
+    # Reset all of them together, as soon as the clock goes backwards.
+    if t < _MEMT["last"] - 5.0:
+        _RECENT.clear()
+        _LAST["name"], _LAST["t"] = None, -1e9
+        _LASTDEPLOY["name"], _LASTDEPLOY["t"] = None, -1e9
+        _RATE["log"].clear()
+        _HOLD["start"] = None
+    _MEMT["last"] = t
+
+    if mem:
+        blocked = set(_RECENT[-int(mem):])
+        hand = state.get("hand") or []
+        allow = [h for h in hand if h.get("name") not in blocked]
+        if not allow and hand:
+            # every card blocked: the model has drifted (deck reshuffle, missed deploy, or a bad hand read).
+            # Clearing is safer than freezing - a frozen bot leaks elixir, which is what lost block 45.
+            _RECENT.clear()
+            allow = hand
+        # Mutate the live state dict and restore the hand afterwards: a shallow copy would silently drop the
+        # side effects _decide writes back (state["_hurt"], state["_last_play"], ...).
+        if allow is not hand:
+            state["hand"] = allow
+            d = _decide(state, s)
+            state["hand"] = hand
+        else:
+            d = _decide(state, s)
+    else:
+        d = _decide(state, s)
+    if not d:
+        return d
+    name = d["card"]["name"]
+    gap = float(getattr(s, "same_card_gap", 2.0) or 0.0)
+    if t < _LASTDEPLOY["t"] - 5.0:
+        _LASTDEPLOY["name"], _LASTDEPLOY["t"] = None, -1e9
+    if gap and name == _LASTDEPLOY["name"] and (t - _LASTDEPLOY["t"]) < gap:
+        return None
+    reason = str(d.get("reason", ""))
+    is_def = reason.startswith("DEFEND")
+
+    # one-crown discipline: a destroyed tower leaves the list, so fewer than two enemy towers means we already
+    # hold a tower. From that point the game is won by defending it, not by trading into a second push.
+    if getattr(s, "one_crown_hold", False) and not is_def:
+        tw = state.get("enemy_towers") or []
+        if len([b for b in tw if b.get("w")]) < 2:
+            return None
+
+    # defence must answer the threat where it is; everything else uses the corpus placement
+    # Only PUSH and CYCLE take the corpus position. SUPPORT/COMBO must land where the push actually is - the
+    # modal Musketeer tile is (419,1166), the back wall, which is right for a fresh cycle and useless as support.
+    if (getattr(s, "use_corpus_placement", False) and not is_def
+            and (reason.startswith("PUSH") or reason.startswith("CYCLE") or reason.startswith("OPENING"))):
+        px = corpus_placement(name)
+        if px:
+            d["target"] = px
+            d["reason"] = reason + f" [corpus {px[0]},{px[1]}]"
+
+    cap = float(getattr(s, "max_deploys_per_min", 0.0) or 0.0)
+    if cap:
+        log = _RATE["log"]
+        log[:] = [(tt, dd) for tt, dd in log if t - tt < 60.0]
+        total = len(log)
+        defends = sum(1 for _, dd in log if dd)
+        if is_def:
+            if defends >= float(getattr(s, "max_defends_per_min", 16.0)):
+                return None
+        elif total >= cap:
+            return None
+        log.append((t, is_def))
+
+    _LASTDEPLOY["name"], _LASTDEPLOY["t"] = name, t
+    if mem:
+        _RECENT.append(name)
+        if len(_RECENT) > 16:
+            del _RECENT[:8]
+    return d
