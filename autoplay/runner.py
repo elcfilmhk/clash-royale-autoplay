@@ -534,8 +534,10 @@ class Runner:
             print(f"    [place] audit failed: {e}")
 
     def deploy_report(self):
-        self.deploys = max(self.deploys, self.deploy_attempts)   # the match summary reads this
         b = self.played_by
+        # Match results count confirmed plays, not decisions. A decision can be rejected as unaffordable,
+        # retried, or abandoned without spending elixir.
+        self.deploys = int(b["hand"]) + int(b["elixir"])
         if not any(b.values()):
             return
         print(f"  deploys: confirmed hand={b['hand']} elixir={b['elixir']} | retried={b['retried']} "
@@ -1060,9 +1062,10 @@ class Runner:
                 time.sleep(0.25)
             else:
                 time.sleep(0.25)
-        if spends and verbose:
-            print(f"  deploys/min: {len(spends) / ((time.time()-t0)/60):.1f}")
         self.deploy_report()
+        if verbose:
+            print(f"  deploys/min: {self.deploys / ((time.time()-t0)/60):.1f} "
+                  f"(confirmed; attempts={len(spends)})")
         self.elixir_report()
         self.indicator_report()
         # self.placement_report()   # unit-spawn audit: cannot see ~half the spawns, kept for reference only
@@ -1130,6 +1133,7 @@ class Runner:
             if res:
                 res["strategy"] = self.strategy.version
                 res["deploys"] = self.deploys
+                res["deploy_attempts"] = self.deploy_attempts
                 res["defends"] = self.defends
                 res["log"] = log
                 if videos:
