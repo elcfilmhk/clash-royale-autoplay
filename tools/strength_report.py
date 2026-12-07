@@ -47,27 +47,66 @@ def load(path, last=None):
     return rows[-last:] if last else rows
 
 
-def resolve_our_ratings(rows, anchor=None):
-    """Return one rating per row, using stored lobby reads before an explicit fallback anchor.
+MAX_PLAUSIBLE_DELTA = 100     # a single ladder match cannot move your rating further than this
 
-    Missing stored ratings stay unknown unless the caller supplied `--anchor`. That fallback is reported by the
-    CLI; it is never silently applied and never inferred from opponent trophies.
+
+def _plausible_delta(raw):
+    """A per-match trophy delta as an int, or None.
+
+    The dataset already contains a -3096 row: the delta is OCR'd off the result banner, and a misread produced
+    five digits. Left in, it poisons the rating chain for every later row.
+    """
+    if raw is None or isinstance(raw, bool):
+        return None
+    t = str(raw).strip().replace("+", "")
+    if not t.lstrip("-").isdigit():
+        return None
+    v = int(t)
+    return v if abs(v) <= MAX_PLAUSIBLE_DELTA else None
+
+
+def resolve_our_ratings(rows, anchor=None):
+    """Return one rating per row. A stored lobby read is a SERIES ANCHOR, not a per-row rating.
+
+    Rows store the lobby reading taken at series start, so using it directly makes our rating look frozen at 720
+    for the whole series while it actually fell to ~620 - which quietly flatters every opponent gap. Each stored
+    reading re-anchors the chain; between anchors the rating moves by the recorded deltas. An implausible or
+    missing delta breaks the chain until the next anchor rather than silently carrying a stale value.
     """
     ratings = []
-    stored = fallback = unknown = 0
+    stored = fallback = unknown = carried = 0
+    current = None
+    last_anchor = None
     for row in rows:
         value = row.get("our_trophies")
         if isinstance(value, bool) or not isinstance(value, int) or not CUP_MIN <= value <= CUP_MAX:
             value = None
         if value is not None:
             stored += 1
-        elif anchor is not None:
-            value = anchor
+            # Re-anchor only when the stored reading CHANGES. The runner writes the same series-start number on
+            # every row, so re-anchoring on every row pinned our rating at 720 for the whole series and made every
+            # opponent look weaker than they were.
+            if value != last_anchor:
+                current = value
+                last_anchor = value
+        elif current is None and anchor is not None:
             fallback += 1
+            current = anchor
+        elif current is not None:
+            carried += 1
         else:
             unknown += 1
-        ratings.append(value)
-    return ratings, {"stored": stored, "fallback": fallback, "unknown": unknown}
+        ratings.append(current)
+        raw = row.get("trophy_delta")
+        d = _plausible_delta(raw)
+        if current is not None:
+            if d is not None:
+                current += d
+            elif raw is None:
+                pass          # no delta recorded: the rating simply did not move in any way we can name
+            else:
+                current = None  # a delta that contradicts the record (e.g. -3096) breaks the chain
+    return ratings, {"stored": stored, "fallback": fallback, "unknown": unknown, "carried": carried}
 
 
 def main():

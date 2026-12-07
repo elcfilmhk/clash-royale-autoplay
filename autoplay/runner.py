@@ -1275,8 +1275,11 @@ class Runner:
                       f"(threshold 8) - the threat gate is not winning the priority race")
             res["duration_s"] = round(_dur, 1)          # so a starved match is visible in results.jsonl
             res["opp_trophies"] = getattr(self, "_opp_trophies", None)
+            # Our rating AT THE START of this match, not the series anchor. Copying the series-start number onto
+            # every row froze it at 720 while it actually fell to ~620, so the strength report compared opponents
+            # against a rating we no longer had and every loss looked worse than it was.
             res["our_trophies"] = getattr(self, "_our_trophies", None)
-            res["our_trophies_source"] = "lobby_series_start" if res["our_trophies"] is not None else None
+            res["our_trophies_source"] = "lobby_tracked" if res["our_trophies"] is not None else None
             _row = {k: v for k, v in res.items() if k != "log"}
             # crowns are the honest damage measure; "gold ours/theirs" is a crown-pixel count, not damage
             try:
@@ -1284,6 +1287,14 @@ class Runner:
             except Exception:
                 pass
             _append_jsonl(RESULT_LOG, _row)
+            # advance the tracked rating by the delta this match actually produced (0 when unreadable)
+            _d = res.get("trophy_delta")
+            try:
+                _dv = int(str(_d).replace("+", "")) if _d is not None else 0
+                if abs(_dv) <= 100 and getattr(self, "_our_trophies", None) is not None:
+                    self._our_trophies += _dv
+            except (TypeError, ValueError):
+                pass
             self.deploys = self.defends = 0
             self.place_n = self.place_unseen = self.place_lane = self.place_depth = 0
             self.place_err = []
