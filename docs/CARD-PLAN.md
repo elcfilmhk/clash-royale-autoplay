@@ -6,9 +6,13 @@ RoyaleFish's `league_decks_web.json`; collection: `data/collection.json`).
 
 ## 1. Where the account is
 
-Owned (from the deck the bot plays): **Knight, Firecracker, Minions, Arrows, Fireball, Giant, MiniPekka,
-Valkyrie**. A battle hand also showed **Musketeer**, so the collection is probably larger than 8 — update
-`data/collection.json` from the Collection screen (level + copies) and re-run the planner.
+The collection snapshot is reconciled as of **2026-12-07**: `data/collection.json` contains all **19/124**
+owned cards with level, copy counter and Chinese name. The live in-game deck is:
+
+> Knight · Archers · Minions · Spear Goblins · Fireball · Giant · Mini P.E.K.K.A · Musketeer
+
+H4 is complete. The historical simulator `OUR_DECK` still names Firecracker for reproducibility, but
+`data/decks.json -> current-ladder` is the production deck.
 
 Meta decks: **358** loaded. The closest deck to this collection is **4 cards away**:
 
@@ -63,45 +67,33 @@ re-run after any collection change so the "closest deck" stays honest.
 ## 5. Honest limits
 
 - The meta list is **Nov 2026**; by the time the four unlocks happen it may have drifted. Re-run `--refresh`.
-- Card levels in `collection.json` are `null` until we read them from the game, so the gold estimate is a
-  floor, not a forecast.
+- Copy counters and levels are now reconciled, but the Nov-2026 meta list still ages and the available gold
+  remains a floor for the full upgrade path.
 - The planner optimises "fewest unlocks to a meta deck", not "strongest deck for our skill". A deck we can
   actually pilot (see the simulator results: simple cycle policies beat elaborate ones) may beat a
   technically-meta deck we play badly.
 
 
-## Reading levels off the game (status 2026-12-04)
+## Reading levels off the game (status 2026-12-07)
 
 | step | tool | state |
 |---|---|---|
-| levels + copy counts | `tools/read_collection.py` (Apple Vision OCR) | **works** — 6/6 cards on the deck view, `1級` / `25/4` tokens parsed |
-| card identity | `tools/label_cards.py` (numbered contact sheet → `data/card_labels.json`) | built, needs one pass over real crops |
-| writing `data/collection.json` | `read_collection.py --write` | wired, waiting on identity |
+| levels + copy counts | `tools/read_collection.py` (Apple Vision OCR) | works; all visible counters parsed |
+| card identity | full-tile ORB matching + deck-screen cross-check | works for the measured set |
+| writing `data/collection.json` | manual reconciliation from the measured census | complete for all 19 owned cards |
 
-**Blocker:** driving the game UI to the full Collection grid from a script is unreliable on this build — two
-attempts started unintended ladder matches (both played out and are in `runs/results.jsonl`), and the collection
-sub-views (tower troops, "unlock at arena N") are easy to land in by accident. The safe path is a human-opened
-Collection screen or a screenshot: drop a capture in `shots/`, run `read_collection.py --image <path>`, then one
-labelling pass.
-
-Numbers we do have: the deck screen shows per-card levels, and the deck itself is Knight 3 · Firecracker 3 ·
-Minions 3 · Arrows 3 · Fireball 4 · Giant 5 · Mini P.E.K.K.A 4 · Valkyrie 4.
+The safe path used: open 收藏 manually, capture two contiguous screenshots, OCR levels/copies, identify full
+card tiles by ORB, and cross-check the eight deck cards against 牌組.
 
 
-## What the account actually owns (read live 2026-12-04)
+## What the account actually owns (read live 2026-12-07)
 
-Correction to an earlier reading in this session: the grid badges OCR as `1級`/`3級`, but the **card detail
-popup says `11級` / `13級`** — Vision drops the leading `1` on the badge. The account's cards are **level 11-13**,
-not level 1-3, and the earlier "all level 1-3" note was an OCR artifact, not a finding.
+The collection and deck files now agree on the owned set and levels.
 
-- **Cards collected: 10 of 123** (`已收集：10/123` in 我的牌庫 / card library).
-- Full library, resolved by ORB matching against RoyaleAPI card art (`tools/match_cards.py`): Knight, Archers,
-  Goblins, Minions, Arrows, Giant, Musketeer, Mini P.E.K.K.A, Goblin Hut, Fireball — levels 1-3 (see
-  `docs/UPGRADE-PLAN.md`).
-- **Still open, and it matters:** the engine's `DECK` lists Firecracker and Valkyrie, and **neither is owned**.
-  The account instead owns Archers, Goblins, Musketeer, Goblin Hut, Fireball. Because identity comes from colour
-  histograms against an old deck screenshot, a hand slot that is really Archers can be labelled Firecracker — so
-  the engine spends elixir for a card the account does not have. Correct `DECK` before the next ladder series.
+- **Cards collected: 19 of 124** (`已收集：19/124` in 我的牌庫 / card library).
+- Level census: five level-1, one level-2, five level-3, one level-5, seven level-6 cards.
+- The current deck is Knight · Archers · Minions · Spear Goblins · Fireball · Giant · Mini P.E.K.K.A · Musketeer.
+- Firecracker is not owned and is not in the production deck.
 
 How to read a card reliably: tap the card tile in 牌庫 → the popup shows the name and level → `adb` back returns
 to the grid. Done by script in this session; positions are (124/308/491/672, y-70 above each badge).

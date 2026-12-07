@@ -3,6 +3,10 @@
 Written *before* touching the code again, per the review rule: a change has to state its hypothesis, its test
 and its kill condition up front, otherwise the result gets rationalised afterwards.
 
+> **Execution note — 2026-12-07.** Code order now follows `ARCHITECTURE-v3.md` §4: shared contract and
+> environments, then league/ELO, then collection completion. This file remains the specification for
+> live-policy hypotheses and their kill conditions.
+
 Context: **45W–97L (31.7%) over 142 live matches; M1 (5 straight) not reached, best streak 4.** The rule family
 is exhausted — every variant that slows the cycle loses more, and defence as implemented is a losing trade.
 Full evidence in [`CONCLUSION-2026-12-03.md`](CONCLUSION-2026-12-03.md).
@@ -24,11 +28,13 @@ A change is only kept if it beats **v6.3's 40%** on ≥40 live matches, or if it
 Streak targets are downstream of win rate: at 40% five-in-a-row is ~1% per attempt, at 60% it is ~8%. So the
 next policy work targets the **damage-dealt column**, not the streak.
 
-### H1 — Search with a survivability term (in test now)
+### H1 — Search with a survivability term (code merged; live promotion outstanding)
 
 - **Hypothesis:** the 1-ply planner's failure live was scoring, not lookahead. Adding "HP still alive at the
   horizon" stops it choosing cells where the troop dies for nothing.
-- **Change:** `simlab/search_policy.py` score is now `3·(dealt−lost) + 0.15·presence + 0.5·surviving_HP`.
+- **Change:** the score lives once in `simlab/search_core.py` and is imported by both
+  `autoplay/cell_planner.py` and `simlab/search_policy.py`: `3·(dealt−lost) + 0.15·presence +
+  0.5·surviving_HP`.
 - **Test:** N=60 replay opponents, compare damage dealt AND damage conceded against the 86.7% / 5,519–2,320
   baseline; promote to the device only if damage dealt does not fall.
 - **Kill:** if the chosen cells still collapse to one position, the candidate generator is wrong, not the score
@@ -52,11 +58,12 @@ react; do not spend device matches on it.
 
 ## 2. Collection and levels (turns "strategy by level" into something testable)
 
-### H4 — Levels, then identity
+### H4 — Levels, identity, and copies
 
-- Levels are already readable (`tools/read_collection.py`, Apple Vision OCR, 6/6 cards).
-- Missing piece is **identity**: the grid shows card art, not names. One labelling pass over `shots/cards/`
-  (or template matching for the 8 deck cards we hold histograms for) closes it.
+- Levels are readable (`tools/read_collection.py`, Apple Vision OCR).
+- Identity/levels are partially populated in `data/collection.json`; the current-ladder deck and newer level
+  evidence live in `data/decks.json`. Copies are still incomplete.
+- Missing piece is one reconciled collection snapshot that agrees with the in-game deck.
 - **Done when** `data/collection.json` has `name → {level, copies}` and `docs/CARD-PLAN.md` quotes real levels.
 
 ## 3. Instrumentation (no behaviour change)
@@ -68,7 +75,11 @@ react; do not spend device matches on it.
 
 ## 4. Order of work
 
-1. Finish H1's N=60 measurement; promote or reject on damage dealt.
-2. If promoted: `v6.8` behind the flag, 40 live matches, compare against v6.3's 40%.
-3. H4 labelling pass (cheap, unlocks everything deck-related).
-4. Re-evaluate M1 only when a policy holds >50% over 40 live matches.
+1. ~~`cr/contract.py` and the sim/live observation adapters (v3 Step 1).~~
+2. ~~League + ELO (v3 Step 2).~~
+3. ~~Finish H4's reconciled collection snapshot.~~
+4. ~~Implement v3 Step 3's opponent belief state.~~
+5. Materialise sampled hidden hands into a rollout using the existing reactive archetype opponents, then run
+   the v3 Step 4 ranking test.
+6. Run H1's controlled live promotion test when the tablet is available.
+7. Re-evaluate M1 only when a policy holds >50% over 40 live matches.

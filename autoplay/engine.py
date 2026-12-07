@@ -1,6 +1,6 @@
+"""Decision engine: interprets a Strategy against a Senses state."""
 import json
 import os
-"""Decision engine: interprets a Strategy against a Senses state."""
 from typing import Optional
 
 TOWER_X = (215, 610)      # our princess towers: never deploy inside these footprints
@@ -84,6 +84,45 @@ def _cluster(points, radius):
 _LANE = {"flip": 0}
 # v7.24: remember the last card the CYCLE rule played, so it cannot dump the same one back-to-back.
 _LAST = {"name": None, "t": -1e9}
+_LOWCONF = {"slot": None, "t": -1e9}
+
+
+def _low_confidence_cycle(state, s, playable):
+    """Defend or cycle by slot readiness when the hand assignment cannot support name-based rules."""
+    if not playable:
+        return None
+    t = float(state.get("elapsed") or 0.0)
+    gap = float(getattr(s, "cycle_min_gap", 0.0) or 0.0)
+    if gap and t - _LOWCONF["t"] < gap:
+        return None
+    blocked_slots = set(state.get("low_conf_blocked_slots") or ())
+    awaitable = [h for h in playable if h.get("slot") not in blocked_slots]
+    if awaitable:
+        playable = awaitable
+    pool = [h for h in playable if h.get("slot") != _LOWCONF["slot"]] or playable
+    card = dict(min(pool, key=lambda h: (float(h.get("cost", 99)), int(h.get("slot", 99)))))
+    card["low_conf"] = True
+    threats = state.get("threats") or []
+    if threats:
+        threat = max(threats, key=lambda u: float(u.get("y", 0)))
+        y = float(threat.get("y", 800)) + float(getattr(s, "defend_intercept_dy", 40) or 40)
+        y = max(float(getattr(s, "defend_y_min", 700)),
+                min(float(getattr(s, "defend_y_max", 1060)), y))
+        target = (max(40, min(760, int(threat.get("x", 400)))), int(y))
+        reason = f"DEFEND LOW-CONF slot {card.get('slot')} at {state.get('elixir')} elixir"
+    else:
+        lanes = getattr(s, "cycle_lanes", (330, 470))
+        lane = _LANE["flip"]
+        _LANE["flip"] ^= 1
+        target = (lanes[lane], getattr(s, "cycle_y", 900))
+        reason = f"LOW-CONF CYCLE slot {card.get('slot')} at {state.get('elixir')} elixir"
+    _LOWCONF["slot"] = card.get("slot")
+    _LOWCONF["t"] = t
+    return {
+        "card": card,
+        "target": target,
+        "reason": reason,
+    }
 
 
 def _decide(state, s) -> Optional[dict]:
@@ -98,6 +137,12 @@ def _decide(state, s) -> Optional[dict]:
     playable = [h for h in hand if h.get("ready", True) and h["cost"] <= e]
     if not playable:
         return None
+    if getattr(s, "low_confidence_cycle", False):
+        gap = state.get("hand_gap")
+        all_ambiguous = all(h.get("amb", False) for h in playable)
+        floor = float(getattr(s, "hand_gap_floor", 0.15))
+        if all_ambiguous or (gap is not None and float(gap) < floor):
+            return _low_confidence_cycle(state, s, playable)
     # Prefer cards from a hand the decoder actually committed to. `amb` means the best and second-best injective
     # assignments were within 0.15 of each other, i.e. the identity is a coin flip; the card is still playable,
     # it just should not be the first choice when a confident alternative exists.
@@ -583,6 +628,7 @@ def decide(state, s) -> Optional[dict]:
         _LASTDEPLOY["name"], _LASTDEPLOY["t"] = None, -1e9
         _RATE["log"].clear()
         _HOLD["start"] = None
+        _LOWCONF["slot"], _LOWCONF["t"] = None, -1e9
     _MEMT["last"] = t
 
     if mem:
@@ -607,12 +653,13 @@ def decide(state, s) -> Optional[dict]:
     if not d:
         return d
     name = d["card"]["name"]
+    reason = str(d.get("reason", ""))
     gap = float(getattr(s, "same_card_gap", 2.0) or 0.0)
     if t < _LASTDEPLOY["t"] - 5.0:
         _LASTDEPLOY["name"], _LASTDEPLOY["t"] = None, -1e9
-    if gap and name == _LASTDEPLOY["name"] and (t - _LASTDEPLOY["t"]) < gap:
+    if (gap and "LOW-CONF" not in reason
+            and name == _LASTDEPLOY["name"] and (t - _LASTDEPLOY["t"]) < gap):
         return None
-    reason = str(d.get("reason", ""))
     is_def = reason.startswith("DEFEND")
 
     # one-crown discipline: a destroyed tower leaves the list, so fewer than two enemy towers means we already

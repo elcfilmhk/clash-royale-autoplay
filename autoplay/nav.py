@@ -1,7 +1,8 @@
 """Navigate by OCR: find a text token and tap its centre."""
-import json, io, subprocess, sys, time
-
-sys.path.insert(0, "/Volumes/Mac_extended2/study/gesture")
+import io
+import json
+import subprocess
+import time
 import numpy as np
 from PIL import Image
 import uiautomator2 as u2
@@ -27,11 +28,11 @@ def ocr(path="/tmp/nav.png"):
 
 
 def find(lines, *needles):
-    for l in lines:
-        t = l["text"].replace(" ", "")
+    for line in lines:
+        t = line["text"].replace(" ", "")
         for n in needles:
             if n in t:
-                return int((l["x0"] + l["x1"]) / 2), int((l["y0"] + l["y1"]) / 2)
+                return int((line["x0"] + line["x1"]) / 2), int((line["y0"] + line["y1"]) / 2)
     return None
 
 
@@ -52,4 +53,5 @@ def tap_text(*needles, wait=2.0, retries=2):
 if __name__ == "__main__":
     snap()
     ls = ocr()
-    print("texts:", [(l["text"], (int((l["x0"] + l["x1"]) / 2), int((l["y0"] + l["y1"]) / 2))) for l in ls][:16])
+    print("texts:", [(line["text"], (int((line["x0"] + line["x1"]) / 2),
+                                          int((line["y0"] + line["y1"]) / 2))) for line in ls][:16])
