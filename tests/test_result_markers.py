@@ -71,10 +71,14 @@ def test_winner_banner_variants_are_recognised(screens):
 
 
 def test_obtain_label_is_not_a_winner_banner():
-    """"獲取" (obtain) is ordinary reward-screen UI and must not be read as a win."""
+    """"獲取"/"獲得" (obtain) are ordinary reward-screen UI and must not be read as a win."""
     assert not is_winner_banner("獲取")
     assert not is_winner_banner("獲取獎勵")
     assert not is_result_screen(["獲取獎勵", "魔法外卡", "確定"])
+    assert not is_winner_banner("獲得")
+    assert not is_winner_banner("獲得獎勵")
+    assert not is_winner_banner("寶箱獲得")
+    assert not is_result_screen(["獲得獎勵", "確定"])
 
 
 def test_midmatch_confirm_dialog_is_not_an_end_screen():
