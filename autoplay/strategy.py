@@ -46,6 +46,8 @@ class Strategy:
     use_corpus_placement: bool = False   # v8.0: PUSH/CYCLE use the fitted per-card tile
     one_crown_hold: bool = False         # v8.0: after taking a tower, defend instead of pushing
     cycle_memory: int = 0                # v9.0: a card cannot return for this many plays (deck cycles 8)
+    hold_when_no_defender: bool = False  # v9.2: with a real threat and no defender, bank instead of supporting
+    hold_release_elixir: float = 9.0     # v9.2: release the hold at this bar - leaking beats holding
     # counterpush
     counterpush: bool = False
     support_gap: int = 90               # how far behind an advancing unit the support is placed
