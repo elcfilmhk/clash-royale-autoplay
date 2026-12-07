@@ -39,6 +39,13 @@ class Strategy:
     hold_for_wincon: bool = True    # do not cycle away elixir that the win condition needs
     wincon_min_elixir: float = 9.0  # elixir the win condition needs before it may be played
     cycle_target: tuple = (250, 900)     # where a cycle card goes
+    cycle_min_gap: float = 0.0           # v7.24: min seconds between two CYCLE deploys
+    same_card_gap: float = 0.0           # v7.25: min seconds before the same card may be deployed again
+    max_deploys_per_min: float = 0.0     # v7.26: rolling 60 s cap on non-defence deploys (0 = off)
+    max_defends_per_min: float = 16.0    # v7.26: separate, looser cap for DEFEND deploys
+    use_corpus_placement: bool = False   # v8.0: PUSH/CYCLE use the fitted per-card tile
+    one_crown_hold: bool = False         # v8.0: after taking a tower, defend instead of pushing
+    cycle_memory: int = 0                # v9.0: a card cannot return for this many plays (deck cycles 8)
     # counterpush
     counterpush: bool = False
     support_gap: int = 90               # how far behind an advancing unit the support is placed
@@ -1320,3 +1327,124 @@ V723.notes = ("v7.22 + cycle_at 6.0 -> 3.0. Idle time was ~90 s per game and blo
               "whenever the cheapest card in hand is affordable, subject to the 1.5 reserve and the 4 s win-condition hold.")
 V723.cycle_at = 3.0
 REGISTRY["7.23"] = V723
+
+
+# --- v7.24: cycle is not a mono-repeat ------------------------------------------------------------
+# v7.23 fixed the ~90 s of idle by lowering cycle_at to 3.0, but a 3-cost Minions is affordable at exactly 3
+# elixir, so the gate never closed: block 40 logged 45 deploys in a single loss, "elixir: spent 16 vs generated 8
+# (192%)", and the same back-corner Minions was replayed every 3-4 s while the opponent walked a tank in. The
+# engine now floors the threshold at (card cost + 0.5) so a doubled bar cannot undercut the card, prefers a card
+# other than the one just cycled, and refuses to cycle twice inside cycle_min_gap.
+V724 = Strategy(**{k: v for k, v in vars(REGISTRY["7.23"]).items() if not k.startswith("_")})
+V724.version = "7.24.0"
+V724.name = "no-mono-cycle"
+V724.notes = ("v7.23 + cycle_at 3.0 -> 6.0, a 2.5 s cycle gap, a card floor of cost+0.5 and a no-repeat rule. "
+              "v7.23's 3.0 gate never closed because the cheapest card costs exactly 3: 45 deploys in one loss and "
+              "192% of generated elixir spent. Cycling still fires, but from six and never twice with the same card.")
+V724.cycle_at = 6.0
+V724.cycle_min_gap = 2.5
+REGISTRY["7.24"] = V724
+
+
+# --- v7.25: one card per two seconds -------------------------------------------------------------
+# v7.24's guard only covered CYCLE; block 41 showed the same Minions replaying through SUPPORT six times in ten
+# seconds because the hand reader still saw the spent slot (hand_conf 0.0-0.28). The engine now drops any decision
+# that repeats the previous card within same_card_gap, whatever rule produced it.
+V725 = Strategy(**{k: v for k, v in vars(REGISTRY["7.24"]).items() if not k.startswith("_")})
+V725.version = "7.25.0"
+V725.name = "one-card-per-tick"
+V725.notes = ("v7.24 + a global same-card guard: no card may be deployed twice inside 2 s, regardless of whether "
+              "CYCLE, SUPPORT or COMBO proposed it. Fixes the 6x Minions replay caused by low hand-reader confidence.")
+V725.same_card_gap = 2.0
+REGISTRY["7.25"] = V725
+
+
+
+# --- v7.26: deploy-rate budget ----------------------------------------------------------------
+# Block 44: 45 matches, 19W-26L (42 %), and deploys/min of 11.6-17.2 in every series. A human plays ~5. The bot
+# spends each card the moment it is affordable, so elixir never banks and nothing survives a defence: the wins are
+# 30-45 deploys of chip damage, the losses are 40-50 deploys feeding a counterpush. No threshold change fixes that -
+# cycle_at, hold_for_wincon and the push gate all only change WHEN each card leaves the hand, not that every card
+# leaves it. This version rations the hand instead: 8 offensive deploys per rolling minute, defence exempt.
+V726 = Strategy(**{k: v for k, v in vars(REGISTRY["7.24"]).items() if not k.startswith("_")})
+V726.version = "7.26.0"
+V726.name = "rate-budget"
+V726.notes = ("v7.24 + a rolling 60 s deploy budget: 8 non-defence deploys per minute (a human plays ~5, the bot was "
+              "playing 11.6-17.2), 16 defence deploys, cycle_at 7.0 so a banked bar can afford tank + support. "
+              "Defence is exempt so a late defend cannot cost tower HP.")
+V726.cycle_at = 7.0
+V726.cycle_min_gap = 3.0
+V726.same_card_gap = 2.0
+V726.max_deploys_per_min = 8.0
+V726.max_defends_per_min = 16.0
+REGISTRY["7.26"] = V726
+
+
+
+# --- v8.0: corpus placement + one-crown discipline ------------------------------------------------
+# Fitted on 155,706 IL battles (analysis/fit_policy.py). The fit killed the rate hypothesis outright: winners and
+# losers play 8.33 vs 8.23 cards/min, the same 4.0 s gap, alone-rate 0.49 both, combo 0.444 vs 0.452, defence lag
+# 2.70 vs 2.75 s. Nothing aggregate separates them, which is why v7.23-v7.26 all landed in the same band.
+#
+# What the corpus does give:
+#   * per-card modal placements for winning teams, converted with the measured orientation (team = TOP half);
+#   * the 1-crown habit: 58,263 of 83,045 wins (70 %) end 1-0, so the plan is take one tower, then hold it.
+# The rate budget is off: it was fitted to a hypothesis the data refuted, and it starved the bot (0W-5L, 50-87 %
+# of elixir leaked at cap).
+V80 = Strategy(**{k: v for k, v in vars(REGISTRY["7.24"]).items() if not k.startswith("_")})
+V80.version = "8.0.0"
+V80.name = "corpus-placement-one-crown"
+V80.notes = ("v7.24 + corpus placements for PUSH/CYCLE and one-crown discipline: once an enemy tower is down the bot "
+             "stops pushing and defends. Rate cap removed - the 155k fit showed winners and losers play at the same "
+             "8.3 cards/min, so tempo was never the discriminator.")
+V80.cycle_at = 5.0
+V80.cycle_min_gap = 2.5
+V80.same_card_gap = 2.0
+V80.max_deploys_per_min = 0.0
+V80.use_corpus_placement = True
+V80.one_crown_hold = True
+REGISTRY["8.0"] = V80
+
+
+
+# --- v9.0: card-cycle memory ---------------------------------------------------------------------
+# Every log this session shows the bot replaying one card far faster than an 8-card deck allows: "SUPPORT Archers"
+# eight times in 30 s, "DEFEND Minions" five times in 20 s, "SUPPORT Minions" six times in 10 s. The hand reader
+# reports hand_conf 0.0-0.28, so a spent slot keeps reading as available. Four other cards must be played before a
+# card returns; enforcing that is a correctness fix, not a tuning knob.
+#
+# Also drops the one-crown hold (v8.0 measured 1W-5L: handing over tempo after one tower loses more than it saves)
+# and keeps the corpus placements for PUSH/CYCLE, which are the one part of the fit with real evidence behind them.
+V90 = Strategy(**{k: v for k, v in vars(REGISTRY["8.0"]).items() if not k.startswith("_")})
+V90.version = "9.0.0"
+V90.name = "card-cycle-memory"
+V90.notes = ("v8.0 with the one-crown hold removed and a 4-card cycle memory added: a card cannot be replayed until "
+             "four other cards have been played. The bot had been replaying one card 6-8x in ten seconds because the "
+             "hand reader cannot see a spent slot. Corpus placements stay; the rate cap stays off.")
+V90.cycle_at = 5.0
+V90.cycle_min_gap = 2.5
+V90.same_card_gap = 2.0
+V90.max_deploys_per_min = 0.0
+V90.use_corpus_placement = True
+V90.one_crown_hold = False
+V90.cycle_memory = 4
+REGISTRY["9.0"] = V90
+
+
+
+# --- v9.1: cycle memory OFF after it measured as a regression ------------------------------------
+# v9.0's card-cycle memory was correct in principle and catastrophic in practice: 42 matches, 4W-38L, with deploys
+# per match falling to 4-14 over full 143-181 s matches (1.3-4.7/min against 8+/min before). The hand reader only
+# ever offers the same four cards, so blocking the last four played leaves the bot with almost nothing legal to do -
+# it stops defending and loses in the same 3-minute match it used to contest.
+#
+# The memory code stays in engine.decide() behind cycle_memory, because the idea is right; what it needs is a hand
+# reader that actually reflects the cycle, not a guess. Off until then.
+V91 = Strategy(**{k: v for k, v in vars(REGISTRY["9.0"]).items() if not k.startswith("_")})
+V91.version = "9.1.0"
+V91.name = "cycle-memory-off"
+V91.notes = ("v9.0 with cycle_memory=0. The memory measured as a regression (4W-38L, deploys 4-14 per full match): "
+             "with a stale hand reader, denying the last four cards leaves the bot unable to defend. Keeps corpus "
+             "placements and the perception fixes; the memory waits for a hand reader that tracks the real cycle.")
+V91.cycle_memory = 0
+REGISTRY["9.1"] = V91

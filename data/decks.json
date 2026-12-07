@@ -1,27 +1,28 @@
 {
  "note": "Deck library, built only from cards the account owns (data/collection.json, 10/123). Switch with --deck <id> or CRA_DECK=<id>. Costs are the in-game elixir costs. | 2026-12-05: Arrows removed by an automated swap attempt that failed; deck restored to 8 by adding Spear Goblins (ORB match 143, margin 80). Giant now level 5. | 2026-12-05 later: Minions 1->2, Musketeer 3->4 applied (upgrade tool's per-card report said UNVERIFIED for both; deck badges confirm them). | 2026-12-05 corrected from deck badges: Giant is 3 (not 5), Fireball 4, Mini P.E.K.K.A 5, Knight 5, Archers 3, Minions 3, Spear Goblins 2, Musketeer 4. Upgrades applied manually: Spear Goblins 1->2 (50 gold), Musketeer 3->4 (6 gold). tools/upgrade_deck.py misreports levels, so every upgrade was confirmed on the card's own stat screen (copies reset + attribute delta).",
  "owned": [
-  "Giant",
-  "Knight",
-  "Musketeer",
-  "Mini P.E.K.K.A",
-  "Goblin Hut",
-  "Fireball",
   "Archers",
+  "Arrows",
+  "Fireball",
+  "Giant",
+  "Goblin Hut",
   "Goblins",
+  "Knight",
+  "Mini P.E.K.K.A",
   "Minions",
-  "Arrows"
+  "Musketeer",
+  "Spear Goblins"
  ],
  "levels": {
-  "Giant": 3,
+  "Giant": 4,
   "Knight": 5,
-  "Musketeer": 5,
-  "Mini P.E.K.K.A": 5,
+  "Musketeer": 6,
+  "Mini P.E.K.K.A": 6,
   "Goblin Hut": 3,
-  "Fireball": 4,
-  "Archers": 3,
+  "Fireball": 5,
+  "Archers": 4,
   "Goblins": 1,
-  "Minions": 3,
+  "Minions": 5,
   "Arrows": 1,
   "Spear Goblins": 4
  },
@@ -99,6 +100,19 @@
    "Giant",
    "Mini P.E.K.K.A",
    "Musketeer"
+  ],
+  "spear-giant": [
+   "Knight",
+   "Archers",
+   "Minions",
+   "Spear Goblins",
+   "Fireball",
+   "Giant",
+   "Mini P.E.K.K.A",
+   "Musketeer"
   ]
+ },
+ "titles": {
+  "spear-giant": "Spear Goblins + Giant (the live in-game deck)"
  }
 }
