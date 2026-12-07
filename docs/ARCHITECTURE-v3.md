@@ -294,9 +294,10 @@ cards, and exposes the last-four-play hand constraint without inventing an openi
 Acceptance on 2026-12-07: **worst error 0.001 elixir across 200 matches / 160,000 samples**. The hand remains
 explicitly unknown until a future sampler can infer it; `Obs.quality` preserves that distinction.
 
-Step 4 is now blocked on research rather than plumbing: RoyaleSim currently has no reacting opponent, so
-sampling hidden hands does not change the rollout in a meaningful way. The next prerequisite is a league opponent
-that can defend from its own hidden hand, or a reaction model good enough to make determinized search testable.
+Step 4 remains research: reactive archetype opponents already exist in `simlab/opponents.py`, but determinized
+search still needs a builder that materialises each sampled opponent hand into the snapshot and a rollout loop
+that periodically lets that opponent policy act. The current `search_core.score_play()` only rolls an empty board
+after our candidate, so it cannot measure hidden-hand uncertainty yet.
 
 ### Step 4 — search over determinized states
 For each candidate action, sample K completions of the hidden state from the belief, roll each forward,

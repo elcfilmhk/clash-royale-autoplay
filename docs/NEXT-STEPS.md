@@ -79,6 +79,7 @@ react; do not spend device matches on it.
 2. ~~League + ELO (v3 Step 2).~~
 3. ~~Finish H4's reconciled collection snapshot.~~
 4. ~~Implement v3 Step 3's opponent belief state.~~
-5. Add a reacting hidden-hand opponent so v3 Step 4 search has a meaningful acceptance test.
+5. Materialise sampled hidden hands into a rollout using the existing reactive archetype opponents, then run
+   the v3 Step 4 ranking test.
 6. Run H1's controlled live promotion test when the tablet is available.
 7. Re-evaluate M1 only when a policy holds >50% over 40 live matches.
