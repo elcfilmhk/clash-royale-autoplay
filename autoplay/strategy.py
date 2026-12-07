@@ -1453,3 +1453,23 @@ V91.notes = ("v9.0 with cycle_memory=0. The memory measured as a regression (4W-
              "placements and the perception fixes; the memory waits for a hand reader that tracks the real cycle.")
 V91.cycle_memory = 0
 REGISTRY["9.1"] = V91
+
+
+
+# --- v9.3: spells actually enabled ----------------------------------------------------------------
+# Every build from v6.3 onward ships spells_enabled=False. Nothing records why, and the effect was measurable:
+# across recent runs Fireball left the hand 70+ times and EVERY one was a CYCLE call thrown at the enemy side with
+# no target - the spell rules (cluster, tower finish) never ran at all. So the deck's only spell was, in practice,
+# a 4-elixir cycle card.
+#
+# v9.3 turns the spell rules back on and keeps the cycle guard that stops a spell being used as a cheap dump. The
+# spell rules have their own gates - fireball_min_elixir 8.0 (so the reserve survives the defence that follows),
+# fireball_min_targets 2, cluster_px 120 - so this is not an invitation to spam spells at nothing.
+V93 = Strategy(**{k: v for k, v in vars(REGISTRY["9.1"]).items() if not k.startswith("_")})
+V93.version = "9.3.0"
+V93.name = "spells-on"
+V93.notes = ("v9.1 + spells_enabled=True. Spells had been off since v6.3, which meant the only spell in the deck was "
+             "being spent as a cycle card. Now Fireball fires on a measured cluster (>=2 targets within 120 px) or to "
+             "finish a tower, and only with 8+ elixir; CYCLE can never pick a spell.")
+V93.spells_enabled = True
+REGISTRY["9.3"] = V93

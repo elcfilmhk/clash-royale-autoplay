@@ -484,9 +484,15 @@ def _decide(state, s) -> Optional[dict]:
         _gap = float(getattr(s, "cycle_min_gap", 0.0) or 0.0)
         if _gap and (_elapsed - _LAST["t"]) < _gap:
             return None
-        _alt = [h for h in hand if h["cost"] <= e and h["name"] != _LAST["name"]]
+        # NEVER cycle a spell. This guard was written against `hand` (which contains Fireball) instead of
+        # `troops`, so a 4-elixir Fireball was chosen as "the cheap card to dump" 70+ times across recent runs -
+        # thrown at the enemy side with no target, never used as a spell. Spells are only correct on the cluster
+        # and tower-finish rules above, where a target has been measured.
+        _alt = [h for h in troops if h["cost"] <= e and h["name"] != _LAST["name"]]
         if _alt:
             cheapest = min(_alt, key=lambda h: h["cost"])
+        if cheapest["name"] in SPELLS:      # nothing but spells is playable: hold, do not waste one
+            return None
         _LAST["name"] = cheapest["name"]
         _LAST["t"] = _elapsed
         target = getattr(s, "cycle_target", SAFE)
