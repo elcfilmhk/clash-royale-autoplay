@@ -163,7 +163,7 @@ autoplay/
   live_state.py    pixel state -> RoyaleSim snapshot (reset spawns/tower_hp/elixir)
   cell_planner.py  rules pick the card, the simulator picks the cell
   runner.py        match loop, lobby handling, streak, result detection
-cr/                shared contract, sim/live adapters, and paired ELO league
+cr/                shared contract, sim/live adapters, ELO league, and opponent belief state
 simlab/            RoyaleSim lab: leaderboard, replay opponents, search, distill, archetypes
 strategies/        exported JSON per version
 tools/             collection OCR, card plan, replay check, strategy export, tower probe

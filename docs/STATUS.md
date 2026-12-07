@@ -6,8 +6,9 @@
 > implemented in `cr/` with sim/live observation parity checks in `tools/test_contract.py`; the old live path
 > remains the production path. V3 Step 2 is implemented in `cr/league/` with paired side-swapped matches, ELO,
 > Wilson intervals, and promotion gates. H4 is complete in `data/collection.json` with all 19 owned cards and
-> copy counters. The next plan step is Step 3, the opponent belief state. Sections below after `History` are the
-> chronological evidence log, not the current summary.
+> copy counters. V3 Step 3 is implemented in `cr/belief.py`; its 200-match acceptance measured worst elixir
+> error 0.001. Step 4 is blocked on a reacting opponent or hidden-hand reaction model. Sections below after
+> `History` are the chronological evidence log, not the current summary.
 
 > **Rewards update — 2026-12-06.** The account was leaving real rewards unclaimed because the automation
 > tapped the **centre** `領取獎勵` on the Royale Pass (a *paid* chooser: `選擇獎勵` → `透過皇室通行券解鎖！`)
