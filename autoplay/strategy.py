@@ -3,8 +3,7 @@
 Each strategy is data, so behaviour can be diffed and version-tagged instead of
 being buried in if-statements. `Engine` interprets whichever version is loaded.
 """
-from dataclasses import dataclass, field, asdict
-from typing import Optional
+from dataclasses import asdict, dataclass
 
 
 @dataclass
@@ -46,6 +45,8 @@ class Strategy:
     use_corpus_placement: bool = False   # v8.0: PUSH/CYCLE use the fitted per-card tile
     one_crown_hold: bool = False         # v8.0: after taking a tower, defend instead of pushing
     cycle_memory: int = 0                # v9.0: a card cannot return for this many plays (deck cycles 8)
+    low_confidence_cycle: bool = False   # v9.4: ignore guessed names when frame-level hand confidence is weak
+    hand_gap_floor: float = 0.15         # v9.4: global decoder gap below which names are not actionable
     # counterpush
     counterpush: bool = False
     support_gap: int = 90               # how far behind an advancing unit the support is placed
@@ -1473,3 +1474,21 @@ V93.notes = ("v9.1 + spells_enabled=True. Spells had been off since v6.3, which 
              "finish a tower, and only with 8+ elixir; CYCLE can never pick a spell.")
 V93.spells_enabled = True
 REGISTRY["9.3"] = V93
+
+
+# --- v9.4: low-confidence frames use slot cycling, not guessed identities ---------------------------------
+# Ten live matches on v9.3 produced only 22.7 confirmed deploys against 57.2 decision attempts. The worst
+# match completed 8 deploys from 64 attempts and leaked 46% of generated elixir at cap. The repeated failure
+# was not the card policy: the hand decoder emitted low-confidence unique assignments, then SUPPORT/DEFEND
+# treated those guesses as stable identities and reused stale slots.
+V94 = Strategy(**{k: v for k, v in vars(REGISTRY["9.3"]).items() if not k.startswith("_")})
+V94.version = "9.4.0"
+V94.name = "low-confidence-slot-cycle"
+V94.notes = (
+    "v9.3 + a frame-level low-confidence fallback. When the hand assignment gap is below 0.15 or every "
+    "playable slot is ambiguous, name-dependent modes are skipped and the bot cycles an affordable ready "
+    "slot with rotation, preventing stale SUPPORT/DEFEND identities from monopolising the match."
+)
+V94.low_confidence_cycle = True
+V94.hand_gap_floor = 0.15
+REGISTRY["9.4"] = V94

@@ -10,8 +10,9 @@
 > error 0.001. Step 4 still needs sampled hidden hands materialised into a rollout that lets the existing
 > reactive archetype opponents act. The v9.3 ten-match live block finished **4W–6L**; confirmed deploys averaged
 > 22.7 against 57.2 attempts, so hand/actuation reliability is still the immediate blocker. Details:
-> `docs/BLOCK-49-v93-ten-match.md`. Sections below after `History` are the chronological evidence log, not the
-> current summary.
+> `docs/BLOCK-49-v93-ten-match.md`. V9.4 adds a slot-level low-confidence fallback; two live checks produced
+> 27 confirmed deploys from 34.5 attempts. Details: `docs/BLOCK-50-low-confidence-cycle.md`. Sections below after
+> `History` are the chronological evidence log, not the current summary.
 
 > **Rewards update — 2026-12-06.** The account was leaving real rewards unclaimed because the automation
 > tapped the **centre** `領取獎勵` on the Royale Pass (a *paid* chooser: `選擇獎勵` → `透過皇室通行券解鎖！`)

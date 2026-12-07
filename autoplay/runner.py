@@ -947,6 +947,7 @@ class Runner:
             mult = 1.0 if elapsed < 120 else (2.0 if elapsed < 180 else 3.0)
             st["elapsed"] = elapsed
             st["elixir_mult"] = mult
+            st["hand_gap"] = getattr(self.sen, "hand_gap", None)
             # Opponent model: every enemy unit first sighted is one card he played, so the model can say what
             # archetype he is running and how much elixir he has already committed (a floor, not an estimate).
             try:
