@@ -938,10 +938,26 @@ class Runner:
         _last_elixir = None
         self.opp = OpponentModel()
         self._opp_t = time.time()
+        # Opponent strength, captured once per match. Nothing in the record said who we were playing, so a loss to
+        # a 2,000-cup player and a loss to a 200-cup player looked identical. The cup count sits in the HUD for the
+        # whole match; one OCR read a few seconds in is enough. Fails soft: an unreadable frame stores None.
+        self._opp_trophies = None
+        self._opp_trophies_tried = False
         while time.time() - t0 < max_s:
             _t0 = time.time()
             frame = self.snap_raw()
             st = self.sen.read(frame)
+            if not self._opp_trophies_tried and time.time() - t0 > 2.5:
+                self._opp_trophies_tried = True
+                try:
+                    from .opp_tier import read_frame, save_frame
+                    _p = save_frame(frame, "/tmp/cra-opp-tier.png")
+                    if _p:
+                        self._opp_trophies = read_frame(_p)
+                        if self._opp_trophies:
+                            print(f"  opponent trophies: {self._opp_trophies}")
+                except Exception as _e:
+                    print(f"  [opp-tier] read failed: {_e}")
             # Hand identity sanity: a name that is NOT in the equipped deck cannot be right. Block 20 logged
             # 21 failed deploys, every one of them "Goblins" - not in this deck (it runs Spear Goblins) - so
             # each tap aimed at a card the slot did not hold and spent nothing. Map an off-deck name onto the
@@ -1239,6 +1255,7 @@ class Runner:
                 print(f"  [!] defence-starved: {res['defends']} defends in {_dur:.0f}s "
                       f"(threshold 8) - the threat gate is not winning the priority race")
             res["duration_s"] = round(_dur, 1)          # so a starved match is visible in results.jsonl
+            res["opp_trophies"] = getattr(self, "_opp_trophies", None)
             _row = {k: v for k, v in res.items() if k != "log"}
             # crowns are the honest damage measure; "gold ours/theirs" is a crown-pixel count, not damage
             try:
