@@ -12,6 +12,7 @@ import uiautomator2 as u2
 
 from . import engine, strategy as strat_mod
 from .opponent import OpponentModel
+from .opp_tier import our_trophies_from_lines
 from .senses import Senses, SLOTS
 from .fasttouch import FastChannel, line
 from .nav import ocr, find
@@ -68,8 +69,15 @@ class Runner:
         self.sen = Senses(deck_png=os.path.join(os.path.dirname(__file__), "deck1.png"))
         self.deploys = 0
         self.deploy_attempts = 0
+        self.deploy_rejections = {"card_rest": 0, "slot_rest": 0, "learned_floor": 0,
+                                  "slot_floor": 0, "affordability_margin": 0,
+                                  "selection_failed": 0}
+        self.low_conf_decisions = 0
+        self._last_deploy_reject = None
         self._fails = {}          # consecutive deploy failures per card name (drives the escalating rest)
         self._name_need = {}      # per-CARD elixir floor below which the game refused a play (learned)
+        self._slot_need = {}      # low-confidence fallback: card names are not trustworthy
+        self._slot_rest = {}
         self.elix_gen = self.elix_spent = self.elix_leak = 0.0
         self._elix_last = None
         self._elix_t = None
@@ -149,6 +157,22 @@ class Runner:
             self.d.click(*pos)
             return True
         return False
+
+    def read_lobby_trophies(self):
+        """Read our series-start rating from the lobby without tapping anything."""
+        path = "/tmp/cra-lobby-trophies.png"
+        try:
+            self.snap(path)
+            value = our_trophies_from_lines(ocr(path))
+        except Exception as e:
+            print(f"  [strength] lobby rating read failed: {e}")
+            return None
+        if value is None:
+            print("  [strength] lobby rating unreadable; rows will store our_trophies=null "
+                  "(strength_report can use --anchor)")
+        else:
+            print(f"  our trophies: {value}")
+        return value
 
     # --- result detection ---------------------------------------------------
     def crowns(self, img):
@@ -291,7 +315,7 @@ class Runner:
         h = [x for x in st["hand"] if x.get("slot") == p["slot"]]
         advanced = not h or h[0].get("name") != p["name"]
         e_now = st.get("elixir")
-        cost = self._pending_cost.get(p["name"])
+        cost = p.get("cost") if p.get("low_conf") else self._pending_cost.get(p["name"])
         # Elixir is checked BEFORE the name change, because the name change is the weak signal: the reader is a
         # coin flip on 9 of 12 frames, so a spurious different name was being accepted as proof of a play - and
         # that made the elixir branch unreachable in practice (0 of 553 per-match verdicts).
@@ -331,11 +355,18 @@ class Runner:
             try:
                 _e = float(self._pre_elixir or 0.0)
                 if _e:
-                    self._name_need[p["name"]] = max(self._name_need.get(p["name"], 0.0), _e + 0.8)
+                    if p.get("low_conf"):
+                        self._slot_need[p["slot"]] = max(self._slot_need.get(p["slot"], 0.0), _e + 0.8)
+                    else:
+                        self._name_need[p["name"]] = max(self._name_need.get(p["name"], 0.0), _e + 0.8)
             except Exception:
                 pass
             self._fails[p["name"]] = _fails
-            self._card_rest[p["name"]] = time.time() + (4.0 if _fails == 1 else (10.0 if _fails == 2 else 20.0))
+            rest = 4.0 if _fails == 1 else (10.0 if _fails == 2 else 20.0)
+            if p.get("low_conf"):
+                self._slot_rest[p["slot"]] = time.time() + rest
+            else:
+                self._card_rest[p["name"]] = time.time() + rest
             self.played_by["gaveup"] += 1
             self._pending = None
             return
@@ -358,7 +389,8 @@ class Runner:
             self._slot_used[slot] = time.time()
             self.played_by["retried"] += 1
             self._pending = {"slot": slot, "name": name, "target": p["target"],
-                             "x": alt_x, "tries": p["tries"] + 1}
+                             "x": alt_x, "tries": p["tries"] + 1, "low_conf": bool(p.get("low_conf")),
+                             "cost": p.get("cost")}
         except Exception:
             pass
 
@@ -368,6 +400,20 @@ class Runner:
         el = (time.time() - _t0b) if _t0b else 0.0
         open_s = getattr(self.strategy, "opening_seconds", 0.0) or 0.0
         return getattr(self.strategy, "opening_margin", 0.15) if (open_s and el < open_s) else 0.45
+
+    def _deploy_block_reason(self, card, elixir):
+        """Return the learned rest/floor reason blocking this card before any gesture."""
+        slot = card["slot"]
+        now = time.time()
+        if card.get("low_conf"):
+            if self._slot_rest.get(slot, 0) > now:
+                return "slot_rest"
+            need = self._slot_need.get(slot, 0.0)
+            return "slot_floor" if need and elixir is not None and elixir < need else None
+        if self._card_rest.get(card["name"], 0) > now:
+            return "card_rest"
+        need = self._name_need.get(card["name"], 0.0)
+        return "learned_floor" if need and elixir is not None and elixir < need else None
 
     def _probe_deploy(self, card, target, wait=0.30, before=None, elixir_before=None):
         """Did the card actually land where we aimed? Measures the gesture, not the intention.
@@ -534,12 +580,19 @@ class Runner:
             print(f"    [place] audit failed: {e}")
 
     def deploy_report(self):
-        self.deploys = max(self.deploys, self.deploy_attempts)   # the match summary reads this
         b = self.played_by
+        # Match results count confirmed plays, not decisions. A decision can be rejected as unaffordable,
+        # retried, or abandoned without spending elixir.
+        self.deploys = int(b["hand"]) + int(b["elixir"])
         if not any(b.values()):
             return
         print(f"  deploys: confirmed hand={b['hand']} elixir={b['elixir']} | retried={b['retried']} "
               f"gaveup={b['gaveup']} unknown={b['unknown']} unaffordable={b['unaffordable']}")
+        r = self.deploy_rejections
+        print(f"  rejected: card_rest={r.get('card_rest', 0)} slot_rest={r.get('slot_rest', 0)} "
+              f"learned_floor={r.get('learned_floor', 0)} slot_floor={r.get('slot_floor', 0)} "
+              f"affordability_margin={r.get('affordability_margin', 0)} "
+              f"selection_failed={r.get('selection_failed', 0)}")
 
     def elixir_report(self):
         if not self.elix_gen:
@@ -805,21 +858,18 @@ class Runner:
             just missed. There is no drag fallback: tap-tap is the only modality (drag was removed on request).
         """
         slot = card["slot"]
+        self._last_deploy_reject = None
         nx, ny = SLOTS[slot - 1]
         x, y = card.get("x", nx), card.get("y", ny)
         # Affordability guard. Every un-playable card in the logs was a 3-cost Knight attempted at 3.1-5.3
         # elixir: the bar is read with a ~0.5 elixir error, so ">= cost" is not enough and the game refuses the
         # play with no feedback. Only attempt when there is a margin, and rest a card that failed twice.
-        now = time.time()
-        if self._card_rest.get(card["name"], 0) > now:
-            return False
-        # LEARNED COST FLOOR. A "no spend" means the game refused the play, and the usual cause is that the card
-        # costs MORE than the hand reader believes (measured: every failure was labelled "Minions" 3 at ~3.7
-        # elixir - a 5-cost card misread as a 3-cost one). Remember the elixir at which that slot was refused and
-        # refuse to tap it again below that, instead of burning another select-tap-retry cycle.
+        # Learned rest and cost floors are keyed by card name for confident reads. Low-confidence fallback
+        # cannot use guessed names, so it keys the same learning by hand slot instead.
         e = self._pre_elixir
-        _need = self._name_need.get(card["name"], 0.0)
-        if _need and e is not None and e < _need:
+        blocked = self._deploy_block_reason(card, e)
+        if blocked:
+            self._last_deploy_reject = blocked
             return False
         # Opening window: use a smaller margin so the first card goes down while we still have elixir. The 0.45
         # margin exists because the bar reads with ~0.5 error, but at 0-20 s the cost of not playing (conceding
@@ -833,6 +883,7 @@ class Runner:
         _base_margin = getattr(self.strategy, "opening_margin", 0.15) if _open_s and _el < _open_s else 0.45
         margin = _base_margin if getattr(self, "_mult", 1.0) <= 1.0 else 0.28
         if e is not None and e < card["cost"] + margin:
+            self._last_deploy_reject = "affordability_margin"
             return False
         gap = (1.15 / self._mult) - (time.time() - self._slot_used.get(slot, 0.0))
         if gap > 0:
@@ -858,14 +909,19 @@ class Runner:
             self._slot_failed[slot] = False
             self._card_rest.pop(card["name"], None)
             self._fails.pop(card["name"], None)
+            self._slot_rest.pop(slot, None)
+            self._slot_need.pop(slot, None)
             self._pending_cost = getattr(self, '_pending_cost', {})
             self._pending_cost[card["name"]] = card["cost"]
-            self._pending = {"slot": slot, "name": card["name"], "target": target, "x": ax, "tries": 0}
+            self._pending = {"slot": slot, "name": card["name"], "target": target, "x": ax, "tries": 0,
+                             "low_conf": bool(card.get("low_conf")),
+                             "cost": min(float(card["cost"]), 2.0) if card.get("low_conf") else card["cost"]}
             if os.environ.get("CRA_PROBE") == "1":
                 print(f"    [deploy] {card['name']} slot {slot} via {mode} @x={ax} "
                       f"sat={card.get('sat')} val={card.get('val')} elixir={self._pre_elixir}")
             return True
         self._pending = None
+        self._last_deploy_reject = "selection_failed"
         print(f"    [deploy] {card['name']} slot {slot}: all attempts failed")
         return False
 
@@ -899,10 +955,26 @@ class Runner:
         _last_elixir = None
         self.opp = OpponentModel()
         self._opp_t = time.time()
+        # Opponent strength, captured once per match. Nothing in the record said who we were playing, so a loss to
+        # a 2,000-cup player and a loss to a 200-cup player looked identical. The cup count sits in the HUD for the
+        # whole match; one OCR read a few seconds in is enough. Fails soft: an unreadable frame stores None.
+        self._opp_trophies = None
+        self._opp_trophies_tried = False
         while time.time() - t0 < max_s:
             _t0 = time.time()
             frame = self.snap_raw()
             st = self.sen.read(frame)
+            if not self._opp_trophies_tried and time.time() - t0 > 2.5:
+                self._opp_trophies_tried = True
+                try:
+                    from .opp_tier import read_frame, save_frame
+                    _p = save_frame(frame, "/tmp/cra-opp-tier.png")
+                    if _p:
+                        self._opp_trophies = read_frame(_p)
+                        if self._opp_trophies:
+                            print(f"  opponent trophies: {self._opp_trophies}")
+                except Exception as _e:
+                    print(f"  [opp-tier] read failed: {_e}")
             # Hand identity sanity: a name that is NOT in the equipped deck cannot be right. Block 20 logged
             # 21 failed deploys, every one of them "Goblins" - not in this deck (it runs Spear Goblins) - so
             # each tap aimed at a card the slot did not hold and spent nothing. Map an off-deck name onto the
@@ -945,6 +1017,14 @@ class Runner:
             mult = 1.0 if elapsed < 120 else (2.0 if elapsed < 180 else 3.0)
             st["elapsed"] = elapsed
             st["elixir_mult"] = mult
+            st["hand_gap"] = getattr(self.sen, "hand_gap", None)
+            _now = time.time()
+            _elixir = st.get("elixir")
+            st["low_conf_blocked_slots"] = [
+                h.get("slot") for h in (st.get("hand") or [])
+                if self._slot_rest.get(h.get("slot"), 0) > _now
+                or (_elixir is not None and self._slot_need.get(h.get("slot"), 0) > _elixir)
+            ]
             # Opponent model: every enemy unit first sighted is one card he played, so the model can say what
             # archetype he is running and how much elixir he has already committed (a floor, not an estimate).
             try:
@@ -970,6 +1050,11 @@ class Runner:
             if st.get("elixir") is not None:
                 self._elix_last = st["elixir"]
                 self._elix_t = time.time()
+            hand = st.get("hand") or []
+            gap = st.get("hand_gap")
+            if (hand and all(h.get("amb", False) for h in hand)) or (
+                    gap is not None and float(gap) < 0.15):
+                self.low_conf_decisions += 1
             self._mult = mult
             _now = time.time()
             if os.environ.get("CRA_PROBE") == "1" and _now - getattr(self, "_last_status", 0) >= 8.0:
@@ -1038,8 +1123,12 @@ class Runner:
                 self._pre_elixir = st.get("elixir")
                 self._pre_elixir_conf = st.get("elixir_conf")
                 _t_dep = time.time()
-                if self.deploy(act["card"], act["target"]):
+                deployed = self.deploy(act["card"], act["target"])
+                if deployed:
                     self.elix_spent += float(act["card"]["cost"])     # definitive: the card was consumed
+                else:
+                    reason = self._last_deploy_reject or "unknown"
+                    self.deploy_rejections[reason] = self.deploy_rejections.get(reason, 0) + 1
                 self.deploy_attempts += 1
                 if os.environ.get("CRA_PROBE") == "1":
                     # before-list from the SAME detector the audit uses, on the decision frame. Using the
@@ -1060,9 +1149,10 @@ class Runner:
                 time.sleep(0.25)
             else:
                 time.sleep(0.25)
-        if spends and verbose:
-            print(f"  deploys/min: {len(spends) / ((time.time()-t0)/60):.1f}")
         self.deploy_report()
+        if verbose:
+            print(f"  deploys/min: {self.deploys / ((time.time()-t0)/60):.1f} "
+                  f"(confirmed; attempts={len(spends)})")
         self.elixir_report()
         self.indicator_report()
         # self.placement_report()   # unit-spawn audit: cannot see ~half the spawns, kept for reference only
@@ -1130,6 +1220,9 @@ class Runner:
             if res:
                 res["strategy"] = self.strategy.version
                 res["deploys"] = self.deploys
+                res["deploy_attempts"] = self.deploy_attempts
+                res["deploy_rejections"] = dict(self.deploy_rejections)
+                res["low_conf_decisions"] = self.low_conf_decisions
                 res["defends"] = self.defends
                 res["log"] = log
                 if videos:
@@ -1160,6 +1253,8 @@ class Runner:
     def run_series(self, n=3, max_s=200, max_matches=None):
         results = []
         streak = 0
+        # One lobby read anchors the whole series. It is copied to every row rather than silently changing.
+        self._our_trophies = self.read_lobby_trophies()
         for _ in range(max_matches or n * 2):
             print(f"\n=== match {len(results)+1} (strategy v{self.strategy.version}) ===")
             res = self.run_once(max_s)
@@ -1179,6 +1274,12 @@ class Runner:
                 print(f"  [!] defence-starved: {res['defends']} defends in {_dur:.0f}s "
                       f"(threshold 8) - the threat gate is not winning the priority race")
             res["duration_s"] = round(_dur, 1)          # so a starved match is visible in results.jsonl
+            res["opp_trophies"] = getattr(self, "_opp_trophies", None)
+            # Our rating AT THE START of this match, not the series anchor. Copying the series-start number onto
+            # every row froze it at 720 while it actually fell to ~620, so the strength report compared opponents
+            # against a rating we no longer had and every loss looked worse than it was.
+            res["our_trophies"] = getattr(self, "_our_trophies", None)
+            res["our_trophies_source"] = "lobby_tracked" if res["our_trophies"] is not None else None
             _row = {k: v for k, v in res.items() if k != "log"}
             # crowns are the honest damage measure; "gold ours/theirs" is a crown-pixel count, not damage
             try:
@@ -1186,6 +1287,14 @@ class Runner:
             except Exception:
                 pass
             _append_jsonl(RESULT_LOG, _row)
+            # advance the tracked rating by the delta this match actually produced (0 when unreadable)
+            _d = res.get("trophy_delta")
+            try:
+                _dv = int(str(_d).replace("+", "")) if _d is not None else 0
+                if abs(_dv) <= 100 and getattr(self, "_our_trophies", None) is not None:
+                    self._our_trophies += _dv
+            except (TypeError, ValueError):
+                pass
             self.deploys = self.defends = 0
             self.place_n = self.place_unseen = self.place_lane = self.place_depth = 0
             self.place_err = []
@@ -1195,6 +1304,12 @@ class Runner:
             self.ind_before = []
             self.ind_shift = []
             self.deploy_attempts = 0      # per-match: the summary was reporting a cumulative count (20,41,80,102,130)
+            self.deploy_rejections = {"card_rest": 0, "slot_rest": 0, "learned_floor": 0,
+                                      "slot_floor": 0, "affordability_margin": 0,
+                                      "selection_failed": 0}
+            self.low_conf_decisions = 0
+            self._slot_need.clear()
+            self._slot_rest.clear()
             self.elix_gen = self.elix_spent = self.elix_leak = 0.0
             self._elix_last = None
             self._elix_t = None

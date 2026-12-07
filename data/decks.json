@@ -1,30 +1,46 @@
 {
- "note": "Deck library, built only from cards the account owns (data/collection.json, 10/123). Switch with --deck <id> or CRA_DECK=<id>. Costs are the in-game elixir costs. | 2026-12-05: Arrows removed by an automated swap attempt that failed; deck restored to 8 by adding Spear Goblins (ORB match 143, margin 80). Giant now level 5. | 2026-12-05 later: Minions 1->2, Musketeer 3->4 applied (upgrade tool's per-card report said UNVERIFIED for both; deck badges confirm them). | 2026-12-05 corrected from deck badges: Giant is 3 (not 5), Fireball 4, Mini P.E.K.K.A 5, Knight 5, Archers 3, Minions 3, Spear Goblins 2, Musketeer 4. Upgrades applied manually: Spear Goblins 1->2 (50 gold), Musketeer 3->4 (6 gold). tools/upgrade_deck.py misreports levels, so every upgrade was confirmed on the card's own stat screen (copies reset + attribute delta).",
+ "note": "Deck library, built only from cards the account owns (data/collection.json, 19/124). Switch with --deck <id> or CRA_DECK=<id>. Costs are the in-game elixir costs. The live deck and all owned-card levels were re-read from the Collection and 牌組 screens on 2026-12-07.",
  "owned": [
-  "Archers",
-  "Arrows",
-  "Fireball",
-  "Giant",
-  "Goblin Hut",
   "Goblins",
-  "Knight",
-  "Mini P.E.K.K.A",
-  "Minions",
+  "Cannon",
+  "Barbarians",
+  "Skeletons",
+  "Bomber",
+  "Arrows",
+  "Goblin Cage",
+  "Valkyrie",
+  "Battle Ram",
+  "Goblin Hut",
+  "Tombstone",
+  "Fireball",
   "Musketeer",
-  "Spear Goblins"
+  "Giant",
+  "Mini P.E.K.K.A",
+  "Knight",
+  "Minions",
+  "Spear Goblins",
+  "Archers"
  ],
  "levels": {
-  "Giant": 6,
-  "Knight": 6,
-  "Musketeer": 6,
-  "Mini P.E.K.K.A": 6,
-  "Goblin Hut": 3,
-  "Fireball": 5,
-  "Archers": 6,
   "Goblins": 1,
+  "Cannon": 1,
+  "Barbarians": 1,
+  "Skeletons": 1,
+  "Bomber": 1,
+  "Arrows": 2,
+  "Goblin Cage": 3,
+  "Valkyrie": 3,
+  "Battle Ram": 3,
+  "Goblin Hut": 3,
+  "Tombstone": 3,
+  "Fireball": 5,
+  "Musketeer": 6,
+  "Giant": 6,
+  "Mini P.E.K.K.A": 6,
+  "Knight": 6,
   "Minions": 6,
-  "Arrows": 1,
-  "Spear Goblins": 6
+  "Spear Goblins": 6,
+  "Archers": 6
  },
  "decks": {
   "giant-beatdown": {
@@ -115,5 +131,5 @@
  "titles": {
   "spear-giant": "Spear Goblins + Giant (the live in-game deck)"
  },
- "levels_note": "Measured on device 2026-12-07 after the upgrade pass: all eight now 6級 except Fireball at 5級 (copy-blocked at 2/10). Rare wildcards 0/20, so no further upgrade is possible without chests."
+ "levels_note": "Measured on device 2026-12-07: seven of eight live-deck cards are 6級; Fireball is 5級 and copy-blocked at 2/10. data/collection.json now carries the full 19-card census and copy counters."
 }

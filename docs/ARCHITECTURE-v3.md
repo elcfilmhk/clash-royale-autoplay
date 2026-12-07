@@ -7,8 +7,10 @@ Supersedes `docs/PLAN-v2.md` §3 (workstream list). Keeps its evidence base; cha
 `docs/STATUS.md` remains the state-of-the-project. `docs/NEXT-STEPS.md` remains the live-policy plan and is
 **not** cancelled — v3 sits above it and reorders the work.
 
-Status of this document: **proposal**. Nothing in it has been measured. Every step below carries an
-acceptance test and a kill condition, in the same spirit as `NEXT-STEPS.md`.
+Status: **Steps 1-3 and H4 implemented; steps 4-6 remain research.** Step 1 keeps the old live path in
+production; Step 2 adds a paired offline league with ELO and Wilson intervals; Step 3 adds an opponent belief
+state; H4 has a reconciled 19-card collection snapshot. Every later step still carries an acceptance test and
+kill condition, in the same spirit as `NEXT-STEPS.md`.
 
 ---
 
@@ -212,16 +214,16 @@ from (`tower_dealt`, `tower_lost`, `elixir_spent`, `crowns`), so step 6 can shap
 - Read-only: `live_env` observes and computes legal actions but does **not** touch. `autoplay/runner.py`
   keeps ownership of touch injection and the `--attended` guard.
 
-### 2.6 Migration map (step 1 only)
+### 2.6 Migration status
 
-| today | becomes |
-|---|---|
-| `autoplay/engine.py::decide(state, strategy)` | `cr/policy/rules.py::act(obs) -> Action` — league opponent, not the live brain |
-| `autoplay/cell_planner.py::refine` | `cr/policy/search.py::best_cell(obs, action)` |
-| `autoplay/live_state.py::build` | `cr/env/sim_env.py::from_obs(obs)` (snapshot for rollouts) |
-| `cell_planner.to_sim` / `to_screen` | `cr/contract.py::screen_to_tile` / `tile_to_screen` |
-| `simlab/runner.py::View` | `cr/env/sim_env.py::observe()` (View stays as a shim for old experiments) |
-| `simlab/search_core.py` | unchanged — the shared-score pattern this contract generalises |
+| component | step-1 status | later target |
+|---|---|---|
+| `autoplay/engine.py::decide(state, strategy)` | unchanged live path | `cr/policy/rules.py::act(obs) -> Action`, kept as a league opponent |
+| `autoplay/cell_planner.py::refine` | uses the shared tile conversion and score | `cr/policy/search.py::best_cell(obs, action)` |
+| `autoplay/live_state.py::build` | unchanged compatibility path; aliases come from the contract | `cr/env/sim_env.py` snapshot builder |
+| `cell_planner.to_sim` / `to_screen` | delegates to `cr/contract.py` | remove once no caller needs the shim |
+| `simlab/runner.py::View` | unchanged experiment API | `cr/env/sim_env.py::observe()` |
+| `simlab/search_core.py` | unchanged shared score | reused by deterministic search |
 
 `strategies/*.json` and `engine.py`'s threshold cascade survive untouched for the duration of step 1. The
 live bot must keep running on the old path while the new one is built, or step 1 cannot be validated.
@@ -243,6 +245,11 @@ Each is a script in `tools/`, runnable without the tablet.
 6. **Old path intact.** `CRA_SEARCH_CELLS=0 python -m autoplay --version v6.3 --matches 1 --attended` behaves as
    before; the three `runs/` series logs remain reproducible.
 
+Implemented in `tools/test_contract.py` and exercised by `pytest tests/test_contract.py`. On 2026-12-07:
+tests 1-5 passed offline, and test 6 passed its import/legality checks plus the full 34-test suite. A read-only
+device smoke test verified that lobby/deck/card-detail frames are rejected without publishing phantom hands. A
+real in-battle smoke run is still required before claiming full old-path runtime equivalence.
+
 ### 2.8 Kill conditions for step 1
 
 - Parity test 2 cannot be made to pass without changing `senses.py`'s output shape → stop and do W2
@@ -263,12 +270,34 @@ ELO over the pool so a single "reference" bot stops being the yardstick.
 *Accept:* a deliberately weakened policy ranks below its parent. *Kill:* ELO order is unstable across seeds
 at N=200 → raise N before trusting any promotion.
 
+Implemented in `cr/league/`:
+
+- `runner.py` runs paired matches with the candidate on both sides and the same seed for each pair.
+- `elo.py` provides ELO updates, Wilson intervals, and the promotion rule (`CI lower bound > incumbent`).
+- `opponents.py` exposes cycle, reference, archetype, and negative-control factories.
+- `tools/test_league.py` verifies the weakened no-op control ranks below the cycle policy and that aggregate
+  ELO changes balance across the pair.
+
+On 2026-12-07 the acceptance run passed: 12 paired games ranked `cycle` 1108 vs `noop` 892. Promotion tests
+also rejected overlapping and small-N results.
+
 ### Step 3 — belief state
 Opponent elixir from their public plays + the regen rate (1 elixir / 2.8 s, already in `runner.py`).
 Hand cycle from the 8-card cycle rule: the hand is determined by what has been played, given the deck set.
 `Obs.foe_elixir` / `foe_hand` become estimates with `quality` scores instead of `None`.
 *Accept:* elixir estimate within ±1.0 of truth on 200 sim matches under `degrade="live"`. *Kill:* worse than
 a constant 5.0 → the estimate is not usable and search keeps the flat prior.
+
+Implemented in `cr/belief.py`. It updates from public plays, regeneration, and elixir multipliers, tracks seen
+cards, and exposes the last-four-play hand constraint without inventing an opening hand.
+
+Acceptance on 2026-12-07: **worst error 0.001 elixir across 200 matches / 160,000 samples**. The hand remains
+explicitly unknown until a future sampler can infer it; `Obs.quality` preserves that distinction.
+
+Step 4 remains research: reactive archetype opponents already exist in `simlab/opponents.py`, but determinized
+search still needs a builder that materialises each sampled opponent hand into the snapshot and a rollout loop
+that periodically lets that opponent policy act. The current `search_core.score_play()` only rolls an empty board
+after our candidate, so it cannot measure hidden-hand uncertainty yet.
 
 ### Step 4 — search over determinized states
 For each candidate action, sample K completions of the hidden state from the belief, roll each forward,
@@ -297,8 +326,8 @@ three reward variants → stop; the deck (H2) is the constraint, as five experim
 
 ## 4. Order of work and what stops
 
-**Do, in order:** step 1 → step 2 → H4 collection labelling (cheap, needs no tablet, unblocks the deck) →
-step 3 → step 4 → step 5 → step 6. Deck (H2) runs in parallel once levels are readable; it gates step 6.
+**Do, in order:** ~~step 1~~ → ~~step 2~~ → ~~H4 collection reconciliation~~ → ~~step 3~~ → step 4 → step 5
+→ step 6. Deck (H2) runs in parallel now that levels are readable; it gates step 6.
 
 **Stop:**
 - Threshold tuning in the rule cascade. `CONCLUSION-2026-12-03.md`: v6.7 2W/5L, v6.6 1W/12L, v6.5 6W/14L.
