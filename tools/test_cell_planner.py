@@ -61,6 +61,11 @@ def test_survivability_term():
           and abs(fixed - legacy) > 0.0, f"delta={fixed - legacy:+.1f}")
 
 
+def test_sim_search_uses_shared_roller():
+    import search_policy
+    check("sim search uses the shared score", issubclass(search_policy.Roller, search_core.Roller))
+
+
 def _deck_cells():
     g = S.Sim(seed=0)
     v = R.View(g, 0)
@@ -99,6 +104,7 @@ def test_legacy_reproduces_collapse():
 if __name__ == "__main__":
     test_hand_matching()
     test_survivability_term()
+    test_sim_search_uses_shared_roller()
     test_no_collapse()
     test_legacy_reproduces_collapse()
     print()

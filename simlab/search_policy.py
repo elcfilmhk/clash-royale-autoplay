@@ -16,71 +16,19 @@ Mechanics
 import os
 import sys
 
-import royalesim
-
 sys.path.insert(0, os.path.dirname(__file__))
 import sim as S
 import strategies as ST
+from search_core import HORIZON as _HORIZON, Roller as _SharedRoller
 
-HORIZON = int(os.environ.get("SEARCH_HORIZON", "60"))     # ticks rolled forward (60 = 3 s)
+HORIZON = int(os.environ.get("SEARCH_HORIZON", str(_HORIZON)))     # ticks rolled forward (60 = 3 s)
 
 
-class Roller:
-    """A reusable Battle used only to replay snapshots."""
+class Roller(_SharedRoller):
+    """Scoring lives in search_core so the device planner cannot drift from this one."""
 
-    def __init__(self):
-        self.b = royalesim.Battle(card_names=None, slot_of_k=[[0, 1, 2], [0, 1, 2]])
-
-    def score(self, blob, team, slot, x, y, horizon=HORIZON):
-        """Tower damage +/- board presence.
-
-        A 3 s horizon is too short to see a back-row deployment reach a tower, so pure tower damage
-        rejects *every* candidate and the planner idles (measured: 178 damage dealt in 20 matches).
-        Board presence — the HP we have on the field versus theirs — is what a placement buys in the
-        short run, so it gets its own term.
-        """
-        b = self.b
-        b.load(blob)
-        before = self._towers(b)
-        try:
-            b.step([(team, slot, x, y)], 1)
-        except Exception:
-            return None
-        b.step([], max(0, horizon - 1))
-        after = self._towers(b)
-        mine = 0 if team == 0 else 1
-        dealt = sum(before[1 - mine]) - sum(after[1 - mine])
-        lost = sum(before[mine]) - sum(after[mine])
-        hp_us, hp_them = self._troop_hp(b, mine)
-        presence = hp_us - hp_them
-        # Survivability: a unit that is still alive at the horizon is worth more than a unit that traded
-        # itself for nothing. Without this term the planner prefers the most forward cell every time (live
-        # v6.4.0: every card to (286,630), 0 damage dealt, 0W/1L). Weighted below tower damage so a real
-        # hit still wins, but high enough that "walks in and dies" stops being free.
-        survived = hp_us if hp_us > 0 else 0.0
-        return 3.0 * (dealt - lost) + 0.15 * presence + 0.5 * survived
-
-    @staticmethod
-    def _troop_hp(b, mine):
-        import json
-        st = json.loads(b.state_json())
-        F = royalesim.ENTITY_FIELDS
-        us = them = 0.0
-        for e in st["entities"]:
-            d = dict(zip(F, e))
-            if d["card_id"] < 0:          # towers / placeholders
-                continue
-            if d["team"] == mine:
-                us += d["hp"]
-            else:
-                them += d["hp"]
-        return us, them
-
-    @staticmethod
-    def _towers(b):
-        import json
-        st = json.loads(b.state_json())
-        return [p["tower_hp"] for p in st["players"]][:2]
+    def score(self, blob, team, slot, x, y, horizon=None):
+        return super().score(blob, team, slot, x, y, HORIZON if horizon is None else horizon)
 
 
 def candidates(v, team, e):
