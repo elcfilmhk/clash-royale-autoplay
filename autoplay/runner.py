@@ -40,10 +40,10 @@ BATTLE_HUD = "剩餘時間"
 def is_winner_banner(tok: str) -> bool:
     """The winner banner, tolerant of the usual OCR damage.
 
-    獲勝者 is recorded as 獲塍者 / 獲勝責 / 獲勝煮 / ご勝者 / 獲勝百 / 獲勝貴. Match the 獲 prefix instead of the
-    exact glyphs, but exclude 獲取 ("obtain"), which is ordinary UI and appears on reward screens.
+    獲勝者 is recorded as 獲塍者 / 獲勝責 / 獲勝煮 / ご勝者 / 獲勝百 / 獲勝貴. Match those banner shapes, but
+    do not accept every token containing 獲: 獲取/獲得 ("obtain") are ordinary reward-screen text.
     """
-    return ("獲" in tok and "取" not in tok) or "ご勝" in tok
+    return any(marker in tok for marker in ("獲勝", "獲塍", "ご勝"))
 
 
 def is_result_screen(toks) -> bool:
