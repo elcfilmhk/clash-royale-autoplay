@@ -1170,6 +1170,15 @@ class Runner:
             streak = streak + 1 if res["verdict"] == "win" else 0
             print(f"  RESULT: {res['verdict']}  ({res.get('basis')}, trophy {res.get('trophy_delta')})"
                   f"  deploys={res['deploys']} defends={res['defends']}  streak={streak}")
+            # Run-level signal, not a mystery. Block 46: wins averaged 10 defends, losses 6, and 6 of 9 losses
+            # finished with our tower HP at 0. A full match the bot spent 3 minutes in and defended fewer than
+            # 8 times is a defence failure, and the log should say so at the moment it happens instead of
+            # leaving it to be inferred from a loss.
+            _dur = float(getattr(self, "_last_match_s", 0.0) or 0.0)
+            if _dur >= 120 and res["defends"] < 8:
+                print(f"  [!] defence-starved: {res['defends']} defends in {_dur:.0f}s "
+                      f"(threshold 8) - the threat gate is not winning the priority race")
+            res["duration_s"] = round(_dur, 1)          # so a starved match is visible in results.jsonl
             _row = {k: v for k, v in res.items() if k != "log"}
             # crowns are the honest damage measure; "gold ours/theirs" is a crown-pixel count, not damage
             try:

@@ -1,62 +1,36 @@
 {
- "observed": "2026-12-04, tablet R83W90N98RB, Traditional-Chinese UI",
- "method": "Card identity resolved against RoyaleAPI card art (cr-api-assets/cards-150) with ORB feature matching; scores 60-140 good matches with margins 10-79. Levels from the collection badges, cross-checked against the card-detail popup (騎士 2級, 弓箭手 2級, 亡靈 1級, 萬箭齊發 1級).",
- "owned_count": "10/123 (已收集：10/123)",
+ "observed": "2026-12-07, tablet R83W90N98RB, Traditional-Chinese UI",
+ "method": "Deck levels read one card at a time on the battle-deck screen with its upgrade copy count, then confirmed on the card stat panel after each upgrade. Collection total read from the header (已收集：19/123). Non-deck levels are spot checks from the collection grid across two screens, not an exhaustive per-card enumeration.",
+ "owned_count": "19/123 (已收集：19/123)",
  "cards": {
-  "Knight": {
-   "level": 2,
-   "copies": null,
-   "zh": "騎士"
-  },
-  "Archers": {
-   "level": 1,
-   "copies": null,
-   "zh": "弓箭手"
-  },
-  "Goblins": {
-   "level": 1,
-   "copies": null,
-   "zh": "哥布林"
-  },
-  "Minions": {
-   "level": 1,
-   "copies": null,
-   "zh": "亡靈"
-  },
-  "Arrows": {
-   "level": 1,
-   "copies": null,
-   "zh": "萬箭齊發"
-  },
-  "Giant": {
-   "level": 3,
-   "copies": null,
-   "zh": "巨人"
-  },
-  "Musketeer": {
-   "level": 3,
-   "copies": null,
-   "zh": "火槍手"
-  },
-  "Fireball": {
-   "level": 3,
-   "copies": null,
-   "zh": "火球"
-  },
-  "Mini P.E.K.K.A": {
-   "level": 3,
-   "copies": null,
-   "zh": "迷你皮卡"
-  },
-  "Goblin Hut": {
-   "level": 3,
-   "copies": null,
-   "zh": "哥布林小屋"
-  }
+  "Knight": {"level": 6, "copies": "16/100", "zh": "騎士"},
+  "Archers": {"level": 6, "copies": "684/100", "zh": "弓箭手"},
+  "Minions": {"level": 6, "copies": "69/100", "zh": "亡靈"},
+  "Spear Goblins": {"level": 6, "copies": "75/100", "zh": "哥布林投矛手"},
+  "Giant": {"level": 6, "copies": "11/10", "zh": "巨人"},
+  "Musketeer": {"level": 6, "copies": "1/20", "zh": "火槍手"},
+  "Mini P.E.K.K.A": {"level": 6, "copies": "2/20", "zh": "迷你皮卡"},
+  "Fireball": {"level": 5, "copies": "2/10", "zh": "火球"},
+  "Cannon": {"level": 1, "copies": "212/2", "zh": "加農炮"},
+  "Arrows": {"level": 1, "copies": null, "zh": "萬箭齊發"},
+  "Goblins": {"level": 1, "copies": null, "zh": "哥布林"},
+  "Goblin Hut": {"level": 3, "copies": null, "zh": "哥布林小屋"}
+ },
+ "coverage": {
+  "enumerated": "the 8 cards in the battle deck",
+  "spot_checked": "the rest — every non-deck card seen on the collection screens carried a 1級 or 3級 badge. This is a bound, not a census: 19 cards are owned and only a handful were read individually."
+ },
+ "gold": 89475,
+ "gems": 380,
+ "card_collection_level": 71,
+ "previous_snapshot": {
+  "observed": "2026-12-04",
+  "owned_count": "10/123",
+  "note": "Superseded. Its levels (Knight 2, Archers 1, Giant 3, Musketeer 3, Fireball 3, Mini P.E.K.K.A 3) were correct then and are stale after the upgrade passes."
  },
  "notes": [
-  "No card above level 3 — the earlier 11級/13級 reading was an OCR artifact (withdrawn).",
+  "No non-deck card was observed above level 3 — the earlier 11級/13級 reading was an OCR artifact (withdrawn 2026-12-04).",
   "Firecracker and Valkyrie are NOT owned; the engine's DECK still lists them.",
-  "Giant and Mini P.E.K.K.A ARE owned, contrary to the first pass."
+  "Rare wildcards are 0/20: Fireball, Mini P.E.K.K.A and Musketeer cannot be upgraded without chest copies."
  ]
 }

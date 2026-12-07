@@ -14,17 +14,17 @@
   "Spear Goblins"
  ],
  "levels": {
-  "Giant": 4,
-  "Knight": 5,
+  "Giant": 6,
+  "Knight": 6,
   "Musketeer": 6,
   "Mini P.E.K.K.A": 6,
   "Goblin Hut": 3,
   "Fireball": 5,
-  "Archers": 4,
+  "Archers": 6,
   "Goblins": 1,
-  "Minions": 5,
+  "Minions": 6,
   "Arrows": 1,
-  "Spear Goblins": 4
+  "Spear Goblins": 6
  },
  "decks": {
   "giant-beatdown": {
@@ -114,5 +114,6 @@
  },
  "titles": {
   "spear-giant": "Spear Goblins + Giant (the live in-game deck)"
- }
+ },
+ "levels_note": "Measured on device 2026-12-07 after the upgrade pass: all eight now 6級 except Fireball at 5級 (copy-blocked at 2/10). Rare wildcards 0/20, so no further upgrade is possible without chests."
 }
