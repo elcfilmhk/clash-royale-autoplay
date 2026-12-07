@@ -54,6 +54,11 @@ not a bug, and it has not been tested live yet.
 
 ## On swapping in Arrows
 
-The collection is 19/123 cards and **every card outside the deck sits at level 1 or 3**. Arrows would be a 1級
-card against level 9–11 opponents — a much worse slot than a 6級 deck card and a 5級 Fireball. The cheap-spell idea
+The collection is **19/123** cards (`data/collection.json`, re-measured 2026-12-07). The eight deck cards are
+enumerated individually and sit at 6級 except Fireball (5級). Outside the deck, every card observed on the
+collection screens carried a 1級 or 3級 badge — that is a **bound, not a census**: only a few of the remaining 11
+owned cards were read one by one.
+
+So Arrows would be a 1級 card against level 9–11 opponents — a much worse slot than a 6級 deck card and a 5級
+Fireball. The cheap-spell idea
 only becomes viable after Arrows is levelled; it is not a swap worth making today.
