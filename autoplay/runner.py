@@ -12,6 +12,7 @@ import uiautomator2 as u2
 
 from . import engine, strategy as strat_mod
 from .opponent import OpponentModel
+from .opp_tier import our_trophies_from_lines
 from .senses import Senses, SLOTS
 from .fasttouch import FastChannel, line
 from .nav import ocr, find
@@ -156,6 +157,22 @@ class Runner:
             self.d.click(*pos)
             return True
         return False
+
+    def read_lobby_trophies(self):
+        """Read our series-start rating from the lobby without tapping anything."""
+        path = "/tmp/cra-lobby-trophies.png"
+        try:
+            self.snap(path)
+            value = our_trophies_from_lines(ocr(path))
+        except Exception as e:
+            print(f"  [strength] lobby rating read failed: {e}")
+            return None
+        if value is None:
+            print("  [strength] lobby rating unreadable; rows will store our_trophies=null "
+                  "(strength_report can use --anchor)")
+        else:
+            print(f"  our trophies: {value}")
+        return value
 
     # --- result detection ---------------------------------------------------
     def crowns(self, img):
@@ -1236,6 +1253,8 @@ class Runner:
     def run_series(self, n=3, max_s=200, max_matches=None):
         results = []
         streak = 0
+        # One lobby read anchors the whole series. It is copied to every row rather than silently changing.
+        self._our_trophies = self.read_lobby_trophies()
         for _ in range(max_matches or n * 2):
             print(f"\n=== match {len(results)+1} (strategy v{self.strategy.version}) ===")
             res = self.run_once(max_s)
@@ -1256,6 +1275,8 @@ class Runner:
                       f"(threshold 8) - the threat gate is not winning the priority race")
             res["duration_s"] = round(_dur, 1)          # so a starved match is visible in results.jsonl
             res["opp_trophies"] = getattr(self, "_opp_trophies", None)
+            res["our_trophies"] = getattr(self, "_our_trophies", None)
+            res["our_trophies_source"] = "lobby_series_start" if res["our_trophies"] is not None else None
             _row = {k: v for k, v in res.items() if k != "log"}
             # crowns are the honest damage measure; "gold ours/theirs" is a crown-pixel count, not damage
             try:

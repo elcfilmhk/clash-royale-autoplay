@@ -8,7 +8,8 @@ between their cups and ours, with Wilson intervals, and refuses to draw conclusi
 Usage:
     python tools/strength_report.py [--file runs/results.jsonl] [--anchor 660] [--last 100]
 
-Without `--anchor`, our rating is unknown and only the raw opponent-cup distribution is shown.
+New rows carry our series-start lobby rating in `our_trophies`, so `--anchor` is only a fallback for rows whose
+lobby read failed.
 """
 import argparse
 import json
@@ -19,7 +20,7 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 
-from autoplay.opp_tier import gap_bucket, our_rating  # noqa: E402
+from autoplay.opp_tier import CUP_MAX, CUP_MIN, gap_bucket  # noqa: E402
 
 
 def wilson(w, n, z=1.96):
@@ -46,10 +47,34 @@ def load(path, last=None):
     return rows[-last:] if last else rows
 
 
+def resolve_our_ratings(rows, anchor=None):
+    """Return one rating per row, using stored lobby reads before an explicit fallback anchor.
+
+    Missing stored ratings stay unknown unless the caller supplied `--anchor`. That fallback is reported by the
+    CLI; it is never silently applied and never inferred from opponent trophies.
+    """
+    ratings = []
+    stored = fallback = unknown = 0
+    for row in rows:
+        value = row.get("our_trophies")
+        if isinstance(value, bool) or not isinstance(value, int) or not CUP_MIN <= value <= CUP_MAX:
+            value = None
+        if value is not None:
+            stored += 1
+        elif anchor is not None:
+            value = anchor
+            fallback += 1
+        else:
+            unknown += 1
+        ratings.append(value)
+    return ratings, {"stored": stored, "fallback": fallback, "unknown": unknown}
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--file", default=os.path.join(ROOT, "runs", "results.jsonl"))
-    ap.add_argument("--anchor", type=int, default=None, help="our cups before the first match in the window")
+    ap.add_argument("--anchor", type=int, default=None,
+                    help="fallback cups when a row has no stored lobby rating")
     ap.add_argument("--last", type=int, default=None)
     args = ap.parse_args()
 
@@ -61,31 +86,21 @@ def main():
               "(runner writes `opp_trophies` from the HUD a few seconds into each match).")
         return 0
 
-    if args.anchor is None:
+    ours, sources = resolve_our_ratings(have, args.anchor)
+    if sources["stored"]:
+        print(f"  our rating: stored lobby reading on {sources['stored']} row(s)")
+    if sources["fallback"]:
+        print(f"  [note] stored lobby rating unavailable for {sources['fallback']} row(s); "
+              f"using --anchor {args.anchor}")
+    if sources["unknown"]:
+        print(f"  [note] no stored lobby rating and no --anchor for {sources['unknown']} row(s); "
+              "those rows are bucketed as unknown")
+    if not sources["stored"] and not args.anchor:
         vals = sorted(r["opp_trophies"] for r in have)
         med = vals[len(vals) // 2]
         print(f"\nopponent cups: median {med}  min {vals[0]}  max {vals[-1]}")
-        print("Pass --anchor <our cups> to bucket by the gap and get win rates.")
+        print("No stored lobby rating is available. Pass --anchor <our cups> to bucket by the gap.")
         return 0
-
-    # Walk back from the newest match and stop at the first unreadable delta: that suffix is the only stretch
-    # where our rating is genuinely reconstructible. Older rows (booked from a banner, delta None) cannot be
-    # re-anchored, and inventing a rating for them is exactly the failure this dataset is trying to avoid.
-    run = []
-    for r in reversed(have):
-        d = r.get("trophy_delta")
-        if d is None or (isinstance(d, str) and not d.strip().lstrip("+-").isdigit()):
-            break
-        run.append(r)
-    run.reverse()
-    if len(run) < len(have):
-        print(f"  [note] {len(have) - len(run)} older row(s) have no readable delta; analysing the last {len(run)}")
-    if not run:
-        print("No contiguous run with readable deltas yet.")
-        return 0
-
-    ours, _broken = our_rating(args.anchor, [r.get("trophy_delta") for r in run])
-    have = run
 
     buckets = {}
     for r, me in zip(have, ours):

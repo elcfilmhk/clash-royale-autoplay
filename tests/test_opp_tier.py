@@ -12,12 +12,12 @@ import pytest
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 
 from autoplay.opp_tier import (  # noqa: E402
-    gap_bucket, our_rating, reading, trophies_from_lines,
+    gap_bucket, our_rating, our_trophies_from_lines, reading, trophies_from_lines,
 )
 
 
-def line(text, y, conf=0.9):
-    return {"text": text, "conf": conf, "x0": 20, "y0": y, "x1": 200, "y1": y + 30}
+def line(text, y, conf=0.9, x0=20, x1=200):
+    return {"text": text, "conf": conf, "x0": x0, "y0": y, "x1": x1, "y1": y + 30}
 
 
 # A real mid-match HUD read: opponent 2362 cups, timer and card names around it.
@@ -62,7 +62,26 @@ def test_prefers_the_topmost_candidate():
 
 def test_out_of_range_values_are_rejected():
     assert trophies_from_lines([line("12", 20)]) is None        # below any real match
-    assert trophies_from_lines([line("99999", 20)]) is None     # above any real rating
+    assert trophies_from_lines([line("10000", 20)]) is None     # longer than a ladder rating
+
+
+def test_reads_our_lobby_cups_from_the_centre_band():
+    lines = [
+        line("89405+", 22, conf=0.3, x0=422, x1=572),
+        line("123456", 269, conf=1.0, x0=44, x1=154),
+        line("5/10", 264, conf=0.5, x0=568, x1=638),
+        line("720", 280, conf=1.0, x0=356, x1=414),
+        line("12", 748, conf=0.5, x0=58, x1=124),
+    ]
+    assert our_trophies_from_lines(lines) == 720
+
+
+def test_ambiguous_lobby_cups_are_not_guessed():
+    lines = [
+        line("720", 280, conf=1.0, x0=356, x1=414),
+        line("735", 280, conf=0.8, x0=420, x1=480),
+    ]
+    assert our_trophies_from_lines(lines) is None
 
 
 def test_unreadable_returns_none_not_a_guess():

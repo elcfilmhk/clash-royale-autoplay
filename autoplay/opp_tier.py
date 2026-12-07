@@ -13,8 +13,10 @@ timer, a crown count, gold or a card count is rejected. A wrong number in the da
 """
 
 CUP_MIN = 30          # nobody below this can be matched; also rejects "2" crown counters and "+1" style noise
-CUP_MAX = 15000       # above the highest plausible ladder rating
+CUP_MAX = 9999        # ladder ratings are four digits; longer strings are tags or OCR noise
 TOP_BAND = 170        # the HUD strip holding the opponent's name and cups, in screen pixels
+LOBBY_CUP_X = (250, 550)
+LOBBY_CUP_Y = (240, 340)
 
 
 def _digits(text):
@@ -22,7 +24,7 @@ def _digits(text):
     t = str(text).strip()
     if not t or not t.isdigit():
         return None
-    if len(t) < 2 or len(t) > 5:      # 1 digit is a crown counter; 5 digits is above CUP_MAX anyway
+    if len(t) < 2 or len(t) > 4:      # 1 digit is a crown counter; 5+ digits are tags or OCR noise
         return None
     v = int(t)
     if v < CUP_MIN or v > CUP_MAX:
@@ -65,6 +67,36 @@ def trophies_from_lines(lines):
         if best is None or float(y0) < best[0]:
             best = (float(y0), v)
     return None if best is None else best[1]
+
+
+def our_trophies_from_lines(lines):
+    """Read our lobby cup count, or None when the frame is missing or ambiguous.
+
+    The lobby cup count sits beside the trophy icon in the centre of the screen. Restricting both axes excludes
+    the top resource strip, the player tag on the left and Pass progress on the right. If two different plausible
+    values remain, return None rather than choosing one.
+    """
+    values = set()
+    for ln in lines:
+        if not isinstance(ln, dict):
+            continue
+        text = ln.get("text")
+        conf = ln.get("conf", 1.0)
+        x0, x1 = ln.get("x0"), ln.get("x1")
+        y0 = ln.get("y0")
+        if text is None or None in (x0, x1, y0):
+            continue
+        if conf is not None and conf < 0.6:
+            continue
+        cx = (float(x0) + float(x1)) / 2
+        if not LOBBY_CUP_X[0] <= cx <= LOBBY_CUP_X[1]:
+            continue
+        if not LOBBY_CUP_Y[0] <= float(y0) <= LOBBY_CUP_Y[1]:
+            continue
+        value = _digits(text)
+        if value is not None:
+            values.add(value)
+    return values.pop() if len(values) == 1 else None
 
 
 def reading(trophies, source="hud", conf=None):
