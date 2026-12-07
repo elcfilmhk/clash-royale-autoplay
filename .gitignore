@@ -5,3 +5,8 @@ runs/ind/
 shots/
 __pycache__/
 *.pyc
+
+# Recordings and per-match screenshots stay out of the repo (they are ~2 MB each and regenerate per run).
+runs/*.mp4
+runs/*.jpg
+runs/*.png
