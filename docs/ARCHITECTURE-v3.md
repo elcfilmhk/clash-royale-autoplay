@@ -20,7 +20,7 @@ Six findings from the review, each with the file that shows it.
 |---|---|---|
 | 1 | **There is no learning loop in the project at all.** No torch, no gym, no PPO, no reward, no self-play, no ELO anywhere in the tree. What exists is rules (`autoplay/engine.py`), a 1-ply search (`simlab/search_policy.py`), and sklearn trees imitating a *rule* teacher (`simlab/distill.py`). | `grep -rniE "torch\|gym\|PPO\|reward\|self.play\|elo"` over the repo: zero hits outside `.venv` |
 | 2 | **The evaluation harness cannot rank policies, so it cannot train one.** The replay side has no reaction model and its defence fallback found an enemy in its own half in **0 of 147k calls**, so "every candidate appears to win ~100%". The other yardstick, `strategies.reference()`, is a bot we wrote. | `simlab/replay_opponents.py` docstring, STATUS |
-| 3 | **Rules are duplicated across sim and live.** The *score* duplication is fixed **only on the unmerged `task/t_4e9b73c5` branch** (`simlab/search_core.py`); it is not on `main`. On `main`, `autoplay/cell_planner.py` still carries its own private `_score` (`3.0 * (dealt - lost) + 0.15 * presence`, no survivability term), so the v6.8 score drift is **still live** and this remains open work rather than a completed fix. The *policy* duplication was not: `autoplay/engine.py` and `simlab/exp4_repo_rules.py` are two hand-maintained copies of the same cascade, and `exp4` needs branch counters to prove which rules fire. Same drift class, one layer up. | `engine.py` vs `exp4_repo_rules.py` |
+| 3 | **Rules are duplicated across sim and live.** The *score* duplication was fixed by #5: `simlab/search_core.py` is the single implementation, imported by both `autoplay/cell_planner.py` and `simlab/search_policy.py`. The *policy* duplication remains: `autoplay/engine.py` and `simlab/exp4_repo_rules.py` are two hand-maintained copies of the same cascade, and `exp4` needs branch counters to prove which rules fire. Same drift class, one layer up. | `engine.py` vs `exp4_repo_rules.py` |
 | 4 | **Sim and live do not produce the same observation.** `cell_planner.refine()` passes `hp=None` for every unit, a fixed `[4824, 3052, 3052]` tower table, no opponent hand, no opponent elixir. `live_state.build()` sets the opponent to 5000 elixir by fiat. A policy trained in sim sees fields the device never supplies. | `autoplay/cell_planner.py:230-257`, `autoplay/live_state.py:87` |
 | 5 | **Hidden information is unmodelled.** `docs/PLAN-v2.md` W4 (public-information sampling) is still unstarted. It is a precondition for search *and* for RL, not an optional extra. | `PLAN-v2.md` §3 W4 |
 | 6 | **The LLM sits in the wrong role.** Measured 0W–4L (35B) and 0W–3L (9B) as a policy, at 0.58–2.3 s/decision against a 1–2 Hz control loop. W7 already says "proposer, not player"; `simlab/llm_policy.py` still ships it as a player. | `simlab/exp3_llm.py`, `llm_policy.py` |
@@ -221,7 +221,7 @@ from (`tower_dealt`, `tower_lost`, `elixir_spent`, `crowns`), so step 6 can shap
 | `autoplay/live_state.py::build` | `cr/env/sim_env.py::from_obs(obs)` (snapshot for rollouts) |
 | `cell_planner.to_sim` / `to_screen` | `cr/contract.py::screen_to_tile` / `tile_to_screen` |
 | `simlab/runner.py::View` | `cr/env/sim_env.py::observe()` (View stays as a shim for old experiments) |
-| `simlab/search_core.py` | exists on `task/t_4e9b73c5` only — not on `main`. Salvage it first (its own PR); this contract generalises that pattern |
+| `simlab/search_core.py` | unchanged — the shared-score pattern this contract generalises |
 
 `strategies/*.json` and `engine.py`'s threshold cascade survive untouched for the duration of step 1. The
 live bot must keep running on the old path while the new one is built, or step 1 cannot be validated.
@@ -273,7 +273,7 @@ a constant 5.0 → the estimate is not usable and search keeps the flat prior.
 ### Step 4 — search over determinized states
 For each candidate action, sample K completions of the hidden state from the belief, roll each forward,
 score the mean. This is `PLAN-v2.md` W4 finally done, and it is what should turn the offline/live gap
-around. Reuse `search_core.score_play` **from `task/t_4e9b73c5`** (not yet on `main`); the change is the loop around it.
+around. Reuse `search_core.score_play` unchanged; the change is the loop around it.
 *Accept:* beats the current 1-ply planner in the league at N=200 under `degrade="live"`, and — the real
 test — its ranking of candidates correlates between `degrade="none"` and `degrade="live"`. *Kill:*
 degraded-mode ranking disagrees → perception, not search, is the binding constraint; go back to W2.
@@ -289,7 +289,7 @@ placement and use the net only for card choice.
 ### Step 6 — RL fine-tune
 PPO or policy-gradient on self-play, league-judged, with shaped reward proposed by the LLM critic and
 approved per term in the league. Candidate terms: tower-HP delta per decision, elixir efficiency,
-survivability of deployed troops (the term `search_core` on `task/t_4e9b73c5` already has), terminal win. Never tuned live.
+survivability of deployed troops (the term `search_core` already has), terminal win. Never tuned live.
 *Accept:* beats the step-5 student by a CI-excluding margin in the league. *Kill:* no improvement after
 three reward variants → stop; the deck (H2) is the constraint, as five experiments already suggest.
 
@@ -317,6 +317,6 @@ unattended entry point, and nothing in v3 needs one — the whole training loop 
 - `~/repos/clash-royale-autoplay` (GitHub `elcfilmhk`) is at v5.0 with **no `simlab/` and no `docs/`**;
   `~/projects/clash-royale-autoplay` is the real tree. Pick one, make it the remote, push the lab.
 - `.venv/` lives inside the repo — move it out or ignore it explicitly.
-- `runs/` has 136 entries; keep `results.jsonl` and the series logs, archive the rest.
+- `runs/` keeps `results.jsonl` and the series logs. Recordings and per-match screenshots are ignored by #6; archive older assets if needed.
 - `docs/STATUS.md` is the single state page; `NEXT-STEPS.md` and this file must not contradict it. When
   step 1 lands, add its acceptance results there rather than in a new status doc.
