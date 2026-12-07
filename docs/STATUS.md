@@ -8,7 +8,9 @@
 > Wilson intervals, and promotion gates. H4 is complete in `data/collection.json` with all 19 owned cards and
 > copy counters. V3 Step 3 is implemented in `cr/belief.py`; its 200-match acceptance measured worst elixir
 > error 0.001. Step 4 still needs sampled hidden hands materialised into a rollout that lets the existing
-> reactive archetype opponents act. Sections below after `History` are the chronological evidence log, not the
+> reactive archetype opponents act. The v9.3 ten-match live block finished **4W–6L**; confirmed deploys averaged
+> 22.7 against 57.2 attempts, so hand/actuation reliability is still the immediate blocker. Details:
+> `docs/BLOCK-49-v93-ten-match.md`. Sections below after `History` are the chronological evidence log, not the
 > current summary.
 
 > **Rewards update — 2026-12-06.** The account was leaving real rewards unclaimed because the automation
