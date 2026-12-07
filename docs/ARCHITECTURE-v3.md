@@ -1,6 +1,6 @@
 # ARCHITECTURE v3 — 2026-12-07
 
-Written after reviewing the whole repo (`autoplay/`, `simlab/`, `tools/`, `docs/`, 136 run dirs) against
+Written after reviewing the whole repo (`autoplay/`, `simlab/`, `tools/`, `docs/`, the recorded `runs/` series) against
 the question: *what structure would let an LLM and reinforcement learning actually improve this bot?*
 
 Supersedes `docs/PLAN-v2.md` §3 (workstream list). Keeps its evidence base; changes the shape of the code.
@@ -240,7 +240,7 @@ Each is a script in `tools/`, runnable without the tablet.
 4. **No fabrication.** Assert that under `degrade="live"` every enemy unit has `hp is None`, `foe_elixir is
    None`, `foe_hand is None` — i.e. the snapshot cannot silently regain full information.
 5. **Determinism.** Same seed, same action sequence → byte-identical `Obs` trace.
-6. **Old path intact.** `CRA_LEGACY=1 python -m autoplay --version v6.3 --matches 1 --attended` behaves as
+6. **Old path intact.** `CRA_SEARCH_CELLS=0 python -m autoplay --version v6.3 --matches 1 --attended` behaves as
    before; the three `runs/` series logs remain reproducible.
 
 ### 2.8 Kill conditions for step 1
