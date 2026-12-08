@@ -1,10 +1,7 @@
-"""CLI: python -m autoplay.runner --version v3 --matches 3 [--max-seconds 200]"""
+"""CLI: python -m autoplay --version 9.4 --matches 8 [--max-seconds 200]"""
 import argparse
 import os
-import json
 import sys
-
-from .runner import Runner
 
 
 def main(argv=None):
@@ -30,6 +27,9 @@ def main(argv=None):
 
     if a.deck:
         os.environ["CRA_DECK"] = a.deck
+    # Runner imports cards at module import time. Import it only after --deck sets CRA_DECK, or the process
+    # builds its card positions and printed deck name from the default selector.
+    from .runner import Runner
     r = Runner(version=a.version)
     print(f"strategy v{r.strategy.version} ({r.strategy.name})")
     try:

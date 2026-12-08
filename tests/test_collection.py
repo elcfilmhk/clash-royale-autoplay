@@ -1,6 +1,8 @@
 import json
 from pathlib import Path
 
+from autoplay.cards import load_deck
+
 ROOT = Path(__file__).resolve().parents[1]
 
 
@@ -19,9 +21,39 @@ def test_collection_deck_snapshots_agree():
 def test_current_ladder_deck_is_owned_and_complete():
     collection = json.loads((ROOT / "data" / "collection.json").read_text())
     decks = json.loads((ROOT / "data" / "decks.json").read_text())
-    ladder = decks["decks"]["current-ladder"]
+    # decks.json holds every deck as a dict with a `cards` list; two entries were bare lists until 2026-12-08,
+    # which broke both this test and tools/capture_deck.py. Accept either shape so the schema cannot rot silently.
+    entry = decks["decks"]["current-ladder"]
+    ladder = entry["cards"] if isinstance(entry, dict) else entry
 
     assert len(ladder) == 8
     assert len(set(ladder)) == 8
     assert set(ladder) <= set(collection["cards"])
     assert "Firecracker" not in ladder
+
+
+def test_battle_ram_bridge_levels_match_owned_cards_and_selectable():
+    collection = json.loads((ROOT / "data" / "collection.json").read_text())
+    decks = json.loads((ROOT / "data" / "decks.json").read_text())
+    deck = decks["decks"]["battle-ram-bridge"]
+
+    assert len(deck["cards"]) == 8
+    assert len(set(deck["cards"])) == 8
+    assert set(deck["cards"]) <= set(collection["cards"])
+    collection_levels = {name: collection["cards"][name]["level"] for name in deck["cards"]}
+    assert deck["card_levels"] == collection_levels
+    assert deck["card_levels"] == {
+        "Battle Ram": 6,
+        "Valkyrie": 6,
+        "Goblins": 6,
+        "Cannon": 6,
+        "Musketeer": 6,
+        "Archers": 7,
+        "Minions": 6,
+        "Spear Goblins": 6,
+    }
+
+    loaded, name = load_deck("battle-ram-bridge")
+    assert name == "battle-ram-bridge"
+    assert [card[0] for card in loaded] == deck["cards"]
+    assert [card[1] for card in loaded] == [4, 4, 2, 3, 4, 3, 3, 2]

@@ -8,7 +8,7 @@ import numpy as np
 from PIL import Image
 from scipy import ndimage
 
-from .cards_hist import build as build_tpl, match, score_matrix, assign
+from .cards_hist import assign, build_art, score_matrix_art, slot_margins
 
 Y0, Y1 = 120, 1080     # includes the enemy tower bars (~y150-200); HUD (>1080) excluded
 UNIT_Y0 = 260          # a *unit* bar must be below this (above it are enemy tower bars)
@@ -38,7 +38,7 @@ class Senses:
     def __init__(self, deck_png=None):
         import os
         deck_png = deck_png or os.path.join(os.path.dirname(__file__), "deck1.png")
-        self.tpl = build_tpl(deck_png)
+        self.tpl = build_art(deck_png)
         self.prev = []          # bars from the previous frame (static suppression)
         self.tracks = []        # [{x,y,side,air,crossed}] survival across frames
         self._next_id = 0
@@ -94,20 +94,21 @@ class Senses:
         # neighbour's card. Scoring every slot against every card and taking the best injective assignment
         # makes duplicates impossible by construction and keeps the whole deck's cost as a cross-check.
         centres = [cx for cx, _ in SLOTS]
-        S = score_matrix(pil, self.tpl, centres, SLOTS[0][1], 68, 78)
-        idx, total, second = assign(S)
-        # How committed is the decoder to THIS hand? The gap between the best and second-best injective
-        # assignment. Per-slot margins were meaningless (they ignored the injectivity constraint and came out
-        # negative in 11 of 48 slots); this one is measured against a genuinely different hand.
-        _gap = None if second != second else round(float(total - second), 3)   # NaN-safe
+        S = score_matrix_art(pil, self.tpl, centres, SLOTS[0][1], 68, 78)
+        idx, total, _second = assign(S)
+        # The assignment runner-up usually swaps one card, so its total is almost identical even when all four
+        # identities are right. Confidence instead sums each assigned card's lead over the best other card. A
+        # real card crop separates from candidates on every component; a scrambled crop does not.
+        margins = slot_margins(S, idx)
+        _gap = round(sum(max(0.0, margin) for margin in margins), 3)
         self.hand_score = round(float(total), 2)
         self.hand_gap = _gap
         self.hand_amb = bool(_gap is not None and _gap < 0.15)
+        self.hand_scores = S
         hand = []
         for i, (cx, cy) in enumerate(SLOTS):
             j = idx[i]
             name, cost, _h = self.tpl[j]
-            other = max((S[i, k] for k in range(len(self.tpl)) if k != j), default=0.0)   # informational only
             used_x = cx
             # Playability, straight from the pixels. Clash Royale greys a card out when the player cannot
             # afford it and leaves the slot blank for a few frames while the next card slides in. Tapping
@@ -118,7 +119,7 @@ class Senses:
             ready = (sat >= 26.0) and (val >= 55.0)
             # Per-slot ambiguity: how much this slot's chosen card beats the best OTHER card for that slot.
             # The frame-global flag made the engine's "prefer confident cards" filter inert.
-            _slot_margin = float(S[i, j] - other)
+            _slot_margin = margins[i]
             hand.append({"slot": i + 1, "name": name, "cost": int(cost), "x": used_x, "y": cy,
                          "conf": round(float(S[i, j]), 2), "margin": round(_slot_margin, 3),
                          "amb": bool(_slot_margin < 0.12),

@@ -15,7 +15,8 @@ from PIL import Image
 import os
 
 COST = {"Giant": 5, "Knight": 3, "Musketeer": 4, "Mini P.E.K.K.A": 4, "Goblin Hut": 5, "Fireball": 4,
-        "Archers": 3, "Goblins": 2, "Spear Goblins": 2, "Minions": 3, "Arrows": 3}
+        "Archers": 3, "Goblins": 2, "Spear Goblins": 2, "Minions": 3, "Arrows": 3, "Cannon": 3,
+        "Valkyrie": 4, "Battle Ram": 4}
 # A missing cost here does NOT fail loudly - load_deck() falls back to a hardcoded 8-card list where every cost
 # is 3, and the bot then plays with wrong costs and wrong names. Measured consequence: an entire session ran on
 # the fallback deck ("Goblins" instead of "Spear Goblins", every card cost 3), which produced 21 failed deploys

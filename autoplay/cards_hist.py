@@ -1,9 +1,15 @@
-"""Card identity by colour-histogram matching (robust to crop framing)."""
+"""Card identity from colour, luminance, and edge features of the card art."""
+import os
+
+import cv2
 import numpy as np
 from PIL import Image
 from .cards import DECK, COL_X, ROW_Y
 
 BINS = 8
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ASSET_DIR = os.path.join(ROOT, "data", "card_assets_150")
+ART_SIZE = 56
 
 
 def hist(img, cx, cy, hw, hh):
@@ -36,6 +42,78 @@ def score_matrix(img, tpl, centres, cy, hw, hh):
     """S[i][j] = histogram-intersection score of slot i against card j. Rows = slots, cols = cards."""
     return np.array([[float(np.minimum(hist(img, cx, cy, hw, hh), t[2]).sum()) for t in tpl]
                      for cx in centres], dtype=np.float32)
+
+
+def _asset_slug(name):
+    return name.lower().replace(" ", "-").replace(".", "")
+
+
+def _art_features(img):
+    """Compare the card art itself, not the tile frame or affordability overlay."""
+    w, h = img.size
+    art = img.crop((int(w * 0.05), int(h * 0.04), int(w * 0.95), int(h * 0.78)))
+    a = np.asarray(art.resize((ART_SIZE, ART_SIZE), Image.Resampling.BILINEAR))
+
+    rgb = a.astype(np.float32) / 255.0
+    quant = (rgb * (BINS - 1)).astype(np.int32)
+    colour_idx = (quant[:, :, 0] * BINS * BINS + quant[:, :, 1] * BINS + quant[:, :, 2]).ravel()
+    colour = np.bincount(colour_idx, minlength=BINS ** 3).astype(np.float32)
+    colour /= colour.sum()
+
+    grey = cv2.cvtColor(a, cv2.COLOR_RGB2GRAY).astype(np.float32)
+    luminance = np.histogram(grey, bins=32, range=(0, 256))[0].astype(np.float32)
+    luminance /= luminance.sum()
+
+    gx = cv2.Sobel(grey, cv2.CV_32F, 1, 0, ksize=3)
+    gy = cv2.Sobel(grey, cv2.CV_32F, 0, 1, ksize=3)
+    magnitude = cv2.magnitude(gx, gy)
+    angle = (np.arctan2(gy, gx) + np.pi) % np.pi
+    bins = (angle / np.pi * 8).astype(np.int32).clip(0, 7)
+    gradient = np.bincount(bins.ravel(), weights=magnitude.ravel(), minlength=8).astype(np.float32)
+    gradient /= gradient.sum() + 1e-9
+
+    pixels = grey - grey.mean()
+    pixels /= pixels.std() + 1e-6
+    return colour, luminance, gradient, pixels
+
+
+def _template_features(name, deck_img, col, row):
+    path = os.path.join(ASSET_DIR, f"{_asset_slug(name)}.png")
+    if os.path.exists(path):
+        return _art_features(Image.open(path).convert("RGB"))
+    crop = deck_img.crop((COL_X[col] - 72, ROW_Y[row] - 84, COL_X[col] + 72, ROW_Y[row] + 84))
+    return _art_features(crop.convert("RGB"))
+
+
+def build_art(deck_png):
+    """Build templates from raw card art, falling back to the captured deck tiles."""
+    deck_img = Image.open(deck_png).convert("RGB")
+    return [(name, cost, _template_features(name, deck_img, col, row))
+            for name, cost, col, row in DECK]
+
+
+def _feature_score(a, b):
+    return (0.25 * float(np.minimum(a[0], b[0]).sum())
+            + 0.25 * float(np.minimum(a[1], b[1]).sum())
+            + 0.25 * float(np.minimum(a[2], b[2]).sum())
+            + 0.25 * float((a[3] * b[3]).mean()))
+
+
+def score_matrix_art(img, tpl, centres, cy, hw, hh):
+    """Score battle-hand crops against raw card art using colour, luminance, edges, and shape."""
+    queries = [_art_features(img.crop((cx - hw, cy - hh, cx + hw, cy + hh)).convert("RGB"))
+               for cx in centres]
+    return np.array([[_feature_score(query, template[2]) for template in tpl]
+                     for query in queries], dtype=np.float32)
+
+
+def slot_margins(S, idx):
+    """Per-slot score lead over the best alternative card."""
+    out = []
+    for i, j in enumerate(idx):
+        other = max((S[i, k] for k in range(S.shape[1]) if k != j), default=0.0)
+        out.append(float(S[i, j] - other))
+    return out
 
 
 def assign(S):
