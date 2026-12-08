@@ -56,3 +56,18 @@ project has been warning about, one level up: the metric was never itself valida
 3. **Multi-frame voting reusing cached frames only** — `screencap` costs 1.10 s ± 0.06 s per frame on this
    link, so capturing extra frames is not free; voting over frames already taken is.
 4. **Per-reason decision counts** persisted to `results.jsonl` (SUPPORT 67 vs 0 is currently not in the data).
+
+## Attempted and reverted: greyed-card normalisation
+
+The review's cheapest lever (§1/§3: greyed slots have median margin **-0.022** vs **+0.134** bright) was tried as
+a query-side fix: detect a dimmed crop by mean HSV saturation below 55, then brighten and re-saturate it towards
+the bright template before feature extraction, so no second template set is needed.
+
+**It broke a passing frame.** `one_ready.png` went from `[Giant, Musketeer, Spear Goblins, Archers]` to
+`[Giant, Knight, Spear Goblins, Musketeer]` — two identities swapped. Brightening a *partially* greyed hand
+pushes the remaining dim cards past their bright neighbours.
+
+Reverted; 81 tests pass. This is the exact failure the review predicts for un-calibrated levers: without the
+labelled fixture, a kink that helps one frame and breaks another cannot be distinguished from noise. The lever
+stays open, but it needs the fixture (and probably per-slot gating: normalise only when *every* playable slot is
+greyed, not when a mixed hand contains one).
