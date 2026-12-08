@@ -209,8 +209,18 @@ class Runner:
 
         # Trophy delta: only an exact signed integer token (a bare "+3" elsewhere on screen — gold, gems —
         # was being read as a trophy change).
+        #
+        # Bounded at WRITE time. The unbounded version stored `+7481` and `-2895` into results.jsonl — cup
+        # counts read off the VS banner, not deltas — and those rows are permanent. A single match cannot move
+        # your rating by more than 100, so anything larger is a misread and is stored as None.
         plus = next((t["text"].strip() for t in lines
                      if t["text"].strip()[:1] in "+-" and t["text"].strip()[1:].isdigit()), None)
+        if plus is not None:
+            try:
+                if abs(int(plus)) > 100:
+                    plus = None
+            except ValueError:
+                plus = None
         return {"verdict": verdict, "basis": basis, "gold_top": gold_top,
                 "gold_bottom": gold_bottom, "trophy_delta": plus, "tokens": toks[:10]}, img
 

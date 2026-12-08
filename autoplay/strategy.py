@@ -47,6 +47,9 @@ class Strategy:
     cycle_memory: int = 0                # v9.0: a card cannot return for this many plays (deck cycles 8)
     low_confidence_cycle: bool = False   # v9.4: ignore guessed names when frame-level hand confidence is weak
     hand_gap_floor: float = 0.15         # v9.4: global decoder gap below which names are not actionable
+    hand_gap_mode: str = "mean"          # 2026-12-08: "mean" = sum(margins)/playable, "sum" = the old formula.
+                                         # The old formula summed four margins, so it fired as a function of how
+                                         # many cards were affordable - an elixir gate wearing a perception label.
     # counterpush
     counterpush: bool = False
     support_gap: int = 90               # how far behind an advancing unit the support is placed
