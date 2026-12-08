@@ -87,6 +87,26 @@ _LAST = {"name": None, "t": -1e9}
 _LOWCONF = {"slot": None, "t": -1e9}
 
 
+def _hand_gap(playable, s):
+    """Decoder gap over the playable slots, in the unit selected by `hand_gap_mode`."""
+    if not playable:
+        return 0.0
+    per_slot = [max(0.0, float(h.get("margin", 0.0) or 0.0)) for h in playable]
+    total = sum(per_slot)
+    if getattr(s, "hand_gap_mode", "mean") == "sum":
+        return total
+    return total / len(per_slot)
+
+
+def _hand_gap_floor(s):
+    """Threshold in the same unit as the gap. The mean scale is calibrated to the per-slot `amb` threshold
+    (0.12), so a hand whose average margin clears that bar is treated as readable."""
+    floor = float(getattr(s, "hand_gap_floor", 0.15))
+    if getattr(s, "hand_gap_mode", "mean") == "sum":
+        return floor
+    return min(floor, 0.12)
+
+
 def _low_confidence_cycle(state, s, playable):
     """Defend or cycle by slot readiness when the hand assignment cannot support name-based rules.
 
@@ -149,10 +169,17 @@ def _decide(state, s) -> Optional[dict]:
     if not playable:
         return None
     if getattr(s, "low_confidence_cycle", False):
-        gap = state.get("hand_gap")
+        # Two formulas share one threshold, and only one of them measures identity.
+        #   "sum"  (pre-2026-12-08): total sum of the four per-slot margins. Measured on 12 frames it separates
+        #          perfectly by AFFORDABILITY (4 playable -> 0.29-0.75, 1 playable -> 0.02-0.12), so it fires
+        #          when the bot is poor, not when it cannot read the hand. Reported "low-confidence %" was
+        #          therefore partly an elixir statistic.
+        #   "mean" (default): sum divided by the number of playable slots, so the same per-slot margins give the
+        #          same decision regardless of how many cards are affordable.
+        gap = _hand_gap(playable, s)
         all_ambiguous = all(h.get("amb", False) for h in playable)
-        floor = float(getattr(s, "hand_gap_floor", 0.15))
-        if all_ambiguous or (gap is not None and float(gap) < floor):
+        floor = _hand_gap_floor(s)
+        if all_ambiguous or gap < floor:
             return _low_confidence_cycle(state, s, playable)
     # Prefer cards from a hand the decoder actually committed to. `amb` means the best and second-best injective
     # assignments were within 0.15 of each other, i.e. the identity is a coin flip; the card is still playable,
