@@ -88,7 +88,18 @@ _LOWCONF = {"slot": None, "t": -1e9}
 
 
 def _low_confidence_cycle(state, s, playable):
-    """Defend or cycle by slot readiness when the hand assignment cannot support name-based rules."""
+    """Defend or cycle by slot readiness when the hand assignment cannot support name-based rules.
+
+    Spells are excluded here for the SAME reason the confident CYCLE excludes them: this path picks by cost and
+    slot order, and a misassigned slot carries a wrong cost, so the cheapest-looking card can be the Fireball.
+    Measured on the 30-match block: 49 Fireball deploys, 40 of them "LOW-CONF CYCLE" - about 1.3 wasted spells a
+    match, 5+ elixir a match thrown at nothing. A spell is only correct on the cluster/tower-finish rules.
+    """
+    if not playable:
+        return None
+    _spells = ("Arrows", "Fireball", "Rocket", "Zap", "Lightning", "Poison", "Freeze", "Mirror", "Tornado",
+               "Earthquake", "Snowball", "Giant Snowball", "Barbarian Barrel", "The Log", "Royal Delivery")
+    playable = [h for h in playable if h.get("name") not in _spells]
     if not playable:
         return None
     t = float(state.get("elapsed") or 0.0)

@@ -99,3 +99,28 @@ def test_spell_still_fires_on_a_measured_cluster():
     d = engine.decide(state(9.0, no_wincon, enemy_units=cluster), s)
     assert d is not None, "no decision against a six-unit cluster"
     assert d["card"]["name"] in SPELLS, f"expected a spell on the cluster, got {d['card']['name']}: {d['reason']}"
+
+
+
+def test_low_confidence_cycle_never_picks_a_spell():
+    """The v9.4 low-confidence path picks by cost and slot, and a misassigned slot carries a wrong cost.
+
+    Measured on the 30-match block: 49 Fireball deploys, 40 of them "LOW-CONF CYCLE". The confident CYCLE guard
+    did not cover this path.
+    """
+    s = REGISTRY["9.3"]
+    engine._LOWCONF["slot"], engine._LOWCONF["t"] = None, -1e9     # the gap gate is module state; isolate it
+    hand = [{"name": "Fireball", "cost": 4, "slot": 0}, {"name": "Arrows", "cost": 3, "slot": 1}]
+    st = state(6.0, hand)
+    d = engine._low_confidence_cycle(st, s, hand)
+    assert d is None, f"low-confidence cycle spent a spell: {d['card']['name']} ({d['reason']})"
+
+
+def test_low_confidence_cycle_still_plays_troops():
+    """The fix must not disable the path entirely - it exists because the hand cannot be read confidently."""
+    s = REGISTRY["9.3"]
+    engine._LOWCONF["slot"], engine._LOWCONF["t"] = None, -1e9
+    hand = [{"name": "Fireball", "cost": 4, "slot": 0}, {"name": "Knight", "cost": 3, "slot": 2}]
+    st = state(6.0, hand)
+    d = engine._low_confidence_cycle(st, s, hand)
+    assert d is not None and d["card"]["name"] == "Knight", d
