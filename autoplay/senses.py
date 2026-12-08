@@ -28,6 +28,11 @@ BAR_ROW = 1312
 # EDGES, so every crop and every tap sat half a card to the left - the reason hand reads were garbage.
 # A tap sweep cannot find centres: any tap inside the card plays it, so it only tells you a card is there.
 SLOTS = [(256, 1190), (396, 1190), (540, 1190), (676, 1190)]
+# The 下一張 (next card) preview sits to the LEFT of the hand, in the same band. Reading it pins the head of the
+# draw queue, which is what makes a deck-cycle tracker exact from the first play instead of the ninth: at match
+# start the deck is shuffled, so cards 5-8 are unknown until the preview is read. It doubles as the resync signal
+# after an unexpected event. Measured x ~95, same y as the hand slots.
+PREVIEW_SLOT = (95, 1190)
 
 
 def quant(x, y):
@@ -95,6 +100,11 @@ class Senses:
         # makes duplicates impossible by construction and keeps the whole deck's cost as a cross-check.
         centres = [cx for cx, _ in SLOTS]
         S = score_matrix_art(pil, self.tpl, centres, SLOTS[0][1], 68, 78)
+        _pv = score_matrix_art(pil, self.tpl, [PREVIEW_SLOT[0]], PREVIEW_SLOT[1], 68, 78)
+        _pj = int(np.argmax(_pv[0]))
+        _pconf = float(_pv[0][_pj])
+        _pmargin = float(_pconf - np.sort(_pv[0])[-2]) if len(_pv[0]) > 1 else _pconf
+        self.next_card = {"name": self.tpl[_pj][0], "conf": round(_pconf, 2), "margin": round(_pmargin, 3)}
         idx, total, _second = assign(S)
         # The assignment runner-up usually swaps one card, so its total is almost identical even when all four
         # identities are right. Confidence instead sums each assigned card's lead over the best other card. A
@@ -217,4 +227,5 @@ class Senses:
         return {"elixir": elix, "elixir_conf": elix_conf, "hand": hand, "enemy_units": enemies,
                 "new_enemy": new_enemy,
                 "threats": threats, "towers": towers, "all_units": units,
-                "enemy_towers": enemy_towers, "our_towers": our_towers}
+                "enemy_towers": enemy_towers, "our_towers": our_towers,
+                "next_card": getattr(self, "next_card", None)}
