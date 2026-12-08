@@ -1,6 +1,7 @@
 """Decision engine: interprets a Strategy against a Senses state."""
 import json
 import os
+import warnings
 from typing import Optional
 
 TOWER_X = (215, 610)      # our princess towers: never deploy inside these footprints
@@ -98,13 +99,21 @@ def _hand_gap(playable, s):
     return total / len(per_slot)
 
 
+MEAN_FLOOR_CAP = 0.12
+
+
 def _hand_gap_floor(s):
     """Threshold in the same unit as the gap. The mean scale is calibrated to the per-slot `amb` threshold
     (0.12), so a hand whose average margin clears that bar is treated as readable."""
     floor = float(getattr(s, "hand_gap_floor", 0.15))
     if getattr(s, "hand_gap_mode", "mean") == "sum":
         return floor
-    return min(floor, 0.12)
+    if floor > MEAN_FLOOR_CAP:
+        warnings.warn(f"hand_gap_floor={floor} is above the mean-scale cap {MEAN_FLOOR_CAP}; the gate uses "
+                      f"{MEAN_FLOOR_CAP}. Tightening the floor has no effect in 'mean' mode.", RuntimeWarning,
+                      stacklevel=2)
+        return MEAN_FLOOR_CAP
+    return floor
 
 
 def _low_confidence_cycle(state, s, playable):

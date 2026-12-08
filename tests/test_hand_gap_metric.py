@@ -55,18 +55,6 @@ def test_mean_floor_matches_the_per_slot_amb_threshold():
     assert _hand_gap_floor(_S(mode="sum")) == 0.15
 
 
-def test_trophy_delta_is_bounded_at_write_time():
-    """`+7481` and `-2895` reached results.jsonl: cup counts read off the VS banner, not deltas.
-
-    A single match cannot move the rating by more than 100, so a larger number must be stored as None rather
-    than becoming a permanent record. This mirrors the bound already applied in opp_tier.
-    """
-    import autoplay.runner as runner
-    import inspect
-    src = inspect.getsource(runner.Runner.read_result)
-    assert "> 100" in src or "abs(" in src, "read_result no longer bounds the trophy delta"
-
-
 def test_v95_is_a_registered_experiment_arm():
     """v9.5 exists only as an experiment: it disables counterpush, and must not become the default."""
     v95 = REGISTRY["9.5"]

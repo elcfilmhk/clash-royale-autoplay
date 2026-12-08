@@ -46,7 +46,8 @@ class Strategy:
     one_crown_hold: bool = False         # v8.0: after taking a tower, defend instead of pushing
     cycle_memory: int = 0                # v9.0: a card cannot return for this many plays (deck cycles 8)
     low_confidence_cycle: bool = False   # v9.4: ignore guessed names when frame-level hand confidence is weak
-    hand_gap_floor: float = 0.15         # v9.4: global decoder gap below which names are not actionable
+    hand_gap_floor: float = 0.12         # v9.4: gap below which names are not actionable. In "mean" mode this
+                                         # is on the same scale as the per-slot `amb` threshold (0.12).
     hand_gap_mode: str = "mean"          # 2026-12-08: "mean" = sum(margins)/playable, "sum" = the old formula.
                                          # The old formula summed four margins, so it fired as a function of how
                                          # many cards were affordable - an elixir gate wearing a perception label.
@@ -1488,12 +1489,12 @@ V94 = Strategy(**{k: v for k, v in vars(REGISTRY["9.3"]).items() if not k.starts
 V94.version = "9.4.0"
 V94.name = "low-confidence-slot-cycle"
 V94.notes = (
-    "v9.3 + a frame-level low-confidence fallback. When the hand assignment gap is below 0.15 or every "
-    "playable slot is ambiguous, name-dependent modes are skipped and the bot cycles an affordable ready "
-    "slot with rotation, preventing stale SUPPORT/DEFEND identities from monopolising the match."
+    "v9.3 + a frame-level low-confidence fallback. When the hand assignment gap is below 0.12 (mean per "
+    "playable slot; it was a sum of four margins until 2026-12-08) or every playable slot is ambiguous, "
+    "name-dependent modes are skipped and the bot cycles an affordable ready slot with rotation."
 )
 V94.low_confidence_cycle = True
-V94.hand_gap_floor = 0.15
+V94.hand_gap_floor = 0.12   # mean scale: same bar as the per-slot amb threshold
 REGISTRY["9.4"] = V94
 
 

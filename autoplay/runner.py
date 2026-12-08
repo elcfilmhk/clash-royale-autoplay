@@ -5,6 +5,49 @@ import os
 import statistics
 import subprocess
 import time
+from autoplay.engine import _hand_gap, _hand_gap_floor
+
+def _is_low_conf(hand, elixir, strategy):
+    """True when this frame's playable cards could not be told apart - the same question the gate asks.
+
+    Extracted so it can be TESTED against the old behaviour rather than asserted from source text: with four
+    cards at margin 0.05 the old sum formula reads 0.20 and calls the frame confident, while every individual
+    slot is ambiguous. The metered percentage was therefore an elixir statistic and could not validate the gate.
+    """
+    playable = [h for h in hand or []
+                if h.get("ready", True) and float(h.get("cost") or 0) <= float(elixir or 0)]
+    if not playable:
+        return False
+    if all(h.get("amb", False) for h in playable):
+        return True
+    return _hand_gap(playable, strategy) < _hand_gap_floor(strategy)
+
+
+def _pick_trophy_delta(lines):
+    """First PLAUSIBLE signed integer, skipping cup counts. Returns None when the frame has none.
+
+    A single match cannot move the rating by more than 100 cups, so a larger token is a cup count read off the
+    VS banner, not a delta. Skipping it matters: the frame ['+7481', '-29'] carries a real -29, and the earlier
+    "take the first token, then null the field" version discarded the genuine delta on 6 of 10 rows.
+    """
+    for t in lines:
+        tok = (t.get("text") or "").strip()
+        if tok[:1] in "+-" and tok[1:].isdigit() and abs(int(tok)) <= 100:
+            return tok
+    return None
+
+
+def _build_stamp():
+    """Short git SHA of the tree this process imported, so rows from different builds can never be pooled
+    silently again: 168 rows of '9.4.0' already span a pre-fix and a post-fix build."""
+    try:
+        import subprocess
+        return subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                              capture_output=True, text=True, timeout=5).stdout.strip() or "unknown"
+    except Exception:
+        return "unknown"
+
+BUILD = _build_stamp()
 
 import numpy as np
 from PIL import Image
@@ -213,14 +256,7 @@ class Runner:
         # Bounded at WRITE time. The unbounded version stored `+7481` and `-2895` into results.jsonl — cup
         # counts read off the VS banner, not deltas — and those rows are permanent. A single match cannot move
         # your rating by more than 100, so anything larger is a misread and is stored as None.
-        plus = next((t["text"].strip() for t in lines
-                     if t["text"].strip()[:1] in "+-" and t["text"].strip()[1:].isdigit()), None)
-        if plus is not None:
-            try:
-                if abs(int(plus)) > 100:
-                    plus = None
-            except ValueError:
-                plus = None
+        plus = _pick_trophy_delta(lines)
         return {"verdict": verdict, "basis": basis, "gold_top": gold_top,
                 "gold_bottom": gold_bottom, "trophy_delta": plus, "tokens": toks[:10]}, img
 
@@ -1061,9 +1097,12 @@ class Runner:
                 self._elix_last = st["elixir"]
                 self._elix_t = time.time()
             hand = st.get("hand") or []
-            gap = st.get("hand_gap")
-            if (hand and all(h.get("amb", False) for h in hand)) or (
-                    gap is not None and float(gap) < 0.15):
+            # Count with the SAME formula the gate uses. Fixing engine._hand_gap() alone left this line summing
+            # four margins against 0.15, so the recorded "low-confidence %" was still the affordability-confounded
+            # statistic (0.434 on a frame whose gate value is 0.108 - 4x apart, same frame) and could not
+            # validate the gate at all. The gate also only considers *playable* slots, so the all()-check here
+            # must too, or a hand with one affordable confident card is counted unreadable.
+            if _is_low_conf(hand, st.get("elixir"), self.strategy):
                 self.low_conf_decisions += 1
             self._mult = mult
             _now = time.time()
@@ -1233,6 +1272,11 @@ class Runner:
                 res["deploy_attempts"] = self.deploy_attempts
                 res["deploy_rejections"] = dict(self.deploy_rejections)
                 res["low_conf_decisions"] = self.low_conf_decisions
+                # Provenance: without these two fields a pooled number silently mixes builds and days, and the
+                # 下一張 preview can never be scored against what actually happened next.
+                res["build"] = BUILD
+                res["ts"] = time.strftime("%Y-%m-%dT%H:%M:%S")
+                res["next_card"] = (st.get("next_card") if isinstance(st, dict) else None)
                 res["defends"] = self.defends
                 res["log"] = log
                 if videos:
