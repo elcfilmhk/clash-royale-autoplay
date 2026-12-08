@@ -1,17 +1,17 @@
 {
- "observed": "2026-12-07, tablet R83W90N98RB, Traditional-Chinese UI",
+ "observed": "2026-12-08, tablet R83W90N98RB, Traditional-Chinese UI",
  "method": "Full owned-card census read from two contiguous 收藏 screenshots sorted by level, with card identity resolved from full-tile ORB matches and the eight deck cards cross-checked against the 牌組 grid. Copy counters are the displayed progression toward the next level.",
  "owned_count": "19/124 (已收集：19/124)",
  "cards": {
-  "Goblins": {"level": 1, "copies": "100/2", "zh": "哥布林"},
-  "Cannon": {"level": 1, "copies": "200/2", "zh": "加農炮"},
+  "Goblins": {"level": 6, "copies": "14/100", "zh": "哥布林"},
+  "Cannon": {"level": 6, "copies": "114/100", "zh": "加農炮"},
   "Barbarians": {"level": 1, "copies": "200/2", "zh": "野蠻人"},
   "Skeletons": {"level": 1, "copies": "212/2", "zh": "骷髏兵"},
   "Bomber": {"level": 1, "copies": "520/2", "zh": "炸彈兵"},
   "Arrows": {"level": 2, "copies": "16/4", "zh": "萬箭齊發"},
   "Goblin Cage": {"level": 3, "copies": "14/2", "zh": "哥布林牢籠"},
-  "Valkyrie": {"level": 3, "copies": "34/2", "zh": "女武神"},
-  "Battle Ram": {"level": 3, "copies": "42/2", "zh": "野蠻人攻城鎚"},
+  "Valkyrie": {"level": 6, "copies": "18/20", "zh": "女武神"},
+  "Battle Ram": {"level": 6, "copies": "26/20", "zh": "野蠻人攻城鎚"},
   "Goblin Hut": {"level": 3, "copies": "65/2", "zh": "哥布林小屋"},
   "Tombstone": {"level": 3, "copies": "122/2", "zh": "墓碑"},
   "Fireball": {"level": 5, "copies": "2/10", "zh": "火球"},
@@ -21,14 +21,14 @@
   "Knight": {"level": 6, "copies": "16/100", "zh": "騎士"},
   "Minions": {"level": 6, "copies": "69/100", "zh": "亡靈"},
   "Spear Goblins": {"level": 6, "copies": "75/100", "zh": "哥布林投矛手"},
-  "Archers": {"level": 6, "copies": "684/100", "zh": "弓箭手"}
+  "Archers": {"level": 7, "copies": "684/100", "zh": "弓箭手"}
  },
  "coverage": {
   "enumerated": "all 19 owned cards across two contiguous Collection screens",
   "identity": "full-tile ORB matching; deck cards cross-checked against the battle-deck screen",
   "copies": "every visible copy counter recorded"
  },
- "gold": 89475,
+ "gold": 90905,
  "gems": 380,
  "card_collection_level": 71,
  "previous_snapshot": {
@@ -37,7 +37,10 @@
   "note": "Superseded. Its levels (Knight 2, Archers 1, Giant 3, Musketeer 3, Fireball 3, Mini P.E.K.K.A 3) were correct then and are stale after the upgrade passes."
  },
  "notes": [
-  "The live deck is Knight, Archers, Minions, Spear Goblins, Fireball, Giant, Mini P.E.K.K.A and Musketeer.",
+  "The live deck measured by tapping all eight deck slots is Knight, Archers, Minions, Spear Goblins, Valkyrie, Giant, Mini P.E.K.K.A and Musketeer.",
+  "Battle Ram is owned at level 6 with 26/20 copies, but it is not in the live deck.",
+  "The planned B deck is Battle Ram, Valkyrie, Goblins, Cannon, Musketeer, Archers, Minions and Spear Goblins. It is not equipped.",
+  "Tapped card panels on 2026-12-08 confirmed Goblins 6 (14/100), Cannon 6 (114/100), Valkyrie 6 (18/20), Battle Ram 6 (26/20) and Archers 7 (684/100).",
   "Firecracker is not owned; old simulator defaults that mention it are historical and must not be treated as the live deck.",
   "Rare wildcards are 0/20: Fireball, Mini P.E.K.K.A and Musketeer cannot be upgraded without chest copies."
  ]

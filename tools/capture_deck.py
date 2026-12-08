@@ -55,6 +55,12 @@ def ocr(path):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--write", action="store_true", help="replace autoplay/deck1.png")
+    ap.add_argument("--expect", default=None,
+                    help="ordered card names for the equipped deck, e.g. "
+                         "'Knight,Archers,Minions,Spear Goblins,Fireball,Giant,Mini P.E.K.K.A,Musketeer'. "
+                         "ORB mislabels low-margin tiles (measured: Giant read as Giant Skeleton, margin 4), and a "
+                         "wrong template mislabels every hand slot for the whole session - so an expected list "
+                         "wins over a weak guess.")
     a = ap.parse_args()
 
     d = u2.connect(SERIAL)
@@ -90,6 +96,18 @@ def main():
             names.append(name)
             print(f"  slot {len(names)-1} ({x},{row}) -> {name}"
                   + (f"  matches={sc[0][0]} margin={sc[0][0]-sc[1][0]}" if sc and len(sc) > 1 else ""))
+    if a.expect:
+        want = [c.strip() for c in a.expect.split(",")]
+        if len(want) != len(names):
+            print(f"\n[expect] {len(want)} cards given but {len(names)} slots found - ignoring the override")
+        else:
+            fixed = []
+            for i, (got, exp) in enumerate(zip(names, want)):
+                if got != exp:
+                    print(f"  [expect] slot {i}: ORB said {got!r}, using {exp!r}")
+                    got = exp
+                fixed.append(got)
+            names = fixed
     print("\ncaptured deck:", names)
 
     levels = [t["text"] for t in ocr(img_path) if LVL.match(t["text"].strip())]
@@ -98,8 +116,10 @@ def main():
     try:
         lib = json.load(open(os.path.join(ROOT, "data", "decks.json")))["decks"]
         for key, deck in lib.items():
-            if sorted(deck["cards"]) == sorted([n for n in names if n]):
-                print(f"matches saved combo: {key} ({deck['title']})")
+            cards = deck["cards"] if isinstance(deck, dict) else deck
+            title = deck.get("title", key) if isinstance(deck, dict) else key
+            if sorted(cards) == sorted([n for n in names if n]):
+                print(f"matches saved combo: {key} ({title})")
                 break
         else:
             print("does not match any saved combo — add it to data/decks.json if it is a keeper")
