@@ -202,6 +202,40 @@ def log_explore(where, step, text):
         f.write(f"{time.strftime('%Y-%m-%d %H:%M:%S')}\t{where}\tstep={step}\t{fingerprint()}\t{text[:200]}\n")
 
 
+# --- proof of a claim --------------------------------------------------------------------------------
+# The old standard demanded 已領取 / 已獲得 / 已解鎖！ / 已購買！ on the SAME screen. A reward REVEAL does not
+# print any of those: tonight's collection-level milestone showed only "寶石 X30" and a 確定 button, so the run
+# reported "claimed: nothing new" while gems actually went 380 -> 410. The claim happened; the proof was too narrow.
+COMPLETED_HINTS = ("已領取", "已獲得", "已解鎖！", "已購買！")
+REVEAL_HINTS = ("寶石", "金幣", "外卡", "寶箱", "魔法", "張", "X")
+# ...but 獲得 alone is NOT evidence: the trophy-milestone preview says "升級後還可獲得 10".
+NOT_EVIDENCE = ("升級後還可獲得",)
+
+
+def top_bar():
+    """Gold and gems as printed in the lobby top strip, in screen order.
+
+    The per-claim proof is fallible; the resource delta is not. Reading the top bar before and after the run is
+    what settles whether anything was actually granted - tonight's missed milestone was only caught this way.
+    """
+    shot()
+    out = []
+    for l in ocr():
+        t = l["text"].strip().rstrip("+").replace(" ", "")
+        if t.isdigit() and int(l.get("cy", 999)) < 70:
+            out.append(int(t))
+    return out
+
+
+def granted_evidence(text):
+    """True when the screen after a tap proves a reward was actually granted."""
+    if any(k in text for k in COMPLETED_HINTS):
+        return True
+    if any(k in text for k in NOT_EVIDENCE):
+        return False
+    return "確定" in text and any(k in text for k in REVEAL_HINTS)
+
+
 def claim_panel(where, half=None, scrolls=5, explore_only=False):
     """Scroll the whole panel and claim whatever it offers, re-reading after every swipe."""
     got, seen = [], set()
@@ -234,7 +268,7 @@ def claim_panel(where, half=None, scrolls=5, explore_only=False):
             # claim made the run report the same reward as taken on every pass. Demand evidence of a grant.
             # '獲得' alone is NOT evidence: the informational panel contains "升級後還可獲得 10", which made the
             # same pass reward count as claimed on three runs. Require the completed forms.
-            granted = any(k in after_text for k in ("已領取", "已獲得", "已解鎖！", "已購買！"))
+            granted = granted_evidence(after_text)
             if fingerprint() == before or not granted:
                 if not granted:
                     print(f"    '{b['text']}' opened a panel without a grant - not counted")
@@ -395,6 +429,7 @@ def run(explore_only=False, do_pass=False):
         print("NOT in the lobby - refusing to tap (a match may be running)")
         return got
 
+    before_bar = top_bar()
     got += visit("collection-level", lambda: tap(*CLAIM_TOPLEFT), explore_only=explore_only,
                  expect=("收藏等級",))
     if do_pass and not explore_only:
