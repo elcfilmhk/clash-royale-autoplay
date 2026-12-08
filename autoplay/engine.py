@@ -374,6 +374,9 @@ def _decide(state, s) -> Optional[dict]:
     # This is the behaviour the deck is built for and the bot has never done: in 271 logged deploys, 1 landed
     # within 3 s of another, so every tank and every defender walked alone. Beatdown guides are unanimous that
     # the tank alone is the mistake - the tank absorbs, the support does the damage.
+    # v9.5 experiment: SUPPORT fires ~1.7x as often as DEFEND (105 vs 63 in the 10-match hand-fix block) and
+    # places troops behind our own line at y=700, where they neither defend nor pressure. `counterpush` is the
+    # only switch for this rule, so an experiment arm turns it off rather than inventing a second flag.
     if getattr(s, "counterpush", False) and not _hurt:
         river = getattr(s, "river_y", 520)
         # Units already ACROSS the river are worth more than units walking towards it: the push is live, the

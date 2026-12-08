@@ -1,6 +1,18 @@
 # STATUS
 
-> **Current checkpoint — 2026-12-07.** Best live streak remains **4**; M1 is not reached. The conservative
+> **Current checkpoint — 2026-12-08.** The hand decoder was rebuilt from raw card artwork and merged (#10): the bot
+> had been unable to name its own cards (216 of 229 decisions low-confidence) because the template sheet
+> `autoplay/deck1.png` had been captured behind a card-info popup and, even recaptured, deck-screen crops did not
+> match the battle hand. Low-confidence decisions fell **94% -> 17-29%**, elixir spend **125% -> 98-116%**, and the
+> strategy finally executes. **Win rate is unchanged**: 20 matches 12W-8L, pooled with the first 10 (3W-7L)
+> 15W-15L (50%), against 60% for the blind build — the gain is legibility, not wins.
+>
+> The first strategy experiment on that footing tested SUPPORT and **refuted it**: v9.5 (SUPPORT off) went
+> 3W-7L against v9.4's 6W-4L over 10 matches each, with SUPPORT firing zero times in the arm (so the switch
+> worked). Elixir overspend (115-121% of generated) survived both arms and is the next thing to test.
+> Details: `docs/BLOCK-54-support-off-ab.md`.
+>
+> **Earlier checkpoint — 2026-12-07.** Best live streak remains **4**; M1 is not reached. The conservative
 > default is **v9.1** because the card-cycle memory has not earned promotion. The shared placement-score fix,
 > perception fixes, corpus placements, recording cleanup, and architecture plan are merged. V3 Step 1 is now
 > implemented in `cr/` with sim/live observation parity checks in `tools/test_contract.py`; the old live path
