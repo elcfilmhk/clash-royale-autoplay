@@ -1492,3 +1492,18 @@ V94.notes = (
 V94.low_confidence_cycle = True
 V94.hand_gap_floor = 0.15
 REGISTRY["9.4"] = V94
+
+
+
+# --- v9.5: the SUPPORT-off arm of the strategy experiment ------------------------------------------
+# Measured on the 10-match hand-fix block (perception now trustworthy, so this is a real behaviour
+# measurement, not an artifact): SUPPORT fired 105 times against DEFEND 63. SUPPORT places troops behind our
+# own line at y=700 - it neither defends the tower nor pressures theirs, and it spends elixir the defence
+# needs. v9.5 is otherwise identical to v9.4 so the comparison isolates that one rule.
+V95 = Strategy(**{k: v for k, v in vars(REGISTRY["9.4"]).items() if not k.startswith("_")})
+V95.version = "9.5.0"
+V95.name = "no-support"
+V95.notes = ("v9.4 with counterpush off: SUPPORT/counterpush disabled, so DEFEND and PUSH/CYCLE take the elixir. "
+             "Experiment arm only - measured head-to-head against v9.4, not a promoted default.")
+V95.counterpush = False
+REGISTRY["9.5"] = V95
