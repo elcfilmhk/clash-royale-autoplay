@@ -15,13 +15,36 @@ power available, and it is wasted if nobody spends it.
 
 | time (HKT) | phase | who | output |
 |---|---|---|---|
-| 08:00 | **upgrade pass** | agent cron | cards upgraded, `data/collection.json` + `docs/UPGRADE-LOG.md` updated, block launched detached |
+| 08:00 | **claim pass** | agent cron | pass free column, collection level, shop `免費！`, chest sequences worked to the end |
+| 08:05 | **upgrade pass** | agent cron | cards upgraded, `data/collection.json` + `docs/UPGRADE-LOG.md` updated, block launched detached |
 | ~08:20 | **block** | `cra-daily-block.sh` (detached) | 50 matches on the pin, `~/.hermes/cra/daily/<date>.json` |
 | 11:15 | **review** | agent cron | verdict on the block, one strategy decision, Telegram report |
 | Sun 19:00 | **weekly review** | agent cron | trend, deck plan, next week's target |
 
 Each phase is separate on purpose: the block takes ~2.5 h and cron runs are short; a crashed block must not
 silently count as a finished day (the chain aborts when a block records <3 results).
+
+## Claim rules (before upgrading, not after)
+
+Rewards are the *source* of the copies the upgrades need, so claiming comes first. A full pass drain measured on
+this account was worth **+10,945 gold, +35 gems, collection level 49 → 56** plus a dozen card stacks and **100 rare
+wildcards** — far more than a block earns. Upgrading first spends gold on a deck that is about to receive better
+copies for free.
+
+1. Lobby must be on screen (no `獲勝者` / `VS` / `再來一場`); if a match is running, do nothing.
+2. Dismiss the `該選單包含…` hint bubble (400,950) before tapping the pass banner — it eats the tap.
+3. **Free lane is the small `領取` on the LEFT of each tier, x ≈ 141.** Confine taps to **x < 320, y 400–1240**.
+   The centre `領取獎勵` is a paid chooser; `升級！` at ≈(573,331) opens a HK$88 checkout.
+4. **A claim opens a chest SEQUENCE.** Tap the chest body (410,560 / 410,700 / 330,620 / 490,620) repeatedly —
+   one `領取` has produced eleven rewards. A screen that looks idle after one tap is a working sequence.
+5. Scroll the track (`input swipe 287 644 287 950 1100`) and re-scan; stop after two full sweeps with no `領取`.
+   Completion reads `你已完成獎勵之路`.
+6. **幸運循環 (Lucky Loop)** is a crown counter (`17/20`), not a claim list — it advances only by crowns from
+   battles, which the block supplies. Do not hunt for a button.
+7. Prove each run by **resource delta** (gold/gems before → after) or `已領取`/`已獲得`; `獲得` alone is not proof.
+   A run reporting "nothing new" twice on a season with unclaimed tiers is a failed run, not an empty track.
+
+Hard stops unchanged: never the paid column, never a HK$/Google Play sheet, **gems stay 380+**.
 
 ## Upgrade rules (the actuator)
 
