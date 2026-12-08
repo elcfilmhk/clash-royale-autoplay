@@ -1010,6 +1010,7 @@ class Runner:
             _t0 = time.time()
             frame = self.snap_raw()
             st = self.sen.read(frame)
+            self._last_state = st          # last battle state; the result row carries its next_card
             if not self._opp_trophies_tried and time.time() - t0 > 2.5:
                 self._opp_trophies_tried = True
                 try:
@@ -1276,7 +1277,8 @@ class Runner:
                 # 下一張 preview can never be scored against what actually happened next.
                 res["build"] = BUILD
                 res["ts"] = time.strftime("%Y-%m-%dT%H:%M:%S")
-                res["next_card"] = (st.get("next_card") if isinstance(st, dict) else None)
+                _ls = getattr(self, "_last_state", None)
+                res["next_card"] = (_ls.get("next_card") if isinstance(_ls, dict) else None)
                 res["defends"] = self.defends
                 res["log"] = log
                 if videos:
