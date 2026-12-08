@@ -29,7 +29,7 @@ def test_current_ladder_deck_is_owned_and_complete():
     assert "Firecracker" not in ladder
 
 
-def test_battle_ram_bridge_is_level_six_owned_and_selectable():
+def test_battle_ram_bridge_levels_match_owned_cards_and_selectable():
     collection = json.loads((ROOT / "data" / "collection.json").read_text())
     decks = json.loads((ROOT / "data" / "decks.json").read_text())
     deck = decks["decks"]["battle-ram-bridge"]
@@ -39,7 +39,16 @@ def test_battle_ram_bridge_is_level_six_owned_and_selectable():
     assert set(deck["cards"]) <= set(collection["cards"])
     collection_levels = {name: collection["cards"][name]["level"] for name in deck["cards"]}
     assert deck["card_levels"] == collection_levels
-    assert deck["card_levels"] == {name: 6 for name in deck["cards"]}
+    assert deck["card_levels"] == {
+        "Battle Ram": 6,
+        "Valkyrie": 6,
+        "Goblins": 6,
+        "Cannon": 6,
+        "Musketeer": 6,
+        "Archers": 7,
+        "Minions": 6,
+        "Spear Goblins": 6,
+    }
 
     loaded, name = load_deck("battle-ram-bridge")
     assert name == "battle-ram-bridge"

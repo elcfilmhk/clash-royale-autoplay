@@ -21,7 +21,7 @@
   "Knight": {"level": 6, "copies": "16/100", "zh": "騎士"},
   "Minions": {"level": 6, "copies": "69/100", "zh": "亡靈"},
   "Spear Goblins": {"level": 6, "copies": "75/100", "zh": "哥布林投矛手"},
-  "Archers": {"level": 6, "copies": "684/100", "zh": "弓箭手"}
+  "Archers": {"level": 7, "copies": "684/100", "zh": "弓箭手"}
  },
  "coverage": {
   "enumerated": "all 19 owned cards across two contiguous Collection screens",
@@ -37,9 +37,10 @@
   "note": "Superseded. Its levels (Knight 2, Archers 1, Giant 3, Musketeer 3, Fireball 3, Mini P.E.K.K.A 3) were correct then and are stale after the upgrade passes."
  },
  "notes": [
-  "The live deck is Knight, Archers, Minions, Spear Goblins, Fireball, Giant, Mini P.E.K.K.A and Musketeer.",
-  "B deck attrition is Battle Ram, Valkyrie, Goblins, Cannon, Musketeer, Archers, Minions and Spear Goblins.",
-  "All eight B cards are level 6. Upgrade costs and copy consumption were verified on each card panel on 2026-12-08.",
+  "The live deck measured by tapping all eight deck slots is Knight, Archers, Minions, Spear Goblins, Valkyrie, Giant, Mini P.E.K.K.A and Musketeer.",
+  "Battle Ram is owned at level 6 with 26/20 copies, but it is not in the live deck.",
+  "The planned B deck is Battle Ram, Valkyrie, Goblins, Cannon, Musketeer, Archers, Minions and Spear Goblins. It is not equipped.",
+  "Tapped card panels on 2026-12-08 confirmed Goblins 6 (14/100), Cannon 6 (114/100), Valkyrie 6 (18/20), Battle Ram 6 (26/20) and Archers 7 (684/100).",
   "Firecracker is not owned; old simulator defaults that mention it are historical and must not be treated as the live deck.",
   "Rare wildcards are 0/20: Fireball, Mini P.E.K.K.A and Musketeer cannot be upgraded without chest copies."
  ]

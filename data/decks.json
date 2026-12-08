@@ -1,5 +1,5 @@
 {
- "note": "Deck library, built only from cards the account owns (data/collection.json, 19/124). Switch with --deck <id> or CRA_DECK=<id>. Costs are the in-game elixir costs. The live deck and all owned-card levels were re-read from the Collection and 牌組 screens on 2026-12-07.",
+ "note": "Deck library, built only from cards the account owns (data/collection.json, 19/124). Switch with --deck <id> or CRA_DECK=<id>. Costs are the in-game elixir costs. Target card levels and copies were verified from tapped card panels on 2026-12-08.",
  "owned": [
   "Goblins",
   "Cannon",
@@ -40,7 +40,7 @@
   "Knight": 6,
   "Minions": 6,
   "Spear Goblins": 6,
-  "Archers": 6
+  "Archers": 7
  },
  "decks": {
   "giant-beatdown": {
@@ -128,7 +128,7 @@
     "Goblins": 6,
     "Cannon": 6,
     "Musketeer": 6,
-    "Archers": 6,
+    "Archers": 7,
     "Minions": 6,
     "Spear Goblins": 6
    }
@@ -156,7 +156,7 @@
  },
  "titles": {
   "spear-giant": "Spear Goblins + Giant (the live in-game A deck)",
-  "battle-ram-bridge": "Battle Ram bridge spam (level-6 B deck)"
+  "battle-ram-bridge": "Battle Ram bridge spam (measured-level B deck)"
  },
- "levels_note": "Measured on device 2026-12-08: the A deck has seven level-6 cards and Fireball at 5級; the B deck is eight level-6 cards. data/collection.json carries the current levels and copy counters."
+ "levels_note": "Measured on device 2026-12-08 by tapping card tiles and reading the detail panel. The live deck is Knight, Archers, Minions, Spear Goblins, Valkyrie, Giant, Mini P.E.K.K.A and Musketeer; it does not contain Battle Ram. The planned B deck has seven level-6 cards and Archers at 7級."
 }
