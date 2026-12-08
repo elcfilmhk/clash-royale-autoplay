@@ -1511,3 +1511,26 @@ V95.notes = ("v9.4 with counterpush off: SUPPORT/counterpush disabled, so DEFEND
              "Experiment arm only - measured head-to-head against v9.4, not a promoted default.")
 V95.counterpush = False
 REGISTRY["9.5"] = V95
+
+
+# --- v9.6: spend a full bar instead of holding it ----------------------------------------------------------
+# Two blocks of live data (48 + 12 matches) split by tower damage:
+#   wins : deploys 28.3, defends 5.8  (deploy:defend 4.87)
+#   losses: deploys 24.4, defends 8.1  (deploy:defend 3.00)
+# Losses take 14% fewer deploys and 40% more defends, and the most common loss is 0-1 towers - a single-tower
+# game lost while the bar sat full. `attack_floor` already exists for exactly this ("elixir turning into
+# nothing") but is dead code in v9.4: ATTACK-FLOOR fired 0 times in 48 matches. Enable it at >=9 elixir with
+# danger below a full second push (150).
+#
+# CONFOUND, stated up front: defending more may be a *consequence* of losing rather than a cause - a bot that is
+# behind is pushed at more. This block tests the causal direction by spending elixir we would otherwise hold; if
+# the win rate does not move, the correlation was reverse causality and this arm gets reverted like block 47.
+V96 = Strategy(**{k: v for k, v in vars(REGISTRY["9.4"]).items() if not k.startswith("_")})
+V96.version = "9.6.0"
+V96.name = "attack-floor"
+V96.notes = ("v9.4 + attack_floor_enabled. Wins deploy 28.3/defend 5.8, losses 24.4/8.1, and the modal loss is "
+             "0-1 towers with the bar full. Pushes at >=9 elixir when incoming danger is below a second push.")
+V96.attack_floor_enabled = True
+V96.attack_floor_elixir = 9.0
+V96.attack_floor_max_danger = 150
+REGISTRY["9.6"] = V96
