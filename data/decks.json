@@ -133,26 +133,34 @@
     "Spear Goblins": 6
    }
   },
-  "current-ladder": [
-   "Knight",
-   "Archers",
-   "Minions",
-   "Spear Goblins",
-   "Fireball",
-   "Giant",
-   "Mini P.E.K.K.A",
-   "Musketeer"
-  ],
-  "spear-giant": [
-   "Knight",
-   "Archers",
-   "Minions",
-   "Spear Goblins",
-   "Fireball",
-   "Giant",
-   "Mini P.E.K.K.A",
-   "Musketeer"
-  ]
+  "current-ladder": {
+   "title": "current-ladder",
+   "purpose": "recorded list (schema normalised 2026-12-08)",
+   "cards": [
+    "Knight",
+    "Archers",
+    "Minions",
+    "Spear Goblins",
+    "Fireball",
+    "Giant",
+    "Mini P.E.K.K.A",
+    "Musketeer"
+   ]
+  },
+  "spear-giant": {
+   "title": "spear-giant",
+   "purpose": "recorded list (schema normalised 2026-12-08)",
+   "cards": [
+    "Knight",
+    "Archers",
+    "Minions",
+    "Spear Goblins",
+    "Fireball",
+    "Giant",
+    "Mini P.E.K.K.A",
+    "Musketeer"
+   ]
+  }
  },
  "titles": {
   "spear-giant": "Spear Goblins + Giant (the live in-game A deck)",

@@ -21,7 +21,10 @@ def test_collection_deck_snapshots_agree():
 def test_current_ladder_deck_is_owned_and_complete():
     collection = json.loads((ROOT / "data" / "collection.json").read_text())
     decks = json.loads((ROOT / "data" / "decks.json").read_text())
-    ladder = decks["decks"]["current-ladder"]
+    # decks.json holds every deck as a dict with a `cards` list; two entries were bare lists until 2026-12-08,
+    # which broke both this test and tools/capture_deck.py. Accept either shape so the schema cannot rot silently.
+    entry = decks["decks"]["current-ladder"]
+    ladder = entry["cards"] if isinstance(entry, dict) else entry
 
     assert len(ladder) == 8
     assert len(set(ladder)) == 8
