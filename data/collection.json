@@ -1,5 +1,5 @@
 {
-  "observed": "2026-12-09, tablet R83W90N98RB, Traditional-Chinese UI (post-claim)",
+  "observed": "2026-12-09 16:45, tablet R83W90N98RB (post-claim, 2 upgrades)",
   "method": "Full owned-card census read from two contiguous 收藏 screenshots sorted by level, with card identity resolved from full-tile ORB matches and the eight deck cards cross-checked against the 牌組 grid. Copy counters are the displayed progression toward the next level.",
   "owned_count": "19/124 (已收集：19/124)",
   "cards": {
@@ -89,8 +89,8 @@
       "zh": "亡靈"
     },
     "Spear Goblins": {
-      "level": 6,
-      "copies": "75/100",
+      "level": 7,
+      "copies": "0/200",
       "zh": "哥布林投矛手"
     },
     "Archers": {
@@ -104,7 +104,7 @@
     "identity": "full-tile ORB matching; deck cards cross-checked against the battle-deck screen",
     "copies": "every visible copy counter recorded"
   },
-  "gold": 107994,
+  "gold": 116963,
   "gems": 380,
   "card_collection_level": 71,
   "previous_snapshot": {
