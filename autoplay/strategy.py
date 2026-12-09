@@ -1551,3 +1551,19 @@ V97.notes = ("v9.6 + amb_margin 0.05 (was 0.12). 8/16 labelled slots decode corr
              "gate was discarding good reads. Everything else identical for a clean comparison.")
 V97.amb_margin = 0.05
 REGISTRY["9.7"] = V97
+
+
+# --- v9.8: attack branches were deploying at our own back -----------------------------------------------
+# Measured over 1,991 deploys in one block: 93% landed on OUR half, and the attack branches worst of all -
+# ATTACK-FLOOR 87 deploys at median y=950, PUSH 15 at y=781, against river_y=520. y=950 is behind our own towers,
+# so the win condition was spawned at the back of our half and had to walk the whole arena before it could touch
+# anything. That is why blocks spend 109-116% of generated elixir and still lose 0-1 towers.
+# Deploy at the bridge instead: on our side of the river, but close enough to cross immediately.
+V98 = Strategy(**{k: v for k, v in vars(REGISTRY["9.6"]).items() if not k.startswith("_")})
+V98.version = "9.8.0"
+V98.name = "bridge-target"
+V98.notes = ("v9.6 + giant_target_y 950 -> 560 (just our side of river_y=520). 93% of deploys were landing on our "
+             "own half and ATTACK-FLOOR median was y=950, behind our towers; the win condition never crossed.")
+V98.giant_target = (400, 560)
+V98.giant_target_y = 560
+REGISTRY["9.8"] = V98
