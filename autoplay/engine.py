@@ -88,6 +88,18 @@ _LAST = {"name": None, "t": -1e9}
 _LOWCONF = {"slot": None, "t": -1e9}
 
 
+def _is_amb(h, s):
+    """Per-slot ambiguity using the strategy's own bar.
+
+    Measured 2026-12-09 on the 16 labelled slots: 8 correct decodes sit below 0.12, two of them at 0.009 and
+    -0.008. The flag from senses is therefore advisory; the threshold belongs to the strategy so a looser bar
+    can be tested as a real arm instead of a code edit.
+    """
+    bar = float(getattr(s, "amb_margin", 0.12))
+    m = h.get("margin")
+    return bool(m is not None and float(m) < bar)
+
+
 def _hand_gap(playable, s):
     """Decoder gap over the playable slots, in the unit selected by `hand_gap_mode`."""
     if not playable:
@@ -186,14 +198,14 @@ def _decide(state, s) -> Optional[dict]:
         #   "mean" (default): sum divided by the number of playable slots, so the same per-slot margins give the
         #          same decision regardless of how many cards are affordable.
         gap = _hand_gap(playable, s)
-        all_ambiguous = all(h.get("amb", False) for h in playable)
+        all_ambiguous = all(_is_amb(h, s) for h in playable)
         floor = _hand_gap_floor(s)
         if all_ambiguous or gap < floor:
             return _low_confidence_cycle(state, s, playable)
     # Prefer cards from a hand the decoder actually committed to. `amb` means the best and second-best injective
     # assignments were within 0.15 of each other, i.e. the identity is a coin flip; the card is still playable,
     # it just should not be the first choice when a confident alternative exists.
-    sure = [h for h in playable if not h.get("amb")]
+    sure = [h for h in playable if not _is_amb(h, s)]
     if sure:
         playable = sure
     hand = playable

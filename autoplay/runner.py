@@ -5,7 +5,7 @@ import os
 import statistics
 import subprocess
 import time
-from autoplay.engine import _hand_gap, _hand_gap_floor
+from autoplay.engine import _hand_gap, _hand_gap_floor, _is_amb
 
 def _is_low_conf(hand, elixir, strategy):
     """True when this frame's playable cards could not be told apart - the same question the gate asks.
@@ -18,7 +18,7 @@ def _is_low_conf(hand, elixir, strategy):
                 if h.get("ready", True) and float(h.get("cost") or 0) <= float(elixir or 0)]
     if not playable:
         return False
-    if all(h.get("amb", False) for h in playable):
+    if all(_is_amb(h, strategy) for h in playable):
         return True
     return _hand_gap(playable, strategy) < _hand_gap_floor(strategy)
 

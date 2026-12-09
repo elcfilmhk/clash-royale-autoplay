@@ -48,6 +48,9 @@ class Strategy:
     low_confidence_cycle: bool = False   # v9.4: ignore guessed names when frame-level hand confidence is weak
     hand_gap_floor: float = 0.12         # v9.4: gap below which names are not actionable. In "mean" mode this
                                          # is on the same scale as the per-slot `amb` threshold (0.12).
+    amb_margin: float = 0.12            # per-slot margin below which a slot counts ambiguous. 2026-12-09: 8 of
+                                        # 16 labelled slots decode CORRECTLY below 0.12, two near zero, so this
+                                        # bar may be too strict. v9.7 tests 0.05.
     hand_gap_mode: str = "mean"          # 2026-12-08: "mean" = sum(margins)/playable, "sum" = the old formula.
                                          # The old formula summed four margins, so it fired as a function of how
                                          # many cards were affordable - an elixir gate wearing a perception label.
@@ -1534,3 +1537,17 @@ V96.attack_floor_enabled = True
 V96.attack_floor_elixir = 9.0
 V96.attack_floor_max_danger = 150
 REGISTRY["9.6"] = V96
+
+
+# --- v9.7: loosen the per-slot ambiguity bar ---------------------------------
+# On the 16 labelled slots, 8 correct decodes have margin < 0.12 (two at 0.009 and -0.008). The gate was
+# treating readable hands as unreadable and falling back to blind slot cycling. v9.7 halves the bar to 0.05 and
+# keeps everything else identical so the block compares like with like. If the win rate does not move, the
+# conservative bar was not costing anything and this reverts.
+V97 = Strategy(**{k: v for k, v in vars(REGISTRY["9.6"]).items() if not k.startswith("_")})
+V97.version = "9.7.0"
+V97.name = "loose-amb"
+V97.notes = ("v9.6 + amb_margin 0.05 (was 0.12). 8/16 labelled slots decode correctly below the old bar, so the "
+             "gate was discarding good reads. Everything else identical for a clean comparison.")
+V97.amb_margin = 0.05
+REGISTRY["9.7"] = V97

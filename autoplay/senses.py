@@ -132,7 +132,7 @@ class Senses:
             _slot_margin = margins[i]
             hand.append({"slot": i + 1, "name": name, "cost": int(cost), "x": used_x, "y": cy,
                          "conf": round(float(S[i, j]), 2), "margin": round(_slot_margin, 3),
-                         "amb": bool(_slot_margin < 0.12),
+                         "amb": bool(_slot_margin < float(os.environ.get("CRA_AMB_MARGIN", 0.12))),
                          "sat": round(sat, 1), "val": round(val, 1), "ready": ready})
 
         # bars
