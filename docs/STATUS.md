@@ -1,6 +1,29 @@
 # STATUS
 
-> **Current checkpoint — 2026-12-08.** The hand decoder was rebuilt from raw card artwork and merged (#10): the bot
+> **Current checkpoint — 2026-12-09.** Three things landed, one of them a refutation.
+>
+> **1. The rewards drain was the biggest gold source all week.** Writing off
+> `你已收集所有額外獎勵` as "track finished" had hidden it: that message only covers the Lucky Loop. With
+> `領取獎勵` used correctly — it is a **jump to the next claimable tier**, not a claim — the badge went **90 → 2**
+> (the last two are the premium column), gold **91,255 → 116,963**, gems **380 → 510**, plus Battle Ram ×120,
+> 勇者幣 150/200, magic shards and a level-up potion. Procedure is in the
+> `clash-royale-reward-collection` skill, `references/pass-drain-2026-12-09.md`.
+>
+> **2. v9.7 "loose-amb" is refuted.** It halved the per-slot ambiguity bar from 0.12 to 0.05 on the strength of
+> 8 of 16 labelled slots decoding correctly below it. Result: **20W–28L (42%)**, defends nearly doubled
+> **6.8 → 11.1 per match**, four starved matches, and **−110 trophies** (755 → 645). Trusting weaker reads made
+> the bot call more named plays and lose. The conservative bar was doing real work; the daily default is back on
+> v9.6 and v9.7 stays registered as a recorded arm.
+>
+> **3. First verified card upgrades.** Archers **8 → 9級** (4,000 gold) and Spear Goblins **6 → 7級** (1,000),
+> each confirmed on the card panel and by gold landing exactly on the quoted price. Remaining deck cards are
+> copy-blocked (Knight 81/100, Minions 69/100, Fireball 2/10, Giant 1/20, Mini P.E.K.K.A 4/20, Musketeer 3/20),
+> so the next level gains have to come from chests.
+>
+> Win rate across every arm so far: 43% (v9.4, 95 matches), 58% (v9.6, 45), 42% (v9.7, 48). **1200 trophies from
+> 645 needs +555 at a rate this bot has not yet shown** — the untested variable is now the deck, not the policy.
+>
+> **Previous checkpoint — 2026-12-08.** The hand decoder was rebuilt from raw card artwork and merged (#10): the bot
 > had been unable to name its own cards (216 of 229 decisions low-confidence) because the template sheet
 > `autoplay/deck1.png` had been captured behind a card-info popup and, even recaptured, deck-screen crops did not
 > match the battle hand. Low-confidence decisions fell **94% -> 17-29%**, elixir spend **125% -> 98-116%**, and the
