@@ -322,7 +322,7 @@ def _decide(state, s) -> Optional[dict]:
         _af = (_pick(hand, "Giant", e) or _pick(hand, "Mini", e) or _pick(hand, "Musketeer", e))
         if _af:
             _tx = int(getattr(s, "giant_target", (400, 950))[0])
-            return {"card": _af, "target": (clear_of_towers(_tx), int(getattr(s, "giant_target_y", 950))),
+            return {"card": _af, "target": (clear_of_towers(_tx), int(getattr(s, "giant_target_y", 560))),
                     "reason": f"ATTACK-FLOOR {_af['name']} at {e:.1f} elixir (danger {_danger_all})"}
 
     # --- 2. defence ------------------------------------------------------------
