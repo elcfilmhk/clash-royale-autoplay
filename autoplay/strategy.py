@@ -72,6 +72,9 @@ class Strategy:
     spell_finish_below_urgent: int = 40
     attack_floor_enabled: bool = False    # push when the bar is full even if we are still defending
     attack_floor_elixir: float = 9.0
+    attack_floor_min_elapsed: float = 0.0  # 2026-12-09: the floor fires at t~1.9s in 24 of 25 matches, i.e. every
+                                           # match opens with a 9.9-elixir all-in at the bridge and no reserve to
+                                           # defend the counter-push. v9.9 gates it out of the opening.
     attack_floor_max_danger: int = 150
     rush_max_threat_width: int = 120     # incoming bar width below which a rush may still go (about 1.5 units)
     combo_over_minor_defence: bool = True  # support a live push instead of answering one small unit
@@ -1567,3 +1570,18 @@ V98.notes = ("v9.6 + giant_target_y 950 -> 560 (just our side of river_y=520). 9
 V98.giant_target = (400, 560)
 V98.giant_target_y = 560
 REGISTRY["9.8"] = V98
+
+
+# --- v9.9: do not open every match with an all-in ------------------------------------------------
+# Measured over 25 matches of v9.8: ATTACK-FLOOR fired at a median t=1.9s with 9.9 elixir in 24 of them. The bot's
+# first action every single game was to dump its whole bar on a bridge push, leaving 0-2 elixir against the
+# counter-push. Matches where the opponent answers immediately lose a tower early and never recover the tempo.
+# v9.9 keeps the floor but requires 25s of match time, so the opening is spent on defence and the push is a
+# decision rather than a reflex.
+V99 = Strategy(**{k: v for k, v in vars(REGISTRY["9.8"]).items() if not k.startswith("_")})
+V99.version = "9.9.0"
+V99.name = "no-opener-allin"
+V99.notes = ("v9.8 + attack_floor_min_elapsed=25. ATTACK-FLOOR fired at t~1.9s with 9.9 elixir in 24/25 matches, "
+             "so every game opened with an all-in and nothing left to defend the counter.")
+V99.attack_floor_min_elapsed = 25.0
+REGISTRY["9.9"] = V99

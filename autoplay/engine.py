@@ -318,6 +318,7 @@ def _decide(state, s) -> Optional[dict]:
     _danger_all = sum(u.get("w", 0) for u in threats)
     if (getattr(s, "attack_floor_enabled", False)
             and e >= getattr(s, "attack_floor_elixir", 9.0)
+            and float(state.get("elapsed") or 0.0) >= getattr(s, "attack_floor_min_elapsed", 0.0)
             and _danger_all < getattr(s, "attack_floor_max_danger", 150)):
         _af = (_pick(hand, "Giant", e) or _pick(hand, "Mini", e) or _pick(hand, "Musketeer", e))
         if _af:
