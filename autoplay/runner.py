@@ -1011,23 +1011,41 @@ class Runner:
             frame = self.snap_raw()
             st = self.sen.read(frame)
             self._last_state = st          # last battle state; the result row carries its next_card
-            # Tower timeline: nothing in the record said WHEN a tower fell, so "we lose the first crown in the
-            # opening" could not be measured or checked. Log every transition with the match clock.
+            # Tower timeline, DEBOUNCED. The first version logged every drop in the bar count and immediately
+            # reported three towers lost in nine seconds - impossible in this game. `our_towers`/`enemy_towers`
+            # are HP-bar detections, so a bar that fades or gets occluded briefly lowers the count. A transition
+            # only counts once the new count has held for DEBOUNCE consecutive reads.
+            _DEBOUNCE = 5
             _ours = len(st.get("our_towers") or [])
             _theirs = len(st.get("enemy_towers") or [])
             if getattr(self, "_tw", None) is None:
-                self._tw = {"ours": _ours, "theirs": _theirs, "lost_at": [], "taken_at": []}
+                self._tw = {"ours": _ours, "theirs": _theirs, "lost_at": [], "taken_at": [],
+                            "_p_ours": _ours, "_p_theirs": _theirs, "_n_ours": 0, "_n_theirs": 0}
                 print(f"    [towers] start ours={_ours} theirs={_theirs}")
             else:
-                if _ours < self._tw["ours"]:
-                    for _ in range(self._tw["ours"] - _ours):
-                        self._tw["lost_at"].append(round(time.time() - t0, 1))
-                    print(f"    [towers] LOST a tower at t={round(time.time() - t0, 1)}s (ours {self._tw['ours']}->{_ours})")
-                if _theirs < self._tw["theirs"]:
-                    for _ in range(self._tw["theirs"] - _theirs):
-                        self._tw["taken_at"].append(round(time.time() - t0, 1))
-                    print(f"    [towers] TOOK a tower at t={round(time.time() - t0, 1)}s (theirs {self._tw['theirs']}->{_theirs})")
-                self._tw["ours"], self._tw["theirs"] = _ours, _theirs
+                tw = self._tw
+                if _ours == tw["ours"]:
+                    tw["_n_ours"] = 0
+                else:
+                    tw["_n_ours"] = tw["_n_ours"] + 1 if _ours == tw["_p_ours"] else 1
+                    tw["_p_ours"] = _ours
+                    if tw["_n_ours"] >= _DEBOUNCE and _ours < tw["ours"]:
+                        for _ in range(tw["ours"] - _ours):
+                            tw["lost_at"].append(round(time.time() - t0, 1))
+                        print(f"    [towers] LOST a tower at t={round(time.time() - t0, 1)}s (ours {tw['ours']}->{_ours})")
+                        tw["ours"] = _ours
+                        tw["_n_ours"] = 0
+                if _theirs == tw["theirs"]:
+                    tw["_n_theirs"] = 0
+                else:
+                    tw["_n_theirs"] = tw["_n_theirs"] + 1 if _theirs == tw["_p_theirs"] else 1
+                    tw["_p_theirs"] = _theirs
+                    if tw["_n_theirs"] >= _DEBOUNCE and _theirs < tw["theirs"]:
+                        for _ in range(tw["theirs"] - _theirs):
+                            tw["taken_at"].append(round(time.time() - t0, 1))
+                        print(f"    [towers] TOOK a tower at t={round(time.time() - t0, 1)}s (theirs {tw['theirs']}->{_theirs})")
+                        tw["theirs"] = _theirs
+                        tw["_n_theirs"] = 0
             if not self._opp_trophies_tried and time.time() - t0 > 2.5:
                 self._opp_trophies_tried = True
                 try:
