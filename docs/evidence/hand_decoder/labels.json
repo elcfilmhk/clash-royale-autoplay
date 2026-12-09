@@ -1,0 +1,9 @@
+{
+  "_note": "Ground truth for the hand decoder. Labels were read from the saved battle frames and are the same ones tests/test_hand_decoder.py asserts. 16 slots across 4 frames - the 2026-12-08 review asked for 54; this is the honest subset that exists, not a claim of 54.",
+  "frames": {
+    "all_affordable.png": ["Giant", "Minions", "Fireball", "Knight"],
+    "one_ready.png": ["Giant", "Musketeer", "Spear Goblins", "Archers"],
+    "low_grey.png": ["Giant", "Musketeer", "Spear Goblins", "Archers"],
+    "mixed.png": ["Giant", "Minions", "Knight", "Mini P.E.K.K.A"]
+  }
+}
