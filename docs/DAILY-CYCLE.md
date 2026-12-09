@@ -60,6 +60,16 @@ Hard stops unchanged: never the paid column, never a HK$/Google Play sheet, **ge
 
 ## Review rules (the reviewer)
 
+The summary file is produced by `tools/block_summary.py`, never by reading the log by eye:
+
+```
+python tools/block_summary.py ~/.hermes/cra/daily/<date>.out --out ~/.hermes/cra/daily/<date>.json
+```
+
+It reports the **last** run by default (`--scope last`) because a day can hold several: a crashed block, or a
+restart after a strategy commit. Every run is still listed under `runs`, so an aborted attempt cannot pass as
+a short day. Regenerate a day from its log with `--scope all` when you need every match played that day.
+
 - Report **verdict first**, then numbers: W–L with the Wilson interval, longest win streak, deploy:defend split,
   trophy before → after, and the tournament of the last 10 results.
 - Compare against the previous block on the same build. A change is kept only if the direction holds across
