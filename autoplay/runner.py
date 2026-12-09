@@ -1068,12 +1068,17 @@ class Runner:
             st["elixir_mult"] = mult
             # Tower timeline: nothing in the record said WHEN a tower fell, so "we lose the first crown in the
             # opening" could not be measured or checked. Tracked per LANE with a debounce, not by counting bars:
-            # a bar blinks to zero whenever a troop stands on it (31 short blinks vs 8 sustained deaths across
-            # the 9 dumped matches), so a count would file four false losses for every real one.
+            # a bar blinks to zero whenever a troop stands on it (28 short blinks vs 15 sustained deaths across
+            # the 12 match segments in the recorded dumps), so a count would file about two false losses for
+            # every real one.
             # Only live battle frames: the result screen relaid the arena out at width ~103, which would clear
-            # the dark run and un-book every tower lost before it.
+            # the dark run and un-book every tower lost before it. An unreadable-but-live frame (the tablet
+            # drops the elixir row on black frames) is a GAP: the tracker restarts its dark-run counter rather
+            # than counting frames it did not see.
             if st.get("elixir") is not None:
                 self._towerwatch.observe(st, elapsed)
+            elif miss < 4:
+                self._towerwatch.gap()
             st["hand_gap"] = getattr(self.sen, "hand_gap", None)
             _now = time.time()
             _elixir = st.get("elixir")

@@ -1,35 +1,46 @@
 """When did a tower actually fall — measured per lane, not by counting bars.
 
-v9.9 logged `len(our_towers)` per frame and printed LOST whenever the count dropped. That lies, and the
-recorded dumps prove it: across the 9 dumped matches a tower bar reads zero and comes back **31 times in runs
-shorter than 10 frames** (a troop standing on the HP bar erases it) against **8 runs that stay down** (a tower
-genuinely gone). A count-based log therefore files roughly four false losses for every real one, each landing
-at whatever moment a unit stood on the bar.
+v9.9 logged `len(our_towers)` per frame and printed LOST whenever the count dropped. That rule lies, because a
+tower's HP bar reads zero whenever a troop stands on it. Replaying the 12 match segments in the 9 recorded
+dumps (4 of the files contain a second match after the result screen): **28 dark runs shorter than 10 frames
+against 15 that lasted 10 or more** — so a count-based log files roughly two false losses for every real one,
+each dated to whatever moment a unit happened to be standing on the bar. The counter also was never reset
+between matches, so a series carried one match's tower count into the next.
 
 Three things make this honest:
 
 1. **Lane identity, not a count.** Our princess towers sit at x=215 and x=610, theirs at the same x on the
    other row. Track each lane's bar width separately, so a fall is attributable to a lane instead of being
    inferred from a number that also moves when the detector blinks.
-2. **Debounce.** A lane is declared lost only after its bar has stayed at/below TOWER_DEAD_W for DEBOUNCE
-   consecutive frames (~3.6 s at the measured 1.3 s/frame). Occlusion blinks last 1-2 frames; a destroyed
-   tower never comes back.
-3. **Absence is a reading.** Once a lane's bar has been seen, a frame where it is missing from the detection
-   list counts as width 0 — that is what a destroyed tower looks like. Before it is first seen, absence is
-   ignored, so the opening frames (HUD still drawing) cannot be booked as a lost tower.
+2. **Anchor check.** A tower bar is anchored at a fixed left edge (174 / 569) and shrinks toward it; a unit's
+   HP bar in the same row is not anchored there. Bars whose left edge is far from the anchor are ignored, so
+   a friendly troop cannot stand in for its own tower.
+3. **Still dark on the final frame.** A lane is booked lost only if its bar is still dark at the end of the
+   match AND has been dark for at least DEBOUNCE frames. A mid-match blink always recovers, so it cannot pass
+   the first test, and clearing the booking on recovery stops its timestamp from sticking to a later real
+   fall. A blink that happens to still be dark when the match ends is indistinguishable from a death and is
+   booked as one — a limit of the observation, not something a rule can tighten.
 
-It also records what a count never could: the minimum width each lane reached. "Lost at 12 s" and "ground
-down to 0 over two minutes" are different failures and were previously indistinguishable.
+The loss is dated to the FIRST dark frame, not to the frame the debounce expired: the debounce confirms, it
+does not grant the tower three more frames of life.
+
+It also records the width each lane ended on. "Lost at 12 s" and "ground down to 0 over two minutes" are
+different failures and a count could not tell them apart.
 
 No device needed: unit-testable with synthetic frame sequences.
 """
 
 TOWER_DEAD_W = 10          # bar width at/below this: destroyed, or fully occluded
-DEBOUNCE = 3               # consecutive frames below the threshold before it is booked as lost
+DEBOUNCE = 3               # consecutive dark frames before a lane can be booked as lost
 LANE_X = (215, 610)        # our princess towers (engine.TOWER_X); the midline is 412
-LANE_TOL = 70              # a bar further than this from either lane centre is not a lane tower. The bars span
-                           # x 174-257 and 569-652, and a damaged bar shrinks toward its LEFT edge, so the useful
-                           # range is roughly 174-215 and 569-610; 70 keeps both without reaching the midline.
+LANE_TOL = 70              # a bar centre further than this from a lane centre is not a lane tower. The bars
+                           # span x 174-257 and 569-652 and a damaged bar shrinks toward its LEFT edge, so the
+                           # useful centres are ~174-215 and ~569-610; 70 keeps both without reaching the midline.
+LANE_LEFT = (174, 569)     # left edge each tower bar is anchored to, at every width
+ANCHOR_TOL = 14            # ...and a bar's left edge must sit this close to its lane's anchor
+FULL_W = 83                # OUR princess tower bar, undamaged. The enemy's reads wider (measured 85-98 in the
+                           # recorded frames), so the sanity cap is separate and the anchor does the real work.
+MAX_BAR_W = 105            # wider than any princess bar; a king tower bar is >=110 and is not a lane.
 
 
 def lane_of(x):
@@ -45,8 +56,7 @@ def lane_of(x):
 class _Side:
     """One side's two lanes."""
 
-    def __init__(self, full, debounce, dead_w):
-        self.full = full
+    def __init__(self, debounce=DEBOUNCE, dead_w=TOWER_DEAD_W):
         self.debounce = debounce
         self.dead_w = dead_w
         self.seen = set()
@@ -66,14 +76,25 @@ class _Side:
                 self.seen.add(lane)
                 self._apply(lane, w, elapsed)
 
-    def lost(self):
-        """Lanes that are gone for good.
+    def gap(self):
+        """A frame we could not observe (elixir unreadable).
 
-        Confirmed at the END, not at confirmation time. A dark run that is still open at the last frame is a
-        destroyed tower; one that closed again is an occlusion blink. The dumps contain blinks up to 9 frames
-        long, so a mid-match "3 dark frames = lost" rule would still book them - this rule cannot.
+        The dark-run counter restarts because a run of dark frames we did not see is not a run we measured.
+        A lane already booked keeps its booking: the bar has not been seen bright again, and only a bright
+        sighting may cancel a fall.
         """
-        return {lane: t for lane, t in self.at.items() if self._below.get(lane, 0) >= self.debounce}
+        self._below.clear()
+        self._dark_since.clear()
+
+    def lost(self):
+        """Lanes that are gone, as {lane: first_dark_s}.
+
+        A lane is booked when its bar has been dark for `debounce` consecutive OBSERVED frames, and is
+        un-booked the moment the bar is seen bright again. So a blink cancels itself as soon as it recovers -
+        which is also what stops its timestamp from sticking to a real fall ninety seconds later - while a
+        tower that really fell is never seen bright again and keeps the time it went dark.
+        """
+        return dict(self.at)
 
     def _apply(self, lane, w, elapsed):
         w = int(w)
@@ -81,16 +102,17 @@ class _Side:
         prev = self.min_w.get(lane)
         self.min_w[lane] = w if prev is None else min(prev, w)
         if w <= self.dead_w:
-            # Date the loss when the bar FIRST went dark, not when the debounce expired: the debounce is a
-            # confirmation delay, not 3.6 s of extra life. Without this every reported loss is late by DEBOUNCE.
             if self._below.get(lane, 0) == 0:
                 self._dark_since[lane] = round(float(elapsed or 0.0), 1)
             self._below[lane] = self._below.get(lane, 0) + 1
+            if self._below[lane] >= self.debounce and lane not in self.at:
+                self.at[lane] = self._dark_since.get(lane, round(float(elapsed or 0.0), 1))
         else:
+            # Seen bright: not a loss, and any earlier booking is withdrawn. Clearing `at` is essential -
+            # without it a blink at 5 s permanently dates a real fall at 48 s as 5 s.
             self._below[lane] = 0
             self._dark_since.pop(lane, None)
-        if self._below[lane] >= self.debounce and lane not in self.at:
-            self.at[lane] = self._dark_since.get(lane, round(float(elapsed or 0.0), 1))
+            self.at.pop(lane, None)
 
 
 class TowerWatch:
@@ -99,19 +121,27 @@ class TowerWatch:
     `observe(state, elapsed)` once per frame; `summary()` at the end feeds the results row.
     """
 
-    def __init__(self, full=83, debounce=DEBOUNCE, dead_w=TOWER_DEAD_W):
-        self.ours = _Side(full, debounce, dead_w)
-        self.theirs = _Side(full, debounce, dead_w)
+    def __init__(self, full=FULL_W, debounce=DEBOUNCE, dead_w=TOWER_DEAD_W):
+        self.full = full
+        self.ours = _Side(debounce, dead_w)
+        self.theirs = _Side(debounce, dead_w)
 
     @staticmethod
     def _by_lane(bars):
+        """{lane: width}, keeping only bars anchored where a tower bar is."""
         out = {}
         for b in bars or []:
             lane = lane_of(b.get("x"))
             w = b.get("w")
             if lane is None or w is None:
                 continue
-            out[lane] = max(out.get(lane, 0), int(w))
+            w = int(w)
+            if w > MAX_BAR_W:
+                continue                                   # wider than any princess bar
+            left = int(b.get("x")) - w // 2                 # bars shrink toward their left edge
+            if abs(left - LANE_LEFT[("L", "R").index(lane)]) > ANCHOR_TOL:
+                continue                                   # not anchored: a unit's bar, not the tower's
+            out[lane] = max(out.get(lane, 0), w)
         return out
 
     def observe(self, state, elapsed):
@@ -119,13 +149,20 @@ class TowerWatch:
         self.ours.update(self._by_lane(state.get("our_towers")), elapsed)
         self.theirs.update(self._by_lane(state.get("enemy_towers")), elapsed)
 
+    def gap(self):
+        """A live frame we could not read (elixir unreadable). Neither side is observed, and no dark run is
+        carried across it - see `_Side.gap`."""
+        self.ours.gap()
+        self.theirs.gap()
+
     def summary(self):
         o, t = self.ours, self.theirs
         lost = o.lost()
         taken = t.lost()
         return {
-            "tower_hp": dict(o.width),
-            "tower_hp_min": dict(o.min_w),
+            "tower_bar_w": {k: int(v) for k, v in o.width.items()},
+            "tower_bar_w_frac": {k: round(v / float(self.full), 2) for k, v in o.width.items()},
+            "tower_bar_w_min": {k: int(v) for k, v in o.min_w.items()},
             "first_our_tower_lost_s": min(lost.values()) if lost else None,
             "our_towers_lost": len(lost),
             "towers_lost_at": dict(lost),

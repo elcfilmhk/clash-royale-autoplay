@@ -60,3 +60,35 @@ def test_run_once_survives_a_missing_state(tmp_path, monkeypatch):
     res = r.run_once(max_s=200)
 
     assert res is not None and res["next_card"] is None
+
+
+def test_run_once_carries_the_tower_timeline(tmp_path, monkeypatch):
+    """The tower fields must reach the results row - they are the point of the change.
+
+    run_once wraps the summary in try/except, so a missing/renamed attribute would silently produce a row with
+    no tower data and every test would still pass. This one sets a real TowerWatch and checks the row.
+    """
+    import json
+
+    from autoplay.towerwatch import TowerWatch
+
+    monkeypatch.setattr(runner_mod, "RESULT_LOG", str(tmp_path / "results.jsonl"))
+    monkeypatch.delenv("CRA_RECORD", raising=False)
+    monkeypatch.setattr(runner_mod.time, "sleep", lambda *_a: None)
+
+    r = _bare_runner()
+    tw = TowerWatch()
+    tw.observe({"our_towers": [{"x": 215, "w": 83}, {"x": 610, "w": 83}], "enemy_towers": []}, 0.0)
+    tw.observe({"our_towers": [{"x": 215, "w": 0}, {"x": 610, "w": 83}], "enemy_towers": []}, 20.0)
+    tw.observe({"our_towers": [{"x": 215, "w": 0}, {"x": 610, "w": 83}], "enemy_towers": []}, 21.0)
+    tw.observe({"our_towers": [{"x": 215, "w": 0}, {"x": 610, "w": 83}], "enemy_towers": []}, 22.0)
+    r._towerwatch = tw
+
+    res = r.run_once(max_s=200)
+
+    assert res is not None, "run_once returned nothing"
+    assert res["first_our_tower_lost_s"] == 20.0, res.get("first_our_tower_lost_s")
+    assert res["our_towers_lost"] == 1, res.get("our_towers_lost")
+    assert res["towers_lost_at"] == {"L": 20.0}, res.get("towers_lost_at")
+    assert res["tower_bar_w"]["R"] == 83, res.get("tower_bar_w")
+    json.dumps(res)          # must be serialisable: _append_jsonl writes it straight out
