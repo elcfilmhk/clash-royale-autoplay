@@ -562,6 +562,13 @@ def _decide(state, s) -> Optional[dict]:
     _opening = bool(_open_s and _elapsed < _open_s)
     if _opening:
         _thresh = min(_thresh, float(cheapest["cost"]))
+    # v9.11 DEFENCE RESERVE: cycling down to the card cost leaves nothing to answer the counter-push. The block
+    # measured 112-125% of generated elixir spent, i.e. the bot is always at zero when a threat appears. Raise the
+    # cycle floor to a reserve so one defence is always affordable. Risk (documented): banking has produced 40 s
+    # idles before, so this ships as its own arm with deploy-rate monitoring.
+    _reserve = float(getattr(s, "cycle_min_elixir", 0.0) or 0.0)
+    if _reserve:
+        _thresh = max(_thresh, _reserve)
     if e >= _thresh:
         # Hold for the win condition. Measured: cycle_at 8.0 is BELOW giant_min_elixir 9.0, so the bot dumped a
         # cheap card at 8 and never reached 9 - the Giant was in hand all match and PUSH Giant fired 0 times in
@@ -634,6 +641,11 @@ def _decide(state, s) -> Optional[dict]:
             y_by_name = getattr(s, "cycle_y_by_name", None) or {}
             y_by_cost = getattr(s, "cycle_y_by_cost", None) or {}
             y = y_by_name.get(cheapest["name"], y_by_cost.get(cheapest["cost"], getattr(s, "cycle_y", 900)))
+            # v9.11: cycling at y=781 (the back of our half) neither defends nor pressures. 248 cycle deploys per
+            # block landed there. Cap the depth so the card walks to the bridge and forces a response.
+            _cap = getattr(s, "cycle_max_y", None)
+            if _cap:
+                y = min(int(y), int(_cap))
             target = (lanes[lane], y)
             why = (f"{'OPENING ' if _opening else ''}CYCLE at {e} elixir "
                    f"(lane {lane}, y={y} for cost {cheapest['cost']})")
@@ -745,7 +757,13 @@ def decide(state, s) -> Optional[dict]:
             and (reason.startswith("PUSH") or reason.startswith("CYCLE") or reason.startswith("OPENING"))):
         px = corpus_placement(name)
         if px:
-            d["target"] = px
+            # v9.11: the corpus tile for a cycle card is (x, 781) - the back wall. Capping the depth here, after
+            # the corpus override, is the only place that reaches the real deploy target.
+            cy = int(px[1])
+            _cap = getattr(s, "cycle_max_y", 0) if reason.startswith("CYCLE") else 0
+            if _cap:
+                cy = min(cy, int(_cap))
+            d["target"] = (px[0], cy)
             d["reason"] = reason + f" [corpus {px[0]},{px[1]}]"
 
     cap = float(getattr(s, "max_deploys_per_min", 0.0) or 0.0)

@@ -109,6 +109,8 @@ class Strategy:
     cycle_split: bool = False             # v6.9: lane chosen from the weaker tower, depth from the card's cost
     cycle_lanes: tuple = (330, 470)
     cycle_y: int = 900
+    cycle_max_y: int = 0                  # v9.11: cap the cycle depth (0 = no cap); 600 = walk to the bridge
+    cycle_min_elixir: float = 0.0          # v9.11: defence reserve - do not cycle below this many elixir
     cycle_y_by_cost: dict = None          # {5: bridge, 4: mid, 3: back}
     cycle_y_by_name: dict = None          # per-card screen y, fitted from the replay corpus
     giant_target_y: int = 754             # corpus median for a Giant push (the river)            # v6.4: rules pick the card, the simulator picks the cell
@@ -1598,3 +1600,21 @@ V910.name = "support-follows-lead"
 V910.notes = ("v9.9 + SUPPORT lands behind the lead unit (min(join_y, lead_y+gap)) instead of a constant y=700. "
               "333/333 SUPPORT targets in the 2026-12-10 block were y=700.")
 REGISTRY["9.10"] = V910
+
+
+# --- v9.11: cycle at the bridge, and keep a defence reserve --------------------------------------
+# Two changes the 2026-12-10 data supports, run together at Jerry's request:
+#   B. CYCLE at y=781 (248 deploys/block) neither defends nor pressures - cap the depth at 600 so the card walks
+#      to the bridge and forces an answer.
+#   C. The bot spent 112-125% of generated elixir, so a defence was never affordable when a threat appeared.
+#      Raise the cycle floor to 5.0 so one card is always in hand and paid for.
+# Bundled deliberately: the user asked for both in one block, which means the result cannot attribute which one
+# moved the rate. Deploy rate and idle seconds are the guard rails - banking has caused 40 s idles before.
+V911 = Strategy(**{k: v for k, v in vars(REGISTRY["9.10"]).items() if not k.startswith("_")})
+V911.version = "9.11.0"
+V911.name = "cycle-bridge-reserve"
+V911.notes = ("v9.10 + cycle_max_y=600 (was 781) + cycle_min_elixir=5.0. Bundled test of suggestions B and C from "
+              "docs/REVIEW-2026-12-10-vlm-losses.md; the block cannot attribute which change helped.")
+V911.cycle_max_y = 600
+V911.cycle_min_elixir = 5.0
+REGISTRY["9.11"] = V911
