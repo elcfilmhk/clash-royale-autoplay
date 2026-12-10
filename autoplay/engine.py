@@ -449,7 +449,13 @@ def _decide(state, s) -> Optional[dict]:
                     y = max(river - 40, min(getattr(s, "support_join_y", 700), fy + pad))
                     return {"card": support, "target": (x, y),
                             "reason": f"COMBO {support['name']} joins {len(across)} unit(s) across the river at y={y}"}
-                y = max(700, min(1010, fy + pad))
+                # v9.10: a fixed y=700 placed the support 80-180 px behind the lead, so the tank died
+                # alone before the card arrived. The 2026-12-10 block fired SUPPORT 333 times and every
+                # single target was y=700 - a constant, not a decision. Land it behind THE unit instead,
+                # never further back than support_join_y.
+                y = min(getattr(s, "support_join_y", 700), fy + pad)
+                if y <= fy:
+                    y = fy + 40
                 return {"card": support, "target": (x, y),
                         "reason": f"SUPPORT {support['name']} behind {len(lead)} advancing unit(s) at y={y}"}
 
