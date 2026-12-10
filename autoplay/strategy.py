@@ -91,6 +91,7 @@ class Strategy:
     layered_defence: bool = False        # allow a second defender when the threat is big
     push_needs_support_elixir: bool = False   # Giant push also requires elixir for the card that follows it
     defend_y_min: int = 700              # intercept band on our side (river ~700, towers ~838)
+    defend_front_offset: int = 20        # v9.12: +20 = land behind the threat, -60 = intercept in front of it
     defend_y_max: int = 800
     # v5: air handling + tower finisher
     air_aware: bool = False              # choose anti-air defenders for air threats
@@ -1618,3 +1619,20 @@ V911.notes = ("v9.10 + cycle_max_y=600 (was 781) + cycle_min_elixir=5.0. Bundled
 V911.cycle_max_y = 600
 V911.cycle_min_elixir = 5.0
 REGISTRY["9.11"] = V911
+
+
+# --- v9.12: intercept the push instead of trailing it -------------------------------------------
+# Log median DEFEND y was 845 while the threats being answered sat around 805: the defender landed BETWEEN the
+# push and our tower, i.e. it only engages once the push is already at the tower. The live VLM saw the same thing
+# in 10 of 10 loss clips ("no player units near the enemy push"). This puts the defender in FRONT of the threat
+# so it meets the push mid-half. Detection threshold (OUR_HALF_Y=700) is deliberately NOT touched: this changes
+# where the defender lands, not how often the bot defends.
+V912 = Strategy(**{k: v for k, v in vars(REGISTRY["9.11"]).items() if not k.startswith("_")})
+V912.version = "9.12.0"
+V912.name = "intercept-in-front"
+V912.notes = ("v9.11 + defend_intercept_dy=-70, defend_front_offset=-70, defend_y_min=640: the defender meets the "
+              "lead instead of 40px behind it. Median DEFEND y should fall from ~845 to ~750.")
+V912.defend_intercept_dy = -70   # the placement itself: 70px in FRONT of the threat (was +50, i.e. behind it)
+V912.defend_front_offset = -70    # and the floor must allow it, or the +50 clamp wins
+V912.defend_y_min = 640
+REGISTRY["9.12"] = V912
