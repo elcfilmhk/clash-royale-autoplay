@@ -1158,6 +1158,7 @@ class Runner:
                     time.sleep(0.4)
                     continue
                 if verbose:
+                    self._last_frames = len(_frames)
                     if _frames:
                         print(f"  frame time: mean {sum(_frames)/len(_frames):.0f} ms "
                               f"over {len(_frames)} frames")
@@ -1327,9 +1328,15 @@ class Runner:
         # the old guard (exactly 0 deploys, under 20 s) let through.
         # A real match cannot end inside 45 s. Block 41 booked a 33 s / 8-deploy "loss" against the previous result
         # screen; the old guard (under 30 s AND <= 6 deploys) missed it by three seconds and two plays.
-        if getattr(self, "_last_match_s", 99) < 45 and self.deploys <= 10:
-            print(f"  [stale] {self._last_match_s:.0f}s with 0 deploys - started on a result screen, "
-                  f"not a match; discarding (this is not a loss)")
+        # A stale result banner can also be accepted mid-length - reported as a 57 s "3-crown win" while the
+        # recording showed the match still running. Frame count is the honest test: the bot reads the board about
+        # once a second, so a run that produced only a handful of frames never watched a match, whatever the clock
+        # or the banner said. (A true fast 3-crown is NOT detectable from duration alone - the crowns field is a
+        # pixel count, not a crown count. That case needs the opponent tag to change between matches.)
+        _frames = int(getattr(self, "_last_frames", 999) or 999)
+        if ((getattr(self, "_last_match_s", 99) < 45 and self.deploys <= 10) or _frames < 25):
+            print(f"  [stale] {getattr(self, '_last_match_s', 0):.0f}s, {_frames} frames, "
+                  f"{self.deploys} deploys - not a credible match; discarding (not a loss)")
             self._clear_result_screen()
             return None
         for _ in range(12):
