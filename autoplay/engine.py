@@ -368,7 +368,8 @@ def _decide(state, s) -> Optional[dict]:
             pick = next((c for c in air_c if c), None)
             if pick:
                 tx = clear_of_towers(int(t["x"]))
-                _lo = max(getattr(s, "defend_y_min", 800), int(t["y"]) + 20)   # never BEHIND the threat
+                _lo = max(getattr(s, "defend_y_min", 800),
+                          int(t["y"]) + int(getattr(s, "defend_front_offset", 20)))
                 _hi = getattr(s, "defend_y_max", 1060)
                 ty = max(_lo, min(_hi, int(t["y"]) + s.defend_intercept_dy))
                 return {"card": pick, "target": (tx, ty),
@@ -384,7 +385,8 @@ def _decide(state, s) -> Optional[dict]:
             _air = _pick(hand, "Minions", e)
             if _air:
                 _tx = clear_of_towers(int(t["x"]))
-                _lo = max(getattr(s, "defend_y_min", 800), int(t["y"]) + 20)   # never BEHIND the threat
+                _lo = max(getattr(s, "defend_y_min", 800),
+                          int(t["y"]) + int(getattr(s, "defend_front_offset", 20)))
                 _hi = getattr(s, "defend_y_max", 1060)
                 _ty = max(_lo, min(_hi, int(t["y"]) + getattr(s, "defend_intercept_dy", 0)))
                 return {"card": _air, "target": (_tx, _ty),
@@ -412,7 +414,11 @@ def _decide(state, s) -> Optional[dict]:
             # The defender must land BETWEEN the threat and our tower, never behind it. With the old window
             # (700..800) a threat already at y=880 got a defender at y=800 - i.e. spawned behind it - so the unit
             # walked on and chipped the tower untouched. That is the single-unit leak Jerry reported.
-            lo = max(getattr(s, "defend_y_min", 800), int(t["y"]) + 20)
+            # v9.12: defend_front_offset lets a strategy put the defender IN FRONT of the threat (negative) so it
+            # intercepts early, instead of behind it (positive, the old fixed +20) where it only arrives after the
+            # push has already reached the tower.
+            lo = max(getattr(s, "defend_y_min", 800),
+                     int(t["y"]) + int(getattr(s, "defend_front_offset", 20)))
             hi = getattr(s, "defend_y_max", 1060)
             ty = max(lo, min(hi, int(t["y"]) + s.defend_intercept_dy))
             return {"card": pick, "target": (tx, ty),
