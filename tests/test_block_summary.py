@@ -89,3 +89,38 @@ def test_a_full_log_writes_the_summary_file(tmp_path):
     assert main([str(p), "--out", str(out), "--scope", "all"]) == 0
     blob = json.loads(out.read_text())
     assert blob["date"] == "2026-12-09" and blob["matches"] == 7
+
+
+CHAIN_LOG = """strategy v9.9.0 (no-opener-allin)
+deck spear-giant: Knight · Archers · Minions · Spear Goblins · Fireball · Giant · Mini P.E.K.K.A · Musketeer
+  our trophies: 609
+  RESULT: loss  (banner_y=145, trophy -30)  deploys=19 defends=4  streak=0
+  RESULT: win  (banner_y=537, trophy +30)  deploys=26 defends=1  streak=1
+  RESULT: win  (gold-fallback, trophy None)  deploys=56 defends=19  streak=2
+"""
+
+
+def test_the_chain_log_has_no_run_header_and_is_one_run_not_zero():
+    """cra-blocks-3to5.sh tees the runner directly: no `block on <sha>` line, but 47 real results."""
+    runs = parse_runs(CHAIN_LOG, build="1a35f85")
+    assert len(runs) == 1 and len(runs[0]["rows"]) == 3
+    assert runs[0]["build"] == "1a35f85" and runs[0]["version"] == "v9.9.0"
+    assert runs[0]["trophies_before"] == "609"
+
+
+def test_a_headerless_log_summarises_instead_of_reading_as_a_missing_block(tmp_path):
+    p = tmp_path / "2026-12-10.out"
+    p.write_text(CHAIN_LOG)
+    out = tmp_path / "s.json"
+    assert main([str(p), "--out", str(out), "--build", "1a35f85"]) == 0
+    s = json.loads(out.read_text())
+    assert s["matches"] == 3 and s["wins"] == 2
+    assert s["longest_win_streak"] == 2 and s["trophies_before"] == "609"
+    assert s["dumped"] == 1
+
+
+def test_a_headerless_log_with_no_results_is_still_a_missing_block(tmp_path, capsys):
+    p = tmp_path / "2026-12-10.out"
+    p.write_text("[04:56:27] lobby ok\nstrategy v9.9.0\n")
+    assert main([str(p), "--out", str(tmp_path / "s.json")]) == 2
+    assert "BLOCK INCOMPLETE" in capsys.readouterr().err
