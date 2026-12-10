@@ -4,6 +4,7 @@ import json
 import os
 import statistics
 import subprocess
+import threading
 import time
 from autoplay.engine import _hand_gap, _hand_gap_floor, _is_amb
 
@@ -1243,15 +1244,44 @@ class Runner:
         # self.placement_report()   # unit-spawn audit: cannot see ~half the spawns, kept for reference only
         return log
 
+    def _spawn_recorder(self, tag, n):
+        return subprocess.Popen(
+            ["adb", "-s", SERIAL, "shell", "screenrecord", "--time-limit", "180",
+             "--bit-rate", "2500000", f"/sdcard/rec_{tag}_{n}.mp4"])
+
+    def _record_chain(self, tag):
+        """Keep the recorder alive past 180 s.
+
+        adb screenrecord caps a single file at 180 s. The old code said "180 s per file, chained" but set _rec_n=1
+        and never incremented it, so every match that ran into overtime lost its final 4-20 s - exactly the part
+        worth reviewing. Measured 2026-12-10: 45 of 45 clips were exactly 180 s and no _2 segment existed, while
+        matches ran 172-200 s.
+        """
+        while True:
+            proc = getattr(self, "_rec_proc", None)
+            if proc is None:
+                return
+            proc.wait()
+            if getattr(self, "_rec_stopping", False):
+                return
+            self._rec_n += 1
+            try:
+                self._rec_proc = self._spawn_recorder(tag, self._rec_n)
+            except Exception as e:
+                print(f"  recording chain stopped at segment {self._rec_n}: {e}")
+                self._rec_proc = None
+                return
+
     def _record_start(self, tag):
-        """screenrecord the match (180 s per file, chained) so a loss can be reviewed instead of guessed at."""
+        """screenrecord the match, chained across as many 180 s segments as it takes."""
         self._rec = []
         try:
             self._rec_n = 1
             self._rec_files = []
-            self._rec_proc = subprocess.Popen(
-                ["adb", "-s", SERIAL, "shell", "screenrecord", "--time-limit", "180",
-                 "--bit-rate", "2500000", f"/sdcard/rec_{tag}_{self._rec_n}.mp4"])
+            self._rec_stopping = False
+            self._rec_proc = self._spawn_recorder(tag, 1)
+            self._rec_thread = threading.Thread(target=self._record_chain, args=(tag,), daemon=True)
+            self._rec_thread.start()
         except Exception as e:
             print(f"  recording unavailable: {e}")
             self._rec_proc = None
@@ -1259,11 +1289,14 @@ class Runner:
     def _record_stop(self, tag):
         if not getattr(self, "_rec_proc", None):
             return []
+        # stop the live segment so its tail is written, then let the chain exit
+        self._rec_stopping = True
+        subprocess.run(["adb", "-s", SERIAL, "shell", "pkill", "-INT", "screenrecord"], capture_output=True)
+        time.sleep(1.5)
         try:
-            self._rec_proc.wait(timeout=190)
+            self._rec_thread.join(timeout=15)
         except Exception:
-            subprocess.run(["adb", "-s", SERIAL, "shell", "pkill", "-INT", "screenrecord"], capture_output=True)
-            time.sleep(1.5)
+            pass
         out = []
         os.makedirs("runs/videos", exist_ok=True)
         for n in range(1, getattr(self, "_rec_n", 1) + 1):
