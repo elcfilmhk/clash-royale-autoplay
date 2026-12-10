@@ -120,7 +120,15 @@ def summarise(rows, before=None, after=None):
         "longest_win_streak": best,
         "deploys_mean": round(statistics.mean(deploys), 1) if deploys else None,
         "defends_mean": round(statistics.mean(defends), 1) if defends else None,
-        "starved": sum(1 for d in deploys if d < STARVED),
+        # STARVATION IS A RATE, NOT A COUNT. For days this counted matches with <15 deploys and called them
+        # starved; every such match turned out to be a SHORT match (81-113 s), and deploys per minute never fell
+        # below 6.5 in 43 matches. A 10-deploy match lasting 90 s is a normal density; a 20-deploy match lasting
+        # 170 s is the thin one. Keep the raw count for continuity but report the rate that actually means
+        # something.
+        "deploys_per_min_mean": round(statistics.mean([r["deploys_per_min"] for r in rows]), 1)
+        if rows and all(r.get("deploys_per_min") is not None for r in rows) else None,
+        "starved": sum(1 for r in rows if (r.get("deploys_per_min") or 99) < 5.0),
+        "starved_by_count_legacy": sum(1 for d in deploys if d < STARVED),
         "dumped": sum(1 for d in deploys if d > DUMPED),
         "trophy_delta_known": sum(known),
         "trophy_delta_unread": n - len(known),

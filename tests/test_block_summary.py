@@ -59,14 +59,21 @@ def test_unreadable_trophy_deltas_are_counted_not_guessed():
     assert s["trophy_delta_unread"] == 2
 
 
-def test_starved_and_dumped_deploy_counts_use_the_documented_thresholds():
+def test_starvation_is_a_rate_not_a_count():
+    """A 9-deploy match lasting 90 s is normal density; a 15-deploy match lasting 170 s is the thin one.
+
+    The old rule counted any match under 15 deploys as starved, which flagged every short match (81-113 s) and
+    hid the fact that deploys/min never fell below 6.5 across 43 matches.
+    """
     rows = [
-        {"verdict": "win", "delta": 30, "deploys": 9, "defends": 3, "streak": 1},
-        {"verdict": "win", "delta": 30, "deploys": 15, "defends": 3, "streak": 2},
-        {"verdict": "loss", "delta": -30, "deploys": 41, "defends": 9, "streak": 0},
+        {"verdict": "win", "delta": 30, "deploys": 9, "defends": 3, "streak": 1, "deploys_per_min": 6.0},   # short, normal
+        {"verdict": "win", "delta": 30, "deploys": 15, "defends": 3, "streak": 2, "deploys_per_min": 3.2},  # thin
+        {"verdict": "loss", "delta": -30, "deploys": 41, "defends": 9, "streak": 0, "deploys_per_min": 14.0},
     ]
     s = summarise(rows)
-    assert s["starved"] == 1 and s["dumped"] == 1
+    assert s["starved"] == 1, s["starved"]                       # only the 3.2/min one
+    assert s["starved_by_count_legacy"] == 1                      # the legacy count still sees the 9-deploy match
+    assert s["dumped"] == 1
 
 
 def test_wilson_interval_widens_the_estimate():
