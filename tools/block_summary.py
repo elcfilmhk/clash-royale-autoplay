@@ -11,6 +11,10 @@ Two things this gets right that a naive regex does not:
 * A single day can hold several runs (`block on <sha>` headers): a crashed block, or a deliberate restart
   after a strategy commit. `--scope last` (default) reports the final block on its own build; every run is
   still listed under `runs` so an aborted attempt cannot be mistaken for a short day.
+* A log with results but no `block on <sha>` header is one anonymous run, not zero matches. The sequential
+  chain (`cra-blocks-3to5.sh`) tees each block straight from the runner, so its `.out` has no header and
+  every one of its 106 matches read as `matches: 0` before this fallback. Trophies come from the runner's
+  own `our trophies: N` line; the build is whatever `--build` says.
 
 Usage:
     python tools/block_summary.py ~/.hermes/cra/daily/2026-12-09.out --out ~/.hermes/cra/daily/2026-12-09.json
@@ -30,6 +34,7 @@ RESULT_RE = re.compile(
     r"RESULT:\s*(win|loss)\s*\((.*?)\)\s*deploys=(\d+)\s*defends=(\d+)\s*streak=(\d+)")
 TROPHY_RE = re.compile(r"trophy ([+-]\d+)")
 TROPHY_AFTER_RE = re.compile(r"trophies after (\S+)")
+OUR_TROPHIES_RE = re.compile(r"our trophies: (\S+)")
 
 STARVED = 15      # a win with fewer than this many deploys is a push we did not make
 DUMPED = 40       # above this the elixir was thrown away
@@ -46,21 +51,35 @@ def wilson(w, n, z=1.96):
     return (max(0.0, (c - m) / d), min(1.0, (c + m) / d))
 
 
-def parse_runs(text):
-    """Split the log into runs, each with its pinned build, strategy version and results."""
+def parse_runs(text, build=None):
+    """Split the log into runs, each with its pinned build, strategy version and results.
+
+    A log with no `block on <sha>` header (the chain tees the runner directly) becomes one anonymous run
+    rather than zero matches — the results are still in it.
+    """
     runs = []
+    headerless = []
     for line in text.splitlines():
         m = RUN_RE.search(line)
         if m:
             runs.append({"build": m.group(1), "trophies_before": m.group(2), "version": None, "rows": []})
             continue
+        r = RESULT_RE.search(line)
         if not runs:
+            if r:
+                t = TROPHY_RE.search(r.group(2))
+                headerless.append({
+                    "verdict": r.group(1),
+                    "delta": int(t.group(1)) if t else None,
+                    "deploys": int(r.group(3)),
+                    "defends": int(r.group(4)),
+                    "streak": int(r.group(5)),
+                })
             continue
         if runs[-1]["version"] is None:
             v = VERSION_RE.search(line)
             if v:
                 runs[-1]["version"] = v.group(1)
-        r = RESULT_RE.search(line)
         if r:
             t = TROPHY_RE.search(r.group(2))
             runs[-1]["rows"].append({
@@ -70,6 +89,13 @@ def parse_runs(text):
                 "defends": int(r.group(4)),
                 "streak": int(r.group(5)),
             })
+    if not runs and headerless:
+        ours = OUR_TROPHIES_RE.search(text)
+        v = VERSION_RE.search(text)
+        runs.append({"build": build or "unknown",
+                     "trophies_before": ours.group(1) if ours else None,
+                     "version": v.group(1) if v else None,
+                     "rows": headerless})
     return runs
 
 
@@ -104,8 +130,8 @@ def summarise(rows, before=None, after=None):
     }
 
 
-def build_summary(text, date, scope="last", before=None, after=None):
-    runs = parse_runs(text)
+def build_summary(text, date, scope="last", before=None, after=None, build=None):
+    runs = parse_runs(text, build)
     if scope == "last":
         chosen = runs[-1:] if runs else []
     else:
@@ -136,6 +162,8 @@ def main(argv=None):
     ap.add_argument("--scope", choices=["last", "all"], default="last")
     ap.add_argument("--before", default=None)
     ap.add_argument("--after", default=None)
+    ap.add_argument("--build", default=None,
+                    help="build SHA for a header-less log (the chain tees the runner directly)")
     ap.add_argument("--min-matches", type=int, default=3,
                     help="exit 2 below this — a block that recorded <3 results did not run")
     a = ap.parse_args(argv)
@@ -143,7 +171,7 @@ def main(argv=None):
     text = open(a.log, errors="replace").read()
     stem = os.path.basename(a.log)
     date = a.date or (stem[:-4] if stem.endswith(".out") else stem)
-    summary = build_summary(text, date, a.scope, a.before, a.after)
+    summary = build_summary(text, date, a.scope, a.before, a.after, a.build)
 
     blob = json.dumps(summary, ensure_ascii=False, indent=2)
     if a.out:
