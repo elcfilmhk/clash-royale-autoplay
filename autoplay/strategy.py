@@ -1585,3 +1585,16 @@ V99.notes = ("v9.8 + attack_floor_min_elapsed=25. ATTACK-FLOOR fired at t~1.9s w
              "so every game opened with an all-in and nothing left to defend the counter.")
 V99.attack_floor_min_elapsed = 25.0
 REGISTRY["9.9"] = V99
+
+
+# --- v9.10: SUPPORT follows the lead unit --------------------------------------------------------
+# The 2026-12-10 block fired SUPPORT 333 times and every target was y=700: the fallback branch was a constant,
+# so the card landed 80-180 px behind the unit it was meant to help and arrived after the tank had died. A local
+# VLM reading 8 loss clips independently reported the same thing ("attacks arrive alone"), and COMBO - the only
+# rule that joins a push - fired 10x less often than SUPPORT.
+V910 = Strategy(**{k: v for k, v in vars(REGISTRY["9.9"]).items() if not k.startswith("_")})
+V910.version = "9.10.0"
+V910.name = "support-follows-lead"
+V910.notes = ("v9.9 + SUPPORT lands behind the lead unit (min(join_y, lead_y+gap)) instead of a constant y=700. "
+              "333/333 SUPPORT targets in the 2026-12-10 block were y=700.")
+REGISTRY["9.10"] = V910
