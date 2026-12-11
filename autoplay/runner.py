@@ -103,6 +103,20 @@ def is_result_screen(toks) -> bool:
     return any(m in joined for m in WEAK_MARKERS) and BATTLE_HUD not in joined
 
 
+
+def sense_line(st, n):
+    """One-line audit of what the DETECTOR saw, not what the opponent model believes.
+
+    Every loss review this week needed this number and it did not exist: the log records the opponent MODEL
+    (`[opp] units=0` in 100% of frames), which is a different subsystem, so "the bot never saw the push" could
+    not be measured. enemy/threats come from the HP-bar unit detector; ours from the same list.
+    """
+    ours = [u for u in (st.get("all_units") or []) if u.get("side") == "ours"]
+    return (f"    [sense] frames={n} enemy={len(st.get('enemy_units') or [])} "
+            f"threats={len(st.get('threats') or [])} ours={len(ours)} "
+            f"towers ours={len(st.get('our_towers') or [])} theirs={len(st.get('enemy_towers') or [])}")
+
+
 class Runner:
     DISMISS = ("確定", "繼續", "領取", "收集", "下一步", "關閉", "稍後", "OK")
 
@@ -1027,6 +1041,10 @@ class Runner:
             frame = self.snap_raw()
             st = self.sen.read(frame)
             self._last_state = st          # last battle state; the result row carries its next_card
+            _n = int(getattr(self, "_sense_n", 0)) + 1
+            self._sense_n = _n
+            if verbose and _n % 30 == 0:
+                print(sense_line(st, _n))
             # Tower timeline, DEBOUNCED, and owned by ONE match (see autoplay/tower_timeline.py). The dict this
             # used to be lived on the Runner, which survives a whole block, so match 1's closing counts became
             # every later match's baseline: block 58 logged tower events in 1 of 48 matches.

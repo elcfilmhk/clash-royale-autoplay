@@ -1,170 +1,170 @@
 {
- "note": "Deck library, built only from cards the account owns (data/collection.json, 19/124). Switch with --deck <id> or CRA_DECK=<id>. Costs are the in-game elixir costs. Target card levels and copies were verified from tapped card panels on 2026-12-08.",
- "owned": [
-  "Goblins",
-  "Cannon",
-  "Barbarians",
-  "Skeletons",
-  "Bomber",
-  "Arrows",
-  "Goblin Cage",
-  "Valkyrie",
-  "Battle Ram",
-  "Goblin Hut",
-  "Tombstone",
-  "Fireball",
-  "Musketeer",
-  "Giant",
-  "Mini P.E.K.K.A",
-  "Knight",
-  "Minions",
-  "Spear Goblins",
-  "Archers"
- ],
- "levels": {
-  "Goblins": 6,
-  "Cannon": 6,
-  "Barbarians": 1,
-  "Skeletons": 1,
-  "Bomber": 1,
-  "Arrows": 2,
-  "Goblin Cage": 3,
-  "Valkyrie": 6,
-  "Battle Ram": 6,
-  "Goblin Hut": 3,
-  "Tombstone": 3,
-  "Fireball": 5,
-  "Musketeer": 6,
-  "Giant": 6,
-  "Mini P.E.K.K.A": 6,
-  "Knight": 6,
-  "Minions": 6,
-  "Spear Goblins": 6,
-  "Archers": 7
- },
- "decks": {
-  "giant-beatdown": {
-   "title": "Giant beatdown (default)",
-   "purpose": "Giant in front, Musketeer and Mini P.E.K.K.A behind. The only list with a real win condition, so it is the one to play when the goal is crowns rather than survival.",
-   "when": "Default for the ladder. Best against decks that cannot answer a 5-cost tank.",
-   "weak_vs": "Inferno Tower / swarm spam without Arrows in hand.",
-   "cards": [
-    "Giant",
-    "Knight",
-    "Musketeer",
-    "Mini P.E.K.K.A",
-    "Archers",
-    "Goblins",
-    "Minions",
-    "Fireball"
-   ]
-  },
-  "counter-push": {
-   "title": "Counter-push (no Giant)",
-   "purpose": "Cheapest list (2.9 avg). Defend with Knight + Musketeer, then push the surviving tank with Mini P.E.K.K.A behind it.",
-   "when": "When the opponent out-levels us and a Giant would just feed their defence.",
-   "weak_vs": "Turtle decks — this list has no way to break a defended tower.",
-   "cards": [
-    "Knight",
-    "Musketeer",
-    "Mini P.E.K.K.A",
-    "Archers",
-    "Goblins",
-    "Minions",
-    "Fireball",
-    "Arrows"
-   ]
-  },
-  "spawner-siege": {
-   "title": "Goblin Hut siege",
-   "purpose": "Goblin Hut chips and pulls aggro; Giant goes the other lane. Tests whether a building changes the all-or-nothing damage pattern.",
-   "when": "Experiment only — one series, compared against giant-beatdown on the same session.",
-   "weak_vs": "Fireball/Poison value on the hut.",
-   "cards": [
-    "Goblin Hut",
-    "Giant",
-    "Knight",
-    "Musketeer",
-    "Mini P.E.K.K.A",
-    "Archers",
-    "Minions",
-    "Fireball"
-   ]
-  },
-  "air-defence": {
-   "title": "Anti-air / defence-first",
-   "purpose": "Maximises air coverage (Archers, Minions, Musketeer, Arrows). Built for the losses where an air push took three crowns in 35 s.",
-   "when": "Only after two consecutive losses to air decks in the same session.",
-   "weak_vs": "Nothing to pressure with; games become long and end on overtime.",
-   "cards": [
-    "Knight",
-    "Musketeer",
-    "Archers",
-    "Minions",
-    "Arrows",
-    "Fireball",
-    "Mini P.E.K.K.A",
-    "Goblins"
-   ]
-  },
-  "battle-ram-bridge": {
-   "title": "Battle Ram bridge spam (B team)",
-   "purpose": "Pressure with Battle Ram while Valkyrie and Goblins support the surviving push. Cannon anchors defence; Musketeer, Archers and Minions provide ranged and air cover.",
-   "when": "B-team comparison series only. It is a different win condition and tempo plan from spear-giant.",
-   "weak_vs": "Building-heavy defences and an uncommitted Battle Ram; the deck intentionally has no spell because no owned spell can reach level 6.",
-   "cards": [
-    "Battle Ram",
-    "Valkyrie",
+  "note": "Deck library, built only from cards the account owns (data/collection.json, 19/124). Switch with --deck <id> or CRA_DECK=<id>. Costs are the in-game elixir costs. Target card levels and copies were verified from tapped card panels on 2026-12-08.",
+  "owned": [
     "Goblins",
     "Cannon",
+    "Barbarians",
+    "Skeletons",
+    "Bomber",
+    "Arrows",
+    "Goblin Cage",
+    "Valkyrie",
+    "Battle Ram",
+    "Goblin Hut",
+    "Tombstone",
+    "Fireball",
     "Musketeer",
-    "Archers",
+    "Giant",
+    "Mini P.E.K.K.A",
+    "Knight",
     "Minions",
-    "Spear Goblins"
-   ],
-   "card_levels": {
-    "Battle Ram": 6,
-    "Valkyrie": 6,
+    "Spear Goblins",
+    "Archers"
+  ],
+  "levels": {
     "Goblins": 6,
     "Cannon": 6,
+    "Barbarians": 1,
+    "Skeletons": 1,
+    "Bomber": 1,
+    "Arrows": 2,
+    "Goblin Cage": 3,
+    "Valkyrie": 6,
+    "Battle Ram": 6,
+    "Goblin Hut": 3,
+    "Tombstone": 3,
+    "Fireball": 5,
     "Musketeer": 6,
-    "Archers": 7,
+    "Giant": 6,
+    "Mini P.E.K.K.A": 6,
+    "Knight": 6,
     "Minions": 6,
-    "Spear Goblins": 6
-   }
+    "Spear Goblins": 7,
+    "Archers": 9
   },
-  "current-ladder": {
-   "title": "current-ladder",
-   "purpose": "recorded list (schema normalised 2026-12-08)",
-   "cards": [
-    "Knight",
-    "Archers",
-    "Minions",
-    "Spear Goblins",
-    "Fireball",
-    "Giant",
-    "Mini P.E.K.K.A",
-    "Musketeer"
-   ]
+  "decks": {
+    "giant-beatdown": {
+      "title": "Giant beatdown (default)",
+      "purpose": "Giant in front, Musketeer and Mini P.E.K.K.A behind. The only list with a real win condition, so it is the one to play when the goal is crowns rather than survival.",
+      "when": "Default for the ladder. Best against decks that cannot answer a 5-cost tank.",
+      "weak_vs": "Inferno Tower / swarm spam without Arrows in hand.",
+      "cards": [
+        "Giant",
+        "Knight",
+        "Musketeer",
+        "Mini P.E.K.K.A",
+        "Archers",
+        "Goblins",
+        "Minions",
+        "Fireball"
+      ]
+    },
+    "counter-push": {
+      "title": "Counter-push (no Giant)",
+      "purpose": "Cheapest list (2.9 avg). Defend with Knight + Musketeer, then push the surviving tank with Mini P.E.K.K.A behind it.",
+      "when": "When the opponent out-levels us and a Giant would just feed their defence.",
+      "weak_vs": "Turtle decks — this list has no way to break a defended tower.",
+      "cards": [
+        "Knight",
+        "Musketeer",
+        "Mini P.E.K.K.A",
+        "Archers",
+        "Goblins",
+        "Minions",
+        "Fireball",
+        "Arrows"
+      ]
+    },
+    "spawner-siege": {
+      "title": "Goblin Hut siege",
+      "purpose": "Goblin Hut chips and pulls aggro; Giant goes the other lane. Tests whether a building changes the all-or-nothing damage pattern.",
+      "when": "Experiment only — one series, compared against giant-beatdown on the same session.",
+      "weak_vs": "Fireball/Poison value on the hut.",
+      "cards": [
+        "Goblin Hut",
+        "Giant",
+        "Knight",
+        "Musketeer",
+        "Mini P.E.K.K.A",
+        "Archers",
+        "Minions",
+        "Fireball"
+      ]
+    },
+    "air-defence": {
+      "title": "Anti-air / defence-first",
+      "purpose": "Maximises air coverage (Archers, Minions, Musketeer, Arrows). Built for the losses where an air push took three crowns in 35 s.",
+      "when": "Only after two consecutive losses to air decks in the same session.",
+      "weak_vs": "Nothing to pressure with; games become long and end on overtime.",
+      "cards": [
+        "Knight",
+        "Musketeer",
+        "Archers",
+        "Minions",
+        "Arrows",
+        "Fireball",
+        "Mini P.E.K.K.A",
+        "Goblins"
+      ]
+    },
+    "battle-ram-bridge": {
+      "title": "Battle Ram bridge spam (B team)",
+      "purpose": "Pressure with Battle Ram while Valkyrie and Goblins support the surviving push. Cannon anchors defence; Musketeer, Archers and Minions provide ranged and air cover.",
+      "when": "B-team comparison series only. It is a different win condition and tempo plan from spear-giant.",
+      "weak_vs": "Building-heavy defences and an uncommitted Battle Ram; the deck intentionally has no spell because no owned spell can reach level 6.",
+      "cards": [
+        "Battle Ram",
+        "Valkyrie",
+        "Goblins",
+        "Cannon",
+        "Musketeer",
+        "Archers",
+        "Minions",
+        "Spear Goblins"
+      ],
+      "card_levels": {
+        "Battle Ram": 6,
+        "Valkyrie": 6,
+        "Goblins": 6,
+        "Cannon": 6,
+        "Musketeer": 6,
+        "Archers": 9,
+        "Minions": 6,
+        "Spear Goblins": 7
+      }
+    },
+    "current-ladder": {
+      "title": "current-ladder",
+      "purpose": "recorded list (schema normalised 2026-12-08)",
+      "cards": [
+        "Knight",
+        "Archers",
+        "Minions",
+        "Spear Goblins",
+        "Fireball",
+        "Giant",
+        "Mini P.E.K.K.A",
+        "Musketeer"
+      ]
+    },
+    "spear-giant": {
+      "title": "spear-giant",
+      "purpose": "recorded list (schema normalised 2026-12-08)",
+      "cards": [
+        "Knight",
+        "Archers",
+        "Minions",
+        "Spear Goblins",
+        "Fireball",
+        "Giant",
+        "Mini P.E.K.K.A",
+        "Musketeer"
+      ]
+    }
   },
-  "spear-giant": {
-   "title": "spear-giant",
-   "purpose": "recorded list (schema normalised 2026-12-08)",
-   "cards": [
-    "Knight",
-    "Archers",
-    "Minions",
-    "Spear Goblins",
-    "Fireball",
-    "Giant",
-    "Mini P.E.K.K.A",
-    "Musketeer"
-   ]
-  }
- },
- "titles": {
-  "spear-giant": "Spear Goblins + Giant (the live in-game A deck)",
-  "battle-ram-bridge": "Battle Ram bridge spam (measured-level B deck)"
- },
- "levels_note": "Measured on device 2026-12-08 by tapping card tiles and reading the detail panel. The live deck is Knight, Archers, Minions, Spear Goblins, Valkyrie, Giant, Mini P.E.K.K.A and Musketeer; it does not contain Battle Ram. The planned B deck has seven level-6 cards and Archers at 7級."
+  "titles": {
+    "spear-giant": "Spear Goblins + Giant (the live in-game A deck)",
+    "battle-ram-bridge": "Battle Ram bridge spam (measured-level B deck)"
+  },
+  "levels_note": "Measured on device 2026-12-08 by tapping card tiles and reading the detail panel. The live deck is Knight, Archers, Minions, Spear Goblins, Valkyrie, Giant, Mini P.E.K.K.A and Musketeer; it does not contain Battle Ram. The planned B deck has seven level-6 cards and Archers at 7級."
 }
