@@ -56,6 +56,7 @@ import uiautomator2 as u2
 
 from . import engine, strategy as strat_mod
 from .opponent import OpponentModel
+from .tower_timeline import TowerTimeline
 from .opp_tier import our_trophies_from_lines
 from .senses import Senses, SLOTS
 from .fasttouch import FastChannel, line
@@ -977,6 +978,14 @@ class Runner:
         print(f"    [deploy] {card['name']} slot {slot}: all attempts failed")
         return False
 
+    def _reset_tower_timeline(self):
+        """A tower timeline belongs to one match: counts, debounce streaks and event times all start at zero.
+
+        Without this the Runner — which plays a whole block of 48 matches — carried match 1's closing counts
+        into every later match, so a fresh match that started 2 vs 3 could never register a drop.
+        """
+        self._tw = None
+
     def play_match(self, max_s=200, verbose=True):
         """One screencap per decision.
 
@@ -988,6 +997,7 @@ class Runner:
         """
         t0 = time.time()
         self._battle_t0 = None          # set at the first frame with readable elixir
+        self._reset_tower_timeline()    # per match, not per Runner: see _reset_tower_timeline
         log = []
         spends = []
         miss = 0
@@ -1017,41 +1027,21 @@ class Runner:
             frame = self.snap_raw()
             st = self.sen.read(frame)
             self._last_state = st          # last battle state; the result row carries its next_card
-            # Tower timeline, DEBOUNCED. The first version logged every drop in the bar count and immediately
-            # reported three towers lost in nine seconds - impossible in this game. `our_towers`/`enemy_towers`
-            # are HP-bar detections, so a bar that fades or gets occluded briefly lowers the count. A transition
-            # only counts once the new count has held for DEBOUNCE consecutive reads.
-            _DEBOUNCE = 5
+            # Tower timeline, DEBOUNCED, and owned by ONE match (see autoplay/tower_timeline.py). The dict this
+            # used to be lived on the Runner, which survives a whole block, so match 1's closing counts became
+            # every later match's baseline: block 58 logged tower events in 1 of 48 matches.
             _ours = len(st.get("our_towers") or [])
             _theirs = len(st.get("enemy_towers") or [])
-            if getattr(self, "_tw", None) is None:
-                self._tw = {"ours": _ours, "theirs": _theirs, "lost_at": [], "taken_at": [],
-                            "_p_ours": _ours, "_p_theirs": _theirs, "_n_ours": 0, "_n_theirs": 0}
+            if self._tw is None:
+                self._tw = TowerTimeline(_ours, _theirs)
                 print(f"    [towers] start ours={_ours} theirs={_theirs}")
             else:
-                tw = self._tw
-                if _ours == tw["ours"]:
-                    tw["_n_ours"] = 0
-                else:
-                    tw["_n_ours"] = tw["_n_ours"] + 1 if _ours == tw["_p_ours"] else 1
-                    tw["_p_ours"] = _ours
-                    if tw["_n_ours"] >= _DEBOUNCE and _ours < tw["ours"]:
-                        for _ in range(tw["ours"] - _ours):
-                            tw["lost_at"].append(round(time.time() - t0, 1))
-                        print(f"    [towers] LOST a tower at t={round(time.time() - t0, 1)}s (ours {tw['ours']}->{_ours})")
-                        tw["ours"] = _ours
-                        tw["_n_ours"] = 0
-                if _theirs == tw["theirs"]:
-                    tw["_n_theirs"] = 0
-                else:
-                    tw["_n_theirs"] = tw["_n_theirs"] + 1 if _theirs == tw["_p_theirs"] else 1
-                    tw["_p_theirs"] = _theirs
-                    if tw["_n_theirs"] >= _DEBOUNCE and _theirs < tw["theirs"]:
-                        for _ in range(tw["theirs"] - _theirs):
-                            tw["taken_at"].append(round(time.time() - t0, 1))
-                        print(f"    [towers] TOOK a tower at t={round(time.time() - t0, 1)}s (theirs {tw['theirs']}->{_theirs})")
-                        tw["theirs"] = _theirs
-                        tw["_n_theirs"] = 0
+                _before = (self._tw.ours, self._tw.theirs)
+                for _kind, _t in self._tw.update(_ours, _theirs, time.time() - t0):
+                    if _kind == "LOST":
+                        print(f"    [towers] LOST a tower at t={_t}s (ours {_before[0]}->{self._tw.ours})")
+                    else:
+                        print(f"    [towers] TOOK a tower at t={_t}s (theirs {_before[1]}->{self._tw.theirs})")
             if not self._opp_trophies_tried and time.time() - t0 > 2.5:
                 self._opp_trophies_tried = True
                 try:
