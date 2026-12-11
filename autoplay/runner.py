@@ -354,7 +354,37 @@ class Runner:
                 continue
             self.d.click(400, 1290)
             time.sleep(1.6)
+        # Taps failed. Restart the game once and give the loop a second chance: an event popover (百發百中 /
+        # 領取獎勵 / 關閉) is not a dialog the label taps can always clear, and on 2026-12-11 it ended a block at
+        # match 21 of 50 - every later match logged "could not start a battle" and was lost to the guard.
+        self._relaunch_app()
+        for _ in range(6):
+            img = self.snap()
+            st = self.sen.read(img)
+            if self._in_battle(st):
+                return "battle"
+            res, _ = self.read_result()
+            if res:
+                self.dismiss()
+                time.sleep(1.5)
+                continue
+            if self.tap_label("對戰", "戰鬥"):
+                time.sleep(3.0)
+                continue
+            if self.tap_label(*self.DISMISS):
+                time.sleep(1.8)
+                continue
+            time.sleep(1.4)
         return "unknown"
+
+    def _relaunch_app(self):
+        """Force-stop and restart the game - the last resort when no tap clears the screen."""
+        subprocess.run(["adb", "-s", SERIAL, "shell", "am", "force-stop", "com.supercell.clashroyale"],
+                       capture_output=True)
+        time.sleep(2.5)
+        subprocess.run(["adb", "-s", SERIAL, "shell", "monkey", "-p", "com.supercell.clashroyale",
+                        "-c", "android.intent.category.LAUNCHER", "1"], capture_output=True)
+        time.sleep(22.0)
 
     # --- play ---------------------------------------------------------------
     def _verify_pending(self, st):
