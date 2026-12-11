@@ -772,6 +772,17 @@ def decide(state, s) -> Optional[dict]:
             d["target"] = (px[0], cy)
             d["reason"] = reason + f" [corpus {px[0]},{px[1]}]"
 
+    # v9.13: the cycle depth cap must cover every cycle-like rule, not just reasons that literally start with
+    # "CYCLE". The override above only reaches PUSH/CYCLE/OPENING, while `LOW-CONF CYCLE` keeps the target it was
+    # born with - y=900, the back wall. Measured on the 21-match block: 179 of 195 deploys were LOW-CONF CYCLE at a
+    # 900 median, roughly a third of all elixir spent where it reaches the fight after the fight is over. A blind
+    # Knight at the bridge is at least a counter-push; at the back wall it is 3 elixir thrown away.
+    _cap_all = int(getattr(s, "cycle_max_y", 0) or 0)
+    if _cap_all and not is_def and "CYCLE" in reason:
+        _tx, _ty = d.get("target", (400, 900))
+        if int(_ty) > _cap_all:
+            d["target"] = (_tx, _cap_all)
+
     cap = float(getattr(s, "max_deploys_per_min", 0.0) or 0.0)
     if cap:
         log = _RATE["log"]
