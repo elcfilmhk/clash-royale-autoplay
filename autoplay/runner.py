@@ -425,17 +425,22 @@ class Runner:
         name = p["name"]
         slot = p["slot"]
         nominal_x = SLOTS[slot - 1][0]
-        alt_x = nominal_x + (18 if p.get("x", nominal_x) <= nominal_x else -18)
+        # +-18 px on the card tap is functionally the same tap, and the board tap was repeated at exactly the same
+        # point, so a failed deploy failed again. Move both: 45 px on the card and a small jitter on the target.
+        alt_x = nominal_x + (45 if p.get("x", nominal_x) <= nominal_x else -45)
+        _tx, _ty = p["target"]
+        _jit = 25 if p.get("tries", 0) % 2 == 0 else -25
+        retry_target = (max(40, min(760, _tx + _jit)), max(400, min(1010, _ty + _jit)))
         self._pending = None
         try:
             self.ch.touch(0, alt_x, 1190); time.sleep(0.05); self.ch.touch(1, alt_x, 1190)
             time.sleep(0.20)
-            self.ch.touch(0, p["target"][0], p["target"][1]); time.sleep(0.06)
-            self.ch.touch(1, p["target"][0], p["target"][1])
+            self.ch.touch(0, retry_target[0], retry_target[1]); time.sleep(0.06)
+            self.ch.touch(1, retry_target[0], retry_target[1])
             print(f"    [deploy] {name} slot {slot}: no spend - retry at x={alt_x} (was {nominal_x})")
             self._slot_used[slot] = time.time()
             self.played_by["retried"] += 1
-            self._pending = {"slot": slot, "name": name, "target": p["target"],
+            self._pending = {"slot": slot, "name": name, "target": retry_target,
                              "x": alt_x, "tries": p["tries"] + 1, "low_conf": bool(p.get("low_conf")),
                              "cost": p.get("cost")}
         except Exception:
@@ -1374,7 +1379,10 @@ class Runner:
                 if t["text"] in ("確定", "再來一場"):
                     x = int((t["x0"] + t["x1"]) / 2)
                     y = int((t["y0"] + t["y1"]) / 2)
-                    self.tap(x, y)
+                    # Runner has no .tap() - the old call raised AttributeError, was swallowed by the except
+                    # below, and returned False, so a stale result screen was NEVER cleared. Same failure mode as
+                    # the `st` NameError: an untested error path calling a method that does not exist.
+                    self.ch.touch(0, x, y); time.sleep(0.05); self.ch.touch(1, x, y)
                     time.sleep(2.5)
                     return True
         except Exception as e:
