@@ -55,11 +55,61 @@ def test_runner_has_no_tap_method_so_the_old_call_could_never_work():
     assert hasattr(Runner, "tap_label")
 
 
-def test_deploy_retry_moves_both_the_card_and_the_board_tap():
-    """Read the retry block: it must offset the card by more than a rounding error and jitter the target."""
-    src = open(os.path.join(os.path.dirname(__file__), "..", "autoplay", "runner.py")).read()
-    i = src.index("alt_x = nominal_x")
-    block = src[i:i + 900]
-    assert "(45 if" in block, "card retry offset went back to a no-op size"
-    assert "retry_target" in block, "board tap is not jittered on retry"
-    assert "self.ch.touch(1, retry_target[0], retry_target[1])" in block
+class _Chan:
+    def __init__(self):
+        self.touches = []
+
+    def touch(self, kind, x, y):
+        self.touches.append((kind, x, y))
+
+
+def _runner_with_pending(target=(300, 700), tries=0):
+    r = object.__new__(Runner)
+    r.ch = _Chan()
+    r._pending = {"slot": 2, "name": "Knight", "target": target, "x": 470, "tries": tries,
+                  "low_conf": False, "cost": 3}
+    r._pending_cost = {"Knight": 3}
+    r._pre_elixir = 6.0
+    r.played_by = {"elixir": 0, "hand": 0, "unknown": 0, "retried": 0, "gaveup": 0}
+    r._slot_failed = {}
+    r._slot_used = {}
+    r._fails = {}
+    r._card_rest = {}
+    r._slot_rest = {}
+    r._slot_need = {}
+    r._name_need = {}
+    r._open_margin = lambda: 0.0
+    return r
+
+
+def test_deploy_retry_actually_moves_the_taps():
+    """Behavioural, not a text grep: the retry must land on DIFFERENT pixels than the attempt that just failed.
+
+    Mutation-checked: setting the jitter to 0 (the same no-op that shipped) makes this fail.
+    """
+    r = _runner_with_pending(target=(300, 700))
+    st = {"hand": [{"slot": 2, "name": "Knight"}], "elixir": 6.0}   # nothing spent, card still in hand
+    r._verify_pending(st)
+
+    assert r.played_by["retried"] == 1, r.played_by
+    card_taps = [t for t in r.ch.touches if t[2] == 1190]
+    board_taps = [t for t in r.ch.touches if t[2] != 1190]
+    assert card_taps and board_taps, r.ch.touches
+
+    card_x = card_taps[0][1]
+    board_x, board_y = board_taps[0][1], board_taps[0][2]
+    assert card_x != 470, f"card retry reused the failed x: {card_x}"
+    assert abs(card_x - 470) >= 40, f"card retry moved only {abs(card_x-470)}px - a no-op on an 800px screen"
+    assert (board_x, board_y) != (300, 700), f"board retry reused the failed point: {(board_x, board_y)}"
+    assert abs(board_x - 300) >= 20 and abs(board_y - 700) >= 20, (board_x, board_y)
+
+    # and the stored pending must carry the NEW point, so a later retry cannot repeat the old one
+    assert r._pending is not None and r._pending["target"] == (board_x, board_y), r._pending
+
+
+def test_second_failure_gives_up_instead_of_repeating():
+    r = _runner_with_pending(target=(300, 700), tries=1)
+    st = {"hand": [{"slot": 2, "name": "Knight"}], "elixir": 6.0}
+    r._verify_pending(st)
+    assert r.played_by["retried"] == 0, "retried twice with the same card"
+    assert not r.ch.touches, r.ch.touches
