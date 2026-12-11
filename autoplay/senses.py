@@ -19,6 +19,34 @@ OUR_HALF_Y = 700          # Compromise, measured. 770 ignored a massed push unti
                           # 600 made "our half is clear" almost never true, which silently disabled the Giant
                           # push and took the record from 42% (blocks 1-6) to 24% (blocks 7-14). 700 keeps the
                           # extra warning without starving the attack.
+
+# --- towers are not bars ---------------------------------------------------------------------------
+# The bar detector returns an HP bar for every troop too. Filtering "any bar wider than 6 px below y=300" counted
+# enemy units as enemy towers: the live block logged `[towers] start ours=2 theirs=6`, six towers on a board that
+# has three. Our side had NO width filter at all, so any friendly unit at y 780-900 was a "tower" (measured: unit
+# bars 19-20 px, a real tower bar 83 px).
+#
+# Towers sit on fixed rows, so the y band does most of the work and the width floor removes the rest. Pure function
+# so the classification can be tested without a screenshot - the previous version was only ever exercised on live
+# frames, which is why it survived with an impossible count in the log.
+def classify_towers(raw, bar_full=83, enemy_y_max=220, our_band=(815, 875), min_w=25, max_w_ratio=1.1):
+    """Return (enemy_towers, our_towers) from raw bar detections, merged by proximity (wider bar wins)."""
+    hi = int(bar_full * max_w_ratio)
+
+    def bars(side, y0, y1):
+        return [b for b in raw
+                if b.get("side") == side and y0 <= float(b.get("y", 0)) <= y1
+                and min_w <= float(b.get("w", 0)) <= hi]
+
+    def merge(cands):
+        out = []
+        for b in sorted(cands, key=lambda b: -float(b.get("w", 0))):
+            if any(abs(b["x"] - t["x"]) < 70 and abs(b["y"] - t["y"]) < 70 for t in out):
+                continue
+            out.append(b)
+        return out
+
+    return merge(bars("enemy", 0, enemy_y_max)), merge(bars("ours", our_band[0], our_band[1]))
 BAR_ROW = 1312
 # Measured from the recorded battle frames, not from a tap sweep. Averaging 12 frames and profiling the
 # card-body band (y 1150-1260) shows four bright plateaus separated by dark gaps at x = 320, 472, 616:
@@ -216,14 +244,8 @@ class Senses:
         # (612,184,88), (215,188,83), (595,252,37), where 88 px exceeds the 83 px full bar. That made FINISH spells
         # fire four times in one match and score zero crowns, because it aimed at a phantom "wounded" tower.
         # Keep plausible bars only, then merge detections whose centres are close, preferring the wider (truer) bar.
-        _cand = [b for b in raw if b["side"] == "enemy" and b["y"] < 300
-                 and 6 <= b["w"] <= int(getattr(self, "tower_bar_full", 83) * 1.1)]
-        enemy_towers = []
-        for b in sorted(_cand, key=lambda b: -b["w"]):
-            if any(abs(b["x"] - t["x"]) < 70 and abs(b["y"] - t["y"]) < 70 for t in enemy_towers):
-                continue
-            enemy_towers.append(b)
-        our_towers = [b for b in raw if b["side"] == "ours" and 780 < b["y"] < 900]
+        enemy_towers, our_towers = classify_towers(
+            raw, bar_full=int(getattr(self, "tower_bar_full", 83)))
         return {"elixir": elix, "elixir_conf": elix_conf, "hand": hand, "enemy_units": enemies,
                 "new_enemy": new_enemy,
                 "threats": threats, "towers": towers, "all_units": units,
