@@ -18,8 +18,8 @@ import subprocess
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # hand slot centres on the native 800x1340 battle frame (autoplay/cards.py documents the same geometry)
-NATIVE_SLOTS = [273, 432, 591, 750]
-NATIVE_CY, NATIVE_HW, NATIVE_HH = 1210, 62, 78
+NATIVE_SLOTS = [256, 396, 540, 676]   # matches autoplay.senses.SLOTS on the native 800x1340 frame
+NATIVE_CY, NATIVE_HW, NATIVE_HH = 1190, 70, 78   # same as senses.SLOTS y; half-width 70 = card half-width
 NATIVE_W, NATIVE_H = 800, 1340
 
 

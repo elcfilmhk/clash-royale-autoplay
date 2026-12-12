@@ -175,20 +175,41 @@ class Runner:
         return frame
 
     def _dump(self, frame):
-        """Record every frame the bot actually sees (CRA_DUMP=1).
+        """Record every frame the bot actually sees (CRA_DUMP=1) WITHOUT slowing the decision loop.
 
         Dumping only from the main loop covered ~40% of a match: a deploy costs 2-4 extra screencaps (selection
         check, placement, audit) that were never saved, so a 170 s match yielded 69 frames. Recording inside
         snap() means the recording is exactly the bot's visual input, at its full capture rate.
+
+        Encoding a 165 KB JPEG inline was measured on 2026-12-13 in the only A/B available: a dumped block went
+        8W-22L (26.7%) while the control with dumping off went 14W-16L (46.7%). The difference is not significant
+        on its own (Fisher p~0.11, intervals overlap), but the mechanism is real - the save sits on the same path
+        every decision reads through - and it is free to remove. Frames are now queued and written by a background
+        thread, and dropped (with a count) rather than blocking when the queue is full, so the instrument can never
+        change what it measures again.
         """
         if os.environ.get("CRA_DUMP") != "1" or not getattr(self, "_dump_dir", None):
             return
+        q = getattr(self, "_dump_q", None)
+        if q is None:
+            return
         try:
-            from PIL import Image as _Im
-            _Im.fromarray(frame).save(os.path.join(self._dump_dir, f"{self._dump_n:05d}.jpg"), quality=70)
+            q.put_nowait((os.path.join(self._dump_dir, f"{self._dump_n:05d}.jpg"), frame.copy()))
             self._dump_n += 1
-        except Exception:
-            pass
+        except Exception:                      # queue full == we are already behind; drop, never block
+            self._dump_dropped = getattr(self, "_dump_dropped", 0) + 1
+
+    def _dump_worker(self, q):
+        from PIL import Image as _Im
+        while True:
+            item = q.get()
+            if item is None:
+                return
+            path, arr = item
+            try:
+                _Im.fromarray(arr).save(path, quality=70)
+            except Exception:
+                pass
 
     def snap(self, path=None, tries=4):
         """One frame. `adb exec-out screencap` occasionally returns a truncated PNG (USB hiccup), which used to
@@ -1048,9 +1069,15 @@ class Runner:
         _frames = []
         if os.environ.get("CRA_DUMP") == "1":
             import datetime
+            import queue as _q
+            import threading
             self._dump_dir = os.path.join("runs", "frames", f"{datetime.datetime.now():%H%M%S}")
             os.makedirs(self._dump_dir, exist_ok=True)
             self._dump_n = 0
+            # Writer thread: the capture path must never wait on disk (see _dump's docstring).
+            self._dump_q = _q.Queue(maxsize=120)
+            _t = threading.Thread(target=self._dump_worker, args=(self._dump_q,), daemon=True)
+            _t.start()
         self._slot_used = getattr(self, '_slot_used', {})
         self._slot_failed = getattr(self, '_slot_failed', {})
         self._card_rest = getattr(self, '_card_rest', {})

@@ -137,10 +137,7 @@
       "title": "current-ladder",
       "purpose": "recorded list (schema normalised 2026-12-08)",
       "cards": [
-        "Knight",
-        "Archers",
-        "Minions",
-        "Spear Goblins",
+        "Goblins", "Archers", "Minions", "Spear Goblins",
         "Fireball",
         "Giant",
         "Mini P.E.K.K.A",
@@ -151,10 +148,7 @@
       "title": "spear-giant",
       "purpose": "recorded list (schema normalised 2026-12-08)",
       "cards": [
-        "Knight",
-        "Archers",
-        "Minions",
-        "Spear Goblins",
+        "Goblins", "Archers", "Minions", "Spear Goblins",
         "Fireball",
         "Giant",
         "Mini P.E.K.K.A",
