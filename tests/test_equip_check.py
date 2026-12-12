@@ -22,7 +22,7 @@ DECKS = {
     }
 }
 
-LADDER = ["Knight", "Archers", "Minions", "Spear Goblins", "Fireball", "Giant", "Mini P.E.K.K.A", "Musketeer"]
+LADDER = ["Goblins", "Archers", "Minions", "Spear Goblins", "Fireball", "Giant", "Mini P.E.K.K.A", "Musketeer"]
 
 
 def test_exact_set_matches_ignoring_order():

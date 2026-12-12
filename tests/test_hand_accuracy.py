@@ -9,6 +9,19 @@ import sys
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 
 from tools.eval_hand_accuracy import evaluate  # noqa: E402
+from autoplay import cards, cards_hist  # noqa: E402
+import pytest  # noqa: E402
+
+# The labelled frames were captured with this deck; data/decks.json is mutable (it follows the account's equipped
+# deck), so the expected names are pinned here instead of being read from it. See tests/test_hand_decoder.py.
+EVIDENCE_DECK = [("Knight", 3, 0, 0), ("Archers", 3, 1, 0), ("Minions", 3, 2, 0), ("Spear Goblins", 2, 3, 0),
+                 ("Fireball", 4, 0, 1), ("Giant", 5, 1, 1), ("Mini P.E.K.K.A", 4, 2, 1), ("Musketeer", 4, 3, 1)]
+
+
+@pytest.fixture(autouse=True)
+def _pin_evidence_deck(monkeypatch):
+    monkeypatch.setattr(cards, "DECK", EVIDENCE_DECK)
+    monkeypatch.setattr(cards_hist, "DECK", EVIDENCE_DECK)
 
 
 def test_slot_accuracy_on_the_labelled_frames():
