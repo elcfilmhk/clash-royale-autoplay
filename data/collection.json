@@ -1,5 +1,5 @@
 {
-  "observed": "2026-12-11 12:15 tablet R83W90N98RB (live 牌組 read)",
+  "observed": "2026-12-12 15:20 tablet 牌組 screen (Knight 7, Archers 9, Minions 7, Spear Goblins 8)",
   "method": "Full owned-card census read from two contiguous 收藏 screenshots sorted by level, with card identity resolved from full-tile ORB matches and the eight deck cards cross-checked against the 牌組 grid. Copy counters are the displayed progression toward the next level.",
   "owned_count": "19/124 (已收集：19/124)",
   "cards": {
@@ -79,17 +79,17 @@
       "zh": "迷你皮卡"
     },
     "Knight": {
-      "level": 6,
+      "level": 7,
       "copies": "81/100",
       "zh": "騎士"
     },
     "Minions": {
-      "level": 6,
+      "level": 7,
       "copies": "69/100",
       "zh": "亡靈"
     },
     "Spear Goblins": {
-      "level": 7,
+      "level": 8,
       "copies": "178/200",
       "zh": "哥布林投矛手"
     },

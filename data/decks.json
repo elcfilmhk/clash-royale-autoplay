@@ -37,9 +37,9 @@
     "Musketeer": 6,
     "Giant": 6,
     "Mini P.E.K.K.A": 6,
-    "Knight": 6,
-    "Minions": 6,
-    "Spear Goblins": 7,
+    "Knight": 7,
+    "Minions": 7,
+    "Spear Goblins": 8,
     "Archers": 9
   },
   "decks": {
@@ -129,8 +129,8 @@
         "Cannon": 6,
         "Musketeer": 6,
         "Archers": 9,
-        "Minions": 6,
-        "Spear Goblins": 7
+        "Minions": 7,
+        "Spear Goblins": 8
       }
     },
     "current-ladder": {
@@ -175,11 +175,11 @@
       "card_levels": {
         "Battle Ram": 6,
         "Valkyrie": 6,
-        "Spear Goblins": 7,
+        "Spear Goblins": 8,
         "Cannon": 6,
         "Musketeer": 6,
         "Archers": 9,
-        "Minions": 6,
+        "Minions": 7,
         "Arrows": 2
       },
       "note": "battle-ram-bridge minus the confusable goblin pair; Goblins out, Arrows in (the deck's only spell)."
@@ -198,11 +198,11 @@
       "card_levels": {
         "Battle Ram": 6,
         "Valkyrie": 6,
-        "Spear Goblins": 7,
+        "Spear Goblins": 8,
         "Cannon": 6,
         "Goblin Hut": 3,
         "Archers": 9,
-        "Minions": 6,
+        "Minions": 7,
         "Arrows": 2
       },
       "note": "Team B spawner deck for strategy v11.0: Goblin Hut builds the pressure clock, Cannon pulls tanks, Battle Ram is the win condition."
