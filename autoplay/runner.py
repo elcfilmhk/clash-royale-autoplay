@@ -194,7 +194,8 @@ class Runner:
         if q is None:
             return
         try:
-            q.put_nowait((os.path.join(self._dump_dir, f"{self._dump_n:05d}.jpg"), frame.copy()))
+            rel = time.time() - getattr(self, "_t0", time.time())
+            q.put_nowait((os.path.join(self._dump_dir, f"{self._dump_n:05d}.jpg"), frame.copy(), round(rel, 2)))
             self._dump_n += 1
         except Exception:                      # queue full == we are already behind; drop, never block
             self._dump_dropped = getattr(self, "_dump_dropped", 0) + 1
@@ -205,9 +206,13 @@ class Runner:
             item = q.get()
             if item is None:
                 return
-            path, arr = item
+            path, arr, rel = item
             try:
                 _Im.fromarray(arr).save(path, quality=70)
+                # The decision log prints t= seconds; without this line a frame cannot be joined to the card the bot
+                # intended to play, which is the only free label source for hand identity (name + slot + elixir drop).
+                with open(os.path.join(os.path.dirname(path), "manifest.jsonl"), "a") as mf:
+                    mf.write(json.dumps({"f": os.path.basename(path), "t": rel}) + "\n")
             except Exception:
                 pass
 
@@ -1061,6 +1066,7 @@ class Runner:
         pause, and infer spend from the next frame.
         """
         t0 = time.time()
+        self._t0 = t0
         self._battle_t0 = None          # set at the first frame with readable elixir
         self._reset_tower_timeline()    # per match, not per Runner: see _reset_tower_timeline
         log = []
