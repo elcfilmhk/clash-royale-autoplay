@@ -1,14 +1,36 @@
+"""Card identity on committed evidence frames.
+
+These frames were captured with the Knight deck (`docs/evidence/hand_decoder/*`), so they are only meaningful
+against THAT deck list. Until 2026-12-13 the test read the mutable global `cards.DECK` (sourced from
+data/decks.json), so changing the account's equipped deck silently rewrote the expected answer: the decoder dropped
+Knight from its candidate set and the same pixels were then "identified" as Musketeer while every test still
+passed its own definition of correct.
+
+Pinning the deck here keeps the fixture honest - it asserts "these pixels contain these cards" for a stated deck -
+and it no longer breaks when the in-game deck changes.
+"""
 from pathlib import Path
 
 import numpy as np
 import pytest
 from PIL import Image
 
+from autoplay import cards, cards_hist
 from autoplay.senses import Senses
 
 
 ROOT = Path(__file__).resolve().parents[1]
 EVIDENCE = ROOT / "docs" / "evidence" / "hand_decoder"
+
+# The deck the evidence frames were recorded with. Deliberately NOT read from data/decks.json.
+KNIGHT_DECK = [("Knight", 3, 0, 0), ("Archers", 3, 1, 0), ("Minions", 3, 2, 0), ("Spear Goblins", 2, 3, 0),
+               ("Fireball", 4, 0, 1), ("Giant", 5, 1, 1), ("Mini P.E.K.K.A", 4, 2, 1), ("Musketeer", 4, 3, 1)]
+
+
+@pytest.fixture(autouse=True)
+def _pin_evidence_deck(monkeypatch):
+    monkeypatch.setattr(cards, "DECK", KNIGHT_DECK)
+    monkeypatch.setattr(cards_hist, "DECK", KNIGHT_DECK)
 
 
 @pytest.mark.parametrize(
@@ -64,3 +86,20 @@ def test_hand_scores_separate_real_cards_from_scrambled_art():
 
     assert real_gap > scrambled_gap + 0.25
     assert real_score > senses.hand_score + 0.4
+
+
+def test_decoder_can_only_name_cards_in_the_configured_deck(monkeypatch):
+    """A card absent from the deck list must never be named.
+
+    This is the property that made the stale-deck trap visible: with data/decks.json listing Goblins first, a frame
+    holding a Knight could not resolve to Knight, so it resolved to the nearest available card instead. The card
+    was never wrongly *identified* - it was silently renamed - which is why the failure looked like a decoder bug.
+    """
+    img = np.asarray(Image.open(EVIDENCE / "all_affordable.png").convert("RGB"))
+    without_knight = [d for d in KNIGHT_DECK if d[0] != "Knight"] + [("Goblins", 2, 0, 0)]
+    monkeypatch.setattr(cards, "DECK", without_knight)
+    monkeypatch.setattr(cards_hist, "DECK", without_knight)
+
+    names = [c["name"] for c in Senses().read(img)["hand"]]
+
+    assert "Knight" not in names
