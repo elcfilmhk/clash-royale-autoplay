@@ -160,6 +160,29 @@
         "Mini P.E.K.K.A",
         "Musketeer"
       ]
+    },
+    "battle-ram-v2": {
+      "cards": [
+        "Battle Ram",
+        "Valkyrie",
+        "Spear Goblins",
+        "Cannon",
+        "Musketeer",
+        "Archers",
+        "Minions",
+        "Arrows"
+      ],
+      "card_levels": {
+        "Battle Ram": 6,
+        "Valkyrie": 6,
+        "Spear Goblins": 7,
+        "Cannon": 6,
+        "Musketeer": 6,
+        "Archers": 9,
+        "Minions": 6,
+        "Arrows": 2
+      },
+      "note": "battle-ram-bridge with the confusable pair removed: Goblins and Spear Goblins are the closest two cards in the asset set (pixel distance 13.55, next closest 15.26) and the deck read at 0.27-0.43 hand confidence against 0.42-0.49 for spear-giant. Goblins out, Arrows in: keeps our stronger goblin (7) and adds the only spell the deck had none of."
     }
   },
   "titles": {
