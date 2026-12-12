@@ -1,0 +1,30 @@
+{
+  "date": "2026-12-12",
+  "scope": "last",
+  "build": "dcb9bba",
+  "strategy": "v9.12.0",
+  "matches": 0,
+  "wins": 0,
+  "losses": 0,
+  "win_rate": null,
+  "win_rate_ci95": null,
+  "longest_win_streak": 0,
+  "deploys_mean": null,
+  "defends_mean": null,
+  "starved": 0,
+  "dumped": 0,
+  "trophy_delta_known": 0,
+  "trophy_delta_unread": 0,
+  "trophies_before": "unknown",
+  "trophies_after": "unknown",
+  "seq": "",
+  "runs": [
+    {
+      "build": "dcb9bba",
+      "strategy": "v9.12.0",
+      "trophies_before": "876",
+      "matches": 0,
+      "wins": 0
+    }
+  ]
+}
