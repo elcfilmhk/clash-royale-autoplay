@@ -15,7 +15,7 @@ from tools.equip_check import match_deck  # noqa: E402
 
 DECKS = {
     "decks": {
-        "spear-giant": {"cards": ["Knight", "Archers", "Minions", "Spear Goblins",
+        "spear-giant": {"cards": ["Goblins", "Archers", "Minions", "Spear Goblins",
                                   "Fireball", "Giant", "Mini P.E.K.K.A", "Musketeer"]},
         "battle-ram-spawn": {"cards": ["Battle Ram", "Valkyrie", "Spear Goblins", "Cannon",
                                        "Goblin Hut", "Archers", "Minions", "Arrows"]},
