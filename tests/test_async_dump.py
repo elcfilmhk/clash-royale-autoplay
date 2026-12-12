@@ -43,8 +43,11 @@ def test_worker_writes_the_queued_frame(monkeypatch, tmp_path):
     r._dump(np.full((1340, 800, 3), 7, dtype=np.uint8))
     r._dump_q.put(None)                            # stop the worker
     t.join(timeout=5)
-    files = list(tmp_path.iterdir())
-    assert len(files) == 1 and files[0].suffix == ".jpg"
+    jpgs = [p for p in tmp_path.iterdir() if p.suffix == ".jpg"]
+    assert len(jpgs) == 1
+    # The manifest is what lets a frame be joined to the decision log: without it every dumped frame is unlabelled.
+    man = tmp_path / "manifest.jsonl"
+    assert man.exists() and '"t"' in man.read_text()
 
 
 def test_full_queue_drops_instead_of_blocking(monkeypatch, tmp_path):
