@@ -35,6 +35,13 @@ class Strategy:
     opening_seconds: float = 20.0
     opening_margin: float = 0.15         # affordability margin used inside the opening window (see runner)
     win_condition: str = "Giant"    # the card the strategy is built around (drives hold-for-wincon below)
+    # v11.0: spawner pressure. A building placed on a clock keeps troops coming, which is how spawner decks
+    # win: the opponent must answer the hut in one lane while the win condition pressures the other.
+    hold_card: str = ""             # the card to bank elixir for (empty = use win_condition)
+    spawner_card: str = ""          # "" = the rule is off
+    spawner_interval: float = 0.0   # seconds between spawner placements
+    spawner_target: tuple = (330, 760)
+
     wincon_card: str = "Giant"      # v10.0: the actual PUSH card. Was hard-coded to Giant, which meant a deck
                                     # without a Giant (battle-ram-bridge) could never push at all - the rule simply
                                     # never found its card and the bot only cycled and defended.
@@ -1657,3 +1664,18 @@ V9100.giant_min_elixir = 7.0
 V9100.giant_target_y = 560
 V9100.giant_target = (400, 560)
 REGISTRY["10.0"] = V9100
+
+
+# --- v11.0: team B, spawner pressure -------------------------------------------------------------
+# Team A (spear-giant) and team B (battle ram) now have separate strategies rather than one tuned for a Giant.
+# v11.0 keeps the Ram as the win condition and adds a building on an 18 s clock: Goblin Hut produces troops by
+# itself, so the bot is never idle, and the opponent has to choose between answering the hut and the Ram.
+V1100 = Strategy(**{k: v for k, v in vars(REGISTRY["10.0"]).items() if not k.startswith("_")})
+V1100.version = "11.0.0"
+V1100.name = "spawner-pressure"
+V1100.notes = ("v10.0 + spawner_card=Goblin Hut on an 18s clock at (330,760). Team B deck: Battle Ram, Valkyrie, "
+               "Spear Goblins, Cannon, Goblin Hut, Archers, Minions, Arrows.")
+V1100.spawner_card = "Goblin Hut"
+V1100.spawner_interval = 18.0
+V1100.spawner_target = (330, 760)
+REGISTRY["11.0"] = V1100

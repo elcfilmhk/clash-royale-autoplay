@@ -85,6 +85,7 @@ def _cluster(points, radius):
 _LANE = {"flip": 0}
 # v7.24: remember the last card the CYCLE rule played, so it cannot dump the same one back-to-back.
 _LAST = {"name": None, "t": -1e9}
+_SPAWN = {"t": -1e9}      # v11.0: when the spawner building was last placed, so "spawn regularly" is a rate
 _LOWCONF = {"slot": None, "t": -1e9}
 
 
@@ -424,6 +425,25 @@ def _decide(state, s) -> Optional[dict]:
             return {"card": pick, "target": (tx, ty),
                     "reason": f"DEFEND {len(threats)} threat(s) x={t['x']} w={t['w']}"
                               f"{' tank' if tanky else ''}"}
+
+    # --- 2b. SPAWNER PRESSURE (v11.0): a building on a clock ------------------------------------------
+    # A spawner deck wins by never being idle: the hut keeps producing troops, which forces the opponent to answer
+    # in one lane while the win condition pressures the other. Nothing in this codebase ever placed a building on a
+    # schedule - CYCLE would dump the hut as a cheap card at the back wall if it happened to be cheapest.
+    # The rule fires at most once per spawner_interval seconds, only when no threat needs answering (defence is
+    # resolved above), and only if the hut is affordable with the reserve left intact.
+    _sp_card = str(getattr(s, "spawner_card", "") or "")
+    if _sp_card and not _hurt:
+        _sp = _pick(hand, _sp_card, e)
+        _sp_gap = float(getattr(s, "spawner_interval", 0.0) or 0.0)
+        _t_now = float(state.get("elapsed") or 0.0)
+        if _sp and _sp_gap and (_t_now - _SPAWN["t"]) >= _sp_gap:
+            if _t_now < _SPAWN["t"] - 5.0:          # a new match restarts the clock
+                _SPAWN["t"] = -1e9
+            _SPAWN["t"] = _t_now
+            _tx, _ty = getattr(s, "spawner_target", (330, 760))
+            return {"card": _sp, "target": (clear_of_towers(int(_tx)), int(_ty)),
+                    "reason": f"SPAWN {_sp_card} on the {_sp_gap:.0f}s clock (elixir {e})"}
 
     # --- 3. SUPPORT / COUNTERPUSH: put damage behind whatever is already walking ---
     # This is the behaviour the deck is built for and the bot has never done: in 271 logged deploys, 1 landed
