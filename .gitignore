@@ -11,3 +11,4 @@ runs/*.mp4
 runs/*.jpg
 runs/*.png
 runs/rewards-cron.log
+data/hand_crops/
