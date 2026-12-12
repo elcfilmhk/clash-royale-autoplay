@@ -47,7 +47,10 @@ def main():
     ap.add_argument("--max", type=int, default=4000)
     a = ap.parse_args()
 
-    files = sorted(glob.glob(os.path.join(a.frames, "*.jpg")) + glob.glob(os.path.join(a.frames, "*.png")))
+    files = sorted(glob.glob(os.path.join(a.frames, "*.jpg")) + glob.glob(os.path.join(a.frames, "*.png"))
+                   + glob.glob(os.path.join(a.frames, "**", "*.jpg"), recursive=True)
+                   + glob.glob(os.path.join(a.frames, "**", "*.png"), recursive=True))
+    files = sorted(set(files))
     if not files:
         raise SystemExit(f"no frames in {a.frames}")
     files = files[:: max(1, len(files) // a.max)][: a.max]
@@ -63,7 +66,9 @@ def main():
             continue
         for i, cx in enumerate(SLOT_X):
             crops.append(im.crop((cx - HW, CY - HH, cx + HW, CY + HH)))
-            origin.append((os.path.basename(f), i))
+            # Full path, not basename: the dump numbers frames per MATCH (00000.jpg in every match dir), so a
+            # basename key collapses ~3600 frames onto 15 groups and reports a meaningless distinct_rate.
+            origin.append((f, i))
     if not crops:
         raise SystemExit("frames were not 800x1340 - is CRA_DUMP writing something else?")
 
