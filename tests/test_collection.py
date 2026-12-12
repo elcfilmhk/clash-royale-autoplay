@@ -48,9 +48,9 @@ def test_battle_ram_bridge_levels_match_owned_cards_and_selectable():
         "Goblins": 6,
         "Cannon": 6,
         "Musketeer": 6,
-        "Archers": 9,   # upgraded in-game, verified on the 牌組 screen 2026-12-11
-        "Minions": 6,
-        "Spear Goblins": 7,  # upgraded in-game, verified on the 牌組 screen 2026-12-11
+        "Archers": 9,   # verified on the 牌組 screen 2026-12-12
+        "Minions": 7,   # verified 2026-12-12
+        "Spear Goblins": 8,  # verified on the 牌組 screen 2026-12-12
     }
 
     loaded, name = load_deck("battle-ram-bridge")
