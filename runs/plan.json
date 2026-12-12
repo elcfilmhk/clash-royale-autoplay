@@ -1,0 +1,223 @@
+{
+  "gold": 121663,
+  "reserve": 20000,
+  "budget": 101663,
+  "deck_cards": [
+    "Archers",
+    "Arrows",
+    "Battle Ram",
+    "Cannon",
+    "Fireball",
+    "Giant",
+    "Goblin Hut",
+    "Goblins",
+    "Knight",
+    "Mini P.E.K.K.A",
+    "Minions",
+    "Musketeer",
+    "Spear Goblins",
+    "Valkyrie"
+  ],
+  "candidates": [
+    {
+      "name": "Arrows",
+      "zh": "萬箭齊發",
+      "level": 2,
+      "copies": "16/4",
+      "have": 16,
+      "need": 4,
+      "copies_ready": true,
+      "in_deck": true,
+      "level_gap": 7
+    },
+    {
+      "name": "Goblin Hut",
+      "zh": "哥布林小屋",
+      "level": 3,
+      "copies": "65/2",
+      "have": 65,
+      "need": 2,
+      "copies_ready": true,
+      "in_deck": true,
+      "level_gap": 6
+    },
+    {
+      "name": "Cannon",
+      "zh": "加農炮",
+      "level": 6,
+      "copies": "114/100",
+      "have": 114,
+      "need": 100,
+      "copies_ready": true,
+      "in_deck": true,
+      "level_gap": 3
+    },
+    {
+      "name": "Battle Ram",
+      "zh": "野蠻人攻城鎚",
+      "level": 6,
+      "copies": "26/20",
+      "have": 26,
+      "need": 20,
+      "copies_ready": true,
+      "in_deck": true,
+      "level_gap": 3
+    },
+    {
+      "name": "Bomber",
+      "zh": "炸彈兵",
+      "level": 1,
+      "copies": "520/2",
+      "have": 520,
+      "need": 2,
+      "copies_ready": true,
+      "in_deck": false,
+      "level_gap": 8
+    },
+    {
+      "name": "Skeletons",
+      "zh": "骷髏兵",
+      "level": 1,
+      "copies": "212/2",
+      "have": 212,
+      "need": 2,
+      "copies_ready": true,
+      "in_deck": false,
+      "level_gap": 8
+    },
+    {
+      "name": "Barbarians",
+      "zh": "野蠻人",
+      "level": 1,
+      "copies": "200/2",
+      "have": 200,
+      "need": 2,
+      "copies_ready": true,
+      "in_deck": false,
+      "level_gap": 8
+    },
+    {
+      "name": "Tombstone",
+      "zh": "墓碑",
+      "level": 3,
+      "copies": "122/2",
+      "have": 122,
+      "need": 2,
+      "copies_ready": true,
+      "in_deck": false,
+      "level_gap": 6
+    },
+    {
+      "name": "Goblin Cage",
+      "zh": "哥布林牢籠",
+      "level": 3,
+      "copies": "14/2",
+      "have": 14,
+      "need": 2,
+      "copies_ready": true,
+      "in_deck": false,
+      "level_gap": 6
+    }
+  ],
+  "blocked": [
+    {
+      "name": "Goblins",
+      "zh": "哥布林",
+      "level": 6,
+      "copies": "14/100",
+      "have": 14,
+      "need": 100,
+      "copies_ready": false,
+      "in_deck": true,
+      "level_gap": 3
+    },
+    {
+      "name": "Valkyrie",
+      "zh": "女武神",
+      "level": 6,
+      "copies": "18/20",
+      "have": 18,
+      "need": 20,
+      "copies_ready": false,
+      "in_deck": true,
+      "level_gap": 3
+    },
+    {
+      "name": "Fireball",
+      "zh": "火球",
+      "level": 5,
+      "copies": "2/10",
+      "have": 2,
+      "need": 10,
+      "copies_ready": false,
+      "in_deck": true,
+      "level_gap": 4
+    },
+    {
+      "name": "Musketeer",
+      "zh": "火槍手",
+      "level": 6,
+      "copies": "3/20",
+      "have": 3,
+      "need": 20,
+      "copies_ready": false,
+      "in_deck": true,
+      "level_gap": 3
+    },
+    {
+      "name": "Giant",
+      "zh": "巨人",
+      "level": 6,
+      "copies": "2/20",
+      "have": 2,
+      "need": 20,
+      "copies_ready": false,
+      "in_deck": true,
+      "level_gap": 3
+    },
+    {
+      "name": "Mini P.E.K.K.A",
+      "zh": "迷你皮卡",
+      "level": 6,
+      "copies": "4/20",
+      "have": 4,
+      "need": 20,
+      "copies_ready": false,
+      "in_deck": true,
+      "level_gap": 3
+    },
+    {
+      "name": "Knight",
+      "zh": "騎士",
+      "level": 6,
+      "copies": "81/100",
+      "have": 81,
+      "need": 100,
+      "copies_ready": false,
+      "in_deck": true,
+      "level_gap": 3
+    },
+    {
+      "name": "Minions",
+      "zh": "亡靈",
+      "level": 6,
+      "copies": "69/100",
+      "have": 69,
+      "need": 100,
+      "copies_ready": false,
+      "in_deck": true,
+      "level_gap": 3
+    },
+    {
+      "name": "Spear Goblins",
+      "zh": "哥布林投矛手",
+      "level": 7,
+      "copies": "178/200",
+      "have": 178,
+      "need": 200,
+      "copies_ready": false,
+      "in_deck": true,
+      "level_gap": 2
+    }
+  ]
+}
