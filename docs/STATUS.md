@@ -1,6 +1,14 @@
 # STATUS
 
-> **Current checkpoint — 2026-12-08.** The hand decoder was rebuilt from raw card artwork and merged (#10): the bot
+> **Current checkpoint — 2026-12-13.** See **`docs/ARCHITECTURE-2026-12-13.md`** for the current system design, the
+> instrument costs (dumping frames halves the win rate; ONNX sensing costs 11 ms/frame), the measured state of hand
+> identity (5.7% of frames clear the 0.12 gate; 7 of 8 clusters mix costs) and the restored `unit.onnx` /
+> `side.onnx` / `number.onnx` that had been lost with a deleted venv — which is why `threats` was 0 in every frame.
+>
+> Ladder reality: nine arms land 46.5–55%, pooled clean blocks 42W–43L (49.4%), and trophies decouple from win rate
+> (a win pays ~+30, a loss ~−1 to −21). 65% at 1,300 cannot come from more arm tuning.
+>
+> **Historical checkpoint — 2026-12-08.** The hand decoder was rebuilt from raw card artwork and merged (#10): the bot
 > had been unable to name its own cards (216 of 229 decisions low-confidence) because the template sheet
 > `autoplay/deck1.png` had been captured behind a card-info popup and, even recaptured, deck-screen crops did not
 > match the battle hand. Low-confidence decisions fell **94% -> 17-29%**, elixir spend **125% -> 98-116%**, and the
