@@ -15,6 +15,10 @@ import glob
 import numpy as np
 
 MODEL_CANDIDATES = [
+    # Restored 2026-12-13: the bab-venv that used to hold these was deleted, so unit.onnx/side.onnx were gone and
+    # enemy detection silently returned nothing (the "threats=0 in every frame" mystery). They now live in a stable
+    # directory outside any venv, and are backed up to ~/.hermes/cra/model-backups.
+    os.path.expanduser("~/.hermes/cra/models/unit.onnx"),
     os.path.expanduser("~/.hermes/cache/scratch/bab-venv/lib/python3.13/site-packages/"
                        "clashroyalebuildabot/data/unit.onnx"),
 ]
