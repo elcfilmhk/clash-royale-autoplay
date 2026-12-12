@@ -59,7 +59,7 @@
       "zh": "墓碑"
     },
     "Fireball": {
-      "level": 5,
+      "level": 6,
       "copies": "2/10",
       "zh": "火球"
     },
@@ -74,7 +74,7 @@
       "zh": "巨人"
     },
     "Mini P.E.K.K.A": {
-      "level": 6,
+      "level": 7,
       "copies": "4/20",
       "zh": "迷你皮卡"
     },
@@ -104,7 +104,7 @@
     "identity": "full-tile ORB matching; deck cards cross-checked against the battle-deck screen",
     "copies": "every visible copy counter recorded"
   },
-  "gold": 121663,
+  "gold": 118358,
   "gems": 380,
   "card_collection_level": 71,
   "previous_snapshot": {
