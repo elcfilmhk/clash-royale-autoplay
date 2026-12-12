@@ -35,6 +35,9 @@ class Strategy:
     opening_seconds: float = 20.0
     opening_margin: float = 0.15         # affordability margin used inside the opening window (see runner)
     win_condition: str = "Giant"    # the card the strategy is built around (drives hold-for-wincon below)
+    wincon_card: str = "Giant"      # v10.0: the actual PUSH card. Was hard-coded to Giant, which meant a deck
+                                    # without a Giant (battle-ram-bridge) could never push at all - the rule simply
+                                    # never found its card and the bot only cycled and defended.
     hold_for_wincon: bool = True    # do not cycle away elixir that the win condition needs
     wincon_min_elixir: float = 9.0  # elixir the win condition needs before it may be played
     cycle_target: tuple = (250, 900)     # where a cycle card goes
@@ -1636,3 +1639,21 @@ V912.defend_intercept_dy = -70   # the placement itself: 70px in FRONT of the th
 V912.defend_front_offset = -70    # and the floor must allow it, or the +50 clamp wins
 V912.defend_y_min = 640
 REGISTRY["9.12"] = V912
+
+
+# --- v10.0: Battle Ram as the win condition ------------------------------------------------------
+# The first deck we can actually level: battle-ram-bridge is 6,6,6,6,6,9,6,7 and every one of those cards can be
+# upgraded with gold we hold (Cannon 114/100, Battle Ram 26/20, Arrows 16/4, Goblin Hut 65/2), while spear-giant is
+# copy-blocked in all eight slots. It needed the PUSH rule to stop assuming a Giant.
+V9100 = Strategy(**{k: v for k, v in vars(REGISTRY["9.12"]).items() if not k.startswith("_")})
+V9100.version = "10.0.0"
+V9100.name = "battle-ram"
+V9100.notes = ("v9.12 + wincon_card=Battle Ram, push at 7 elixir with support behind it, bridge depth. Deck "
+               "battle-ram-bridge: Ram/Valkyrie/Goblins/Cannon/Musketeer/Archers/Minions/Spear Goblins (avg 6.5).")
+V9100.wincon_card = "Battle Ram"
+V9100.win_condition = "Battle Ram"
+V9100.hold_card = "Battle Ram"
+V9100.giant_min_elixir = 7.0
+V9100.giant_target_y = 560
+V9100.giant_target = (400, 560)
+REGISTRY["10.0"] = V9100

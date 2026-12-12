@@ -492,7 +492,8 @@ def _decide(state, s) -> Optional[dict]:
                                        f"needs~{_need} {name}{' URGENT' if _urgent else ''}")}
 
     # --- 4. Giant push (lane chosen from the enemy towers' HP bars) ------------
-    giant = _pick(hand, "Giant", e)
+    _wc = str(getattr(s, "wincon_card", "Giant") or "Giant")
+    giant = _pick(hand, _wc, e)
     ahead = False
     if getattr(s, "giant_only_when_ahead", False):
         towers = [b for b in (state.get("enemy_towers") or []) if b.get("w")]
@@ -535,7 +536,7 @@ def _decide(state, s) -> Optional[dict]:
                 gy = getattr(s, "giant_target_y", 754)           # corpus: a Giant belongs at the river
                 target = (330, gy) if lw < rw else (470, gy)     # push the weaker tower
         return {"card": giant, "target": target,
-                "reason": f"PUSH Giant (elixir {e}, their units {len(gate_units)})"}
+                "reason": f"PUSH {_wc} (elixir {e}, their units {len(gate_units)})"}
 
     # --- 4b. surplus pressure: a full bar with nothing to answer is spent at the bridge ---
     bpa = getattr(s, "bridge_push_at", 0.0)
