@@ -1,0 +1,33 @@
+{
+  "shipping_flip": [
+    555,
+    3468,
+    16.0
+  ],
+  "argmax_flip": [
+    682,
+    3468,
+    19.7
+  ],
+  "embed_flip": [
+    364,
+    3468,
+    10.5
+  ],
+  "mean_gap": 0.32,
+  "amb_frac": 0.279,
+  "conf_frames": 631,
+  "total_frames": 875,
+  "conf_embed": 8.4,
+  "conf_ship": 11.0,
+  "names": [
+    "Goblins",
+    "Archers",
+    "Minions",
+    "Spear Goblins",
+    "Fireball",
+    "Giant",
+    "Mini P.E.K.K.A",
+    "Musketeer"
+  ]
+}

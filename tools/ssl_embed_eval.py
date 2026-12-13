@@ -27,12 +27,20 @@ from autoplay import cards, cards_hist
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--clips", default=os.path.expanduser("~/.hermes/cra/videos"))
-    ap.add_argument("--n", type=int, default=4)
+    ap.add_argument("--n", type=int, default=4, help="ignored; kept for compatibility")
+    ap.add_argument("--train-n", type=int, default=16, help="number of clips the training run used (hold = every 4th)")
     ap.add_argument("--fps", type=float, default=1.0)
     ap.add_argument("--model", default="data/hand_ssl.pt")
     a = ap.parse_args()
 
-    files = sorted(glob.glob(os.path.join(a.clips, "**", "*_web.mp4"), recursive=True))[-a.n:]
+    # LEAKAGE BUG (found by review 2026-12-13): this used sorted(glob)[-n:], i.e. the contiguous tail of the corpus,
+    # while training held out files[::4] from the last --n clips. Three of the "held-out" clips were therefore in the
+    # training set. The hold set is now derived exactly as ssl_hand_embed.py derives it, and --train-n must match the
+    # training run.
+    corpus = sorted(glob.glob(os.path.join(a.clips, "**", "*_web.mp4"), recursive=True))[-a.train_n:]
+    files = [f for f in corpus if f in set(corpus[::4])]
+    if not files:
+        raise SystemExit("no held-out clips - pass --train-n equal to the value used for training")
     frames = [(c, decode_frames(c, a.fps)) for c in files]
     print(f"{len(files)} clips, {sum(len(f) for _, f in frames)} frames")
 
