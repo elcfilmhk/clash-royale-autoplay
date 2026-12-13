@@ -120,16 +120,21 @@ def main():
         if not before or not after:
             continue
         b, a2 = load(before[-1][1]), load(after[-1][1])
-        diffs = [float(np.abs(tile(b, i) - tile(a2, i)).mean()) for i in range(4)]
-        slot = int(np.argmax(diffs))
+        # Playing slot k does NOT change one tile: cards slide left and a new card enters at the far right, so three
+        # tiles change. What is invariant is the SET - the played card is the only one that is present before and
+        # absent after. So score each before-tile by how badly it matches ANY after-tile; the worst match is the card
+        # that left the hand.
+        bt = [tile(b, i) for i in range(4)]
+        at = [tile(a2, i) for i in range(4)]
+        unmatch = [min(float(np.abs(bt[i] - at[j]).mean()) for j in range(4)) for i in range(4)]
+        diffs = unmatch
+        slot = int(np.argmax(unmatch))
         # A play changes TWO tiles (the card leaves, the next slides in). Disambiguate with the COST BADGE, which is
         # an independent, labelled signal: the slot that changed must hold a card of the played card's cost. Keep the
         # play only if exactly one changed slot matches that cost.
-        changed = [i for i in range(4) if diffs[i] >= 0.04]
-        cand = [i for i in changed if badge_cost(b, i, centers, costs) == cost]
-        if len(cand) != 1:
+        # The played card's slot must carry the played card's cost; require that as an independent check.
+        if badge_cost(b, slot, centers, costs) != cost:
             continue
-        slot = cand[0]
         # The hand is stable between plays, so every frame since the previous play shows the SAME card in that slot.
         # Labelling only the two frames around the play wastes the 5-10 frames that carry the same label.
         prev_t = [e[0] for e in confirmed if e[0] < t - 1]
@@ -156,6 +161,26 @@ def main():
         w.writerows(rows)
 
     from collections import Counter
+    # GATE: the label mix must look like the play mix. A play-derived dataset inherits the bot's card distribution
+    # (the log for these matches: Minions 19, Goblins 17, Spear Goblins 16, Mini P.E.K.K.A 15, Archers 14, ...
+    # over 96 decisions). A build that says 106 of 152 are Goblins is a labeller bug, not a discovery, and training
+    # on it makes every reader look broken in the same direction.
+    played = Counter(e[1] for e in events)
+    labelled = Counter(r["card"] for r in rows)
+    print("\nlabel mix vs play mix")
+    worst = 0.0
+    for card in sorted(set(played) | set(labelled)):
+        p_share = played.get(card, 0) / max(sum(played.values()), 1)
+        l_share = labelled.get(card, 0) / max(n, 1)
+        worst = max(worst, abs(p_share - l_share))
+        print(f"  {card:<16} plays {100 * p_share:5.1f}%   labels {100 * l_share:5.1f}%")
+    if worst > 0.20:
+        print(f"\nREFUSING this dataset: max deviation {100 * worst:.0f}% between play mix and label mix.")
+        print("The slot chosen for at least some plays is the arriving card, not the played one.")
+        with open(os.path.join(a.out, "REJECTED.txt"), "w") as f:
+            f.write(f"max deviation {worst:.2f}; labels do not match play frequency\n")
+    else:
+        print(f"\nlabel mix consistent with play mix (max deviation {100 * worst:.0f}%)")
     print(f"{n} labelled tiles -> {a.out}")
     for k, v in Counter(r["card"] for r in rows).most_common():
         print(f"  {k:<16} {v}")
