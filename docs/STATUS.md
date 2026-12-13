@@ -1,5 +1,22 @@
 # STATUS
 
+## Weekly ladder review — 2026-12-13 (blocks from 12-09 to 12-13)
+
+- **Trophies 698 → 1,036 (+338)**, peak **1,129** (Sat 23:41), −93 since. Block-start reads: 698 Wed · 630 Thu · 767→834 Fri · 781→1,129 Sat · 1,090→1,036 Sun.
+- Three of the fourteen balances contradict the match record (630 after 698 at 46%; 781 after 834 at 47%; 666 vs 876 with no matches in between), so only the endpoints and the peak are defensible — not the per-block deltas.
+- **Blocks, dumping off: 204W–206L = 49.8%** [44.9, 54.6] over 410 matches. Wed 23–27 (46.0 [33–60]); Thu 24–25 (49.0 [36–63]); Fri 40–39 (50.6 [40–61]); Sat 103–99 (51.0 [44–58]); Sun 14–16 (46.7 [30–64]).
+- Trend **flat**: first six blocks 48.9% [42.6, 55.3] against last six 50.9% [43.5, 58.2] — +2.0 pp, intervals overlap.
+- Excluded: loop7 8–22 (dump synchronous, 26.7%) and loop9 10–20 (dump queued, 33.3%) are instrument arms; their 46.7% control is loop8. Also a 4-match labelling abort.
+- **Upgrades: one pass, 5 cards, 5,400 gold** — Mini P.E.K.K.A 6→7, Fireball 5→6, Knight 6→7, Spear Goblins 7→8, Minions 6→7; 12 rare + 72 common wildcards, gold 123,758→118,358.
+- Deck average **6.5 → 7.0** (Fireball is not in the ladder deck). Giant 2/20 and Musketeer 3/20 still blocked with 0 rare wildcards left.
+- **Held across two blocks:** trophies pay net-positive at 50% (+210 at 18–12, +125 at 15–15); and spikes regress — 8–1 "89%" and 18–12 "60%" both fell back to ~50% within 30 matches.
+- **Refuted:** card levels as the lever (block 60's 55.0% [42, 68] did not replicate; the six blocks after it ran 44.8–59.3); v9.12 intercept-in-front (nine blocks, no separation from v9.8's 46.0%).
+- **Not working — arm tuning:** 410 matches at 49.8%, every arm 44.8–60.0. Would change only on a pre-registered arm at ≥55% with CI lower bound >48% over two consecutive 30-match blocks; nothing has met that rule.
+- **Not working — the hand reader:** margins 0.02–0.04 against a 0.12 gate, 5.7% of frames clearing it, cost-aware/ORB/tighter crops all worse. Would change at ≥70% slot accuracy on held-out labels, then a live block that moves.
+- **Not working — the trophy and verdict meter:** +7 on a loss, −84 in one match, plus the three contradictions above. Would change when three consecutive blocks reconcile start + Σdeltas = end within ±30.
+- Card-path baseline: **42 of 87 losses (48%) scored zero crowns** over the 162 matches whose result rows survive.
+- **Next week:** (1) ship the learned hand reader behind a flag — prove ≥70% held-out slot accuracy, then 2×30 blocks with pooled CI lower bound >48%; (2) one pre-registered 60-match baseline, dumping off, lobby balance read at both ends — prove CI ≤ ±7 pp and Σdeltas reconciling within ±30; (3) unblock Giant and Musketeer via requests/chests — prove deck average ≥7.25 and zero-crown losses below 48%.
+
 > **Current checkpoint — 2026-12-13.** See **`docs/ARCHITECTURE-2026-12-13.md`** for the current system design, the
 > instrument costs (dumping frames halves the win rate; ONNX sensing costs 11 ms/frame), the measured state of hand
 > identity (5.7% of frames clear the 0.12 gate; 7 of 8 clusters mix costs) and the restored `unit.onnx` /
