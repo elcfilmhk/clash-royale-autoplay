@@ -8,6 +8,9 @@ Two things this gets right that a naive regex does not:
 
 * The result markers are `RESULT: win (...) deploys=N defends=N streak=N`. A pattern anchored on a bare
   `win deploys=` silently matches nothing and reports a 50-match block as `matches: 0`.
+* The numeric fields are read by NAME, not by position. `attempts=N` was inserted between `defends=` and
+  `streak=` on 2026-12-13 and a fixed-order pattern scored the whole block as zero results — the same
+  silent-zero failure in a new costume. Any future field can be added without touching this parser.
 * A single day can hold several runs (`block on <sha>` headers): a crashed block, or a deliberate restart
   after a strategy commit. `--scope last` (default) reports the final block on its own build; every run is
   still listed under `runs` so an aborted attempt cannot be mistaken for a short day.
@@ -30,8 +33,9 @@ import sys
 
 RUN_RE = re.compile(r"^\[\d\d:\d\d:\d\d\] block on (\S+) \| trophies before (\S+)")
 VERSION_RE = re.compile(r"^\s*strategy (v[\d.]+)")
-RESULT_RE = re.compile(
-    r"RESULT:\s*(win|loss)\s*\((.*?)\)\s*deploys=(\d+)\s*defends=(\d+)\s*streak=(\d+)")
+# Verdict and payload are positional; every number after the closing paren is read by name (see module docstring).
+RESULT_HEAD_RE = re.compile(r"RESULT:\s*(win|loss)\s*\(([^)]*)\)(.*)$")
+RESULT_FIELD_RE = re.compile(r"\b(deploys|defends|streak|attempts)=(\d+)")
 TROPHY_RE = re.compile(r"trophy ([+-]\d+)")
 TROPHY_AFTER_RE = re.compile(r"trophies after (\S+)")
 OUR_TROPHIES_RE = re.compile(r"our trophies: (\S+)")
@@ -51,6 +55,25 @@ def wilson(w, n, z=1.96):
     return (max(0.0, (c - m) / d), min(1.0, (c + m) / d))
 
 
+def parse_result(line):
+    """One RESULT row as a dict, or None. Fields are matched by name so extra ones cannot break the parse."""
+    m = RESULT_HEAD_RE.search(line)
+    if not m:
+        return None
+    fields = dict(RESULT_FIELD_RE.findall(m.group(3)))
+    if not {"deploys", "defends", "streak"} <= set(fields):
+        return None  # a half-written row is not a result; counting it would fabricate a match
+    t = TROPHY_RE.search(m.group(2))
+    return {
+        "verdict": m.group(1),
+        "delta": int(t.group(1)) if t else None,
+        "deploys": int(fields["deploys"]),
+        "defends": int(fields["defends"]),
+        "streak": int(fields["streak"]),
+        "attempts": int(fields["attempts"]) if "attempts" in fields else None,
+    }
+
+
 def parse_runs(text, build=None):
     """Split the log into runs, each with its pinned build, strategy version and results.
 
@@ -64,31 +87,17 @@ def parse_runs(text, build=None):
         if m:
             runs.append({"build": m.group(1), "trophies_before": m.group(2), "version": None, "rows": []})
             continue
-        r = RESULT_RE.search(line)
+        r = parse_result(line)
         if not runs:
             if r:
-                t = TROPHY_RE.search(r.group(2))
-                headerless.append({
-                    "verdict": r.group(1),
-                    "delta": int(t.group(1)) if t else None,
-                    "deploys": int(r.group(3)),
-                    "defends": int(r.group(4)),
-                    "streak": int(r.group(5)),
-                })
+                headerless.append(r)
             continue
         if runs[-1]["version"] is None:
             v = VERSION_RE.search(line)
             if v:
                 runs[-1]["version"] = v.group(1)
         if r:
-            t = TROPHY_RE.search(r.group(2))
-            runs[-1]["rows"].append({
-                "verdict": r.group(1),
-                "delta": int(t.group(1)) if t else None,
-                "deploys": int(r.group(3)),
-                "defends": int(r.group(4)),
-                "streak": int(r.group(5)),
-            })
+            runs[-1]["rows"].append(r)
     if not runs and headerless:
         ours = OUR_TROPHIES_RE.search(text)
         v = VERSION_RE.search(text)
@@ -110,6 +119,9 @@ def summarise(rows, before=None, after=None):
     lo, hi = wilson(w, n)
     deploys = [r["deploys"] for r in rows]
     defends = [r["defends"] for r in rows]
+    # `attempts` (placement decisions) is what starved/deploys used to be read as. Keep both: deploys is
+    # confirmed-only, so a low deploys count can be a verification failure rather than a passive match.
+    attempts = [r["attempts"] for r in rows if r.get("attempts") is not None]
     known = [r["delta"] for r in rows if r["delta"] is not None]
     return {
         "matches": n,
@@ -119,6 +131,7 @@ def summarise(rows, before=None, after=None):
         "win_rate_ci95": [round(100 * lo, 1), round(100 * hi, 1)] if n else None,
         "longest_win_streak": best,
         "deploys_mean": round(statistics.mean(deploys), 1) if deploys else None,
+        "attempts_mean": round(statistics.mean(attempts), 1) if attempts else None,
         "defends_mean": round(statistics.mean(defends), 1) if defends else None,
         "starved": sum(1 for d in deploys if d < STARVED),
         "dumped": sum(1 for d in deploys if d > DUMPED),
