@@ -44,6 +44,9 @@ def video_frames(limit, nclips=6, date=None, start=None):
     block. A deck is only known from the run log that produced the footage - the recordings do not name it."""
     pat = os.path.join(VID, date or "*", "*_web.mp4")
     clips = sorted(f for f in glob.glob(pat, recursive=True) if start is None or os.path.basename(f) >= start)
+    if len(clips) > nclips:                     # spread across the corpus instead of taking one day's head
+        step = len(clips) / float(nclips)
+        clips = [clips[int(i * step)] for i in range(nclips)]
     clips = clips[:nclips]
     out = []
     for clip in clips:
@@ -64,13 +67,16 @@ def main():
     ap.add_argument("--vid-date", default=None, help="YYYY-MM-DD inside ~/.hermes/cra/videos")
     ap.add_argument("--vid-from", default=None, help="HHMMSS filename floor, e.g. 204336 for the Team B block")
     ap.add_argument("--prefix", default="T")
+    ap.add_argument("--sources", type=int, default=400, help="source frames to sample (deduped tiles are kept)")
     ap.add_argument("--deck", default=None, help="deck key in data/decks.json; its 8 names are printed for the labels")
     a = ap.parse_args()
 
     if a.vid_date:
         src = video_frames(a.n, nclips=12, date=a.vid_date, start=a.vid_from)
     else:
-        src = live_frames(60) if glob.glob(os.path.join(LIVE, "**", "*.jpg"), recursive=True) else video_frames(60)
+        src = (video_frames(a.n, nclips=a.sources, date=a.vid_date, start=a.vid_from)
+           if a.vid_date or not glob.glob(os.path.join(LIVE, "**", "*.jpg"), recursive=True)
+           else live_frames(a.sources))
     if not src:
         raise SystemExit("no frames available - run a dumped block or check ~/.hermes/cra/videos")
     print(f"{len(src)} source frames")
@@ -80,12 +86,17 @@ def main():
         import json
         d = json.load(open("data/decks.json"))["decks"][a.deck]["cards"]
         names = d
-        tpl = [None] * len(d)          # templates are only used for the proposal overlay; see below
+        # Proposals need templates for THESE cards. If the requested deck is the one the bot currently runs, the
+        # templates apply; otherwise there is nothing honest to suggest, so the overlay stays blank.
+        if set(d) == {n for n, _, _, _ in cards.DECK}:
+            tpl = [cards_hist._template_features(n, deck, c, r) for n, _, c, r in cards.DECK]
+        else:
+            tpl = None
     else:
         tpl = [cards_hist._template_features(n, deck, c, r) for n, _, c, r in cards.DECK]
         names = [n for n, _, _, _ in cards.DECK]
 
-    rows, tiles = [], []
+    rows, tiles, seen = [], [], set()
     for fname, img, slots, (hw, top, bot) in src:
         for i, (cx, cy) in enumerate(slots):
             if len(tiles) >= a.n:
@@ -94,9 +105,15 @@ def main():
             if tile.size == 0:
                 continue
             im = Image.fromarray(tile).convert("RGB")
-            if a.deck:
-                # No template set for a deck the bot is not currently running, so no proposal is shown. Printing a
-                # fake 'guess' here would be worse than printing nothing - a labeller would correct toward it.
+            # Consecutive frames of one match repeat the same hand, so a naive sheet fills up with duplicates: the
+            # first 200 tiles held whole runs of the identical card. Hash an 8x8 grey thumbnail and skip repeats.
+            h = im.convert("L").resize((8, 8)).tobytes()
+            if h in seen:
+                continue
+            seen.add(h)
+            if tpl is None:
+                # No template set for this deck, so no proposal is shown. Printing a fake 'guess' here would be
+                # worse than printing nothing - a labeller would correct toward it.
                 order = None
             else:
                 q = cards_hist._art_features(im)
