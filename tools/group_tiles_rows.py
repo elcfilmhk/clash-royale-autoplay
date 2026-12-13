@@ -16,6 +16,7 @@ Output:
 """
 import argparse
 import csv
+import os
 from collections import Counter
 
 import cv2
@@ -58,10 +59,18 @@ def main():
                                                     "shots/label_sheet_T2.png",
                                                     "shots/label_sheet_T3.png"])
     ap.add_argument("--k", type=int, default=16)
+    ap.add_argument("--dir", default=None,
+                    help="read tiles from a directory of <ID>.png instead of sheet pages (recrop_A / recrop_B)")
     ap.add_argument("--out", default="rows_A")
     a = ap.parse_args()
 
-    rows, tiles = load(a.csv, a.sheets)
+    if a.dir:
+        import glob as _g
+        paths = sorted(_g.glob(os.path.join(a.dir, "*.png")))
+        rows = [{"id": os.path.splitext(os.path.basename(p))[0]} for p in paths]
+        tiles = [Image.open(p).convert("RGB") for p in paths]
+    else:
+        rows, tiles = load(a.csv, a.sheets)
     X, sat = [], []
     for t in tiles:
         f, s = feat(t)
