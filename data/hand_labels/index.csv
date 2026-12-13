@@ -1,0 +1,153 @@
+path,card,cost,slot,t,diff,clip
+data/hand_labels/Minions/00000.jpg,Minions,3,3,6.8,0.135,091810
+data/hand_labels/Minions/00001.jpg,Minions,3,3,7.0,0.135,091810
+data/hand_labels/Minions/00002.jpg,Minions,3,3,7.2,0.135,091810
+data/hand_labels/Minions/00003.jpg,Minions,3,3,7.3,0.135,091810
+data/hand_labels/Minions/00004.jpg,Minions,3,3,45.7,0.181,091810
+data/hand_labels/Minions/00005.jpg,Minions,3,3,46.0,0.181,091810
+data/hand_labels/Minions/00006.jpg,Minions,3,3,46.2,0.181,091810
+data/hand_labels/Minions/00007.jpg,Minions,3,3,120.7,0.041,091810
+data/hand_labels/Minions/00008.jpg,Minions,3,3,121.2,0.041,091810
+data/hand_labels/Minions/00009.jpg,Minions,3,3,121.5,0.041,091810
+data/hand_labels/Minions/00010.jpg,Minions,3,3,121.6,0.041,091810
+data/hand_labels/Minions/00011.jpg,Minions,3,3,122.0,0.041,091810
+data/hand_labels/Minions/00012.jpg,Minions,3,3,122.2,0.041,091810
+data/hand_labels/Minions/00013.jpg,Minions,3,3,123.3,0.041,091810
+data/hand_labels/Minions/00014.jpg,Minions,3,3,123.3,0.041,091810
+data/hand_labels/Minions/00015.jpg,Minions,3,3,123.4,0.041,091810
+data/hand_labels/Goblins/00016.jpg,Goblins,2,2,49.1,0.128,092647
+data/hand_labels/Goblins/00017.jpg,Goblins,2,2,50.1,0.128,092647
+data/hand_labels/Goblins/00018.jpg,Goblins,2,2,50.2,0.128,092647
+data/hand_labels/Goblins/00019.jpg,Goblins,2,2,50.2,0.128,092647
+data/hand_labels/Goblins/00020.jpg,Goblins,2,2,50.6,0.128,092647
+data/hand_labels/Goblins/00021.jpg,Goblins,2,2,51.3,0.128,092647
+data/hand_labels/Goblins/00022.jpg,Goblins,2,2,51.5,0.128,092647
+data/hand_labels/Goblins/00023.jpg,Goblins,2,2,51.9,0.128,092647
+data/hand_labels/Goblins/00024.jpg,Goblins,2,2,52.4,0.128,092647
+data/hand_labels/Goblins/00025.jpg,Goblins,2,2,52.6,0.128,092647
+data/hand_labels/Goblins/00026.jpg,Goblins,2,2,52.6,0.128,092647
+data/hand_labels/Goblins/00027.jpg,Goblins,2,2,53.2,0.128,092647
+data/hand_labels/Goblins/00028.jpg,Goblins,2,2,53.6,0.128,092647
+data/hand_labels/Goblins/00029.jpg,Goblins,2,2,53.7,0.128,092647
+data/hand_labels/Goblins/00030.jpg,Goblins,2,2,54.3,0.128,092647
+data/hand_labels/Goblins/00031.jpg,Goblins,2,2,54.6,0.128,092647
+data/hand_labels/Goblins/00032.jpg,Goblins,2,2,54.7,0.128,092647
+data/hand_labels/Goblins/00033.jpg,Goblins,2,2,54.8,0.128,092647
+data/hand_labels/Goblins/00034.jpg,Goblins,2,2,55.4,0.128,092647
+data/hand_labels/Goblins/00035.jpg,Goblins,2,2,55.8,0.128,092647
+data/hand_labels/Goblins/00036.jpg,Goblins,2,2,55.9,0.128,092647
+data/hand_labels/Goblins/00037.jpg,Goblins,2,2,56.5,0.128,092647
+data/hand_labels/Goblins/00038.jpg,Goblins,2,2,56.8,0.128,092647
+data/hand_labels/Goblins/00039.jpg,Goblins,2,2,57.1,0.128,092647
+data/hand_labels/Goblins/00040.jpg,Goblins,2,2,57.4,0.128,092647
+data/hand_labels/Goblins/00041.jpg,Goblins,2,2,57.7,0.128,092647
+data/hand_labels/Goblins/00042.jpg,Goblins,2,2,58.0,0.128,092647
+data/hand_labels/Goblins/00043.jpg,Goblins,2,2,58.2,0.128,092647
+data/hand_labels/Goblins/00044.jpg,Goblins,2,2,58.5,0.128,092647
+data/hand_labels/Goblins/00045.jpg,Goblins,2,2,58.8,0.128,092647
+data/hand_labels/Goblins/00046.jpg,Goblins,2,2,59.3,0.128,092647
+data/hand_labels/Goblins/00047.jpg,Goblins,2,2,59.8,0.128,092647
+data/hand_labels/Goblins/00048.jpg,Goblins,2,2,60.2,0.128,092647
+data/hand_labels/Goblins/00049.jpg,Goblins,2,2,60.4,0.128,092647
+data/hand_labels/Goblins/00050.jpg,Goblins,2,2,60.9,0.128,092647
+data/hand_labels/Goblins/00051.jpg,Goblins,2,2,61.2,0.128,092647
+data/hand_labels/Goblins/00052.jpg,Goblins,2,2,61.3,0.128,092647
+data/hand_labels/Goblins/00053.jpg,Goblins,2,2,61.5,0.128,092647
+data/hand_labels/Goblins/00054.jpg,Goblins,2,2,62.0,0.128,092647
+data/hand_labels/Goblins/00055.jpg,Goblins,2,2,62.3,0.128,092647
+data/hand_labels/Goblins/00056.jpg,Goblins,2,2,62.4,0.128,092647
+data/hand_labels/Goblins/00057.jpg,Goblins,2,2,62.7,0.128,092647
+data/hand_labels/Goblins/00058.jpg,Goblins,2,2,63.0,0.128,092647
+data/hand_labels/Goblins/00059.jpg,Goblins,2,2,63.4,0.128,092647
+data/hand_labels/Goblins/00060.jpg,Goblins,2,2,63.6,0.128,092647
+data/hand_labels/Goblins/00061.jpg,Goblins,2,2,64.1,0.128,092647
+data/hand_labels/Goblins/00062.jpg,Goblins,2,2,64.5,0.128,092647
+data/hand_labels/Goblins/00063.jpg,Goblins,2,2,65.1,0.128,092647
+data/hand_labels/Goblins/00064.jpg,Goblins,2,2,65.2,0.128,092647
+data/hand_labels/Goblins/00065.jpg,Goblins,2,2,65.4,0.128,092647
+data/hand_labels/Goblins/00066.jpg,Goblins,2,2,65.5,0.128,092647
+data/hand_labels/Goblins/00067.jpg,Goblins,2,2,66.1,0.128,092647
+data/hand_labels/Goblins/00068.jpg,Goblins,2,2,66.3,0.128,092647
+data/hand_labels/Goblins/00069.jpg,Goblins,2,2,66.5,0.128,092647
+data/hand_labels/Goblins/00070.jpg,Goblins,2,2,66.5,0.128,092647
+data/hand_labels/Musketeer/00071.jpg,Musketeer,4,0,85.4,0.266,092101
+data/hand_labels/Musketeer/00072.jpg,Musketeer,4,0,85.6,0.266,092101
+data/hand_labels/Musketeer/00073.jpg,Musketeer,4,0,85.8,0.266,092101
+data/hand_labels/Musketeer/00074.jpg,Musketeer,4,0,85.9,0.266,092101
+data/hand_labels/Musketeer/00075.jpg,Musketeer,4,0,86.5,0.266,092101
+data/hand_labels/Musketeer/00076.jpg,Musketeer,4,0,86.7,0.266,092101
+data/hand_labels/Musketeer/00077.jpg,Musketeer,4,0,86.8,0.266,092101
+data/hand_labels/Goblins/00078.jpg,Goblins,2,0,88.4,0.208,092647
+data/hand_labels/Goblins/00079.jpg,Goblins,2,0,89.2,0.208,092647
+data/hand_labels/Goblins/00080.jpg,Goblins,2,0,89.6,0.208,092647
+data/hand_labels/Goblins/00081.jpg,Goblins,2,0,89.7,0.208,092647
+data/hand_labels/Goblins/00082.jpg,Goblins,2,0,90.2,0.208,092647
+data/hand_labels/Goblins/00083.jpg,Goblins,2,0,90.4,0.208,092647
+data/hand_labels/Goblins/00084.jpg,Goblins,2,0,90.8,0.208,092647
+data/hand_labels/Goblins/00085.jpg,Goblins,2,0,90.9,0.208,092647
+data/hand_labels/Goblins/00086.jpg,Goblins,2,0,91.3,0.208,092647
+data/hand_labels/Goblins/00087.jpg,Goblins,2,0,91.7,0.208,092647
+data/hand_labels/Goblins/00088.jpg,Goblins,2,0,91.9,0.208,092647
+data/hand_labels/Goblins/00089.jpg,Goblins,2,0,92.2,0.208,092647
+data/hand_labels/Goblins/00090.jpg,Goblins,2,0,92.9,0.208,092647
+data/hand_labels/Goblins/00091.jpg,Goblins,2,0,93.0,0.208,092647
+data/hand_labels/Goblins/00092.jpg,Goblins,2,0,93.5,0.208,092647
+data/hand_labels/Goblins/00093.jpg,Goblins,2,0,93.8,0.208,092647
+data/hand_labels/Goblins/00094.jpg,Goblins,2,0,94.0,0.208,092647
+data/hand_labels/Goblins/00095.jpg,Goblins,2,0,94.1,0.208,092647
+data/hand_labels/Goblins/00096.jpg,Goblins,2,0,94.7,0.208,092647
+data/hand_labels/Goblins/00097.jpg,Goblins,2,0,94.9,0.208,092647
+data/hand_labels/Goblins/00098.jpg,Goblins,2,0,95.2,0.208,092647
+data/hand_labels/Goblins/00099.jpg,Goblins,2,0,96.2,0.208,092647
+data/hand_labels/Goblins/00100.jpg,Goblins,2,0,96.3,0.208,092647
+data/hand_labels/Goblins/00101.jpg,Goblins,2,0,96.4,0.208,092647
+data/hand_labels/Goblins/00102.jpg,Goblins,2,0,97.3,0.208,092647
+data/hand_labels/Goblins/00103.jpg,Goblins,2,0,97.3,0.208,092647
+data/hand_labels/Goblins/00104.jpg,Goblins,2,0,97.5,0.208,092647
+data/hand_labels/Goblins/00105.jpg,Goblins,2,0,98.4,0.208,092647
+data/hand_labels/Goblins/00106.jpg,Goblins,2,0,98.5,0.208,092647
+data/hand_labels/Goblins/00107.jpg,Goblins,2,0,98.8,0.208,092647
+data/hand_labels/Goblins/00108.jpg,Goblins,2,0,99.5,0.208,092647
+data/hand_labels/Goblins/00109.jpg,Goblins,2,0,99.6,0.208,092647
+data/hand_labels/Goblins/00110.jpg,Goblins,2,0,99.9,0.208,092647
+data/hand_labels/Goblins/00111.jpg,Goblins,2,0,100.4,0.208,092647
+data/hand_labels/Goblins/00112.jpg,Goblins,2,0,101.0,0.208,092647
+data/hand_labels/Goblins/00113.jpg,Goblins,2,0,101.5,0.208,092647
+data/hand_labels/Goblins/00114.jpg,Goblins,2,0,101.7,0.208,092647
+data/hand_labels/Goblins/00115.jpg,Goblins,2,0,102.0,0.208,092647
+data/hand_labels/Goblins/00116.jpg,Goblins,2,0,102.2,0.208,092647
+data/hand_labels/Goblins/00117.jpg,Goblins,2,0,102.7,0.208,092647
+data/hand_labels/Goblins/00118.jpg,Goblins,2,0,102.9,0.208,092647
+data/hand_labels/Goblins/00119.jpg,Goblins,2,0,103.2,0.208,092647
+data/hand_labels/Goblins/00120.jpg,Goblins,2,0,103.3,0.208,092647
+data/hand_labels/Goblins/00121.jpg,Goblins,2,0,104.0,0.208,092647
+data/hand_labels/Goblins/00122.jpg,Goblins,2,0,104.3,0.208,092647
+data/hand_labels/Goblins/00123.jpg,Goblins,2,0,104.4,0.208,092647
+data/hand_labels/Goblins/00124.jpg,Goblins,2,0,105.2,0.208,092647
+data/hand_labels/Goblins/00125.jpg,Goblins,2,0,105.3,0.208,092647
+data/hand_labels/Goblins/00126.jpg,Goblins,2,0,105.4,0.208,092647
+data/hand_labels/Goblins/00127.jpg,Goblins,2,0,105.7,0.208,092647
+data/hand_labels/Goblins/00128.jpg,Goblins,2,0,106.3,0.208,092647
+data/hand_labels/Spear_Goblins/00129.jpg,Spear Goblins,2,0,162.6,0.193,092307
+data/hand_labels/Spear_Goblins/00130.jpg,Spear Goblins,2,0,163.7,0.193,092307
+data/hand_labels/Spear_Goblins/00131.jpg,Spear Goblins,2,0,163.8,0.193,092307
+data/hand_labels/Spear_Goblins/00132.jpg,Spear Goblins,2,0,164.7,0.193,092307
+data/hand_labels/Spear_Goblins/00133.jpg,Spear Goblins,2,0,165.1,0.193,092307
+data/hand_labels/Spear_Goblins/00134.jpg,Spear Goblins,2,0,165.7,0.193,092307
+data/hand_labels/Spear_Goblins/00135.jpg,Spear Goblins,2,0,166.4,0.193,092307
+data/hand_labels/Spear_Goblins/00136.jpg,Spear Goblins,2,0,167.4,0.193,092307
+data/hand_labels/Spear_Goblins/00137.jpg,Spear Goblins,2,0,168.6,0.193,092307
+data/hand_labels/Spear_Goblins/00138.jpg,Spear Goblins,2,0,169.5,0.193,092307
+data/hand_labels/Spear_Goblins/00139.jpg,Spear Goblins,2,0,169.7,0.193,092307
+data/hand_labels/Spear_Goblins/00140.jpg,Spear Goblins,2,0,170.7,0.193,092307
+data/hand_labels/Spear_Goblins/00141.jpg,Spear Goblins,2,0,171.5,0.193,092307
+data/hand_labels/Spear_Goblins/00142.jpg,Spear Goblins,2,0,172.7,0.193,092307
+data/hand_labels/Spear_Goblins/00143.jpg,Spear Goblins,2,0,173.8,0.193,092307
+data/hand_labels/Spear_Goblins/00144.jpg,Spear Goblins,2,0,174.9,0.193,092307
+data/hand_labels/Minions/00145.jpg,Minions,3,3,5.0,0.455,091810
+data/hand_labels/Minions/00146.jpg,Minions,3,3,5.0,0.455,091810
+data/hand_labels/Minions/00147.jpg,Minions,3,3,5.0,0.455,091810
+data/hand_labels/Minions/00148.jpg,Minions,3,3,5.1,0.455,091810
+data/hand_labels/Musketeer/00149.jpg,Musketeer,4,0,71.1,0.404,091810
+data/hand_labels/Musketeer/00150.jpg,Musketeer,4,0,71.2,0.404,091810
+data/hand_labels/Musketeer/00151.jpg,Musketeer,4,0,71.6,0.404,091810
