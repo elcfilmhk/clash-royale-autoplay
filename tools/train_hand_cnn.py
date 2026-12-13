@@ -26,6 +26,41 @@ from torch.utils.data import DataLoader, Dataset, WeightedRandomSampler
 
 CARDS = ["Archers", "Fireball", "Giant", "Goblins", "Mini P.E.K.K.A", "Minions", "Musketeer", "Spear Goblins"]
 SIZE = 64
+MIN_TEST_CLASSES = 4        # a test split covering fewer cards cannot support a deck-level macro-recall claim
+
+
+def rejected_marker(index_path):
+    """Path of build_hand_dataset.py's rejection marker, a sibling of the index.
+
+    build_hand_dataset.py writes REJECTED.txt when the label mix deviates from the play mix by more than the gate.
+    The trainer must honour that marker: a rejected index still has >=2 cards, so nothing else here would stop it,
+    and training on it produces a confidently wrong reader rather than an obvious failure.
+    """
+    return os.path.join(os.path.dirname(os.path.abspath(index_path)), "REJECTED.txt")
+
+
+def ensure_dataset_accepted(index_path):
+    """Refuse to train when the dataset was rejected, quoting the reason build_hand_dataset.py recorded."""
+    marker = rejected_marker(index_path)
+    if os.path.exists(marker):
+        with open(marker) as f:
+            reason = f.read().strip() or "label mix rejected"
+        raise SystemExit(f"{marker} present ({reason}) - refusing to train on a rejected dataset; "
+                         f"rebuild it with tools/build_hand_dataset.py first")
+
+
+def support_callout(totals, min_classes=MIN_TEST_CLASSES):
+    """Render per-class support and flag a test split too thin to trust its macro recall.
+
+    Macro recall averages only over classes present in the test split, so a two-card test set can report a
+    high-looking number that says nothing about the eight-card deck. Print the per-class counts and shout when the
+    split covers fewer than `min_classes` cards, so a thin test set is visibly called out instead of read as a result.
+    """
+    lines = [f"    {k:<16} support {n:3d}" for k, n in sorted(totals.items())]
+    if len(totals) < min_classes:
+        lines.append(f"    WARNING: test split covers {len(totals)}/{len(CARDS)} cards "
+                     f"(< {min_classes}); macro recall here is not a deck-level result")
+    return lines
 
 
 def read_index(path):
@@ -98,7 +133,7 @@ def evaluate(net, rows, dev):
             preds[CARDS[p]] += 1
             hits[CARDS[y]] += p == y
     macro = float(np.mean([hits[k] / totals[k] for k in totals])) if totals else 0.0
-    return macro, {k: hits[k] / totals[k] for k in totals}, preds
+    return macro, {k: hits[k] / totals[k] for k in totals}, preds, dict(totals)
 
 
 def main():
@@ -110,6 +145,7 @@ def main():
 
     if not os.path.exists(a.index):
         raise SystemExit(f"{a.index} missing - run tools/build_hand_dataset.py first")
+    ensure_dataset_accepted(a.index)
     rows = read_index(a.index)
     if len(rows) < 40:
         raise SystemExit(f"only {len(rows)} labelled tiles - too few to train on")
@@ -138,15 +174,17 @@ def main():
             lossf(net(x), y).backward()
             opt.step()
         if (ep + 1) % 5 == 0:
-            macro, _, _ = evaluate(net, test, dev)
+            macro, _, _, _ = evaluate(net, test, dev)
             print(f"  epoch {ep + 1:2d}  held-out macro recall {100 * macro:5.1f}%")
             if macro > best_macro:
                 best_macro, best_state = macro, {k: v.clone() for k, v in net.state_dict().items()}
 
     if best_state is not None:
         net.load_state_dict(best_state)
-    macro, recalls, preds = evaluate(net, test, dev)
+    macro, recalls, preds, totals = evaluate(net, test, dev)
     print(f"\nheld-out macro recall {100 * macro:.1f}%  (majority baseline {100 * majority_baseline(test):.1f}%)")
+    for line in support_callout(totals):
+        print(line)
     for k, v in sorted(recalls.items()):
         print(f"    {k:<16} recall {100 * v:5.1f}%")
     print("predicted distribution:", dict(preds.most_common(4)))
