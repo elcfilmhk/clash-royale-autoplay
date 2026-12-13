@@ -1,0 +1,26 @@
+{
+  "live_flip_embed": [
+    363,
+    1948,
+    18.6
+  ],
+  "live_flip_matcher": [
+    592,
+    1948,
+    30.4
+  ],
+  "live_sizes": [
+    23,
+    664,
+    270,
+    465,
+    330,
+    40,
+    23,
+    153
+  ],
+  "live_nmi": 0.219,
+  "live_auc": 0.948,
+  "live_same_mean": 0.992,
+  "live_diff_mean": 0.935
+}

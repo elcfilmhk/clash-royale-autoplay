@@ -1,0 +1,19 @@
+{
+  "n_live": 992,
+  "n_video": 3500,
+  "cos_video": [
+    0.987,
+    0.995,
+    0.977
+  ],
+  "cos_live": [
+    0.95,
+    0.945,
+    0.918
+  ],
+  "cross_same": 0.607,
+  "cross_diff": 0.659,
+  "cross_auc": 0.437,
+  "nn_agree": 23.4,
+  "live_names": []
+}
