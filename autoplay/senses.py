@@ -4,6 +4,7 @@ Static suppression: a bar that keeps reappearing at the same quantised position 
 unit. Units move, so their quantised position changes every frame.
 """
 import os
+import cv2
 import numpy as np
 from PIL import Image
 from scipy import ndimage
@@ -55,7 +56,13 @@ BAR_ROW = 1312
 # and the card's vertical span is y 1112-1268. The earlier constants (200/340/480/620) were the cards' LEFT
 # EDGES, so every crop and every tap sat half a card to the left - the reason hand reads were garbage.
 # A tap sweep cannot find centres: any tap inside the card plays it, so it only tells you a card is there.
-SLOTS = [(256, 1190), (396, 1190), (540, 1190), (676, 1190)]
+# Measured again 2026-12-13 from the pixels, not from the earlier plateau profile: the card boxes are
+#   x 192-324 | 334-466 | 477-608 | 619-750   (pitch 142.25, not 140 -> slot 4 drifted 8.5 px)
+#   y 1112-1275                                (163 tall, not 156)
+# The old crop (hw 68, hh 78 at cy 1190) cut the BOTTOM 41% of every card off and then stretched what was left to a
+# 0.876 aspect. Fixing the box alone moved the matcher's decision margin from 0.082 to 0.201 on the same tiles.
+SLOTS = [(258, 1193), (400, 1193), (543, 1193), (685, 1193)]
+HAND_HW, HAND_HH = 67, 82
 # The 下一張 (next card) preview sits to the LEFT of the hand, in the same band. Reading it pins the head of the
 # draw queue, which is what makes a deck-cycle tracker exact from the first play instead of the ninth: at match
 # start the deck is shuffled, so cards 5-8 are unknown until the preview is read. It doubles as the resync signal
@@ -127,8 +134,8 @@ class Senses:
         # neighbour's card. Scoring every slot against every card and taking the best injective assignment
         # makes duplicates impossible by construction and keeps the whole deck's cost as a cross-check.
         centres = [cx for cx, _ in SLOTS]
-        S = score_matrix_art(pil, self.tpl, centres, SLOTS[0][1], 68, 78)
-        _pv = score_matrix_art(pil, self.tpl, [PREVIEW_SLOT[0]], PREVIEW_SLOT[1], 68, 78)
+        S = score_matrix_art(pil, self.tpl, centres, SLOTS[0][1], HAND_HW, HAND_HH)
+        _pv = score_matrix_art(pil, self.tpl, [PREVIEW_SLOT[0]], PREVIEW_SLOT[1], HAND_HW, HAND_HH)
         _pj = int(np.argmax(_pv[0]))
         _pconf = float(_pv[0][_pj])
         _pmargin = float(_pconf - np.sort(_pv[0])[-2]) if len(_pv[0]) > 1 else _pconf
@@ -154,11 +161,20 @@ class Senses:
             crop = img[cy - 45:cy + 45, max(0, used_x - 55):used_x + 55].astype(np.int16)
             sat = float((crop.max(axis=2) - crop.min(axis=2)).mean())
             val = float(crop.mean())
-            ready = (sat >= 26.0) and (val >= 55.0)
+            # An EMPTY slot is a flat crown backplate, and the reader had no class for it: it was labelling those as
+            # cards, which is where several "impossible duplicate hand" frames came from. Measured on live frames,
+            # a real card has mean|Sobel| 52-76 and the backplate 4-5, so the gate is set well clear of both.
+            _g = cv2.cvtColor(img[cy - HAND_HH:cy + HAND_HH, cx - HAND_HW:cx + HAND_HW], cv2.COLOR_RGB2GRAY)
+            _sx = cv2.Sobel(_g, cv2.CV_32F, 1, 0, ksize=3)
+            _sy = cv2.Sobel(_g, cv2.CV_32F, 0, 1, ksize=3)
+            edge_energy = float(np.mean(np.hypot(_sx, _sy)))
+            empty = edge_energy < float(os.environ.get("CRA_EMPTY_EDGE", 18.0))
+            ready = (sat >= 26.0) and (val >= 55.0) and not empty
             # Per-slot ambiguity: how much this slot's chosen card beats the best OTHER card for that slot.
             # The frame-global flag made the engine's "prefer confident cards" filter inert.
             _slot_margin = margins[i]
-            hand.append({"slot": i + 1, "name": name, "cost": int(cost), "x": used_x, "y": cy,
+            hand.append({"slot": i + 1, "name": "EMPTY" if empty else name, "cost": 0 if empty else int(cost),
+                         "x": used_x, "y": cy, "empty": bool(empty), "edge": round(edge_energy, 1),
                          "conf": round(float(S[i, j]), 2), "margin": round(_slot_margin, 3),
                          "amb": bool(_slot_margin < float(os.environ.get("CRA_AMB_MARGIN", 0.12))),
                          "sat": round(sat, 1), "val": round(val, 1), "ready": ready})
