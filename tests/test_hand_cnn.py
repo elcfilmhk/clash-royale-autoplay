@@ -13,8 +13,9 @@ import pytest
 import torch
 from PIL import Image
 
-from tools.train_hand_cnn import (CARDS, SIZE, Net, Tiles, class_weights, majority_baseline, read_index,
-                                  split_by_clip)
+from tools.train_hand_cnn import (CARDS, MIN_TEST_CLASSES, SIZE, Net, Tiles, class_weights,
+                                  ensure_dataset_accepted, majority_baseline, read_index, split_by_clip,
+                                  support_callout)
 
 
 def _rows(clips=("a", "b", "c", "d", "e"), cards=("Goblins", "Minions")):
@@ -101,3 +102,44 @@ def test_single_clip_leaves_no_test_match():
     _train, test, hold = split_by_clip(_rows(clips=("only",)))
     assert hold == {"only"}
     assert test and not _train
+
+
+def _write_index(path):
+    with open(path, "w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=["path", "card", "cost", "slot", "t", "diff", "clip"])
+        w.writeheader()
+        w.writerow({"path": "a", "card": "Goblins", "cost": 2, "slot": 0, "t": 1, "diff": 1, "clip": "c"})
+
+
+def test_trainer_refuses_a_rejected_dataset(tmp_path):
+    """build_hand_dataset.py marks a bad label mix with REJECTED.txt; training past it yields a confident wrong net."""
+    idx = tmp_path / "index.csv"
+    _write_index(idx)
+    (tmp_path / "REJECTED.txt").write_text("max deviation 0.46; labels do not match play frequency\n")
+    with pytest.raises(SystemExit) as exc:
+        ensure_dataset_accepted(str(idx))
+    assert "REJECTED.txt" in str(exc.value)
+    assert "0.46" in str(exc.value), "the recorded reason must be surfaced so the reader knows why"
+
+
+def test_trainer_accepts_a_dataset_without_the_marker(tmp_path):
+    idx = tmp_path / "index.csv"
+    _write_index(idx)
+    ensure_dataset_accepted(str(idx))          # no marker present -> must not raise
+
+
+def test_support_callout_flags_a_thin_test_split():
+    """Macro recall over a two-card test split is not a deck-level number; the callout must say so."""
+    lines = support_callout({"Goblins": 3, "Minions": 2})
+    text = "\n".join(lines)
+    assert any("Goblins" in ln and "3" in ln for ln in lines), "per-class support must be printed"
+    assert "WARNING" in text
+    assert f"2/{len(CARDS)}" in text
+    assert len(CARDS) >= MIN_TEST_CLASSES
+
+
+def test_support_callout_is_quiet_when_all_cards_are_covered():
+    totals = {c: 5 for c in CARDS}
+    text = "\n".join(support_callout(totals))
+    assert "WARNING" not in text
+    assert all(c in text for c in CARDS)

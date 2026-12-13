@@ -200,6 +200,26 @@ class Runner:
         except Exception:                      # queue full == we are already behind; drop, never block
             self._dump_dropped = getattr(self, "_dump_dropped", 0) + 1
 
+    def _log_deploy(self, kind, pending, drop):
+        """Machine-readable record of a CONFIRMED play: slot, card, cost, elixir delta, match-relative t.
+
+        The hand labeller spent a day guessing which tile changed, because success was never logged - only
+        `[deploy] ... no spend` failures were. With this line the played slot and its post-tap elixir drop are on
+        disk, so a dataset can be built from evidence instead of inference. Written next to the frames when
+        CRA_DUMP=1, otherwise under runs/deploys/ so it is still available after a normal block.
+        """
+        try:
+            import json as _json
+            rec = {"t": round(time.time() - getattr(self, "_t0", time.time()), 2),
+                   "slot": pending.get("slot"), "card": pending.get("name"), "cost": pending.get("cost"),
+                   "elixir_drop": None if drop is None else round(float(drop), 2), "confirmed_by": kind}
+            d = getattr(self, "_dump_dir", None) or os.path.join("runs", "deploys")
+            os.makedirs(d, exist_ok=True)
+            with open(os.path.join(d, "deploys.jsonl"), "a") as f:
+                f.write(_json.dumps(rec) + "\n")
+        except Exception:
+            pass
+
     def _dump_worker(self, q):
         from PIL import Image as _Im
         while True:
@@ -441,6 +461,7 @@ class Runner:
             drop = self._pre_elixir - e_now
             if drop >= 0.7 * cost:
                 self.played_by["elixir"] += 1
+                self._log_deploy("elixir", p, drop)
                 if os.environ.get("CRA_PROBE") == "1":
                     print(f"    [deploy] {p['name']} slot {p['slot']}: played (elixir fell {drop:.1f} of {cost})")
                 self._pending = None
@@ -449,6 +470,7 @@ class Runner:
                 pass        # elixir says it did not play; fall through to the retry path below
         if advanced:
             self.played_by["hand"] += 1
+            self._log_deploy("hand", p, (self._pre_elixir - e_now) if (e_now is not None and self._pre_elixir is not None) else None)
             if os.environ.get("CRA_PROBE") == "1":
                 print(f"    [deploy] {p['name']} slot {p['slot']}: played (hand advanced, elixir inconclusive)")
             self._pending = None
