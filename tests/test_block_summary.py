@@ -124,3 +124,36 @@ def test_a_headerless_log_with_no_results_is_still_a_missing_block(tmp_path, cap
     p.write_text("[04:56:27] lobby ok\nstrategy v9.9.0\n")
     assert main([str(p), "--out", str(tmp_path / "s.json")]) == 2
     assert "BLOCK INCOMPLETE" in capsys.readouterr().err
+
+
+# The row shape from 2026-12-13 07:54 onward: `attempts=N` sits between defends and streak. A positional
+# pattern scored that morning's whole block as 0 results and the chain aborted a block that played 5 matches.
+ATTEMPTS_LOG = """[09:17:48] lobby ok
+[09:17:48] block on 8a3843a | trophies before 1036
+strategy v9.12.0 (intercept-in-front)
+  RESULT: loss  (banner_y=145, trophy -29)  deploys=22 defends=8  attempts=24  streak=0
+  RESULT: loss  (banner_y=144, trophy +7)  deploys=12 defends=6  attempts=14  streak=0
+  RESULT: win  (banner_y=538, trophy None)  deploys=34 defends=3  attempts=37  streak=1
+  RESULT: loss  (banner_y=145, trophy -30)  deploys=15 defends=4  attempts=15  streak=0
+"""
+
+
+def test_extra_fields_between_defends_and_streak_do_not_zero_the_block():
+    s = build_summary(ATTEMPTS_LOG, "2026-12-13", scope="last")
+    assert s["matches"] == 4 and s["wins"] == 1 and s["losses"] == 3
+    assert s["seq"] == "LLWL"
+    assert s["trophies_before"] == "1036"
+    assert s["trophy_delta_known"] == -52 and s["trophy_delta_unread"] == 1
+
+
+def test_attempts_is_reported_separately_from_confirmed_deploys():
+    """deploys is confirmed-only; attempts is the placement count. Both must survive the parse."""
+    s = build_summary(ATTEMPTS_LOG, "2026-12-13", scope="last")
+    assert s["deploys_mean"] == 20.8 and s["attempts_mean"] == 22.5
+
+
+def test_a_result_row_with_a_missing_field_is_not_counted():
+    """A truncated row must not become a fabricated match with a guessed deploy count."""
+    log = ("[09:17:48] block on 8a3843a | trophies before 1036\n"
+           "  RESULT: win  (banner_y=537, trophy +30)  deploys=31 defends=4\n")
+    assert parse_runs(log)[0]["rows"] == []
