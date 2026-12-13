@@ -1,51 +1,46 @@
-"""Learn card appearance without card labels: contrastive training on the recordings.
+"""Self-supervised hand encoder, v2 — with negatives that are actually different cards.
 
-Every previous CNN run was poisoned by the label set (play-derived labels failed the play-mix gate, and the net
-collapsed to one class twice). The recordings do not need labels for this: within a match the hand is stable between
-plays, so the SAME SLOT in adjacent frames is the same card - a positive pair - while two slots in the same frame are
-different cards. That is enough to learn an embedding, and it is exactly the structure a hand reader needs.
+v1 used in-batch negatives over pairs drawn from many matches: for a given slot, most "negatives" were THE SAME CARD
+a second later. The loss then pulled identical cards together and pushed them apart at the same time, which is why
+the embedding only modestly beat raw pixels.
 
-Training: small conv encoder, InfoNCE over (anchor, positive) = same slot across consecutive frames, negatives from
-the other slots in the batch. Exposure jitter only; no flips.
+The hand supplies clean structure instead: four slots in one frame are four DIFFERENT cards. So a batch item is one
+frame-pair (4 tiles at t, 4 at t+1) and the similarity matrix is 8x8 inside it:
 
-Evaluation (label-free, so it can be run honestly today):
-  * cost purity of k-means clusters in embedding space, using the labelled badge model as the reference - the pixels
-    themselves gave 7-of-8 impure clusters, so this is a real bar to clear;
-  * temporal flip rate on held-out clips - a card identity must not change unless a card was played.
+    indices 0-3 = slots at t        4-7 = the same slots at t+1
+    positives: i <-> i+4             negatives: every other cell = a different card
 
-    python tools/ssl_hand_embed.py --clips 16 --fps 1 --epochs 6
+Augmentation on each view independently: exposure/contrast jitter (an unaffordable card is drawn greyed, and the
+encoder must not learn affordability) plus a few pixels of translation, since the tile window is hand-measured.
+
+Evaluation stays label-free and lives in tools/ssl_embed_eval.py (temporal flip rate on held-out clips).
+
+    python tools/ssl_hand_embed.py --n 20 --fps 1 --epochs 8
 """
 import argparse
 import glob
 import os
 import subprocess
 import tempfile
-from collections import Counter
 
 import numpy as np
 import torch
 import torch.nn as nn
 import torch.nn.functional as F
 from PIL import Image
-from sklearn.cluster import KMeans
 
 SLOTS = [138, 210, 283, 355]
 CY, HW, HH = 625, 34, 40
-BADGE_DY = 25
 SIZE = 64
-COST_OF = {"Goblins": 2, "Spear Goblins": 2, "Archers": 3, "Minions": 3, "Fireball": 4,
-           "Mini P.E.K.K.A": 4, "Musketeer": 4, "Giant": 5}
 
 
-def decode_frames(clip, fps, limit=None):
+def decode_frames(clip, fps):
     dur = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration",
                                 "-of", "default=nw=1:nk=1", clip], capture_output=True, text=True).stdout or 180)
     out = []
     with tempfile.TemporaryDirectory() as td:
         n = max(2, int(dur * fps))
         for i in range(n):
-            if limit and i >= limit:
-                break
             p = os.path.join(td, f"{i:04d}.png")
             subprocess.run(["ffmpeg", "-y", "-hide_banner", "-loglevel", "error", "-ss", f"{(i + 0.5) * dur / n:.2f}",
                             "-i", clip, "-frames:v", "1", p], capture_output=True)
@@ -54,12 +49,21 @@ def decode_frames(clip, fps, limit=None):
     return out
 
 
-def crops(frame):
-    return [frame[CY - HH:CY + HH, x - HW:x + HW] for x in SLOTS]
+def crops(frame, jitter=0):
+    out = []
+    for x in SLOTS:
+        dx = np.random.randint(-jitter, jitter + 1) if jitter else 0
+        dy = np.random.randint(-jitter, jitter + 1) if jitter else 0
+        out.append(frame[CY - HH + dy:CY + HH + dy, x - HW + dx:x + HW + dx])
+    return out
 
 
-def to_tensor(tile):
+def to_tensor(tile, augment=False):
     a = np.asarray(Image.fromarray(tile).resize((SIZE, SIZE)), dtype=np.float32) / 255.0
+    if augment:
+        a = np.clip(a * np.random.uniform(0.70, 1.30), 0, 1)
+        m = a.mean()
+        a = np.clip((a - m) * np.random.uniform(0.85, 1.15) + m, 0, 1)
     return torch.from_numpy(a.transpose(2, 0, 1))
 
 
@@ -77,96 +81,52 @@ class Encoder(nn.Module):
         return F.normalize(self.head(self.body(x).flatten(1)), dim=1)
 
 
-def badge_cost(tile):
-    """Cost from the labelled badge model; video tiles are the same artwork at 0.525 scale, normalised anyway."""
-    a = np.asarray(Image.fromarray(tile).convert("RGB")).astype(np.int16)
-    h = a.shape[0]
-    band = a[int(h * 0.62):, :, :]
-    lum = band.max(axis=2)
-    thr = max(90, 0.72 * float(np.percentile(lum, 97)))
-    white = lum > thr
-    if white.sum() < 4:
-        return None
-    ys, xs = np.where(white)
-    c = Image.fromarray((white[ys.min():ys.max() + 1, xs.min():xs.max() + 1] * 255).astype(np.uint8))
-    v = (np.asarray(c.resize((20, 20), Image.LANCZOS), dtype=np.float32) / 255.0).ravel()
-    z = np.load("data/badge_costs.npz")
-    return int(z["cost_by_cluster"][int(np.argmin(((z["centers"] - v) ** 2).sum(axis=1)))])
-
-
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--clips", default=os.path.expanduser("~/.hermes/cra/videos"))
-    ap.add_argument("--n", type=int, default=16)
+    ap.add_argument("--n", type=int, default=20)
     ap.add_argument("--fps", type=float, default=1.0)
-    ap.add_argument("--epochs", type=int, default=6)
+    ap.add_argument("--epochs", type=int, default=8)
     ap.add_argument("--out", default="data/hand_ssl.pt")
     a = ap.parse_args()
 
     files = sorted(glob.glob(os.path.join(a.clips, "**", "*_web.mp4"), recursive=True))[-a.n:]
     hold = set(files[::4])
-    print(f"{len(files)} clips ({len(hold)} held out)")
+    train_files = [f for f in files if f not in hold]
+    print(f"{len(files)} clips ({len(train_files)} train, {len(hold)} held out)")
 
-    def build(sel):
-        pairs = []
-        for clip in sel:
-            fr = decode_frames(clip, a.fps)
-            for f1, f2 in zip(fr, fr[1:]):
-                c1, c2 = crops(f1), crops(f2)
-                for i in range(4):
-                    pairs.append((to_tensor(c1[i]), to_tensor(c2[i])))
-        return pairs
-
-    train = build([f for f in files if f not in hold])
-    test_clips = [f for f in files if f in hold]
-    print(f"{len(train)} positive pairs")
+    pairs = []
+    for clip in train_files:
+        fr = decode_frames(clip, a.fps)
+        for f1, f2 in zip(fr, fr[1:]):
+            pairs.append((crops(f1), crops(f2)))
+    print(f"{len(pairs)} frame pairs")
 
     dev = "mps" if torch.backends.mps.is_available() else "cpu"
     net = Encoder().to(dev)
     opt = torch.optim.Adam(net.parameters(), lr=2e-3)
-    B = 128
+    B = 32
+    tgt = torch.tensor([4, 5, 6, 7, 0, 1, 2, 3], device=dev)
+
     for ep in range(a.epochs):
-        idx = np.random.permutation(len(train))
-        tot = 0.0
+        idx = np.random.permutation(len(pairs))
+        tot, steps = 0.0, 0
         for s in range(0, len(idx) - B, B):
-            batch = [train[i] for i in idx[s:s + B]]
-            anc = torch.stack([b[0] for b in batch]).to(dev)
-            pos = torch.stack([b[1] for b in batch]).to(dev)
-            z1, z2 = net(anc), net(pos)
-            logits = z1 @ z2.t() / 0.1
-            loss = F.cross_entropy(logits, torch.arange(len(batch), device=dev))
+            batch = [pairs[i] for i in idx[s:s + B]]
+            tiles = []
+            for a4, b4 in batch:
+                tiles.extend(to_tensor(t, augment=True) for t in a4)
+                tiles.extend(to_tensor(t, augment=True) for t in b4)
+            z = net(torch.stack(tiles).to(dev)).view(B, 8, -1)      # [pair][view*4+slot][dim]
+            sim = torch.einsum("bid,bjd->bij", z, z) / 0.1
+            loss = F.cross_entropy(sim.reshape(B * 8, 8), tgt.repeat(B))
             opt.zero_grad()
             loss.backward()
             opt.step()
-            tot += loss.item()
-        print(f"  epoch {ep + 1}: InfoNCE {tot / max(1, len(idx) // B):.3f}")
+            tot += float(loss)
+            steps += 1
+        print(f"  epoch {ep + 1}: InfoNCE {tot / max(steps, 1):.3f}")
 
-    # Save BEFORE evaluation: the eval step is the fragile part (it decodes more video), and a crashed eval once
-    # threw away six epochs of training with nothing on disk.
-    torch.save({"state": net.state_dict()}, a.out)
-    print("saved", a.out)
-
-    net.eval()
-    emb, costs = [], []
-    with torch.no_grad():
-        for clip in test_clips:
-            for fr in decode_frames(clip, a.fps):
-                for t in crops(fr):
-                    emb.append(net(to_tensor(t).unsqueeze(0).to(dev)).cpu().numpy().ravel())
-                    costs.append(badge_cost(t))
-    X = np.stack(emb)
-    keep = [i for i, c in enumerate(costs) if c is not None]
-    X2 = X[keep]
-    costs2 = [costs[i] for i in keep]
-    km = KMeans(n_clusters=8, n_init=10, random_state=0).fit(X2)
-    impure = 0
-    for c in range(8):
-        idx = np.where(km.labels_ == c)[0]
-        mix = Counter(costs2[i] for i in idx)
-        dom = max(mix.values()) / len(idx)
-        impure += dom < 0.9
-        print(f"  cluster {c}: n={len(idx):4d} costs {sorted(mix.items())} purity {100 * dom:.0f}%")
-    print(f"\nimpure clusters (>10% off-cost): {impure}/8   (pixel-space baseline: 7/8)")
     torch.save({"state": net.state_dict()}, a.out)
     print("saved", a.out)
 

@@ -21,6 +21,7 @@ from PIL import Image
 from sklearn.cluster import KMeans
 
 from ssl_hand_embed import Encoder, crops, decode_frames, to_tensor
+from autoplay import cards, cards_hist
 
 
 def main():
@@ -41,13 +42,19 @@ def main():
     net.load_state_dict(torch.load(a.model, map_location="cpu")["state"])
     net.eval()
 
-    pix, emb = [], []
+    deck = Image.open("autoplay/deck1.png").convert("RGB")
+    tpl = [cards_hist._template_features(n, deck, c, r) for n, _, c, r in cards.DECK]
+    names = [n for n, _, _, _ in cards.DECK]
+
+    pix, emb, mat = [], [], []
     with torch.no_grad():
         for _, fr in frames:
             for f in fr:
                 for t in crops(f):
                     pix.append(np.asarray(Image.fromarray(t).resize((64, 64)), dtype=np.float32).ravel() / 255.0)
                     emb.append(net(to_tensor(t).unsqueeze(0)).numpy().ravel())
+                    q = cards_hist._art_features(Image.fromarray(t))
+                    mat.append(int(np.argmax([cards_hist._feature_score(q, x) for x in tpl])))
     P = np.stack(pix)
     E = np.stack(emb)
     print(f"{len(P)} tiles; pixel dim {P.shape[1]}, embed dim {E.shape[1]}")
@@ -70,7 +77,8 @@ def main():
                 prev = cur
         return flips, trans
 
-    for name, lab in (("pixels", kp.labels_), ("embed", ke.labels_)):
+    mat_lab = np.array(mat)
+    for name, lab in (("pixels", kp.labels_), ("embed", ke.labels_), ("matcher", mat_lab)):
         f, t = flip_rate(lab)
         print(f"{name:7s}: {f}/{t} tile identities change between consecutive frames = {100 * f / t:.1f}%")
 
