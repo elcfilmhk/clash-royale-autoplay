@@ -141,6 +141,11 @@ def main():
             tot += loss.item()
         print(f"  epoch {ep + 1}: InfoNCE {tot / max(1, len(idx) // B):.3f}")
 
+    # Save BEFORE evaluation: the eval step is the fragile part (it decodes more video), and a crashed eval once
+    # threw away six epochs of training with nothing on disk.
+    torch.save({"state": net.state_dict()}, a.out)
+    print("saved", a.out)
+
     net.eval()
     emb, costs = [], []
     with torch.no_grad():

@@ -1,0 +1,79 @@
+"""Does the self-supervised embedding stabilise hand identity? Label-free check on held-out clips.
+
+The badge model failed independent validation (docs/BADGE-VALIDATION.md), so scoring clusters against it is circular.
+The honest label-free property is TEMPORAL COHERENCE: between two frames with no play, the hand does not change, so a
+reader that flips identity there is wrong by physics, not by annotation.
+
+This compares three representations on identical held-out frames:
+    pixels   - raw 64x64 RGB vectors, k-means
+    embed    - the InfoNCE encoder, k-means on its 64-d output
+Both are assigned per tile, and we count how often a tile's cluster id changes between consecutive frames.
+
+    python tools/ssl_embed_eval.py --clips 4 --fps 1
+"""
+import argparse
+import glob
+import os
+
+import numpy as np
+import torch
+from PIL import Image
+from sklearn.cluster import KMeans
+
+from ssl_hand_embed import Encoder, crops, decode_frames, to_tensor
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--clips", default=os.path.expanduser("~/.hermes/cra/videos"))
+    ap.add_argument("--n", type=int, default=4)
+    ap.add_argument("--fps", type=float, default=1.0)
+    ap.add_argument("--model", default="data/hand_ssl.pt")
+    a = ap.parse_args()
+
+    files = sorted(glob.glob(os.path.join(a.clips, "**", "*_web.mp4"), recursive=True))[-a.n:]
+    frames = [(c, decode_frames(c, a.fps)) for c in files]
+    print(f"{len(files)} clips, {sum(len(f) for _, f in frames)} frames")
+
+    # The encoder, not the raw tensor: an earlier version of this file compared pixels against pixels and reported
+    # identical flip rates for both - a silent no-op that looked like a result.
+    net = Encoder()
+    net.load_state_dict(torch.load(a.model, map_location="cpu")["state"])
+    net.eval()
+
+    pix, emb = [], []
+    with torch.no_grad():
+        for _, fr in frames:
+            for f in fr:
+                for t in crops(f):
+                    pix.append(np.asarray(Image.fromarray(t).resize((64, 64)), dtype=np.float32).ravel() / 255.0)
+                    emb.append(net(to_tensor(t).unsqueeze(0)).numpy().ravel())
+    P = np.stack(pix)
+    E = np.stack(emb)
+    print(f"{len(P)} tiles; pixel dim {P.shape[1]}, embed dim {E.shape[1]}")
+
+    kp = KMeans(n_clusters=8, n_init=10, random_state=0).fit(P)
+    ke = KMeans(n_clusters=8, n_init=10, random_state=0).fit(E)
+    print("pixel cluster sizes", np.bincount(kp.labels_, minlength=8).tolist())
+    print("embed cluster sizes", np.bincount(ke.labels_, minlength=8).tolist())
+
+    def flip_rate(labels):
+        i, flips, trans = 0, 0, 0
+        for _, fr in frames:
+            prev = None
+            for _ in fr:
+                cur = labels[i:i + 4]
+                i += 4
+                if prev is not None:
+                    flips += int((cur != prev).sum())
+                    trans += 4
+                prev = cur
+        return flips, trans
+
+    for name, lab in (("pixels", kp.labels_), ("embed", ke.labels_)):
+        f, t = flip_rate(lab)
+        print(f"{name:7s}: {f}/{t} tile identities change between consecutive frames = {100 * f / t:.1f}%")
+
+
+if __name__ == "__main__":
+    main()
