@@ -68,6 +68,8 @@ def main():
     ap.add_argument("--vid-from", default=None, help="HHMMSS filename floor, e.g. 204336 for the Team B block")
     ap.add_argument("--prefix", default="T")
     ap.add_argument("--sources", type=int, default=400, help="source frames to sample (deduped tiles are kept)")
+    ap.add_argument("--no-proposals", action="store_true",
+                    help="ids only - the matcher is ~30%% accurate, and a wrong guess is worse than none")
     ap.add_argument("--deck", default=None, help="deck key in data/decks.json; its 8 names are printed for the labels")
     a = ap.parse_args()
 
@@ -111,7 +113,7 @@ def main():
             if h in seen:
                 continue
             seen.add(h)
-            if tpl is None:
+            if tpl is None or a.no_proposals:
                 # No template set for this deck, so no proposal is shown. Printing a fake 'guess' here would be
                 # worse than printing nothing - a labeller would correct toward it.
                 order = None
