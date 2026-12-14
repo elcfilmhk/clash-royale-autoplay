@@ -31,7 +31,10 @@ import sys
 RUN_RE = re.compile(r"^\[\d\d:\d\d:\d\d\] block on (\S+) \| trophies before (\S+)")
 VERSION_RE = re.compile(r"^\s*strategy (v[\d.]+)")
 RESULT_RE = re.compile(
-    r"RESULT:\s*(win|loss)\s*\((.*?)\)\s*deploys=(\d+)\s*defends=(\d+)\s*streak=(\d+)")
+    # The runner grew an `attempts=N` field between `defends=` and `streak=`; a regex that hard-codes those
+    # three keys in order then matched nothing and reported a 15-result block as `matches: 0`. Allow any
+    # number of `key=value` tokens between defends and streak.
+    r"RESULT:\s*(win|loss)\s*\((.*?)\)\s*deploys=(\d+)\s*defends=(\d+).*?\bstreak=(\d+)")
 TROPHY_RE = re.compile(r"trophy ([+-]\d+)")
 TROPHY_AFTER_RE = re.compile(r"trophies after (\S+)")
 OUR_TROPHIES_RE = re.compile(r"our trophies: (\S+)")

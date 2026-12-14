@@ -124,3 +124,18 @@ def test_a_headerless_log_with_no_results_is_still_a_missing_block(tmp_path, cap
     p.write_text("[04:56:27] lobby ok\nstrategy v9.9.0\n")
     assert main([str(p), "--out", str(tmp_path / "s.json")]) == 2
     assert "BLOCK INCOMPLETE" in capsys.readouterr().err
+
+
+def test_result_line_with_attempts_field_still_parses():
+    """The runner added `attempts=N` between defends and streak. Hard-coding the key order after that
+    change made every RESULT line miss, and a 15-result block was written as `matches: 0` (2026-12-14)."""
+    log = (
+        "strategy v9.12.0 (intercept-in-front)\n"
+        "  RESULT: loss  (banner_y=425, trophy None)  deploys=32 defends=12  attempts=35  streak=0\n"
+        "  RESULT: win  (banner_y=143, trophy +30)  deploys=22 defends=5  attempts=9  streak=1\n"
+    )
+    runs = parse_runs(log)
+    rows = runs[0]["rows"]
+    assert len(rows) == 2
+    assert [r["verdict"] if isinstance(r, dict) else r for r in rows]
+    assert sum(1 for r in rows if (r.get("verdict") if isinstance(r, dict) else r) == "win") == 1
