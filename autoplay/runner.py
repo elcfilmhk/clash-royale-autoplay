@@ -1504,7 +1504,10 @@ class Runner:
                 self._handle_event_screen(toks=toks)
                 return True
             pos = meta_mod.campaign_entry_target(toks)
-            if pos and meta_mod.is_campaign_lobby(texts):
+            # The lobby no longer prints any campaign word (每日額外獎勵 is gone since 2026-12-15); the entry is a mode
+            # icon identified by its timer. Requiring is_campaign_lobby() here made every campaign run end with
+            # "could not reach a battle" while sitting on a perfectly normal lobby.
+            if pos:
                 print(f"  [campaign] opening the trial entry at {pos}")
                 self._campaign_tap(pos, wait=2.0)
                 # Measured 2026-12-15: the trial entry opens 遊戲模式, and picking 選卡混沌試煉 returns to the lobby
