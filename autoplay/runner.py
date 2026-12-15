@@ -1743,6 +1743,9 @@ class Runner:
             self._slot_failed = {}
             self._card_rest = {}
             self._fails = {}
+            # The ladder loop resets this per match; run_campaign did not, so 'deploys' in the campaign summary was
+            # cumulative across matches (run 20: 21, 57, 94, 111, 148, 171 - monotonic, which is how I spotted it).
+            self.played_by = {"hand": 0, "elixir": 0, "retried": 0, "gaveup": 0, "unknown": 0, "unaffordable": 0}
         return results
 
     def run_once(self, max_s=200, verbose=True):
