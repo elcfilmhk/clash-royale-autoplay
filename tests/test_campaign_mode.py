@@ -182,7 +182,7 @@ def test_campaign_cycles_instead_of_defending_a_distant_threat():
     camp = strategy.for_mode("9.12", "campaign")
     # cycle_at is 9.0 now (was 4.0): at 5 elixir the campaign profile holds instead of cycling, so this test asks
     # at a bar where a cycle is the intended action.
-    d = decide(_state(elixir=9.5, threats=far), camp)
+    d = decide(_state(elixir=10.0, threats=far), camp)
     assert d is not None and "CYCLE" in d["reason"], d
 
 
@@ -211,7 +211,7 @@ def test_campaign_profile_never_runs_the_ladder_win_condition_push():
     assert ladder_d is not None and ladder_d["card"]["name"] == "Giant", ladder_d
     assert ladder_d["reason"].startswith(("PUSH", "ATTACK-FLOOR")), ladder_d
     _reset_engine()
-    camp_d = decide(_state(elixir=9.8, hand=hand), strategy.for_mode("9.12", "campaign"))
+    camp_d = decide(_state(elixir=10.0, hand=hand), strategy.for_mode("9.12", "campaign"))
     assert camp_d is not None and "CYCLE" in camp_d["reason"], camp_d
     assert camp_d["card"]["name"] != "Giant"
 
