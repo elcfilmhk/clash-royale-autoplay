@@ -1276,10 +1276,18 @@ class Runner:
                 if miss >= 1 and getattr(self, "mode", "ladder") == "campaign":
                     try:
                         _toks, _ = self._ocr_screen("runs/midmatch_event.png")
-                        if meta_mod.screen_state([t["text"] for t in _toks]) in ("event", "card_choice"):
+                        _texts = [t["text"] for t in _toks]
+                        _joined = " ".join(_texts)
+                        if meta_mod.screen_state(_texts) in ("event", "card_choice"):
                             if self._handle_event_screen(toks=_toks):
                                 miss = 0
                                 continue
+                        # Trial intermission: 離混沌試煉N開始還有 with the 0:44 clock. Nothing to tap, the match simply
+                        # is not on screen - treating it as 'over' ended matches at 40 s and 109 s.
+                        if "開始還有" in _joined or meta_mod.is_countdown(_texts):
+                            miss = 0
+                            time.sleep(0.5)
+                            continue
                     except Exception:
                         pass
                 # A single unreadable frame is not the end of a match: a deploy animation, a troop covering
