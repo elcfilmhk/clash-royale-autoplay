@@ -1624,7 +1624,7 @@ class Runner:
                 self._campaign_dismiss_result(toks)
                 n += 1
                 continue
-            if meta_mod.is_campaign_lobby(texts):
+            if state == "lobby" or meta_mod.is_campaign_lobby(texts):
                 self._campaign_enter(tries=5)      # one iteration can only do one tap; the entry needs three
                 n += 1
                 continue
