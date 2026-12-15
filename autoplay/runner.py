@@ -1605,8 +1605,13 @@ class Runner:
                 print(f"  [campaign] stage {stage}")
             state = meta_mod.screen_state(texts)
             if state == "purchase":
-                print("  [campaign] purchase screen in the way - refusing to tap")
-                return False
+                # The lobby itself carries purchase words now (a 特惠/解鎖 promo banner), so 'purchase' here is often
+                # the lobby with an advert on it. Only a screen with no 對戰 button is a real shop/offer panel.
+                if "對戰" in " ".join(texts):
+                    state = "lobby"
+                else:
+                    print("  [campaign] purchase screen in the way - refusing to tap")
+                    return False
             if state == "card_choice":
                 # 選擇您卡牌 - two cards offered on a ~20 s clock. It was not handled here (only inside
                 # _handle_event_screen), so the draft expired and the match started on a fallback deck.
