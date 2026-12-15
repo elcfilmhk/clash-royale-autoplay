@@ -299,3 +299,18 @@ def test_reward_pick_is_none_after_expiry():
 def test_reward_pick_prefers_the_read_amount_over_geometry():
     toks = [_tok("獎勵", 300, 900, 400, 940), _tok("375", 520, 1070, 560, 1100)]
     assert meta.reward_pick_target(toks) == (540, 1085)
+
+
+def test_campaign_defence_uses_a_dealt_troop_not_a_spell():
+    """Random decks contain none of the ladder candidate names; before this it defended with Rage and Miner."""
+    hand = [
+        {"name": "Rage", "cost": 2, "slot": 0, "ready": True, "conf": 0.6, "margin": 0.4, "amb": False},
+        {"name": "Miner", "cost": 3, "slot": 1, "ready": True, "conf": 0.6, "margin": 0.4, "amb": False},
+        {"name": "Bowler", "cost": 5, "slot": 2, "ready": True, "conf": 0.6, "margin": 0.4, "amb": False},
+        {"name": "Princess", "cost": 3, "slot": 3, "ready": True, "conf": 0.6, "margin": 0.4, "amb": False},
+    ]
+    near = [{"side": "enemy", "x": 300, "y": 820, "w": 30, "h": 8}]
+    camp = strategy.for_mode("9.12", "campaign")
+    d = decide(_state(elixir=5.0, threats=near, hand=hand), camp)
+    assert d is not None and d["reason"].startswith("DEFEND"), d
+    assert d["card"]["name"] != "Rage", d
