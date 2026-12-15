@@ -1750,6 +1750,14 @@ class Runner:
                 self._campaign_tap((400, 700), wait=1.5)
                 n += 1
                 continue
+            # Card reveal (a chest reward): 「弓箭手 / 普通卡 / x20 / 9級 / 148/800」 - five tokens, no button, and
+            # the x<number> rule below only fires at <=3 tokens. Run 34 hit exactly this and stopped with
+            # "could not reach a battle". Any rarity word means a revealed card: tap the centre to advance.
+            if any(k in " ".join(texts) for k in ("普通卡", "稀有卡", "史詩卡", "傳奇卡", "英雄卡")):
+                print("  [campaign] card reveal - tapping the centre to advance")
+                self._campaign_tap((400, 700), wait=1.5)
+                n += 1
+                continue
             # Reward card mid-reveal (金幣 X500): OCR yields one or two tokens only and nothing to press.
             if len(texts) <= 3 and re.search(r"[Xx×]\s?\d", " ".join(texts)):
                 print("  [campaign] reward card - tapping the centre to advance")
