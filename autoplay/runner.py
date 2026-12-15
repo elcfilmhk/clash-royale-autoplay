@@ -1507,10 +1507,21 @@ class Runner:
                 frames.append(self.snap(f"runs/camp_deck_{i}.png"))
                 time.sleep(wait)
             res = discover_deck(frames)
-            names = [c["name"] for c in res["cards"] if c.get("confidence", 0) >= 0.5][:8]
-            if names:
-                self.campaign_deck = names
-                print(f"  [campaign] deck read from the hand ({len(names)}): {' · '.join(names)}")
+            cards = res["cards"]
+            names = [c["name"] for c in cards if c.get("confidence", 0) >= 0.3][:8]
+            if len(names) < 4:                      # too strict: keep the top hits instead of reading nothing
+                names = [c["name"] for c in cards[:4]]
+            if not names:
+                return
+            self.campaign_deck = names
+            # Point the HAND READER at these cards. Without this the event chooser knew the dealt deck but
+            # senses.Senses still scored the hand against the ladder deck, so every decision stayed LOW-CONF.
+            try:
+                from .cards_hist import build_art_from
+                self.sen.tpl = build_art_from(names)
+            except Exception as e:
+                print(f"  [campaign] template rebuild failed: {e}")
+            print(f"  [campaign] deck read from the hand ({len(names)}): {' · '.join(names)}")
         except Exception as e:
             print(f"  [campaign] deck read skipped: {e}")
 
