@@ -1707,7 +1707,10 @@ CAMPAIGN_OVERRIDES = {
     # trace is the consequence: CYCLE at 4.45 elixir -> Firecracker @(250, 600) over and over, single cards thrown
     # onto the enemy half all match with nothing behind them, and elixir accounting reading "spent 170% of generated".
     # Hold the bar like the ladder profile does and spend on defence/pushes instead; no opening dump.
-    "cycle_at": 9.0,
+    # 2026-12-15 late: the profile holds the bar to 9.0 (was 4.0) and lost 9 of 12; the three wins deployed 26-30 cards
+    # while losses deployed 30-63, i.e. more play, not less, correlates with losing in this mode. Test the extreme:
+    # cycle only when the bar is capped (10.0) so the elixir goes on defence and what the deck can actually push.
+    "cycle_at": 10.0,
     "cycle_min_gap": 1.0,
     "cycle_min_elixir": 0.0,
     "cycle_max_y": 600,

@@ -141,7 +141,7 @@ def test_campaign_profile_is_a_gold_cycle_profile():
     assert camp.win_condition == "cycle"
     assert camp.hold_for_wincon is False
     assert camp.push_enabled is False
-    assert camp.cycle_at == 9.0      # raised from 4.0 (2026-12-15): the gold premise was retracted, 4.0 dumped a card at the bridge every 5 s
+    assert camp.cycle_at == 10.0      # raised from 4.0 (2026-12-15): the gold premise was retracted, 4.0 dumped a card at the bridge every 5 s
     assert camp.cycle_max_y == 600
     assert camp.defend_only_when_tower_threatened is True
     assert camp.defend_threat_y == 640      # lowered from 760 on 2026-12-15: wins defended 13x vs 6x, losses ended 35 s sooner
