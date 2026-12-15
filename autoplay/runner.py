@@ -1615,7 +1615,7 @@ class Runner:
         self.dismiss()
         return False
 
-    def _campaign_wait_battle(self, tries=40, max_s=70):
+    def _campaign_wait_battle(self, tries=70, max_s=150):
         """Advance stage header / countdown / draft / result screens until a real battle frame is visible."""
         t0 = time.time()
         n = 0
