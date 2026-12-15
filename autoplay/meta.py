@@ -18,7 +18,10 @@ import re
 PURCHASE_TOKENS = ("購買", "特惠", "解鎖", "HK$", "Google Play", "支持內容創作者", "升級！", "立即升級")
 
 # The lobby entry points into campaign (Chaos Trials / daily bonus).
-CAMPAIGN_LOBBY_TOKENS = ("每日額外獎勵", "混沌試煉")
+# 每日額外獎勵 was the old lobby label; since 2026-12-15 the lobby only shows a mode icon with a timer, and the
+# campaign is reached through 遊戲模式 -> 選卡混沌試煉 (measured: mode list at 榮耀之路 / 合成奇兵 / 選卡混沌試煉 /
+# 競技模式, the campaign entry at (183,985)). Both routes are accepted.
+CAMPAIGN_LOBBY_TOKENS = ("每日額外獎勵", "混沌試煉", "選卡混沌試煉", "遊戲模式")
 
 REWARD_TOKENS = ("領取", "領取獎勵", "免費", "開啟寶箱", "開啟", "收取")
 DISMISS_TOKENS = ("確定", "繼續", "關閉", "再來一場", "取消")
@@ -146,10 +149,18 @@ def is_campaign_lobby(texts):
 
 
 def campaign_entry_target(toks):
-    """Centre of the campaign entry button in the lobby, or None."""
+    """Centre of the campaign entry: the lobby banner, or 選卡混沌試煉 inside the 遊戲模式 list."""
+    for t in toks:
+        if "選卡混沌試煉" in t["text"] or "混沌試煉" in t["text"]:
+            return _center(t)
     for t in toks:
         if any(w in t["text"] for w in CAMPAIGN_LOBBY_TOKENS):
             return _center(t)
+    # lobby shows only a mode icon whose timer sits beside it; the "new mode" button is right of 對戰 at ~ (600,1000)
+    if "遊戲模式" not in " ".join(x["text"] for x in toks):
+        for t in toks:
+            if "天" in t["text"] and "小時" in t["text"] and t["x0"] > 450:
+                return (min(800, t["x1"] + 30), t["y1"] + 60)
     return None
 
 

@@ -1266,6 +1266,18 @@ class Runner:
                 print(f"    [clock] t={elapsed:.0f}s elixir_rate={mult:.0f}x elixir={st.get('elixir')} "
                       f"conf={st.get('elixir_conf')} hand: {hd}")
             if st["elixir"] is None:
+                # In the campaign (混沌試煉) a 選擇隨機事件 draft pops INSIDE the match - every 44 s a trial ends and
+                # the draft appears. Without this the bot counted four unreadable frames, declared "match over
+                # after 12s" and handed back a screen that was actually a draft offering 哥布林巨人.
+                if miss >= 1 and getattr(self, "mode", "ladder") == "campaign":
+                    try:
+                        _toks, _ = self._ocr_screen("runs/midmatch_event.png")
+                        if meta_mod.screen_state([t["text"] for t in _toks]) in ("event", "card_choice"):
+                            if self._handle_event_screen(toks=_toks):
+                                miss = 0
+                                continue
+                    except Exception:
+                        pass
                 # A single unreadable frame is not the end of a match: a deploy animation, a troop covering
                 # the bar or a transient overlay all hide the elixir row. Declaring the match over on the
                 # first miss ended three v6.5 matches after 14-20 s with 4-5 deploys.
@@ -1495,6 +1507,14 @@ class Runner:
             if pos and meta_mod.is_campaign_lobby(texts):
                 print(f"  [campaign] opening the trial entry at {pos}")
                 self._campaign_tap(pos, wait=2.0)
+                # Measured 2026-12-15: the trial entry opens 遊戲模式, and picking 選卡混沌試煉 returns to the lobby
+                # with the campaign selected - the battle itself still starts from 對戰. Without this second tap the
+                # loop sat on the lobby saying "could not reach a battle".
+                toks2, _ = self._ocr_screen("runs/campaign_lobby2.png")
+                texts2 = [t["text"] for t in toks2]
+                if meta_mod.screen_state(texts2) == "lobby" and not meta_mod.screen_state(texts2) == "event":
+                    self.tap_label("對戰", "戰鬥")
+                    time.sleep(2.0)
                 return True
             time.sleep(0.8)
         return False
