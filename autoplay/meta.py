@@ -79,7 +79,7 @@ def _blocks(tokens, gap=60):
     return out
 
 
-def choose_event_detail(toks, deck_en, zh=None):
+def choose_event_detail(toks, deck_en, zh=None, force_choose=False):
     """Like choose_event, but also names the option taken so a match row can log it.
 
     Returns {"kind": "choose"|"skip"|None, "x": int, "y": int, "option": <title text>|"skip"|None}.
@@ -123,9 +123,19 @@ def choose_event_detail(toks, deck_en, zh=None):
         label = min(best, key=lambda t: t["y0"])["text"]
         x, y = _center(title)
         return {"kind": "choose", "x": x, "y": y, "option": label}
-    if skip_tok is not None:
+    if skip_tok is not None and not force_choose:
         x, y = _center(skip_tok)
         return {"kind": "skip", "x": x, "y": y, "option": "skip"}
+    if skip_tok is not None and force_choose:
+        # Round-1 rule (official season post): the round-1 pick is UPGRADED into the legendary event at round 4, so
+        # spending the skip token there forfeits the upgrade. Take the top option instead of skipping.
+        blocks = _blocks(body)
+        if blocks:
+            blk = blocks[0]
+            title = max(blk, key=lambda t: (t["y1"] - t["y0"], t["x1"] - t["x0"]))
+            label = min(blk, key=lambda t: t["y0"])["text"]
+            x, y = _center(title)
+            return {"kind": "choose", "x": x, "y": y, "option": label}
     # No skip button and nothing matches the deck: the clock is at 0 秒 and the draft is about to expire with
     # nothing taken (measured: 地獄飛龍 / 治療精靈 at •O秒). Any modifier beats a wasted draft, so take the top block.
     blocks = _blocks(body)

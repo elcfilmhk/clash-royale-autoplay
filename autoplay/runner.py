@@ -1486,7 +1486,9 @@ class Runner:
                     print(f"  [campaign] pre-battle card draft - tapping option at {pt}")
                     self._campaign_tap(pt)
                     return True
-                detail = meta_mod.choose_event_detail(cur, deck)
+                # Round 1 of a match is the pick that becomes the legendary event at round 4 -> never skip it.
+                _first = getattr(self, "_event_drafts", 0) == 0
+                detail = meta_mod.choose_event_detail(cur, deck, force_choose=_first)
                 kind = detail.get("kind")
                 if kind is None:
                     return False
@@ -1497,6 +1499,7 @@ class Runner:
                 else:
                     print(f"  [campaign] event - taking {detail.get('option')} at ({x},{y})")
                 self.ch.touch(0, x, y); time.sleep(0.05); self.ch.touch(1, x, y)
+                self._event_drafts = getattr(self, "_event_drafts", 0) + 1
                 self._ocr_cache.invalidate()
                 time.sleep(0.5)
                 return True
@@ -1694,6 +1697,7 @@ class Runner:
         self._campaign_mode_picked = False       # each run re-selects the mode from scratch
         self._campaign_enter()
         for _ in range(max_matches):
+            self._event_drafts = 0
             if not self._campaign_wait_battle():
                 print("  [campaign] could not reach a battle")
                 break
