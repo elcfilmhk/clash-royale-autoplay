@@ -270,3 +270,12 @@ def test_runner_has_re_imported():
     through - the suite passed while the run crashed on its first screen. Check the name, not the text."""
     import autoplay.runner as _r
     assert _r.re.search(r"[Xx×]\s?\d", "X500")
+
+
+def test_round1_event_draft_is_never_skipped():
+    """The round-1 pick becomes the legendary event at round 4, so force_choose takes an option instead of the skip token."""
+    zh = {"Goblins": "哥布林", "Giant": "巨人"}
+    d = meta.choose_event_detail(EVENT_VERTICAL, ["Goblins", "Giant"], zh=zh, force_choose=True)
+    assert d["kind"] == "choose", d
+    assert d["option"] and d["option"] != "skip"
+    assert 200 <= d["y"] <= 400
