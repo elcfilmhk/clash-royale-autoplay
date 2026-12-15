@@ -1701,11 +1701,17 @@ CAMPAIGN_OVERRIDES = {
     "attack_floor_enabled": False,
     "bridge_push_at": 0.0,
     "one_crown_hold": False,
-    "cycle_at": 4.0,                  # spend the cheap card as soon as the bar refills, not at 9.5
+    # WAS cycle_at 4.0 + opening 30 s, on the premise that the campaign pays out in gold, so the bot should dump a
+    # cheap card at the bridge as often as possible. That premise was retracted (docs/CAMPAIGN-LEARNINGS.md
+    # section 3: the result screen shows crowns, not gold; the logged "gold" was a gold-pixel mask). Run 24's
+    # trace is the consequence: CYCLE at 4.45 elixir -> Firecracker @(250, 600) over and over, single cards thrown
+    # onto the enemy half all match with nothing behind them, and elixir accounting reading "spent 170% of generated".
+    # Hold the bar like the ladder profile does and spend on defence/pushes instead; no opening dump.
+    "cycle_at": 9.0,
     "cycle_min_gap": 1.0,
     "cycle_min_elixir": 0.0,
-    "cycle_max_y": 600,               # cycle at the bridge so the card applies pressure/gold value
-    "opening_seconds": 30.0,
+    "cycle_max_y": 600,
+    "opening_seconds": 0.0,
     # The dealt deck is read from the hand, so per-slot margins are lower than in the ladder's fixed-deck matcher:
     # with the ladder bar (0.12) almost every campaign decision fell through to the LOW-CONF path, which picks the
     # cheapest card by slot - that is why run 23 defended with Miner six times in a row. The relabelled fixture
