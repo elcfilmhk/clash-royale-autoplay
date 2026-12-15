@@ -78,3 +78,21 @@ def test_zh_map_covers_the_deck():
     zh = meta.zh_map()
     for c in ("Goblins", "Archers", "Giant", "Fireball"):
         assert c in zh, f"{c} has no Chinese name in the collection census"
+
+
+def test_card_choice_screen_is_recognised():
+    assert meta.screen_state(["選擇您卡牌", "離對戰開始還有："]) == "card_choice"
+
+
+def test_card_choice_targets_one_of_the_offered_cards():
+    """Real screen 2026-12-15: 選擇您的卡牌 header, two cards side by side, then the countdown."""
+    toks = [tok("選擇您卡牌", 280, 330, 520, 370),
+            tok("離對戰開始還有：", 310, 700, 490, 730),
+            tok("21秒", 360, 740, 440, 790)]
+    pt = meta.card_choice_target(toks)
+    assert pt is not None
+    assert pt is not None and pt[0] < 400, "takes the left option deterministically"
+
+
+def test_card_choice_ignores_other_screens():
+    assert meta.card_choice_target([tok("皇室通行券", 0, 0, 100, 40)]) is None
