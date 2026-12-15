@@ -1707,7 +1707,9 @@ CAMPAIGN_OVERRIDES = {
     "cycle_max_y": 600,               # cycle at the bridge so the card applies pressure/gold value
     "opening_seconds": 30.0,
     "defend_only_when_tower_threatened": True,
-    "defend_threat_y": 760,           # a threat below this y is not yet at a tower; keep cycling instead
+    # 760 was too late: run 13 lost a tower at 12.3 s and 34.0 s in consecutive matches while the profile cycled and
+    # ignored anything above that line. Defend from the bridge (y 560) now; still no pushes.
+    "defend_threat_y": 560,
 }
 
 
