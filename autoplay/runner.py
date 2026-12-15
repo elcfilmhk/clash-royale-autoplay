@@ -34,7 +34,7 @@ def _pick_trophy_delta(lines):
     """
     for t in lines:
         tok = (t.get("text") or "").strip()
-        if tok[:1] in "+-" and tok[1:].isdigit() and abs(int(tok)) <= 100:
+        if tok[:1] in "+-" and re.fullmatch(r"[0-9]+", tok[1:]) and abs(int(tok)) <= 100:
             return tok
     return None
 

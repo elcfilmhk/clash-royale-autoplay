@@ -325,3 +325,10 @@ def test_campaign_profile_lowers_the_ambiguity_bar_to_the_measured_margin():
     camp = strategy.for_mode("9.12", "campaign")
     assert camp.amb_margin == 0.05
     assert camp.hand_gap_floor == 0.05
+
+
+def test_reward_pick_ignores_circled_digit_tokens():
+    """str.isdigit() accepts '①1' and int() then raises ValueError - run 38 crashed on exactly that token."""
+    toks = [{"text": "獎勵", "x0": 300, "y0": 900, "x1": 400, "y1": 940, "conf": 0.9},
+            {"text": "①1", "x0": 500, "y0": 1000, "x1": 540, "y1": 1030, "conf": 0.4}]
+    assert meta.reward_pick_target(toks) == meta.REWARD_GOLD_BOX

@@ -353,7 +353,11 @@ def reward_pick_target(toks):
         return None
     if "時間到" in joined:
         return None                      # already lost this pick; nothing to answer
-    box = next((t for t in toks if t["text"].strip().isdigit() and 100 <= int(t["text"].strip()) <= 5000), None)
+    # str.isdigit() is True for circled digits too, so OCR token "①1" passed the test and int() raised ValueError,
+    # killing run 38 mid-match. Require ASCII digits.
+    box = next((t for t in toks
+                if re.fullmatch(r"[0-9]+", (t["text"] or "").strip())
+                and 100 <= int(t["text"].strip()) <= 5000), None)
     if box is not None:
         return _center(box)
     # Measured on frames 0119-0127 (docs/CAMPAIGN-REWARD.md): OCR reads the 375 amount in only 1 of 7 pick screens, so a
