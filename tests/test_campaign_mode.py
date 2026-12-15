@@ -47,7 +47,9 @@ def test_campaign_lobby_entry_and_target():
     assert meta.is_campaign_lobby([t["text"] for t in chaos])
     assert meta.campaign_entry_target(chaos) == (400, 650)
     assert not meta.is_campaign_lobby(["對戰", "皇室通行券"])
-    assert meta.campaign_entry_target([tok("對戰", 100, 900, 200, 940)]) is None
+    # 2026-12-15 late: a bare 對戰 lobby now yields the measured mode-icon centre (600, 1000) instead of None, because
+    # the timer label OCRs at 0.3 on some frames and the None path made the caller tap the ladder 對戰 button.
+    assert meta.campaign_entry_target([tok("對戰", 100, 900, 200, 940)]) == (600, 1000)
 
 
 def test_campaign_stage_header_variants():

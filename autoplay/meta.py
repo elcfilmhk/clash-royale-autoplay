@@ -192,6 +192,11 @@ def campaign_entry_target(toks):
                 # The timer label sits at the right edge of the mode icon; the tap must land on the icon (measured:
                 # (600,1000) opens 遊戲模式, (694,1020) is empty space and does nothing).
                 return (int(t["x0"] + 12), int(t["y1"] + 40))
+    # Fallback for the lobby: the timer label OCRs at confidence 0.3 on some frames (run 35) and is then dropped,
+    # campaign_entry_target returns None and the caller blindly taps 對戰 - which is the ladder button. The mode icon
+    # centre was measured at (600, 1000); use it whenever 對戰 is on screen.
+    if "對戰" in " ".join(x["text"] for x in toks):
+        return (600, 1000)
     return None
 
 
