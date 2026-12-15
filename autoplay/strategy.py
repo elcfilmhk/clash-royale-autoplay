@@ -1706,6 +1706,12 @@ CAMPAIGN_OVERRIDES = {
     "cycle_min_elixir": 0.0,
     "cycle_max_y": 600,               # cycle at the bridge so the card applies pressure/gold value
     "opening_seconds": 30.0,
+    # The dealt deck is read from the hand, so per-slot margins are lower than in the ladder's fixed-deck matcher:
+    # with the ladder bar (0.12) almost every campaign decision fell through to the LOW-CONF path, which picks the
+    # cheapest card by slot - that is why run 23 defended with Miner six times in a row. The relabelled fixture
+    # (docs/CAMPAIGN-READER.md) puts margin >=0.05 at 1.00 precision (0.02-0.05: 0.98), so use 0.05 here.
+    "amb_margin": 0.05,
+    "hand_gap_floor": 0.05,
     "defend_only_when_tower_threatened": True,
     # Evidence (2026-12-15, 14 banner-decided campaign matches): wins defended a median 13 times, losses 6; losses
     # also ended a median 166 s vs 201 s, i.e. towers fell early. 760 waited until the threat was at the tower.
