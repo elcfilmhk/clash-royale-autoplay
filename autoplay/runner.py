@@ -1440,6 +1440,13 @@ class Runner:
                 cur = toks if (i == 0 and toks is not None) else None
                 if cur is None:
                     cur, _ = self._ocr_screen("runs/event_probe.png")
+                # Pre-battle card draft (「選擇您的卡牌」): two cards offered, ~21 s clock, nothing selected until one is
+                # tapped - the game then prints 「請先選擇卡牌」 if the clock runs out and the stage starts with no pick.
+                if meta_mod.screen_state([t["text"] for t in cur]) == "card_choice":
+                    pt = meta_mod.card_choice_target(cur) or (350, 550)
+                    print(f"  [campaign] pre-battle card draft - tapping option at {pt}")
+                    self._campaign_tap(pt)
+                    return True
                 detail = meta_mod.choose_event_detail(cur, deck)
                 kind = detail.get("kind")
                 if kind is None:

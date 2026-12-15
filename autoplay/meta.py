@@ -41,6 +41,8 @@ def screen_state(texts):
     joined = " ".join(texts)
     if any(t in joined for t in PURCHASE_TOKENS):
         return "purchase"
+    if "選擇您卡牌" in joined or "請先選擇卡牌" in joined:
+        return "card_choice"
     if "選擇隨機事件" in joined or "跳過選擇" in joined:
         return "event"
     if any(t in joined for t in ("獲勝者", "對戰結束", "再來一場", "時間到")):
@@ -255,3 +257,27 @@ def safe_claim_target(toks):
         if t["text"] in DISMISS_TOKENS or t["text"] in REWARD_TOKENS:
             return _center(t)
     return None
+
+
+def card_choice_target(toks):
+    """Pre-battle draft: 「選擇您的卡牌」 offers two cards and a ~21 s clock; nothing is selected until one is tapped.
+
+    Observed 2026-12-15 (frame 0135): Electro Wizard at ~(350,550) and Mega Knight at ~(650,550), game then prints
+    「請先選擇卡牌」 if the timer expires with no pick - i.e. the bot played the stage with no choice made, which is one
+    reason the campaign gold score was ~0.
+
+    Identity of the two options is not read here (that needs the open-vocabulary matcher); the left option is taken,
+    deterministically, and the choice is logged so the outcome can be attributed later.
+    """
+    texts = [t["text"] for t in toks]
+    if not any("選擇您卡牌" in x or "請先選擇卡牌" in x for x in texts):
+        return None
+    # the two options sit side by side in the middle of the screen, between the 選擇 header and the countdown
+    header = next((t for t in toks if "選擇您卡牌" in t["text"]), None)
+    top = header["y1"] if header else 0
+    cand = [t for t in toks if t["y0"] > top and t["y0"] < 900 and (t["x1"] - t["x0"]) < 400
+            and "秒" not in t["text"] and "離對戰" not in t["text"] and "還有" not in t["text"]]
+    if not cand:
+        return (350, 550)
+    left = min(cand, key=lambda t: t["x0"])
+    return _center(left)
