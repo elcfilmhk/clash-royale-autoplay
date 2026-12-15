@@ -144,7 +144,7 @@ def test_campaign_profile_is_a_gold_cycle_profile():
     assert camp.cycle_at <= 4.0
     assert camp.cycle_max_y == 600
     assert camp.defend_only_when_tower_threatened is True
-    assert camp.defend_threat_y == 760
+    assert camp.defend_threat_y == 640      # lowered from 760 on 2026-12-15: wins defended 13x vs 6x, losses ended 35 s sooner
     assert camp.attack_floor_enabled is False
     assert camp.spawner_card == ""
 
@@ -178,14 +178,14 @@ def _state(elixir=5.0, threats=(), hand=None, elapsed=60.0):
 
 
 def test_campaign_cycles_instead_of_defending_a_distant_threat():
-    far = [{"side": "enemy", "x": 300, "y": 700, "w": 30, "h": 8}]
+    far = [{"side": "enemy", "x": 300, "y": 520, "w": 30, "h": 8}]
     camp = strategy.for_mode("9.12", "campaign")
     d = decide(_state(elixir=5.0, threats=far), camp)
     assert d is not None and "CYCLE" in d["reason"], d
 
 
 def test_ladder_still_defends_the_same_distant_threat():
-    far = [{"side": "enemy", "x": 300, "y": 700, "w": 30, "h": 8}]
+    far = [{"side": "enemy", "x": 300, "y": 520, "w": 30, "h": 8}]
     d = decide(_state(elixir=5.0, threats=far), strategy.get("9.12"))
     assert d is not None and d["reason"].startswith("DEFEND"), d
 
