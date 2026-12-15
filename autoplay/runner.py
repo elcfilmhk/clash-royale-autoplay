@@ -1174,10 +1174,14 @@ class Runner:
             # every later match's baseline: block 58 logged tower events in 1 of 48 matches.
             _ours = len(st.get("our_towers") or [])
             _theirs = len(st.get("enemy_towers") or [])
-            if self._tw is None:
+            # A frame with NO towers on either side is not a battle frame. Run 27's first two matches both read
+            # ours 2->0 AND theirs 3->0 at t=41-42 s - exactly the 44 s trial boundary, where the intermission screen
+            # replaces the HUD - and the timeline turned that into "LOST a tower" on every trial change.
+            _transition = (_ours == 0 and _theirs == 0)
+            if self._tw is None and not _transition:
                 self._tw = TowerTimeline(_ours, _theirs)
                 print(f"    [towers] start ours={_ours} theirs={_theirs}")
-            else:
+            elif self._tw is not None and not _transition:
                 _before = (self._tw.ours, self._tw.theirs)
                 for _kind, _t in self._tw.update(_ours, _theirs, time.time() - t0):
                     if _kind == "LOST":
