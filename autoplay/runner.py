@@ -1598,6 +1598,15 @@ class Runner:
             if state == "purchase":
                 print("  [campaign] purchase screen in the way - refusing to tap")
                 return False
+            if state == "card_choice":
+                # 選擇您卡牌 - two cards offered on a ~20 s clock. It was not handled here (only inside
+                # _handle_event_screen), so the draft expired and the match started on a fallback deck.
+                pt = meta_mod.card_choice_target(toks)
+                if pt:
+                    print(f"  [campaign] pre-battle card draft - tapping {pt}")
+                    self._campaign_tap(pt, wait=1.5)
+                n += 1
+                continue
             if state == "event":
                 self._handle_event_screen(toks=toks)
                 n += 1
