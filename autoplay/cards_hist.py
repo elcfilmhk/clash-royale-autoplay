@@ -1,15 +1,25 @@
 """Card identity from colour, luminance, and edge features of the card art."""
+import glob
 import os
 
 import cv2
 import numpy as np
 from PIL import Image
-from .cards import DECK, COL_X, ROW_Y
+from .cards import COST, DECK, COL_X, ROW_Y
 
 BINS = 8
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ASSET_DIR = os.path.join(ROOT, "data", "card_assets_150")
 ART_SIZE = 56
+
+# Slugs whose display name is not plain Title Case (acronyms, punctuation, "The").
+_DISPLAY_OVERRIDES = {
+    "mini-pekka": "Mini P.E.K.K.A",
+    "pekka": "P.E.K.K.A",
+    "super-mini-pekka": "Super Mini P.E.K.K.A",
+    "the-log": "The Log",
+    "x-bow": "X-Bow",
+}
 
 
 def hist(img, cx, cy, hw, hh):
@@ -92,6 +102,55 @@ def build_art(deck_png):
             for name, cost, col, row in DECK]
 
 
+def available_card_slugs():
+    """All shipped 150px card-art slugs (alphabetical). One template per file."""
+    return sorted(os.path.splitext(os.path.basename(p))[0]
+                  for p in glob.glob(os.path.join(ASSET_DIR, "*.png")))
+
+
+def card_display_name(name):
+    """Slug or display name -> canonical display name ('mini-pekka' -> 'Mini P.E.K.K.A')."""
+    slug = _asset_slug(str(name))
+    return _DISPLAY_OVERRIDES.get(slug, slug.replace("-", " ").title())
+
+
+_ART_FEATURE_CACHE = {}
+
+
+def _cached_asset_features(path):
+    key = (path, os.path.getmtime(path))
+    if key not in _ART_FEATURE_CACHE:
+        _ART_FEATURE_CACHE[key] = _art_features(Image.open(path).convert("RGB"))
+    return _ART_FEATURE_CACHE[key]
+
+
+def build_art_from(names=None, costs=None):
+    """Build (name, cost, features) templates for an explicit/open vocabulary of card assets.
+
+    names=None builds all 120 assets.  Each entry may be a slug ('skeleton-army'), a display name
+    ('Skeleton Army') or a mixed-case variant; templates always carry the canonical display name and the
+    elixir cost from cards.COST (override with costs={name: cost}).  This is the campaign path: the
+    random-deck mode can hand out any card, so restricting matching to the 8-card ladder deck made every
+    decision a forced pick among cards that were not even in the hand.
+    """
+    if names is None:
+        names = available_card_slugs()
+    costs = costs or {}
+    out, missing = [], []
+    for raw in names:
+        slug = _asset_slug(raw)
+        path = os.path.join(ASSET_DIR, f"{slug}.png")
+        if not os.path.exists(path):
+            missing.append(raw)
+            continue
+        name = card_display_name(slug)
+        cost = costs.get(name, costs.get(raw, COST.get(name, 0)))
+        out.append((name, int(cost), _cached_asset_features(path)))
+    if missing:
+        raise ValueError(f"no card asset for: {', '.join(map(str, missing))}")
+    return out
+
+
 def _feature_score(a, b):
     return (0.25 * float(np.minimum(a[0], b[0]).sum())
             + 0.25 * float(np.minimum(a[1], b[1]).sum())
@@ -134,6 +193,27 @@ def assign(S):
         # Degenerate deck (fewer cards than slots): keep the per-slot argmax instead of crashing every frame.
         idx = [int(S[i].argmax()) for i in range(n_slots)]
         return idx, float(sum(S[i, j] for i, j in enumerate(idx))), float("nan")
+    if n_cards > 13:
+        # Open vocabulary (120 cards): 120P4 is ~197M, so enumerate is impossible. Use the exact
+        # assignment solver instead. The runner-up is the best assignment forced to differ on at least one
+        # slot: banning each chosen pair in turn is exact (any other assignment differs somewhere).
+        from scipy.optimize import linear_sum_assignment
+
+        def solve(matrix):
+            rows, cols = linear_sum_assignment(-matrix)
+            idx = [0] * n_slots
+            for r, c in zip(rows, cols):
+                idx[int(r)] = int(c)
+            return idx, float(matrix[np.arange(n_slots), idx].sum())
+
+        best, best_score = solve(S)
+        second = -1e18
+        for i in range(n_slots):
+            blocked = S.copy()
+            blocked[i, best[i]] = -1e9
+            _, val = solve(blocked)
+            second = max(second, val)
+        return best, float(best_score), float(second)
     best_score, best = -1e18, None
     second = -1e18
     for perm in itertools.permutations(range(n_cards), n_slots):

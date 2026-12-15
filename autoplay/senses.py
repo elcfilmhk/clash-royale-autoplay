@@ -9,7 +9,7 @@ import numpy as np
 from PIL import Image
 from scipy import ndimage
 
-from .cards_hist import assign, build_art, score_matrix_art, slot_margins
+from .cards_hist import assign, build_art, build_art_from, score_matrix_art, slot_margins
 
 Y0, Y1 = 120, 1080     # includes the enemy tower bars (~y150-200); HUD (>1080) excluded
 UNIT_Y0 = 260          # a *unit* bar must be below this (above it are enemy tower bars)
@@ -75,10 +75,14 @@ def quant(x, y):
 
 
 class Senses:
-    def __init__(self, deck_png=None):
+    def __init__(self, deck_png=None, deck_names=None):
         import os
-        deck_png = deck_png or os.path.join(os.path.dirname(__file__), "deck1.png")
-        self.tpl = build_art(deck_png)
+        if deck_names is not None:
+            # Open vocabulary (campaign random decks): templates from the shipped card assets, no deck screen.
+            self.tpl = build_art_from(list(deck_names))
+        else:
+            deck_png = deck_png or os.path.join(os.path.dirname(__file__), "deck1.png")
+            self.tpl = build_art(deck_png)
         self.prev = []          # bars from the previous frame (static suppression)
         self.tracks = []        # [{x,y,side,air,crossed}] survival across frames
         self._next_id = 0
