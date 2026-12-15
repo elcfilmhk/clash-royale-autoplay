@@ -123,3 +123,20 @@ def test_leave_dialog_answers_stay():
             tok("離開", 518, 862, 598, 904)]
     pt = meta.leave_dialog_target(toks)
     assert pt is not None and 200 <= pt[0] <= 290, "must answer 留下, never 離開"
+
+
+def test_event_expiry_fallback_takes_the_top_option():
+    """Real frame runs/miss-123122.jpg: clock at 0 秒, the 跳過選擇 button already gone, options 地獄飛龍 / 治療精靈."""
+    toks = [tok("0:44", 562, 40, 640, 66),
+            tok("biash promd", 70, 56, 250, 80),
+            tok("選擇隨機事件", 308, 206, 496, 240),
+            tok("地獄飛龍", 313, 327, 420, 360),
+            tok("腐壞龍息", 316, 364, 420, 392),
+            tok("射程+100%", 316, 394, 440, 420),
+            tok("治療精靈", 314, 570, 420, 600),
+            tok("範圍治療還會對敵人造成傷害", 314, 634, 640, 666),
+            tok("•O秒", 364, 818, 440, 844)]
+    d = meta.choose_event_detail(toks, ["Goblins", "Giant"], zh={"Goblins": "哥布林", "Giant": "巨人"})
+    assert d["kind"] == "choose"
+    assert d["option"] == "地獄飛龍"
+    assert 320 <= d["y"] <= 380
