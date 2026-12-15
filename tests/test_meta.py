@@ -16,33 +16,47 @@ def test_screen_states():
     assert meta.screen_state(["獲勝者", "購買", "確定"]) == "purchase"
 
 
-EVENT = [
-    tok("選擇隨機事件", 300, 300, 520, 340),
-    tok("加農炮戰車", 60, 520, 220, 560),
-    tok("登場時自帶護盾", 60, 580, 240, 610),
-    tok("萬箭齊發", 520, 520, 680, 560),
-    tok("雙重箭雨", 520, 580, 660, 610),
-    tok("跳過選擇", 330, 740, 470, 780),
+# Real screen 2026-12-15: the options are stacked VERTICALLY (火球 at y~210, 野蠻人小屋 at y~448), both centred on
+# x=400. The first version split left/right, saw only one side, and always fell through to skipping.
+EVENT_VERTICAL = [
+    tok("剩餘時間", 696, 14, 764, 32),
+    tok("D:44", 564, 40, 640, 66),
+    tok("選擇隨機事件", 308, 86, 496, 120),
+    tok("火球", 314, 210, 374, 240),
+    tok("停下、掉落、翻滾", 316, 244, 492, 274),
+    tok("旋風法術和火球組合", 314, 274, 538, 304),
+    tok("野蠻人小屋", 314, 448, 450, 482),
+    tok("額外精銳", 316, 484, 406, 512),
+    tok("召喚精銳野蠻人", 314, 514, 490, 544),
+    tok("跳過選擇", 358, 725, 446, 753),
+    tok("下次獲得兩個隨機事件！", 270, 754, 528, 784),
 ]
 
 
-def test_event_picks_the_option_that_buffs_a_deck_card(monkeypatch):
-    zh = {"Arrows": "萬箭齊發", "Goblins": "哥布林"}
-    kind, x, y = meta.choose_event(EVENT, ["Goblins", "Arrows"], zh=zh)
+def test_picks_the_block_naming_a_deck_card():
+    zh = {"Fireball": "火球", "Goblins": "哥布林"}
+    kind, x, y = meta.choose_event(EVENT_VERTICAL, ["Goblins", "Fireball"], zh=zh)
     assert kind == "choose"
-    assert x > 400, "the right-hand option buffs 萬箭齊發 (Arrows) which is in the deck"
+    assert 200 <= y <= 320, "must tap the 火球 block, not the 野蠻人小屋 block below it"
 
 
-def test_event_skips_when_neither_option_touches_the_deck(monkeypatch):
+def test_picks_the_bottom_block_when_that_is_the_match():
+    zh = {"Barbarian Hut": "野蠻人小屋", "Goblins": "哥布林"}
+    kind, x, y = meta.choose_event(EVENT_VERTICAL, ["Goblins", "Barbarian Hut"], zh=zh)
+    assert kind == "choose"
+    assert 440 <= y <= 560
+
+
+def test_skips_when_neither_option_touches_the_deck():
     zh = {"Goblins": "哥布林", "Giant": "巨人"}
-    kind, x, y = meta.choose_event(EVENT, ["Goblins", "Giant"], zh=zh)
+    kind, x, y = meta.choose_event(EVENT_VERTICAL, ["Goblins", "Giant"], zh=zh)
     assert kind == "skip"
-    assert 330 <= x <= 470 and 740 <= y <= 780
+    assert 330 <= x <= 470 and 720 <= y <= 760
 
 
-def test_event_skips_when_both_options_match(monkeypatch):
-    zh = {"Cannon Cart": "加農炮戰車", "Arrows": "萬箭齊發"}
-    kind, _, _ = meta.choose_event(EVENT, ["Cannon Cart", "Arrows"], zh=zh)
+def test_skips_when_both_options_match():
+    zh = {"Fireball": "火球", "Barbarian Hut": "野蠻人小屋"}
+    kind, _, _ = meta.choose_event(EVENT_VERTICAL, ["Fireball", "Barbarian Hut"], zh=zh)
     assert kind == "skip"
 
 

@@ -52,15 +52,30 @@ def _center(tok):
     return int((tok["x0"] + tok["x1"]) / 2), int((tok["y0"] + tok["y1"]) / 2)
 
 
+def _blocks(tokens, gap=60):
+    """Group tokens into vertical blocks - the campaign stacks its options top-to-bottom, not left-to-right.
+
+    Measured on a real screen (2026-12-15): 火球 at y=210 and 野蠻人小屋 at y=448, both centred on x=400. A left/right
+    split therefore saw ONE side and always fell through to skipping, which is what the logs showed.
+    """
+    out, cur, last = [], [], None
+    for t in sorted(tokens, key=lambda t: t["y0"]):
+        if last is not None and t["y0"] - last > gap:
+            out.append(cur)
+            cur = []
+        cur.append(t)
+        last = t["y1"]
+    if cur:
+        out.append(cur)
+    return out
+
+
 def choose_event(toks, deck_en, zh=None):
     """Pick a campaign event option, or skip when nothing buffs the deck.
 
-    The event screen offers two options side by side: a title (card name) and a one-line description each, plus
-    「跳過選擇」 at the bottom. We match option text against the Chinese names of the eight deck cards, so an option that
-    upgrades a card we actually play wins; two options matching or none matching -> skip (a skip token is cheaper than
-    a dead modifier on a card we never draw).
-
-    Returns ("choose", x, y) | ("skip", x, y) | (None, 0, 0) when the screen is not an event screen.
+    Options are vertical blocks (title + two description lines each); 跳過選擇 is the bottom block. An option whose
+    text mentions one of the deck's Chinese card names wins; two or none matching -> skip, because a skip token is
+    cheaper than a modifier on a card we never draw.
     """
     zh = zh or zh_map()
     texts = [t["text"] for t in toks]
@@ -68,31 +83,27 @@ def choose_event(toks, deck_en, zh=None):
         return None, 0, 0
 
     skip_tok = next((t for t in toks if "跳過選擇" in t["text"]), None)
-    if skip_tok is None and not any("選擇隨機事件" in x for x in texts):
-        return None, 0, 0
-
     skip_y = skip_tok["y0"] if skip_tok else 10 ** 6
-    body = [t for t in toks if t["y0"] < skip_y and "選擇隨機事件" not in t["text"]
-            and "跳過選擇" not in t["text"] and "下次獲得" not in t["text"]]
-    left = [t for t in body if (t["x0"] + t["x1"]) / 2 < 400]
-    right = [t for t in body if (t["x0"] + t["x1"]) / 2 >= 400]
 
-    deck_zh = [zh.get(c, "").strip() for c in deck_en if zh.get(c)]
+    body = [t for t in toks if t["y0"] < skip_y
+            and "選擇隨機事件" not in t["text"] and "跳過選擇" not in t["text"]
+            and "下次獲得" not in t["text"] and "最多可跳過" not in t["text"]
+            and "剩餘時間" not in t["text"] and "下一張" not in t["text"]]
+    deck_zh = [zh.get(c, "") for c in deck_en]
     deck_zh = [z for z in deck_zh if z and not z.startswith("出戰")]
 
-    def hits(side):
-        blob = " ".join(t["text"] for t in side)
-        return sum(1 for z in deck_zh if z and z in blob)
-
-    hl, hr = hits(left), hits(right)
-    pick = None
-    if hl > hr:
-        pick = left
-    elif hr > hl:
-        pick = right
-    if pick:
-        # tap the largest text block on that side: that is the option's title, the card it buffs
-        title = max(pick, key=lambda t: (t["y1"] - t["y0"], t["x1"] - t["x0"]))
+    scored = []
+    for blk in _blocks(body):
+        blob = " ".join(t["text"] for t in blk)
+        hits = sum(1 for z in deck_zh if z and z in blob)
+        if hits:
+            scored.append((hits, blk))
+    # Exactly one block must mention a deck card. Two matching blocks are ambiguous (and the deck can hold two of
+    # them), so skipping is the honest answer rather than picking the first.
+    winners = [blk for hits, blk in scored if hits == max(h for h, _ in scored)] if scored else []
+    best, best_hits = (winners[0], 1) if len(winners) == 1 else (None, 0)
+    if best is not None and best_hits == 1:
+        title = max(best, key=lambda t: (t["y1"] - t["y0"], t["x1"] - t["x0"]))
         return "choose", *_center(title)
     if skip_tok is not None:
         return "skip", *_center(skip_tok)

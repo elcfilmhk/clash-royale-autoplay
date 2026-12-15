@@ -139,3 +139,92 @@
 {"t": 23.93, "slot": 3, "card": "Musketeer", "cost": 2.0, "elixir_drop": 2.64, "confirmed_by": "elixir"}
 {"t": 26.45, "slot": 2, "card": "Musketeer", "cost": 2.0, "elixir_drop": 0.76, "confirmed_by": "hand"}
 {"t": 29.14, "slot": 3, "card": "Spear Goblins", "cost": 2.0, "elixir_drop": null, "confirmed_by": "hand"}
+{"t": 3.28, "slot": 2, "card": "Spear Goblins", "cost": 2.0, "elixir_drop": 3.09, "confirmed_by": "elixir"}
+{"t": 5.08, "slot": 1, "card": "Archers", "cost": 2.0, "elixir_drop": 3.92, "confirmed_by": "elixir"}
+{"t": 12.66, "slot": 2, "card": "Minions", "cost": 2.0, "elixir_drop": 2.32, "confirmed_by": "elixir"}
+{"t": 20.29, "slot": 4, "card": "Musketeer", "cost": 2.0, "elixir_drop": 2.32, "confirmed_by": "elixir"}
+{"t": 29.48, "slot": 4, "card": "Spear Goblins", "cost": 2.0, "elixir_drop": 3.1, "confirmed_by": "elixir"}
+{"t": 39.71, "slot": 4, "card": "Musketeer", "cost": 2.0, "elixir_drop": null, "confirmed_by": "hand"}
+{"t": 2.33, "slot": 4, "card": "Archers", "cost": 2.0, "elixir_drop": 2.75, "confirmed_by": "elixir"}
+{"t": 5.34, "slot": 2, "card": "Giant", "cost": 2.0, "elixir_drop": 0.76, "confirmed_by": "hand"}
+{"t": 8.05, "slot": 4, "card": "Archers", "cost": 2.0, "elixir_drop": 3.16, "confirmed_by": "elixir"}
+{"t": 16.65, "slot": 2, "card": "Minions", "cost": 2.0, "elixir_drop": 2.32, "confirmed_by": "elixir"}
+{"t": 24.41, "slot": 4, "card": "Musketeer", "cost": 2.0, "elixir_drop": 2.32, "confirmed_by": "elixir"}
+{"t": 31.09, "slot": 4, "card": "Musketeer", "cost": 2.0, "elixir_drop": 2.38, "confirmed_by": "elixir"}
+{"t": 42.06, "slot": 2, "card": "Mini P.E.K.K.A", "cost": 2.0, "elixir_drop": 2.32, "confirmed_by": "elixir"}
+{"t": 3.13, "slot": 2, "card": "Minions", "cost": 2.0, "elixir_drop": 1.55, "confirmed_by": "elixir"}
+{"t": 5.9, "slot": 4, "card": "Musketeer", "cost": 2.0, "elixir_drop": 3.88, "confirmed_by": "elixir"}
+{"t": 9.89, "slot": 1, "card": "Giant", "cost": 2.0, "elixir_drop": 1.54, "confirmed_by": "elixir"}
+{"t": 16.3, "slot": 1, "card": "Archers", "cost": 2.0, "elixir_drop": 1.54, "confirmed_by": "elixir"}
+{"t": 21.3, "slot": 3, "card": "Archers", "cost": 2.0, "elixir_drop": 2.32, "confirmed_by": "elixir"}
+{"t": 24.54, "slot": 3, "card": "Spear Goblins", "cost": 2.0, "elixir_drop": 0.96, "confirmed_by": "hand"}
+{"t": 36.88, "slot": 2, "card": "Archers", "cost": 2.0, "elixir_drop": 3.89, "confirmed_by": "elixir"}
+{"t": 3.27, "slot": 4, "card": "Archers", "cost": 2.0, "elixir_drop": 5.44, "confirmed_by": "elixir"}
+{"t": 6.19, "slot": 4, "card": "Archers", "cost": 2.0, "elixir_drop": 1.54, "confirmed_by": "elixir"}
+{"t": 14.13, "slot": 2, "card": "Giant", "cost": 2.0, "elixir_drop": 1.57, "confirmed_by": "elixir"}
+{"t": 17.57, "slot": 2, "card": "Minions", "cost": 2.0, "elixir_drop": 0.77, "confirmed_by": "hand"}
+{"t": 21.53, "slot": 4, "card": "Archers", "cost": 2.0, "elixir_drop": 1.35, "confirmed_by": "hand"}
+{"t": 28.31, "slot": 2, "card": "Archers", "cost": 2.0, "elixir_drop": 2.33, "confirmed_by": "elixir"}
+{"t": 31.89, "slot": 2, "card": "Archers", "cost": 2.0, "elixir_drop": 0.03, "confirmed_by": "hand"}
+{"t": 35.44, "slot": 2, "card": "Giant", "cost": 2.0, "elixir_drop": 0.05, "confirmed_by": "hand"}
+{"t": 38.14, "slot": 3, "card": "Musketeer", "cost": 2.0, "elixir_drop": null, "confirmed_by": "hand"}
+{"t": 3.17, "slot": 1, "card": "Goblins", "cost": 2.0, "elixir_drop": 0.76, "confirmed_by": "hand"}
+{"t": 5.84, "slot": 4, "card": "Goblins", "cost": 2.0, "elixir_drop": 1.55, "confirmed_by": "elixir"}
+{"t": 12.54, "slot": 1, "card": "Musketeer", "cost": 2.0, "elixir_drop": 0.75, "confirmed_by": "hand"}
+{"t": 15.49, "slot": 4, "card": "Archers", "cost": 2.0, "elixir_drop": 4.69, "confirmed_by": "elixir"}
+{"t": 20.59, "slot": 1, "card": "Archers", "cost": 2.0, "elixir_drop": 1.45, "confirmed_by": "elixir"}
+{"t": 27.34, "slot": 1, "card": "Goblins", "cost": 2.0, "elixir_drop": 1.54, "confirmed_by": "elixir"}
+{"t": 32.29, "slot": 1, "card": "Goblins", "cost": 2.0, "elixir_drop": 1.54, "confirmed_by": "elixir"}
+{"t": 41.17, "slot": 4, "card": "Minions", "cost": 2.0, "elixir_drop": 1.42, "confirmed_by": "elixir"}
+{"t": 44.89, "slot": 1, "card": "Musketeer", "cost": 2.0, "elixir_drop": null, "confirmed_by": "hand"}
+{"t": 2.31, "slot": 1, "card": "Spear Goblins", "cost": 2.0, "elixir_drop": 1.55, "confirmed_by": "elixir"}
+{"t": 5.44, "slot": 4, "card": "Musketeer", "cost": 2.0, "elixir_drop": 4.67, "confirmed_by": "elixir"}
+{"t": 9.27, "slot": 1, "card": "Archers", "cost": 2.0, "elixir_drop": 1.54, "confirmed_by": "elixir"}
+{"t": 14.33, "slot": 4, "card": "Goblins", "cost": 2.0, "elixir_drop": null, "confirmed_by": "hand"}
+{"t": 21.09, "slot": 1, "card": "Goblins", "cost": 2.0, "elixir_drop": 1.54, "confirmed_by": "elixir"}
+{"t": 25.97, "slot": 1, "card": "Musketeer", "cost": 2.0, "elixir_drop": -0.08, "confirmed_by": "hand"}
+{"t": 32.78, "slot": 4, "card": "Minions", "cost": 2.0, "elixir_drop": 0.77, "confirmed_by": "hand"}
+{"t": 36.67, "slot": 1, "card": "Musketeer", "cost": 2.0, "elixir_drop": 3.91, "confirmed_by": "elixir"}
+{"t": 39.45, "slot": 4, "card": "Archers", "cost": 2.0, "elixir_drop": 0.8, "confirmed_by": "hand"}
+{"t": 42.2, "slot": 1, "card": "Goblins", "cost": 2.0, "elixir_drop": 0.81, "confirmed_by": "hand"}
+{"t": 45.08, "slot": 4, "card": "Goblins", "cost": 2.0, "elixir_drop": null, "confirmed_by": "hand"}
+{"t": 3.14, "slot": 1, "card": "Minions", "cost": 2.0, "elixir_drop": 1.55, "confirmed_by": "elixir"}
+{"t": 5.77, "slot": 2, "card": "Musketeer", "cost": 2.0, "elixir_drop": 3.88, "confirmed_by": "elixir"}
+{"t": 9.54, "slot": 1, "card": "Mini P.E.K.K.A", "cost": 2.0, "elixir_drop": 2.37, "confirmed_by": "elixir"}
+{"t": 16.34, "slot": 1, "card": "Archers", "cost": 2.0, "elixir_drop": 1.54, "confirmed_by": "elixir"}
+{"t": 21.36, "slot": 1, "card": "Mini P.E.K.K.A", "cost": 2.0, "elixir_drop": 1.54, "confirmed_by": "elixir"}
+{"t": 24.83, "slot": 1, "card": "Spear Goblins", "cost": 2.0, "elixir_drop": 0.9, "confirmed_by": "hand"}
+{"t": 32.61, "slot": 4, "card": "Musketeer", "cost": 2.0, "elixir_drop": 0.0, "confirmed_by": "hand"}
+{"t": 35.34, "slot": 2, "card": "Musketeer", "cost": 2.0, "elixir_drop": null, "confirmed_by": "hand"}
+{"t": 42.3, "slot": 2, "card": "Archers", "cost": 2.0, "elixir_drop": null, "confirmed_by": "hand"}
+{"t": 3.16, "slot": 3, "card": "Spear Goblins", "cost": 2.0, "elixir_drop": 3.09, "confirmed_by": "elixir"}
+{"t": 4.93, "slot": 1, "card": "Musketeer", "cost": 2.0, "elixir_drop": null, "confirmed_by": "hand"}
+{"t": 14.18, "slot": 3, "card": "Musketeer", "cost": 2.0, "elixir_drop": 2.34, "confirmed_by": "elixir"}
+{"t": 19.21, "slot": 3, "card": "Musketeer", "cost": 2.0, "elixir_drop": -0.02, "confirmed_by": "hand"}
+{"t": 23.08, "slot": 1, "card": "Spear Goblins", "cost": 2.0, "elixir_drop": 2.32, "confirmed_by": "elixir"}
+{"t": 28.26, "slot": 3, "card": "Musketeer", "cost": 2.0, "elixir_drop": 1.57, "confirmed_by": "elixir"}
+{"t": 36.91, "slot": 1, "card": "Spear Goblins", "cost": 2.0, "elixir_drop": 2.32, "confirmed_by": "elixir"}
+{"t": 2.97, "slot": 3, "card": "Spear Goblins", "cost": 2.0, "elixir_drop": 3.09, "confirmed_by": "elixir"}
+{"t": 5.83, "slot": 4, "card": "Archers", "cost": 2.0, "elixir_drop": 3.89, "confirmed_by": "elixir"}
+{"t": 13.5, "slot": 1, "card": "Musketeer", "cost": 2.0, "elixir_drop": 2.35, "confirmed_by": "elixir"}
+{"t": 21.2, "slot": 3, "card": "Giant", "cost": 2.0, "elixir_drop": 0.78, "confirmed_by": "hand"}
+{"t": 24.63, "slot": 3, "card": "Archers", "cost": 2.0, "elixir_drop": -0.8, "confirmed_by": "hand"}
+{"t": 31.11, "slot": 3, "card": "Minions", "cost": 2.0, "elixir_drop": 2.32, "confirmed_by": "elixir"}
+{"t": 38.78, "slot": 3, "card": "Archers", "cost": 2.0, "elixir_drop": 3.89, "confirmed_by": "elixir"}
+{"t": 2.92, "slot": 3, "card": "Giant", "cost": 2.0, "elixir_drop": null, "confirmed_by": "hand"}
+{"t": 6.37, "slot": 1, "card": "Goblins", "cost": 2.0, "elixir_drop": 5.44, "confirmed_by": "elixir"}
+{"t": 9.29, "slot": 3, "card": "Archers", "cost": 2.0, "elixir_drop": 1.54, "confirmed_by": "elixir"}
+{"t": 16.09, "slot": 3, "card": "Archers", "cost": 2.0, "elixir_drop": 1.54, "confirmed_by": "elixir"}
+{"t": 20.86, "slot": 3, "card": "Mini P.E.K.K.A", "cost": 2.0, "elixir_drop": 1.54, "confirmed_by": "elixir"}
+{"t": 3.34, "slot": 2, "card": "Musketeer", "cost": 2.0, "elixir_drop": 3.1, "confirmed_by": "elixir"}
+{"t": 5.15, "slot": 3, "card": "Musketeer", "cost": 2.0, "elixir_drop": 0.78, "confirmed_by": "hand"}
+{"t": 7.93, "slot": 4, "card": "Giant", "cost": 2.0, "elixir_drop": 2.34, "confirmed_by": "elixir"}
+{"t": 13.02, "slot": 3, "card": "Mini P.E.K.K.A", "cost": 2.0, "elixir_drop": null, "confirmed_by": "hand"}
+{"t": 21.76, "slot": 4, "card": "Archers", "cost": 2.0, "elixir_drop": 2.32, "confirmed_by": "elixir"}
+{"t": 32.4, "slot": 2, "card": "Archers", "cost": 2.0, "elixir_drop": 3.1, "confirmed_by": "elixir"}
+{"t": 37.43, "slot": 2, "card": "Musketeer", "cost": 2.0, "elixir_drop": 0.27, "confirmed_by": "hand"}
+{"t": 45.15, "slot": 2, "card": "Mini P.E.K.K.A", "cost": 2.0, "elixir_drop": null, "confirmed_by": "hand"}
+{"t": 3.34, "slot": 2, "card": "Goblins", "cost": 2.0, "elixir_drop": 4.67, "confirmed_by": "elixir"}
+{"t": 5.11, "slot": 4, "card": "Musketeer", "cost": 2.0, "elixir_drop": 2.2, "confirmed_by": "elixir"}
+{"t": 11.73, "slot": 2, "card": "Archers", "cost": 2.0, "elixir_drop": 1.52, "confirmed_by": "elixir"}
+{"t": 16.84, "slot": 1, "card": "Musketeer", "cost": 2.0, "elixir_drop": null, "confirmed_by": "hand"}
