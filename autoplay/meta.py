@@ -177,7 +177,9 @@ def campaign_entry_target(toks):
     if "遊戲模式" not in " ".join(x["text"] for x in toks):
         for t in toks:
             if "天" in t["text"] and "小時" in t["text"] and t["x0"] > 450:
-                return (min(800, t["x1"] + 30), t["y1"] + 60)
+                # The timer label sits at the right edge of the mode icon; the tap must land on the icon (measured:
+                # (600,1000) opens 遊戲模式, (694,1020) is empty space and does nothing).
+                return (int(t["x0"] + 12), int(t["y1"] + 40))
     return None
 
 

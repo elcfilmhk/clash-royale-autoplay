@@ -1520,8 +1520,13 @@ class Runner:
         self._ocr_cache.invalidate()
         time.sleep(wait)
 
-    def _campaign_enter(self, tries=4):
-        """From the lobby, open the campaign entry (每日額外獎勵 / 混沌試煉)."""
+    def _campaign_enter(self, tries=7):
+        """From the lobby: mode icon -> 選卡混沌試煉 -> back to lobby -> 對戰.
+
+        Three screens, each needing its own tap, and the trial entry is no longer named on the lobby (每日額外獎勵 is
+        gone). Earlier versions tapped once and assumed the rest would happen, giving 'could not reach a battle' while
+        the tablet sat on the mode list. Each iteration re-reads the screen and performs the single action that applies.
+        """
         for _ in range(tries):
             toks, _ = self._ocr_screen("runs/campaign_lobby.png")
             texts = [t["text"] for t in toks]
@@ -1529,21 +1534,13 @@ class Runner:
                 self._handle_event_screen(toks=toks)
                 return True
             pos = meta_mod.campaign_entry_target(toks)
-            # The lobby no longer prints any campaign word (每日額外獎勵 is gone since 2026-12-15); the entry is a mode
-            # icon identified by its timer. Requiring is_campaign_lobby() here made every campaign run end with
-            # "could not reach a battle" while sitting on a perfectly normal lobby.
             if pos:
-                print(f"  [campaign] opening the trial entry at {pos}")
+                print(f"  [campaign] entry tap at {pos}")
                 self._campaign_tap(pos, wait=2.0)
-                # Measured 2026-12-15: the trial entry opens 遊戲模式, and picking 選卡混沌試煉 returns to the lobby
-                # with the campaign selected - the battle itself still starts from 對戰. Without this second tap the
-                # loop sat on the lobby saying "could not reach a battle".
-                toks2, _ = self._ocr_screen("runs/campaign_lobby2.png")
-                texts2 = [t["text"] for t in toks2]
-                if meta_mod.screen_state(texts2) == "lobby" and not meta_mod.screen_state(texts2) == "event":
-                    self.tap_label("對戰", "戰鬥")
-                    time.sleep(2.0)
-                return True
+                continue
+            if self.tap_label("對戰", "戰鬥"):
+                time.sleep(2.0)
+                continue
             time.sleep(0.8)
         return False
 
