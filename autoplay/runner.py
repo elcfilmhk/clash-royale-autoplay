@@ -1409,7 +1409,36 @@ class Runner:
             print(f"  recorded: {', '.join(out)}")
         return out
 
+    def _handle_event_screen(self, tries=3):
+        """Campaign mode inserts a '選擇隨機事件' draft between battles - pick by deck, skip when nothing fits.
+
+        Decision lives in autoplay.meta.choose_event (tested): an option that buffs a card in the current deck beats a
+        skip token; nothing matching, or both matching, means skip. Purchase tokens on screen abort immediately - this
+        screen sits right next to the pass/shop UI.
+        """
+        try:
+            from . import meta as _meta
+            from .cards import DECK
+            deck = [n for n, _, _, _ in DECK]
+            for _ in range(tries):
+                self.snap("runs/event_probe.png")
+                toks = ocr("runs/event_probe.png")
+                kind, x, y = _meta.choose_event(toks, deck)
+                if kind is None:
+                    return False
+                if kind == "skip":
+                    print(f"  [campaign] event - neither option fits the deck, tapping 跳過選擇 at ({x},{y})")
+                else:
+                    print(f"  [campaign] event - taking the option that buffs a deck card at ({x},{y})")
+                self.ch.touch(0, x, y); time.sleep(0.05); self.ch.touch(1, x, y)
+                time.sleep(2.0)
+                return True
+        except Exception as e:
+            print(f"  [campaign] event-screen check skipped: {e}")
+        return False
+
     def run_once(self, max_s=200, verbose=True):
+        self._handle_event_screen()
         if self.ensure_lobby() != "battle":
             print("  could not start a battle")
             return None
