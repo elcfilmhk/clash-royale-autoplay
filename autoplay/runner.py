@@ -333,6 +333,18 @@ class Runner:
         """Tap whatever confirm/collect button the current screen has."""
         self.snap("/tmp/nav.png")
         lines = ocr("/tmp/nav.png")
+        from . import meta as _meta
+        # Campaign result screens need a choice BEFORE 確定: a reward box (chest vs gold 375) on a ~30 s clock, and
+        # 「離開這個回合？」 which must be answered 留下 (離開 forfeits the gift token for both sides).
+        _stay = _meta.leave_dialog_target(lines)
+        if _stay:
+            self.d.click(_stay[0], _stay[1]); time.sleep(1.6)
+            self.snap("/tmp/nav.png"); lines = ocr("/tmp/nav.png")
+        _box = _meta.reward_pick_target(lines)
+        if _box:
+            print(f"  [campaign] result reward box at {_box} - picking it before 確定")
+            self.d.click(_box[0], _box[1]); time.sleep(1.2)
+            self.snap("/tmp/nav.png"); lines = ocr("/tmp/nav.png")
         best = None
         for t in lines:
             txt = t["text"].replace(" ", "")

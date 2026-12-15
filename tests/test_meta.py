@@ -96,3 +96,30 @@ def test_card_choice_targets_one_of_the_offered_cards():
 
 def test_card_choice_ignores_other_screens():
     assert meta.card_choice_target([tok("皇室通行券", 0, 0, 100, 40)]) is None
+
+
+def test_reward_pick_finds_the_gold_box_on_the_result_screen():
+    """Real frame 0119: 獎勵 / 對方已選擇，該你囉！ / 375 / 確定 with a 25 s counter."""
+    toks = [tok("獲勝者！", 326, 121, 466, 167),
+            tok("獎勵", 378, 862, 424, 888),
+            tok("對方已選擇，該你囉！", 396, 992, 602, 1023),
+            tok("375", 498, 1062, 552, 1088),
+            tok("確定", 372, 1158, 430, 1190),
+            tok("25", 568, 1230, 604, 1256)]
+    pt = meta.reward_pick_target(toks)
+    assert pt is not None and abs(pt[0] - 525) < 5 and abs(pt[1] - 1075) < 5
+
+
+def test_reward_pick_is_none_on_a_ladder_result():
+    toks = [tok("獲勝者！", 300, 120, 500, 170), tok("確定", 372, 1158, 430, 1190), tok("+30", 560, 400, 640, 440)]
+    assert meta.reward_pick_target(toks) is None
+
+
+def test_leave_dialog_answers_stay():
+    """Real frame 0120: the forfeit dialog pops over the result screen."""
+    toks = [tok("離開這個回合？", 270, 404, 534, 458),
+            tok("你還沒有鎖定選擇。如果現在離開將使回合結", 152, 710, 654, 740),
+            tok("留下", 206, 862, 284, 906),
+            tok("離開", 518, 862, 598, 904)]
+    pt = meta.leave_dialog_target(toks)
+    assert pt is not None and 200 <= pt[0] <= 290, "must answer 留下, never 離開"

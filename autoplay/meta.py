@@ -281,3 +281,30 @@ def card_choice_target(toks):
         return (350, 550)
     left = min(cand, key=lambda t: t["x0"])
     return _center(left)
+
+
+def reward_pick_target(toks):
+    """Result screen: 「獎勵」 offers two boxes (a chest and a gold amount, e.g. 375) and a ~30 s clock.
+
+    Measured 2026-12-15 (frames 0119-0126): the bot tapped 確定 repeatedly without selecting a box, the counter ran down
+    and the game printed 「時間到，沒有禮物代幣」 - the reward pick expired every single match. Tapping 確定 alone leaves
+    the choice unlocked. This returns the centre of the box that shows a number (the gold option), which is the one
+    that can be addressed without reading the chest art.
+    """
+    texts = [t["text"] for t in toks]
+    joined = " ".join(texts)
+    if "獎勵" not in joined and "對方已選擇" not in joined:
+        return None
+    box = next((t for t in toks if t["text"].strip().isdigit() and 100 <= int(t["text"].strip()) <= 5000), None)
+    if box is None:
+        return None
+    return _center(box)
+
+
+def leave_dialog_target(toks):
+    """「離開這個回合？」 pops over the result screen; 離開 forfeits the token, 留下 keeps it. Always tap 留下."""
+    texts = [t["text"] for t in toks]
+    if not any("離開這個回合" in x or "你還沒有鎖定選擇" in x for x in texts):
+        return None
+    stay = next((t for t in toks if "留下" in t["text"]), None)
+    return _center(stay) if stay else None
