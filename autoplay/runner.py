@@ -1528,9 +1528,15 @@ class Runner:
             res = discover_deck([frame], min_margin=0.05)
             for c in res.get("cards") or []:
                 votes[c["name"]] = votes.get(c["name"], 0) + int(c.get("votes") or 1)
-            top = [n for n, _ in sorted(votes.items(), key=lambda kv: -kv[1])[:8]]
+            # Sticky opening names. Run 23 showed the re-rank DELETING cards: read "Executioner · Tombstone ·
+            # Rocket · Princess" then "grew to 8: Executioner · The Log · Mega Minion · Earthquake · Arrows ·
+            # Ice Spirit · Heal Spirit · Electro Wizard" - three of the four opening names gone. A card seen at
+            # battle start is in the deck; only APPEND the names the votes bring in.
+            pinned = [n for n in (getattr(self, "_deck_pinned", None) or []) if isinstance(n, str)]
+            ranked = [n for n, _ in sorted(votes.items(), key=lambda kv: -kv[1]) if n not in pinned]
+            top = (pinned + ranked)[:8]
             cur = list(getattr(self, "campaign_deck", []) or [])
-            if set(top) != set(cur) and (len(top) > len(cur) or not set(cur) <= set(top)):
+            if top and (len(top) > len(cur) or not set(cur) <= set(top)):
                 self.campaign_deck = top
                 self.sen.tpl = build_art_from(self.campaign_deck)
                 print(f"  [campaign] deck grew to {len(self.campaign_deck)}: {' · '.join(self.campaign_deck)}")
@@ -1558,6 +1564,8 @@ class Runner:
             if not names:
                 return
             self.campaign_deck = names
+            self._deck_pinned = list(names)     # the opening read is kept: the vote re-rank must not delete it
+            self._deck_votes = {}               # fresh match, fresh votes
             # Point the HAND READER at these cards. Without this the event chooser knew the dealt deck but
             # senses.Senses still scored the hand against the ladder deck, so every decision stayed LOW-CONF.
             try:
