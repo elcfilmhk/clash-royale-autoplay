@@ -1807,6 +1807,13 @@ class Runner:
             # The ladder loop resets this per match; run_campaign did not, so 'deploys' in the campaign summary was
             # cumulative across matches (run 20: 21, 57, 94, 111, 148, 171 - monotonic, which is how I spotted it).
             self.played_by = {"hand": 0, "elixir": 0, "retried": 0, "gaveup": 0, "unknown": 0, "unaffordable": 0}
+        # The run's LAST result screen is still up when the loop exits, and its reward pick has a ~30 s clock: run 25
+        # ended with '時間到，沒有禮物代幣' on the tablet for exactly this reason. Answer it (and dismiss) once more.
+        try:
+            self._campaign_pick_reward(tries=2)
+            self._campaign_dismiss_result()
+        except Exception as e:
+            print(f"  [campaign] final result cleanup skipped: {e}")
         return results
 
     def run_once(self, max_s=200, verbose=True):
