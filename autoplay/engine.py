@@ -425,10 +425,15 @@ def _decide(state, s) -> Optional[dict]:
         if not any(candidates):
             # Campaign fallback: a defensive building first (it holds a lane and pulls), else the cheapest troop
             # that is not a spell. Spells stay out of a single-target defence entirely.
-            _BUILDINGS = ("Cannon", "Tesla", "Inferno Tower", "Bomb Tower", "X-Bow", "Mortar", "Furnace",
-                          "Goblin Hut", "Barbarian Hut", "Party Hut", "Tombstone", "Elixir Collector", "Goblin Cage")
+            # Only a DEFENSIVE building is a defender. Run 25 defended with Mortar @(300,724) and a spawner hut is
+            # just as bad: their value is attacking a tower, not killing a push. Order: defensive building, then a
+            # troop, then any other building, then cheapest.
+            _DEF_BUILDINGS = ("Cannon", "Tesla", "Inferno Tower", "Bomb Tower", "Furnace")
+            _OTHER_BUILDINGS = ("X-Bow", "Mortar", "Goblin Hut", "Barbarian Hut", "Party Hut", "Tombstone",
+                                "Elixir Collector", "Goblin Cage")
             _pool = [c for c in hand if c and c.get("cost", 99) <= e and c.get("name") not in _SPELLS]
-            _pool.sort(key=lambda c: (0 if c.get("name") in _BUILDINGS else 1, c.get("cost", 99)))
+            _pool.sort(key=lambda c: (0 if c.get("name") in _DEF_BUILDINGS else
+                                      2 if c.get("name") in _OTHER_BUILDINGS else 1, c.get("cost", 99)))
             candidates = _pool[:1]
         # layered defence: a high-HP threat gets two answers, not one
         if getattr(s, "layered_defence", False) and t["w"] >= 40 and e >= s.layer_min_elixir:
