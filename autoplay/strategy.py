@@ -1707,7 +1707,10 @@ CAMPAIGN_OVERRIDES = {
     "cycle_max_y": 600,               # cycle at the bridge so the card applies pressure/gold value
     "opening_seconds": 30.0,
     "defend_only_when_tower_threatened": True,
-    "defend_threat_y": 760,           # a threat below this y is not yet at a tower; keep cycling instead
+    # Evidence (2026-12-15, 14 banner-decided campaign matches): wins defended a median 13 times, losses 6; losses
+    # also ended a median 166 s vs 201 s, i.e. towers fell early. 760 waited until the threat was at the tower.
+    # 640 defends once a push crosses mid-arena, while 520 or higher in its own half is still cycled past.
+    "defend_threat_y": 640,
 }
 
 
