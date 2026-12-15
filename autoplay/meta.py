@@ -104,7 +104,9 @@ def choose_event_detail(toks, deck_en, zh=None, force_choose=False):
             and "選擇隨機事件" not in t["text"] and "跳過選擇" not in t["text"]
             and "下次獲得" not in t["text"] and "最多可跳過" not in t["text"]
             and "剩餘時間" not in t["text"] and "下一張" not in t["text"]
-            and not _is_timer(t["text"])]
+            and not _is_timer(t["text"])
+            # run 21: the round-1 force-choose took "32 6" (a split timer, two digit tokens) as an option title
+            and not re.fullmatch(r"[\d\s:.]+", t["text"] or "")]
     deck_zh = [zh.get(c, "") for c in deck_en]
     deck_zh = [z for z in deck_zh if z and not z.startswith("出戰")]
 
