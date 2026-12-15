@@ -80,7 +80,7 @@ def verbose_unknown(st):
 # without a device attached. "確定" and "繼續" are deliberately NOT markers: they appear mid-match on tip
 # bubbles, the trophy-milestone panel and chest popups, which is how matches were booked as finished at
 # 48-57 s with 6-8 deploys against wins that run the full 141-174 s.
-END_MARKERS = ("對戰結束", "再來一局", "再來一場", "平局")
+END_MARKERS = ("對戰結束", "再來一局", "再來一場", "平局", "對方已離開")
 WEAK_MARKERS = ("勝利", "失敗")
 BATTLE_HUD = "剩餘時間"
 
