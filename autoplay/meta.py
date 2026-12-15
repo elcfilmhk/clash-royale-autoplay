@@ -305,8 +305,13 @@ def card_choice_target(toks):
     # the two options sit side by side in the middle of the screen, between the 選擇 header and the countdown
     header = next((t for t in toks if "選擇您卡牌" in t["text"]), None)
     top = header["y1"] if header else 0
-    cand = [t for t in toks if t["y0"] > top and t["y0"] < 900 and (t["x1"] - t["x0"]) < 400
-            and "秒" not in t["text"] and "離對戰" not in t["text"] and "還有" not in t["text"]]
+    # Run 18 tapped (210, 824) six times per draft and the draft simply expired - 824 is the countdown/label strip, not
+    # a card. The two options live in the mid-screen band (frame 0135: Electro Wizard ~(350,550), Mega Knight ~(650,550)),
+    # so only tokens inside that band count; otherwise fall back to the measured left-option centre.
+    cand = [t for t in toks if t["y0"] > max(top, 380) and t["y0"] < 720 and (t["y1"] - t["y0"]) < 200
+            and (t["x1"] - t["x0"]) < 400
+            and "秒" not in t["text"] and "離對戰" not in t["text"] and "還有" not in t["text"]
+            and "選擇" not in t["text"]]
     if not cand:
         return (350, 550)
     left = min(cand, key=lambda t: t["x0"])
