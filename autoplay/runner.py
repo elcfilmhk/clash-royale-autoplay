@@ -1527,21 +1527,33 @@ class Runner:
         gone). Earlier versions tapped once and assumed the rest would happen, giving 'could not reach a battle' while
         the tablet sat on the mode list. Each iteration re-reads the screen and performs the single action that applies.
         """
+        picked = getattr(self, "_campaign_mode_picked", False)
         for _ in range(tries):
             toks, _ = self._ocr_screen("runs/campaign_lobby.png")
             texts = [t["text"] for t in toks]
             if meta_mod.screen_state(texts) == "event":
                 self._handle_event_screen(toks=toks)
                 return True
+            # Once 選卡混沌試煉 has been chosen the lobby looks exactly as before (icon + timer), so re-detecting the
+            # entry would loop icon -> list -> icon forever. After the pick, the next action is 對戰.
+            if picked:
+                if self.tap_label("對戰", "戰鬥"):
+                    time.sleep(2.0)
+                    continue
+                time.sleep(0.8)
+                continue
             pos = meta_mod.campaign_entry_target(toks)
             if pos:
                 print(f"  [campaign] entry tap at {pos}")
                 self._campaign_tap(pos, wait=2.0)
+                if pos[1] > 850 and pos[0] < 400:
+                    picked = True          # tapped the 選卡混沌試煉 row in the mode list
                 continue
             if self.tap_label("對戰", "戰鬥"):
                 time.sleep(2.0)
                 continue
             time.sleep(0.8)
+        self._campaign_mode_picked = True
         return False
 
     def _campaign_dismiss_result(self, toks=None):
@@ -1598,6 +1610,7 @@ class Runner:
     def run_campaign(self, max_matches=10, max_s=200, verbose=True):
         """Campaign loop: lobby entry -> draft (fast) -> stage header/countdown -> battle -> result -> next stage."""
         results = []
+        self._campaign_mode_picked = False       # each run re-selects the mode from scratch
         self._campaign_enter()
         for _ in range(max_matches):
             if not self._campaign_wait_battle():
