@@ -1672,6 +1672,12 @@ class Runner:
                 self._campaign_tap((400, 700), wait=1.5)
                 n += 1
                 continue
+            # Reward card mid-reveal (金幣 X500): OCR yields one or two tokens only and nothing to press.
+            if len(texts) <= 3 and re.search(r"[Xx×]\s?\d", " ".join(texts)):
+                print("  [campaign] reward card - tapping the centre to advance")
+                self._campaign_tap((400, 700), wait=1.5)
+                n += 1
+                continue
             if not texts:
                 print("  [campaign] unreadable screen (reward reveal?) - tapping the centre to advance")
                 self._campaign_tap((400, 700), wait=1.5)
