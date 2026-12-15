@@ -1631,6 +1631,19 @@ class Runner:
                 time.sleep(0.35)          # stage header / countdown: wait for the battle to load
                 n += 1
                 continue
+            # Unknown screen with almost no readable text: the campaign opens a chest / reward reveal animation
+            # (OCR returns nothing at all). It only advances when tapped, so a passive wait here ends in
+            # 'could not reach a battle' - which is exactly what stopped the run after the first win.
+            if "點擊打開" in " ".join(texts):
+                print("  [campaign] chest/reward reveal - tapping 點擊打開")
+                self._campaign_tap((400, 700), wait=1.5)
+                n += 1
+                continue
+            if not texts:
+                print("  [campaign] unreadable screen (reward reveal?) - tapping the centre to advance")
+                self._campaign_tap((400, 700), wait=1.5)
+                n += 1
+                continue
             time.sleep(0.5)
             n += 1
         return self._in_battle(self.sen.read(self.snap()))
