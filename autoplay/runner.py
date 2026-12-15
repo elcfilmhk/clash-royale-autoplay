@@ -1153,6 +1153,22 @@ class Runner:
             self._sense_n = _n
             if verbose and _n % 30 == 0:
                 print(sense_line(st, _n))
+            # Result-screen probe. The result screen still yields a readable elixir value, so the unreadable-frame
+            # guard never fires and the loop keeps 'playing' a screen that is over - measured in run 26: decisions
+            # stopped at t=172.5 s but the match ran to the 200 s cap, by which time the reward pick's 30 s clock had
+            # expired (tokens=0 on that row). OCR every 10th frame (~4 s) and stop as soon as the end markers show.
+            if _n % 10 == 0:
+                try:
+                    _p = "/tmp/cra_probe.png"
+                    Image.fromarray(frame).save(_p)
+                    _toks = [t["text"] for t in ocr(_p)]
+                    _j = " ".join(_toks)
+                    if is_result_screen(_toks) and BATTLE_HUD not in _j:
+                        if verbose:
+                            print(f"  [campaign] result screen at t={time.time()-t0:.0f}s - ending the match now")
+                        break
+                except Exception:
+                    pass
             # Tower timeline, DEBOUNCED, and owned by ONE match (see autoplay/tower_timeline.py). The dict this
             # used to be lived on the Runner, which survives a whole block, so match 1's closing counts became
             # every later match's baseline: block 58 logged tower events in 1 of 48 matches.
