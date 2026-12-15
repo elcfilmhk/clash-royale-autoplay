@@ -12,9 +12,13 @@ of always skipping), and never let a claim path reach a purchase button.
 """
 import json
 import os
+import re
 
 # Any of these on screen means a purchase flow is reachable - never tap while one is present.
 PURCHASE_TOKENS = ("購買", "特惠", "解鎖", "HK$", "Google Play", "支持內容創作者", "升級！", "立即升級")
+
+# The lobby entry points into campaign (Chaos Trials / daily bonus).
+CAMPAIGN_LOBBY_TOKENS = ("每日額外獎勵", "混沌試煉")
 
 REWARD_TOKENS = ("領取", "領取獎勵", "免費", "開啟寶箱", "開啟", "收取")
 DISMISS_TOKENS = ("確定", "繼續", "關閉", "再來一場", "取消")
@@ -70,17 +74,16 @@ def _blocks(tokens, gap=60):
     return out
 
 
-def choose_event(toks, deck_en, zh=None):
-    """Pick a campaign event option, or skip when nothing buffs the deck.
+def choose_event_detail(toks, deck_en, zh=None):
+    """Like choose_event, but also names the option taken so a match row can log it.
 
-    Options are vertical blocks (title + two description lines each); 跳過選擇 is the bottom block. An option whose
-    text mentions one of the deck's Chinese card names wins; two or none matching -> skip, because a skip token is
-    cheaper than a modifier on a card we never draw.
+    Returns {"kind": "choose"|"skip"|None, "x": int, "y": int, "option": <title text>|"skip"|None}.
     """
     zh = zh or zh_map()
     texts = [t["text"] for t in toks]
+    none = {"kind": None, "x": 0, "y": 0, "option": None}
     if not any("選擇隨機事件" in x or "跳過選擇" in x for x in texts):
-        return None, 0, 0
+        return none
 
     skip_tok = next((t for t in toks if "跳過選擇" in t["text"]), None)
     skip_y = skip_tok["y0"] if skip_tok else 10 ** 6
@@ -104,10 +107,143 @@ def choose_event(toks, deck_en, zh=None):
     best, best_hits = (winners[0], 1) if len(winners) == 1 else (None, 0)
     if best is not None and best_hits == 1:
         title = max(best, key=lambda t: (t["y1"] - t["y0"], t["x1"] - t["x0"]))
-        return "choose", *_center(title)
+        label = min(best, key=lambda t: t["y0"])["text"]
+        x, y = _center(title)
+        return {"kind": "choose", "x": x, "y": y, "option": label}
     if skip_tok is not None:
-        return "skip", *_center(skip_tok)
-    return None, 0, 0
+        x, y = _center(skip_tok)
+        return {"kind": "skip", "x": x, "y": y, "option": "skip"}
+    return none
+
+
+def choose_event(toks, deck_en, zh=None):
+    """Pick a campaign event option, or skip when nothing buffs the deck.
+
+    Options are vertical blocks (title + two description lines each); 跳過選擇 is the bottom block. An option whose
+    text mentions one of the deck's Chinese card names wins; two or none matching -> skip, because a skip token is
+    cheaper than a modifier on a card we never draw.
+    """
+    d = choose_event_detail(toks, deck_en, zh=zh)
+    return d["kind"], d["x"], d["y"]
+
+
+# --- campaign screen helpers -------------------------------------------------------------------
+
+_STAGE_RES = (
+    re.compile(r"第\s*(\d+)\s*關"),
+    re.compile(r"關卡\s*(\d+)"),
+    re.compile(r"STAGE\s*(\d+)", re.I),
+    re.compile(r"第\s*(\d+)\s*階段"),
+)
+
+
+def is_campaign_lobby(texts):
+    """The lobby advertises campaign as 每日額外獎勵 / 混沌試煉."""
+    joined = " ".join(texts)
+    return any(t in joined for t in CAMPAIGN_LOBBY_TOKENS)
+
+
+def campaign_entry_target(toks):
+    """Centre of the campaign entry button in the lobby, or None."""
+    for t in toks:
+        if any(w in t["text"] for w in CAMPAIGN_LOBBY_TOKENS):
+            return _center(t)
+    return None
+
+
+def campaign_stage(texts):
+    """Stage number from the campaign stage header (`第 3 關`, `關卡 3`, `STAGE 3`), or None."""
+    joined = " ".join(texts)
+    for pat in _STAGE_RES:
+        m = pat.search(joined)
+        if m:
+            return int(m.group(1))
+    return None
+
+
+def is_countdown(texts):
+    """True when the screen shows a countdown / timer (e.g. `D:44`, `0:03`, `3`, `倒數`)."""
+    for t in texts:
+        s = (t or "").strip()
+        if "倒數" in s:
+            return True
+        if re.search(r"^(?:D:)?\d{1,2}:\d{2}$", s) or re.search(r"^D:\d{1,2}$", s):
+            return True
+        if re.search(r"^\d{1,2}$", s):
+            return True
+    return False
+
+
+_TOKEN_RES = (
+    re.compile(r"禮物代幣\D{0,6}(\d+)"),
+    re.compile(r"(\d+)\s*(?:個|枚)?\s*禮物代幣"),
+    re.compile(r"額外獎勵\D{0,4}(\d+)\s*(?:個|枚)?代幣"),
+    re.compile(r"(?:禮物)?代幣\s*[xX×]\s*(\d+)"),
+)
+
+
+def tokens_from_result(texts):
+    """Gift tokens paid by a campaign result screen: int (0 when the screen says none), or None if unstated."""
+    joined = " ".join(texts)
+    if "沒有禮物代幣" in joined or "沒有代幣" in joined:
+        return 0
+    for t in texts:
+        if "禮物代幣" in t:
+            m = re.search(r"(\d+)", t)
+            if m:
+                return int(m.group(1))
+    for pat in _TOKEN_RES:
+        m = pat.search(joined)
+        if m:
+            return int(m.group(1))
+    return None
+
+
+# --- fast OCR cache ----------------------------------------------------------------------------
+# The draft pick timer is ~2 s, and a full OCR pass costs ~600-900 ms on the tablet. The screen does not change
+# between two frames of the same draft, so a cheap downscaled signature lets the picker reuse the previous OCR
+# tokens and tap immediately instead of paying OCR on every poll.
+
+def frame_signature(frame, gw=24, gh=12):
+    """Small quantized luminance signature of a frame (numpy array), cheap enough per poll."""
+    try:
+        import numpy as np
+        a = np.asarray(frame)
+        if a.ndim == 3:
+            a = a[:, :, :3].astype(np.uint32)
+            lum = (a[:, :, 0] * 299 + a[:, :, 1] * 587 + a[:, :, 2] * 114) // 1000
+        else:
+            lum = a.astype(np.uint32)
+        h, w = lum.shape[:2]
+        ys = np.linspace(0, h - 1, gh).astype(int)
+        xs = np.linspace(0, w - 1, gw).astype(int)
+        return (lum[np.ix_(ys, xs)] >> 3).astype(np.uint8).tobytes()
+    except Exception:
+        return repr(frame).encode()[:2048]
+
+
+class TokenCache:
+    """OCR only when the frame signature changes; reuse the tokens on an unchanged screen."""
+
+    def __init__(self):
+        self.sig = None
+        self.last = None
+        self.ocr_calls = 0
+        self.hits = 0
+
+    def tokens(self, frame, ocr_fn):
+        sig = frame_signature(frame)
+        if self.sig == sig and self.last is not None:
+            self.hits += 1
+            return self.last
+        self.last = ocr_fn()
+        self.sig = sig
+        self.ocr_calls += 1
+        return self.last
+
+    def invalidate(self):
+        self.sig = None
+        self.last = None
 
 
 def safe_claim_target(toks):

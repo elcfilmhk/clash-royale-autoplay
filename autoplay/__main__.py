@@ -12,6 +12,9 @@ def main(argv=None):
     ap.add_argument("--matches", type=int, default=1, help="target consecutive wins")
     ap.add_argument("--max-seconds", type=int, default=200, help="per-match cap")
     ap.add_argument("--max-matches", type=int, default=5)
+    ap.add_argument("--mode", default=os.environ.get("CRA_MODE", "ladder"),
+                    choices=["ladder", "campaign"],
+                    help="ladder (crowns) or campaign (Chaos Trials, gold objective)")
     ap.add_argument("--quiet", action="store_true")
     # Decision-panel guard: this bot plays RANKED matches, which Supercell's ToS forbids, and the
     # project is deliberately not runnable unattended. There is no cron/scheduled entry point; a human
@@ -30,18 +33,23 @@ def main(argv=None):
     # Runner imports cards at module import time. Import it only after --deck sets CRA_DECK, or the process
     # builds its card positions and printed deck name from the default selector.
     from .runner import Runner
-    r = Runner(version=a.version)
-    print(f"strategy v{r.strategy.version} ({r.strategy.name})")
+    r = Runner(version=a.version, mode=a.mode)
+    print(f"strategy v{r.strategy.version} ({r.strategy.name})  mode={r.mode}")
     try:
         from .cards import DECK_NAME, DECK
         print(f"deck {DECK_NAME}: " + " · ".join(c[0] for c in DECK))
     except Exception:
         pass
-    res = r.run_series(n=a.matches, max_s=a.max_seconds, max_matches=a.max_matches)
+    if r.mode == "campaign":
+        res = r.run_campaign(max_matches=a.max_matches, max_s=a.max_seconds)
+    else:
+        res = r.run_series(n=a.matches, max_s=a.max_seconds, max_matches=a.max_matches)
     print("\nsummary:")
     for x in res:
-        print(f"  {x['verdict']:<5} deploys={x['deploys']:<3} defends={x['defends']:<3} "
-              f"gold ours={x['gold_bottom']} theirs={x['gold_top']}")
+        gout = x.get('gold_bottom', x.get('gold_ours'))
+        gthe = x.get('gold_top', x.get('gold_theirs'))
+        print(f"  {x['verdict']:<5} deploys={x.get('deploys', 0):<3} defends={x.get('defends', 0):<3} "
+              f"gold ours={gout} theirs={gthe}")
     return 0
 
 

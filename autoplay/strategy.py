@@ -68,6 +68,9 @@ class Strategy:
     counterpush: bool = False
     support_gap: int = 90               # how far behind an advancing unit the support is placed
     defensive_posture: bool = False      # opt-in: suppress attack modes when a tower is below 75%
+    defend_only_when_tower_threatened: bool = False  # campaign: ignore threats that are still far from a tower
+    defend_threat_y: int = 760           # with the gate above: threat y >= this counts as threatening a tower
+    push_enabled: bool = True            # campaign: off -> every play is a cycle/defence, no win-condition ladder push
     defence_max_cost: int = 4            # never spend a 5+ elixir card (the win condition) on defence
     rush_enabled: bool = False            # attack hard when the opponent is provably out of elixir
     rush_when_their_elixir_below: float = 3.0
@@ -1679,3 +1682,51 @@ V1100.spawner_card = "Goblin Hut"
 V1100.spawner_interval = 18.0
 V1100.spawner_target = (330, 760)
 REGISTRY["11.0"] = V1100
+
+
+# --- campaign: gold objective, not crowns ------------------------------------------------------
+# 混沌試煉 / 每日額外獎勵 scores GOLD (ours vs theirs), with no towers to race and no trophies. The ladder profile
+# builds elixir into a win-condition push, which is why the campaign losses read 32-37 deploys and 1,708 vs 1,963 /
+# 4,639 vs 14,711 gold. The campaign profile instead keeps a cheap cycle going (low cycle_at, no hold-for-wincon),
+# turns the ladder win-condition push and spawner clock OFF, and answers only threats already close enough to a
+# princess tower to cost us gold. It is a COPY of whichever ladder version is loaded, so CRA_MODE=ladder never
+# changes and the ladder registry entries above stay untouched.
+CAMPAIGN_OVERRIDES = {
+    "win_condition": "cycle",
+    "hold_for_wincon": False,
+    "push_enabled": False,
+    "counterpush": False,
+    "spawner_card": "",
+    "spawner_interval": 0.0,
+    "attack_floor_enabled": False,
+    "bridge_push_at": 0.0,
+    "one_crown_hold": False,
+    "cycle_at": 4.0,                  # spend the cheap card as soon as the bar refills, not at 9.5
+    "cycle_min_gap": 1.0,
+    "cycle_min_elixir": 0.0,
+    "cycle_max_y": 600,               # cycle at the bridge so the card applies pressure/gold value
+    "opening_seconds": 30.0,
+    "defend_only_when_tower_threatened": True,
+    "defend_threat_y": 760,           # a threat below this y is not yet at a tower; keep cycling instead
+}
+
+
+def campaign_profile(version="9.12"):
+    """Return a campaign (gold-objective) copy of a ladder strategy. Never mutates the ladder instance."""
+    base = get(version)
+    s = Strategy(**{k: v for k, v in vars(base).items() if not k.startswith("_")})
+    s.version = f"{base.version}-campaign"
+    s.name = "campaign-" + base.name
+    s.notes = ("campaign (gold objective) copy of " + base.name +
+               ": cheap elixir cycle, no ladder win-condition push, defence only for threats near a tower.")
+    for k, v in CAMPAIGN_OVERRIDES.items():
+        setattr(s, k, v)
+    return s
+
+
+def for_mode(version="9.12", mode="ladder"):
+    """Strategy for a mode. ladder (default) returns the ladder registry entry untouched; campaign a gold copy."""
+    m = (mode or "ladder").strip().lower()
+    if m == "campaign":
+        return campaign_profile(version)
+    return get(version)
