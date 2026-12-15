@@ -140,7 +140,8 @@ def _low_confidence_cycle(state, s, playable):
     if not playable:
         return None
     _spells = ("Arrows", "Fireball", "Rocket", "Zap", "Lightning", "Poison", "Freeze", "Mirror", "Tornado",
-               "Earthquake", "Snowball", "Giant Snowball", "Barbarian Barrel", "The Log", "Royal Delivery")
+               "Earthquake", "Snowball", "Giant Snowball", "Barbarian Barrel", "The Log", "Royal Delivery",
+               "Rage", "Clone", "Graveyard", "Party Rocket", "Heal Spirit", "Skeleton Barrel")
     playable = [h for h in playable if h.get("name") not in _spells]
     if not playable:
         return None

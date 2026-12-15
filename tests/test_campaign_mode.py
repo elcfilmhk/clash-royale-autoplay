@@ -314,3 +314,10 @@ def test_campaign_defence_uses_a_dealt_troop_not_a_spell():
     d = decide(_state(elixir=5.0, threats=near, hand=hand), camp)
     assert d is not None and d["reason"].startswith("DEFEND"), d
     assert d["card"]["name"] != "Rage", d
+
+
+def test_campaign_profile_lowers_the_ambiguity_bar_to_the_measured_margin():
+    """docs/CAMPAIGN-READER.md: margin >=0.05 is 1.00 precise, so the ladder bar (0.12) just forced LOW-CONF."""
+    camp = strategy.for_mode("9.12", "campaign")
+    assert camp.amb_margin == 0.05
+    assert camp.hand_gap_floor == 0.05
