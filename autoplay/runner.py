@@ -1664,6 +1664,7 @@ class Runner:
         """Advance stage header / countdown / draft / result screens until a real battle frame is visible."""
         t0 = time.time()
         n = 0
+        self._purchase_backs = 0
         while n < tries and (time.time() - t0) < max_s:
             img = self.snap("runs/campaign_screen.png")
             st = self.sen.read(img)
@@ -1683,8 +1684,19 @@ class Runner:
                 if "對戰" in " ".join(texts):
                     state = "lobby"
                 else:
-                    print("  [campaign] purchase screen in the way - refusing to tap")
-                    return False
+                    # An offer panel after a match ends the run early ('purchase screen in the way', run 24). Press
+                    # the BACK key instead of tapping: back can never buy anything, and the loop re-reads the
+                    # screen next iteration (bounded, so a stuck panel still gives up eventually).
+                    _backs = getattr(self, "_purchase_backs", 0) + 1
+                    self._purchase_backs = _backs
+                    if _backs > 3:
+                        print("  [campaign] purchase screen in the way - refusing to tap")
+                        return False
+                    print("  [campaign] offer panel in the way - pressing BACK (never tapping a purchase button)")
+                    subprocess.run(["adb", "-s", SERIAL, "shell", "input", "keyevent", "4"], capture_output=True)
+                    time.sleep(1.0)
+                    n += 1
+                    continue
             if state == "card_choice":
                 # 選擇您卡牌 - two cards offered on a ~20 s clock. It was not handled here (only inside
                 # _handle_event_screen), so the draft expired and the match started on a fallback deck.
