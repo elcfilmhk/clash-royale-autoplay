@@ -55,6 +55,7 @@ from PIL import Image
 import uiautomator2 as u2
 
 from . import engine, strategy as strat_mod
+from . import meta as meta_mod
 from .opponent import OpponentModel
 from .tower_timeline import TowerTimeline
 from .opp_tier import our_trophies_from_lines
@@ -120,8 +121,13 @@ def sense_line(st, n):
 class Runner:
     DISMISS = ("確定", "繼續", "領取", "收集", "下一步", "關閉", "稍後", "OK")
 
-    def __init__(self, version="v3", serial=SERIAL):
-        self.strategy = strat_mod.get(version)
+    def __init__(self, version="v3", serial=SERIAL, mode=None):
+        # CRA_MODE=campaign selects the gold-objective strategy profile; ladder (default) is untouched.
+        self.mode = (mode or os.environ.get("CRA_MODE") or "ladder").strip().lower()
+        self.strategy = strat_mod.for_mode(version, self.mode)
+        self.stage = None
+        self._last_event_choice = None
+        self._ocr_cache = meta_mod.TokenCache()
         self.d = u2.connect(serial)
         self.ch = FastChannel(serial)
         self.ch.connect()
@@ -1409,33 +1415,176 @@ class Runner:
             print(f"  recorded: {', '.join(out)}")
         return out
 
-    def _handle_event_screen(self, tries=3):
+    def _ocr_screen(self, path="runs/campaign_screen.png"):
+        """Snapshot + OCR through the frame-signature cache.
+
+        The draft pick timer is then not on the OCR critical path: an unchanged screen reuses the previous tokens
+        and choose_event runs in pure Python (~microseconds), so the tap goes out on the first poll.
+        """
+        img = self.snap(path)
+        toks = self._ocr_cache.tokens(img, lambda: ocr(path))
+        return toks, img
+
+    def _handle_event_screen(self, tries=3, toks=None):
         """Campaign mode inserts a '選擇隨機事件' draft between battles - pick by deck, skip when nothing fits.
 
-        Decision lives in autoplay.meta.choose_event (tested): an option that buffs a card in the current deck beats a
-        skip token; nothing matching, or both matching, means skip. Purchase tokens on screen abort immediately - this
-        screen sits right next to the pass/shop UI.
+        Decision lives in autoplay.meta.choose_event_detail (tested): an option that buffs a card in the current
+        deck beats a skip token; nothing matching, or both matching, means skip. Purchase tokens on screen abort
+        immediately - this screen sits right next to the pass/shop UI. Tokens are cached by frame signature so a
+        re-polled draft screen does not pay OCR again.
         """
         try:
-            from . import meta as _meta
             from .cards import DECK
             deck = [n for n, _, _, _ in DECK]
-            for _ in range(tries):
-                self.snap("runs/event_probe.png")
-                toks = ocr("runs/event_probe.png")
-                kind, x, y = _meta.choose_event(toks, deck)
+            for i in range(tries):
+                cur = toks if (i == 0 and toks is not None) else None
+                if cur is None:
+                    cur, _ = self._ocr_screen("runs/event_probe.png")
+                detail = meta_mod.choose_event_detail(cur, deck)
+                kind = detail.get("kind")
                 if kind is None:
                     return False
+                x, y = detail["x"], detail["y"]
+                self._last_event_choice = detail.get("option")
                 if kind == "skip":
                     print(f"  [campaign] event - neither option fits the deck, tapping 跳過選擇 at ({x},{y})")
                 else:
-                    print(f"  [campaign] event - taking the option that buffs a deck card at ({x},{y})")
+                    print(f"  [campaign] event - taking {detail.get('option')} at ({x},{y})")
                 self.ch.touch(0, x, y); time.sleep(0.05); self.ch.touch(1, x, y)
-                time.sleep(2.0)
+                self._ocr_cache.invalidate()
+                time.sleep(0.5)
                 return True
         except Exception as e:
             print(f"  [campaign] event-screen check skipped: {e}")
         return False
+
+    def _campaign_tap(self, pos, wait=1.2):
+        x, y = pos
+        self.ch.touch(0, x, y); time.sleep(0.05); self.ch.touch(1, x, y)
+        self._ocr_cache.invalidate()
+        time.sleep(wait)
+
+    def _campaign_enter(self, tries=4):
+        """From the lobby, open the campaign entry (每日額外獎勵 / 混沌試煉)."""
+        for _ in range(tries):
+            toks, _ = self._ocr_screen("runs/campaign_lobby.png")
+            texts = [t["text"] for t in toks]
+            if meta_mod.screen_state(texts) == "event":
+                self._handle_event_screen(toks=toks)
+                return True
+            pos = meta_mod.campaign_entry_target(toks)
+            if pos and meta_mod.is_campaign_lobby(texts):
+                print(f"  [campaign] opening the trial entry at {pos}")
+                self._campaign_tap(pos, wait=2.0)
+                return True
+            time.sleep(0.8)
+        return False
+
+    def _campaign_dismiss_result(self, toks=None):
+        """Dismiss a campaign result screen through the purchase-safe target, never a blind tap."""
+        if toks is None:
+            toks, _ = self._ocr_screen("runs/campaign_result.png")
+        target = meta_mod.safe_claim_target(toks)
+        if target:
+            self._campaign_tap(target, wait=1.6)
+            return True
+        self.dismiss()
+        return False
+
+    def _campaign_wait_battle(self, tries=40, max_s=70):
+        """Advance stage header / countdown / draft / result screens until a real battle frame is visible."""
+        t0 = time.time()
+        n = 0
+        while n < tries and (time.time() - t0) < max_s:
+            img = self.snap("runs/campaign_screen.png")
+            st = self.sen.read(img)
+            if self._in_battle(st):
+                return True
+            toks = self._ocr_cache.tokens(img, lambda: ocr("runs/campaign_screen.png"))
+            texts = [t["text"] for t in toks]
+            stage = meta_mod.campaign_stage(texts)
+            if stage is not None and stage != self.stage:
+                self.stage = stage
+                print(f"  [campaign] stage {stage}")
+            state = meta_mod.screen_state(texts)
+            if state == "purchase":
+                print("  [campaign] purchase screen in the way - refusing to tap")
+                return False
+            if state == "event":
+                self._handle_event_screen(toks=toks)
+                n += 1
+                continue
+            if state == "result":
+                self._campaign_dismiss_result(toks)
+                n += 1
+                continue
+            if meta_mod.is_campaign_lobby(texts):
+                self._campaign_enter(tries=1)
+                n += 1
+                continue
+            if stage is not None or meta_mod.is_countdown(texts):
+                time.sleep(0.35)          # stage header / countdown: wait for the battle to load
+                n += 1
+                continue
+            time.sleep(0.5)
+            n += 1
+        return self._in_battle(self.sen.read(self.snap()))
+
+    def run_campaign(self, max_matches=10, max_s=200, verbose=True):
+        """Campaign loop: lobby entry -> draft (fast) -> stage header/countdown -> battle -> result -> next stage."""
+        results = []
+        self._campaign_enter()
+        for _ in range(max_matches):
+            if not self._campaign_wait_battle():
+                print("  [campaign] could not reach a battle")
+                break
+            tag = time.strftime("%H%M%S")
+            recording = os.environ.get("CRA_RECORD") == "1"
+            if recording:
+                self._record_start(tag)
+            _t0 = time.time()
+            self.play_match(max_s, verbose)
+            dur = time.time() - _t0
+            if recording:
+                self._record_stop(tag)
+            res = None
+            for _ in range(12):
+                time.sleep(2.0)
+                r, img = self.read_result()
+                if r:
+                    res = r
+                    break
+            if not res:
+                print("  [campaign] no result detected; retrying")
+                continue
+            res["strategy"] = self.strategy.version
+            res["deploys"] = self.deploys
+            res["defends"] = self.defends
+            res["duration_s"] = round(dur, 1)
+            row = build_campaign_row(res, self.stage, self._last_event_choice)
+            _append_jsonl(RESULT_LOG, row)
+            print(campaign_log_line(row))
+            results.append(row)
+            self._campaign_dismiss_result()
+            self._last_event_choice = None
+            self.deploys = self.defends = 0
+            self.deploy_attempts = 0
+            self.deploy_rejections = {"card_rest": 0, "slot_rest": 0, "learned_floor": 0,
+                                      "slot_floor": 0, "affordability_margin": 0,
+                                      "selection_failed": 0}
+            self.low_conf_decisions = 0
+            self._slot_need.clear()
+            self._slot_rest.clear()
+            self.elix_gen = self.elix_spent = self.elix_leak = 0.0
+            self._elix_last = None
+            self._elix_t = None
+            self._pending = None
+            self._pre_elixir = None
+            self._slot_used = {}
+            self._slot_failed = {}
+            self._card_rest = {}
+            self._fails = {}
+        return results
 
     def run_once(self, max_s=200, verbose=True):
         self._handle_event_screen()
@@ -1596,3 +1745,43 @@ def _append_jsonl(path, obj):
     os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
     with open(path, "a") as f:
         f.write(json.dumps(obj, ensure_ascii=False) + "\n")
+
+
+# --- campaign (Chaos Trials) match logging -----------------------------------------------------
+# The campaign scores gold, pays gift tokens and inserts a draft between battles. A campaign row therefore
+# carries fields the ladder row has no place for: the stage number, gold ours/theirs, tokens paid and the
+# event option taken. The same row is appended to runs/results.jsonl and printed as one `CAMPAIGN:` line so the
+# daily .out log picks it up as well.
+
+def build_campaign_row(res, stage, event_choice, build=None, ts=None):
+    """Pure row builder for one campaign match (tested without a device)."""
+    toks = res.get("tokens")
+    texts = [t.get("text") if isinstance(t, dict) else t for t in toks] if isinstance(toks, list) else []
+    paid = res.get("tokens_paid")
+    if paid is None:
+        paid = meta_mod.tokens_from_result(texts)
+    gold_ours = res.get("gold_ours", res.get("gold_bottom"))
+    gold_theirs = res.get("gold_theirs", res.get("gold_top"))
+    return {
+        "mode": "campaign",
+        "stage": stage,
+        "verdict": res.get("verdict"),
+        "basis": res.get("basis"),
+        "gold_ours": gold_ours,
+        "gold_theirs": gold_theirs,
+        "tokens": paid,
+        "event_choice": event_choice if event_choice is not None else "none",
+        "deploys": res.get("deploys"),
+        "defends": res.get("defends"),
+        "duration_s": res.get("duration_s"),
+        "strategy": res.get("strategy"),
+        "build": build if build is not None else BUILD,
+        "ts": ts or time.strftime("%Y-%m-%dT%H:%M:%S"),
+    }
+
+
+def campaign_log_line(row):
+    """One parseable line per campaign match for the day log."""
+    return (f"  CAMPAIGN: stage={row.get('stage')} gold ours={row.get('gold_ours')} "
+            f"theirs={row.get('gold_theirs')} tokens={row.get('tokens')} "
+            f"event={row.get('event_choice')} verdict={row.get('verdict')}")

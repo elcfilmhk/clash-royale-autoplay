@@ -348,7 +348,16 @@ def _decide(state, s) -> Optional[dict]:
                     "target": (clear_of_towers(_fx), max(getattr(s, "river_y", 520) - 40, min(700, _fy + 90))),
                     "reason": f"COMBO {_sup['name']} over minor threat (danger {_danger})"}
 
-    if threats and getattr(s, "defence_enabled", True):
+    # Campaign (gold): a stray unit still walking up the lane is not yet a tower threat - keep cycling instead.
+    # With the gate off (ladder default) nothing about this block changes.
+    _skip_defence = False
+    if getattr(s, "defend_only_when_tower_threatened", False) and threats:
+        _near = [u for u in threats if float(u.get("y", 0)) >= float(getattr(s, "defend_threat_y", 760))]
+        if _near:
+            threats = _near
+        else:
+            _skip_defence = True
+    if threats and not _skip_defence and getattr(s, "defence_enabled", True):
         # Pick the DANGEROUS lane, not the first unit in the list. With seven units massing on one
         # side and one poke on the other, threats[0] could be the single poke, so the bot answered
         # the wrong lane while the real push walked in - observed in a recorded match (8 enemy units,
@@ -539,7 +548,7 @@ def _decide(state, s) -> Optional[dict]:
     _sup_cost = min((c.get("cost") or 99) for c in _sup_hand) if _sup_hand else 0
     _support_ready = ((not getattr(s, "push_needs_support_elixir", False)) or (not _sup_hand)
                       or e >= 5.0 + _sup_cost - 0.5)      # Giant + the cheapest card that can follow it
-    if (giant and push_ok and e >= _giant_min and _support_ready
+    if (getattr(s, "push_enabled", True) and giant and push_ok and e >= _giant_min and _support_ready
             and len(gate_units) <= s.giant_max_enemy_units):
         # Apply the corpus depth unconditionally. It used to sit inside the lane_targeting branch, which only
         # runs when both enemy towers are visible AND unequal, so in practice every push used the dataclass
