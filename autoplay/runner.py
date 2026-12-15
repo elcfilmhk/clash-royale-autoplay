@@ -1536,6 +1536,8 @@ class Runner:
             ranked = [n for n, _ in sorted(votes.items(), key=lambda kv: -kv[1]) if n not in pinned]
             top = (pinned + ranked)[:8]
             cur = list(getattr(self, "campaign_deck", []) or [])
+            if len(cur) >= 8:
+                return                      # a deck is 8 cards: once full, stop churning the templates
             if top and (len(top) > len(cur) or not set(cur) <= set(top)):
                 self.campaign_deck = top
                 self.sen.tpl = build_art_from(self.campaign_deck)
