@@ -1209,6 +1209,8 @@ class Runner:
             if st.get("elixir") is not None and self._battle_t0 is None:
                 self._battle_t0 = time.time()
             self._verify_pending(st)
+            if getattr(self, "mode", "ladder") == "campaign":
+                self._campaign_probe_deck(frame)
             # Elixir rate changes with match time: 1x for the first 3 minutes, 2x in overtime, 3x in sudden
             # death. The bot has to know which clock it is on, otherwise it cycles at a 1x cadence while the
             # opponent is generating double, which is how a 4,700-conceded loss still shows 0 damage dealt.
@@ -1500,6 +1502,31 @@ class Runner:
         except Exception as e:
             print(f"  [campaign] event-screen check skipped: {e}")
         return False
+
+    def _campaign_probe_deck(self, frame, every=25):
+        """Re-run deck discovery mid-match so the set grows past the first 3-4 cards.
+
+        At battle start only ~4 distinct cards have been seen (the hand + preview); the rest appear as cards cycle.
+        Each probe unions confident names into self.campaign_deck and rebuilds templates when the set grows, so the
+        reader is not left identifying 8 cards with 4 templates.
+        """
+        try:
+            self._probe_n = getattr(self, "_probe_n", 0) + 1
+            if self._probe_n % every != 0:
+                return
+            from .deck_discovery import discover_deck
+            from .cards_hist import build_art_from
+            res = discover_deck([frame])
+            names = [c["name"] for c in res["cards"] if c.get("confidence", 0) >= 0.3]
+            cur = list(getattr(self, "campaign_deck", []) or [])
+            added = [n for n in names if n not in cur]
+            if added:
+                cur.extend(added)
+                self.campaign_deck = cur[:8]
+                self.sen.tpl = build_art_from(self.campaign_deck)
+                print(f"  [campaign] deck grew to {len(self.campaign_deck)}: {' · '.join(self.campaign_deck)}")
+        except Exception as e:
+            print(f"  [campaign] mid-match deck probe skipped: {e}")
 
     def _learn_campaign_deck(self, n=6, wait=0.5):
         """Read the deck from the hand itself, since the campaign deals a different one every match.
