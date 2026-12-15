@@ -1211,7 +1211,7 @@ class Runner:
                 self._battle_t0 = time.time()
             self._verify_pending(st)
             if getattr(self, "mode", "ladder") == "campaign":
-                self._campaign_probe_deck(frame)
+                self._campaign_probe_deck(frame)   # every frame now, ~3 ms
             # Elixir rate changes with match time: 1x for the first 3 minutes, 2x in overtime, 3x in sudden
             # death. The bot has to know which clock it is on, otherwise it cycles at a 1x cadence while the
             # opponent is generating double, which is how a 4,700-conceded loss still shows 0 damage dealt.
@@ -1515,18 +1515,23 @@ class Runner:
         reader is not left identifying 8 cards with 4 templates.
         """
         try:
-            self._probe_n = getattr(self, "_probe_n", 0) + 1
-            if self._probe_n % every != 0:
-                return
             from .deck_discovery import discover_deck
             from .cards_hist import build_art_from
-            res = discover_deck([frame])
-            names = [c["name"] for c in res["cards"] if c.get("confidence", 0) >= 0.3]
+            # Vote accumulation, measured (docs/CAMPAIGN-READER.md): one frame only ever holds 4 cards, so a single
+            # probe can only ever name those. Accumulating per frame over the whole match reaches 8 distinct by ~40 s,
+            # and a margin gate of 0.05 is 1.00 precise on the relabelled fixture (0.02-0.05 is 0.98, <0.02 is 0.58).
+            # discover_deck costs ~3 ms per frame, so this runs every frame instead of every 25th (~16 s apart, which
+            # is why run 21 had only 7 of 8 by t=165 s).
+            votes = getattr(self, "_deck_votes", None)
+            if votes is None:
+                votes = self._deck_votes = {}
+            res = discover_deck([frame], min_margin=0.05)
+            for c in res.get("cards") or []:
+                votes[c["name"]] = votes.get(c["name"], 0) + int(c.get("votes") or 1)
+            top = [n for n, _ in sorted(votes.items(), key=lambda kv: -kv[1])[:8]]
             cur = list(getattr(self, "campaign_deck", []) or [])
-            added = [n for n in names if n not in cur]
-            if added:
-                cur.extend(added)
-                self.campaign_deck = cur[:8]
+            if set(top) != set(cur) and (len(top) > len(cur) or not set(cur) <= set(top)):
+                self.campaign_deck = top
                 self.sen.tpl = build_art_from(self.campaign_deck)
                 print(f"  [campaign] deck grew to {len(self.campaign_deck)}: {' · '.join(self.campaign_deck)}")
         except Exception as e:
@@ -1607,10 +1612,37 @@ class Runner:
         self._campaign_mode_picked = True
         return False
 
+    def _campaign_pick_reward(self, tries=3):
+        """Answer the result-screen pick BEFORE 確定.
+
+        The result screen carries a ~30 s reward pick (獎勵: chest vs 375 gold) and sometimes the
+        「離開這個回合？」 dialog. Both must be answered before 確定 or the pick is lost
+        (時間到，沒有禮物代幣). Measured 2026-12-15: reward_pick_target never ran in production because
+        _campaign_dismiss_result called safe_claim_target first, which matches 確定 and returns.
+        """
+        for _ in range(tries):
+            toks, _ = self._ocr_screen("runs/campaign_pick.png")
+            stay = meta_mod.leave_dialog_target(toks)
+            if stay:
+                print(f"  [campaign] leave dialog - tapping 留下 at {stay}")
+                self._campaign_tap(stay, wait=1.2)
+                continue
+            box = meta_mod.reward_pick_target(toks)
+            if box:
+                print(f"  [campaign] reward pick at {box}")
+                self._campaign_tap(box, wait=1.0)
+                continue
+            break
+        return False
+
     def _campaign_dismiss_result(self, toks=None):
         """Dismiss a campaign result screen through the purchase-safe target, never a blind tap."""
         if toks is None:
             toks, _ = self._ocr_screen("runs/campaign_result.png")
+        # The pick goes first: safe_claim_target matches 確定 and would otherwise dismiss the screen with the
+        # choice unlocked, which is exactly how every earlier match expired its pick.
+        self._campaign_pick_reward()
+        toks, _ = self._ocr_screen("runs/campaign_result2.png")
         target = meta_mod.safe_claim_target(toks)
         if target:
             self._campaign_tap(target, wait=1.6)
@@ -1711,6 +1743,9 @@ class Runner:
             if recording:
                 self._record_stop(tag)
             res = None
+            # Answer the pick immediately: the 30 s clock starts when the result screen appears, and every second
+            # spent polling for the banner before touching the box is a second closer to 時間到.
+            self._campaign_pick_reward(tries=1)
             for _ in range(12):
                 time.sleep(2.0)
                 r, img = self.read_result()

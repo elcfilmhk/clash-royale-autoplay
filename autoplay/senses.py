@@ -47,7 +47,10 @@ def classify_towers(raw, bar_full=83, enemy_y_max=220, our_band=(815, 875), min_
             out.append(b)
         return out
 
-    return merge(bars("enemy", 0, enemy_y_max)), merge(bars("ours", our_band[0], our_band[1]))
+    # A side holds at most three towers (two princess + king), but the campaign HUD's HP number splits the bar into
+    # fragments and the logs recorded theirs=4/5 (20 of 118 sense lines impossible). Clamp to 3: anything beyond that
+    # is a fragment of a bar already counted, not another tower.
+    return merge(bars("enemy", 0, enemy_y_max))[:3], merge(bars("ours", our_band[0], our_band[1]))[:3]
 BAR_ROW = 1312
 # Measured from the recorded battle frames, not from a tap sweep. Averaging 12 frames and profiling the
 # card-body band (y 1150-1260) shows four bright plateaus separated by dark gaps at x = 320, 472, 616:

@@ -279,3 +279,23 @@ def test_round1_event_draft_is_never_skipped():
     assert d["kind"] == "choose", d
     assert d["option"] and d["option"] != "skip"
     assert 200 <= d["y"] <= 400
+
+
+def _tok(text, x0=500, y0=1000, x1=560, y1=1030):
+    return {"text": text, "x0": x0, "y0": y0, "x1": x1, "y1": y1, "conf": 0.9}
+
+
+def test_reward_pick_falls_back_to_the_measured_gold_box():
+    """OCR reads the 375 amount in only 1 of 7 pick screens (docs/CAMPAIGN-REWARD.md); geometry must carry the rest."""
+    toks = [_tok("獲勝者！", 300, 140, 500, 180), _tok("對方已選擇，該你囉！", 300, 940, 700, 980)]
+    assert meta.reward_pick_target(toks) == meta.REWARD_GOLD_BOX
+
+
+def test_reward_pick_is_none_after_expiry():
+    toks = [_tok("獲勝者！", 300, 140, 500, 180), _tok("時間到，沒有禮物代幣", 300, 1000, 700, 1040)]
+    assert meta.reward_pick_target(toks) is None
+
+
+def test_reward_pick_prefers_the_read_amount_over_geometry():
+    toks = [_tok("獎勵", 300, 900, 400, 940), _tok("375", 520, 1070, 560, 1100)]
+    assert meta.reward_pick_target(toks) == (540, 1085)
