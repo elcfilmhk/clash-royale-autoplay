@@ -1548,6 +1548,7 @@ class Runner:
         """
         picked = getattr(self, "_campaign_mode_picked", False)
         for _ in range(tries):
+            self._campaign_mode_picked = picked
             toks, _ = self._ocr_screen("runs/campaign_lobby.png")
             texts = [t["text"] for t in toks]
             if meta_mod.screen_state(texts) == "event":
@@ -1624,7 +1625,7 @@ class Runner:
                 n += 1
                 continue
             if meta_mod.is_campaign_lobby(texts):
-                self._campaign_enter(tries=1)
+                self._campaign_enter(tries=5)      # one iteration can only do one tap; the entry needs three
                 n += 1
                 continue
             if stage is not None or meta_mod.is_countdown(texts):
