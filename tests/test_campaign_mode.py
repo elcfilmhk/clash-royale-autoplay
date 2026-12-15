@@ -263,3 +263,10 @@ def test_campaign_row_lands_in_the_day_log_jsonl(tmp_path):
     assert got["gold_ours"] == 200 and got["gold_theirs"] == 100
     assert got["tokens"] == 1
     assert got["event_choice"] == "野蠻人小屋"
+
+
+def test_runner_has_re_imported():
+    """The reward-card branch uses re.search; `assert 'import re' in s` matched 'import requests' and let a NameError
+    through - the suite passed while the run crashed on its first screen. Check the name, not the text."""
+    import autoplay.runner as _r
+    assert _r.re.search(r"[Xx×]\s?\d", "X500")

@@ -1,6 +1,7 @@
 """Match runner: lobby -> battle -> play -> result -> repeat, with win/loss detection."""
 import io
 import json
+import re
 import os
 import statistics
 import subprocess
