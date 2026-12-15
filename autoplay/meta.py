@@ -93,10 +93,18 @@ def choose_event_detail(toks, deck_en, zh=None):
     skip_tok = next((t for t in toks if "跳過選擇" in t["text"]), None)
     skip_y = skip_tok["y0"] if skip_tok else 10 ** 6
 
-    body = [t for t in toks if t["y0"] < skip_y
+    def _is_timer(txt):
+        tt = txt.strip()
+        return bool(re.match(r"^\d{1,2}:\d{2}$", tt)) or "秒" in tt or "剩餘" in tt
+
+    head = next((t for t in toks if "選擇隨機事件" in t["text"]), None)
+    head_y = head["y1"] if head else 0          # nothing above the title is an option (player names live there)
+
+    body = [t for t in toks if head_y < t["y0"] < skip_y
             and "選擇隨機事件" not in t["text"] and "跳過選擇" not in t["text"]
             and "下次獲得" not in t["text"] and "最多可跳過" not in t["text"]
-            and "剩餘時間" not in t["text"] and "下一張" not in t["text"]]
+            and "剩餘時間" not in t["text"] and "下一張" not in t["text"]
+            and not _is_timer(t["text"])]
     deck_zh = [zh.get(c, "") for c in deck_en]
     deck_zh = [z for z in deck_zh if z and not z.startswith("出戰")]
 
@@ -118,6 +126,15 @@ def choose_event_detail(toks, deck_en, zh=None):
     if skip_tok is not None:
         x, y = _center(skip_tok)
         return {"kind": "skip", "x": x, "y": y, "option": "skip"}
+    # No skip button and nothing matches the deck: the clock is at 0 秒 and the draft is about to expire with
+    # nothing taken (measured: 地獄飛龍 / 治療精靈 at •O秒). Any modifier beats a wasted draft, so take the top block.
+    blocks = _blocks(body)
+    if blocks:
+        blk = blocks[0]
+        title = max(blk, key=lambda t: (t["y1"] - t["y0"], t["x1"] - t["x0"]))
+        label = min(blk, key=lambda t: t["y0"])["text"]
+        x, y = _center(title)
+        return {"kind": "choose", "x": x, "y": y, "option": label}
     return none
 
 

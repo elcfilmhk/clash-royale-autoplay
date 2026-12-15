@@ -317,6 +317,10 @@ class Runner:
         else:
             verdict = "win" if gold_bottom > gold_top else "loss"
             basis = "gold-fallback"
+            # The rules audit proved crowns() is a gold-pixel mask, not a score: the same static draft frame read
+            # 12128 then 27973 a second apart. In campaign mode a gold-fallback verdict is therefore not a verdict.
+            if getattr(self, "mode", "ladder") == "campaign":
+                verdict = "unknown"
 
         # Trophy delta: only an exact signed integer token (a bare "+3" elsewhere on screen — gold, gems —
         # was being read as a trophy change).
@@ -1459,7 +1463,7 @@ class Runner:
         """
         try:
             from .cards import DECK
-            deck = [n for n, _, _, _ in DECK]
+            deck = getattr(self, "campaign_deck", None) or [n for n, _, _, _ in DECK]
             for i in range(tries):
                 cur = toks if (i == 0 and toks is not None) else None
                 if cur is None:
@@ -1488,6 +1492,27 @@ class Runner:
         except Exception as e:
             print(f"  [campaign] event-screen check skipped: {e}")
         return False
+
+    def _learn_campaign_deck(self, n=6, wait=0.5):
+        """Read the deck from the hand itself, since the campaign deals a different one every match.
+
+        There is no deck screen and the cards carry no text, so this uses the open-vocabulary matcher over all 120
+        assets (autoplay.deck_discovery): each hand slot's top-1 with its margin, accumulated over a few frames. Only
+        confident sightings are kept; the event chooser then judges options against THIS deck instead of the ladder one.
+        """
+        try:
+            from .deck_discovery import discover_deck
+            frames = []
+            for i in range(n):
+                frames.append(self.snap(f"runs/camp_deck_{i}.png"))
+                time.sleep(wait)
+            res = discover_deck(frames)
+            names = [c["name"] for c in res["cards"] if c.get("confidence", 0) >= 0.5][:8]
+            if names:
+                self.campaign_deck = names
+                print(f"  [campaign] deck read from the hand ({len(names)}): {' · '.join(names)}")
+        except Exception as e:
+            print(f"  [campaign] deck read skipped: {e}")
 
     def _campaign_tap(self, pos, wait=1.2):
         x, y = pos
@@ -1541,6 +1566,7 @@ class Runner:
             img = self.snap("runs/campaign_screen.png")
             st = self.sen.read(img)
             if self._in_battle(st):
+                self._learn_campaign_deck()
                 return True
             toks = self._ocr_cache.tokens(img, lambda: ocr("runs/campaign_screen.png"))
             texts = [t["text"] for t in toks]
