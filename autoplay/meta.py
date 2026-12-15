@@ -330,6 +330,10 @@ def card_choice_target(toks):
     return _center(left)
 
 
+REWARD_GOLD_BOX = (517, 1007)      # frame 0119: boxes x 181-380 / 418-617, y 909-1106
+REWARD_CHEST_BOX = (281, 1007)
+
+
 def reward_pick_target(toks):
     """Result screen: 「獎勵」 offers two boxes (a chest and a gold amount, e.g. 375) and a ~30 s clock.
 
@@ -342,10 +346,14 @@ def reward_pick_target(toks):
     joined = " ".join(texts)
     if "獎勵" not in joined and "對方已選擇" not in joined:
         return None
+    if "時間到" in joined:
+        return None                      # already lost this pick; nothing to answer
     box = next((t for t in toks if t["text"].strip().isdigit() and 100 <= int(t["text"].strip()) <= 5000), None)
-    if box is None:
-        return None
-    return _center(box)
+    if box is not None:
+        return _center(box)
+    # Measured on frames 0119-0127 (docs/CAMPAIGN-REWARD.md): OCR reads the 375 amount in only 1 of 7 pick screens, so a
+    # token-only rule misses six of them. The boxes are fixed geometry; prefer the gold one (fixed 375, no chest RNG).
+    return REWARD_GOLD_BOX
 
 
 def leave_dialog_target(toks):
