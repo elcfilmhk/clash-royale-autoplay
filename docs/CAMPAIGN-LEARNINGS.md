@@ -72,3 +72,23 @@ duration. Two of the three wins came in under or around 2 minutes of play; one a
   read shows 4–6 cards; if the draft only fills part of the deck, card choice is the real campaign lever.
 * `campaign_stage` still returns `None` (patterns miss `離混沌試煉N+1開始還有`); cosmetic, but it blocks attributing
   rounds.
+
+## 6. Result: 10 wins reached (2026-12-15 ~22:00 HKT)
+
+Record: **10 wins / 53 losses** in banner-decided campaign matches (`runs/results.jsonl`, basis `banner_y*`).
+
+What mattered (in order of measured effect):
+1. **Hold the bar** — `cycle_at 4.0` (the retracted "gold" profile) dumped a card at the bridge every ~5 s: 0W/7L.
+   `cycle_at 9.0` + no opening dump: the only stretch with wins (7 of the 10 came after the change).
+   `cycle_at 10.0` idles when the dealt hand reads poorly (2 deploys in 136 s) — 9.0 is the middle.
+2. **Read the dealt deck**: vote-accumulated discovery (margin 0.05), sticky opening names, freeze at 8, templates
+   rebuilt from the dealt cards. Before this every decision was the low-confidence fallback picking the cheapest slot.
+3. **Defend with a dealt troop**: the candidate list was ladder names only, so campaign fell through to picking Rage or
+   Miner; role fallback prefers a defensive building, then a troop, then other buildings, and excludes all spells.
+4. **Answer the result screen**: reward pick before 確定, `離開這個回合？` → 留下, and a 10-frame end-marker probe so
+   the loop stops when the result appears (matches no longer run to the 220 s cap with the 30 s pick clock expiring).
+5. **Don't trust towers in this mode**: the HUD draws the HP number over the bar, the intermission blank both sides
+   (clamped, and no-tower frames skipped). The logged `gold` is a gold-pixel mask, not gold.
+
+Win signature: 200 s matches with 21-45 deploys and low defends (2-18). Losses are either 3-crowned at ~135 s or
+200 s crown decisions.
