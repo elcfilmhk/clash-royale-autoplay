@@ -410,10 +410,25 @@ def _decide(state, s) -> Optional[dict]:
         # Never answer a push with the win condition or a spell. A Giant spent defending is the
         # win condition thrown away: measured 24 of 661 DEFEND decisions (3.6%) used the Giant and
         # 32 (4.8%) used a spell, on a deck whose whole plan is Giant + support.
-        _SPELLS = ("Arrows", "Fireball", "Rocket", "Zap", "Lightning", "Poison")
+        # Random-deck campaign: the candidates above are LADDER card names (Mini, Valkyrie, Knight, Firecracker,
+        # Minions). A dealt deck usually contains none of them, so `candidates` is EMPTY and the pick falls through
+        # to whatever a later fallback grabs. Measured in run 22's trace: DEFEND -> Rage (2) five times and
+        # DEFEND -> Miner (3) six times against single pushes. These role sets let the same branch answer with a
+        # card that can actually fight instead of a spell.
+        _SPELLS = ("Arrows", "Fireball", "Rocket", "Zap", "Lightning", "Poison", "Rage", "Clone", "Freeze",
+                   "Earthquake", "Giant Snowball", "The Log", "Barbarian Barrel", "Tornado", "Graveyard", "Mirror",
+                   "Royal Delivery", "Party Rocket", "Heal Spirit", "Skeleton Barrel")
         _maxc = getattr(s, "defence_max_cost", 4)
         candidates = [c for c in candidates
                       if c and c.get("name") not in _SPELLS and c.get("cost", 99) <= _maxc]
+        if not any(candidates):
+            # Campaign fallback: a defensive building first (it holds a lane and pulls), else the cheapest troop
+            # that is not a spell. Spells stay out of a single-target defence entirely.
+            _BUILDINGS = ("Cannon", "Tesla", "Inferno Tower", "Bomb Tower", "X-Bow", "Mortar", "Furnace",
+                          "Goblin Hut", "Barbarian Hut", "Party Hut", "Tombstone", "Elixir Collector", "Goblin Cage")
+            _pool = [c for c in hand if c and c.get("cost", 99) <= e and c.get("name") not in _SPELLS]
+            _pool.sort(key=lambda c: (0 if c.get("name") in _BUILDINGS else 1, c.get("cost", 99)))
+            candidates = _pool[:1]
         # layered defence: a high-HP threat gets two answers, not one
         if getattr(s, "layered_defence", False) and t["w"] >= 40 and e >= s.layer_min_elixir:
             pick = next((c for c in [_pick(hand, "Mini", e), _pick(hand, "Valkyrie", e)] if c), None)
