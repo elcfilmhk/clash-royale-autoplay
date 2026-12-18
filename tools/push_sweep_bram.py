@@ -62,14 +62,18 @@ def make_hand(names, margin=0.30):
 
 
 def hand_sequence(seed=0, hand_size=4):
-    """Rotate the 8-card deck into hands, Giant first (it is the card the strategy cares about)."""
+    """All C(8,4) = 70 four-card hands, in a deterministic order.
+
+    The original sweep rotated only two hands (the deck first half, then the second half), which
+    left the Battle Ram's hand with a single support option (Musketeer, 4 elixir) and made the
+    support gate fail every time - 0 pushes offline against 22 PUSHes in the live run 34. Using
+    every combination makes the offline hand mix match what the game actually deals.
+    """
+    from itertools import combinations
+    deck = list(DECK)
     hands = []
-    order = list(range(len(DECK)))
-    for k in range(0, len(DECK), hand_size):
-        chunk = [DECK[i] for i in order[k:k + hand_size]]
-        if len(chunk) < hand_size:
-            chunk += [DECK[i] for i in range(hand_size - len(chunk))]
-        hands.append(make_hand(chunk))
+    for combo in combinations(range(len(deck)), hand_size):
+        hands.append(make_hand([deck[i] for i in combo]))
     return hands
 
 

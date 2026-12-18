@@ -1744,6 +1744,23 @@ V1400.wincon_hold_budget = 7.0
 REGISTRY["14.0"] = V1400
 
 
+# --- v15.0: the Battle Ram deck with a 6.5 cycle floor -------------------------------------------
+# Offline sweep (tools/push_sweep_bram.py, all 70 four-card hands) of the v10.0 base on the
+# battle-ram-live deck: v10.0 as shipped pushes 0 times in a 3-minute 1x match (the support gate
+# needs 5 + support - 0.5 and the bar cycles at 5.0), v14.0 (7.0 everywhere) pushes 3 times and lost
+# 2W-8L live. Raising only the cycle floor to 6.5 makes the bar reach the support gate: 7 pushes,
+# all supported, 19 deploys, 161 s idle. This is that candidate (v10.0 + cycle_at/cycle_min_elixir 6.5).
+V1500 = Strategy(**{k: v for k, v in vars(REGISTRY["10.0"]).items() if not k.startswith("_")})
+V1500.version = "15.0.0"
+V1500.name = "battle-ram-ramp"
+V1500.notes = ("v10.0 (Battle Ram win condition) with cycle_at and cycle_min_elixir raised 5.0 -> 6.5, "
+               "the offline-sweep candidate that yields 7 supported pushes at 1x (v10.0 as shipped: 0; "
+               "v14.0: 3). Deck: battle-ram-live.")
+V1500.cycle_at = 6.5
+V1500.cycle_min_elixir = 6.5
+REGISTRY["15.0"] = V1500
+
+
 # --- campaign: gold objective, not crowns ------------------------------------------------------
 # 混沌試煉 / 每日額外獎勵 scores GOLD (ours vs theirs), with no towers to race and no trophies. The ladder profile
 # builds elixir into a win-condition push, which is why the campaign losses read 32-37 deploys and 1,708 vs 1,963 /
