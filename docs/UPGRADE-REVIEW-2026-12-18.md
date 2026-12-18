@@ -260,6 +260,24 @@ disconnect after the tablet's CLP captive portal expired; the portal was re-auth
 Deck levels now: Goblins 9, Archers 9, Minions 7, Spear Goblins 8, Battle Ram 8, Valkyrie 7, Cannon 7,
 Musketeer 6.
 
+## 3h. v15.0 refuted too; every arm is ~50% (2026-12-18, end of day)
+
+| arm | deck | record | lobby after |
+|---|---|---|---|
+| v13.0 | spear-giant | 13W-16L (3 blocks) | ~1030 |
+| v13.0 + ONNX | spear-giant | 2W-9L | 1000 |
+| v10.0 | battle-ram-live | 19W-19L (4 blocks incl. 2 stale discards) | 1032 |
+| v14.0 | battle-ram-live | 2W-8L | 1060 |
+| v15.0 | battle-ram-live | 3W-6L | 1030 |
+
+The offline sweep's candidate (cycle floor 6.5, 7 supported pushes at 1x) went 3W-6L live. Every
+arm on both decks sits at ~50%; the target (1300) is not reached and nothing here claims it is.
+Standing arm is back to **v10.0** (best of the B-deck arms), deck battle-ram-live with Battle Ram 8 /
+Valkyrie 7.
+
+The remaining ceiling per `docs/BLOCK-60-VERDICT.md` is the hand reader (identity flips on 15-75% of
+frames) - a bigger job than another threshold sweep.
+
 ## 4. Plan for the next blocks
 
 1. **Turn the enemy detector on.** `CRA_ONNX_UNITS=1` on the next ladder block, same deck, same strategy.
