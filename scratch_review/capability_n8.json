@@ -1,0 +1,47 @@
+{
+  "embed": {
+    "n_same": 1961,
+    "n_diff": 3786,
+    "mean_same": 0.993,
+    "mean_diff": 0.433,
+    "auc_same_vs_diff": 1.0
+  },
+  "pixels": {
+    "n_same": 1961,
+    "n_diff": 3786,
+    "mean_same": 0.971,
+    "mean_diff": 0.804,
+    "auc_same_vs_diff": 0.964
+  },
+  "nmi_confident": 0.389,
+  "cluster_purity_confident": [
+    [
+      589,
+      0.78
+    ],
+    [
+      583,
+      0.28
+    ],
+    [
+      328,
+      0.25
+    ],
+    [
+      306,
+      0.24
+    ],
+    [
+      277,
+      0.99
+    ],
+    [
+      241,
+      1.0
+    ],
+    [
+      200,
+      0.38
+    ]
+  ]
+}

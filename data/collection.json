@@ -95,7 +95,7 @@
     },
     "Archers": {
       "level": 9,
-      "copies": "48/800",
+      "copies": "88/800",
       "zh": "弓箭手"
     }
   },
@@ -104,8 +104,8 @@
     "identity": "full-tile ORB matching; deck cards cross-checked against the battle-deck screen",
     "copies": "every visible copy counter recorded"
   },
-  "gold": 118358,
-  "gems": 380,
+  "gold": 120882,
+  "gems": 520,
   "card_collection_level": 71,
   "previous_snapshot": {
     "observed": "2026-12-04",

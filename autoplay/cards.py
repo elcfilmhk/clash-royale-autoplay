@@ -17,6 +17,31 @@ import os
 COST = {"Giant": 5, "Knight": 3, "Musketeer": 4, "Mini P.E.K.K.A": 4, "Goblin Hut": 5, "Fireball": 4,
         "Archers": 3, "Goblins": 2, "Spear Goblins": 2, "Minions": 3, "Arrows": 3, "Cannon": 3,
         "Valkyrie": 4, "Battle Ram": 4}
+# Elixir costs for the full 120-card asset set, used by the open-vocabulary (random-deck campaign) matcher.
+# The fixed-deck entry above stays intact; this only adds the cards that were never in data/decks.json.
+COST.update({
+    "Archer Queen": 5, "Baby Dragon": 4, "Balloon": 5, "Bandit": 3, "Barbarian Barrel": 2,
+    "Barbarian Hut": 7, "Barbarians": 5, "Bats": 2, "Battle Healer": 3, "Bomb Tower": 4, "Bomber": 3,
+    "Bowler": 5, "Cannon Cart": 5, "Clone": 3, "Dark Prince": 4, "Dart Goblin": 3, "Earthquake": 3,
+    "Electro Dragon": 5, "Electro Giant": 6, "Electro Spirit": 1, "Electro Wizard": 4,
+    "Elite Barbarians": 6, "Elixir Collector": 6, "Elixir Golem": 3, "Executioner": 5, "Fire Spirit": 1,
+    "Firecracker": 3, "Fisherman": 3, "Flying Machine": 4, "Freeze": 4, "Furnace": 4,
+    "Giant Skeleton": 6, "Giant Snowball": 2, "Goblin Barrel": 2, "Goblin Cage": 4, "Goblin Drill": 4,
+    "Goblin Gang": 3, "Goblin Giant": 6, "Golden Knight": 4, "Golem": 8, "Graveyard": 5, "Guards": 3,
+    "Heal Spirit": 1, "Hog Rider": 4, "Hunter": 4, "Ice Golem": 2, "Ice Spirit": 1, "Ice Wizard": 3,
+    "Inferno Dragon": 4, "Inferno Tower": 5, "Lava Hound": 7, "Lightning": 6, "Lumberjack": 4,
+    "Magic Archer": 4, "Mega Knight": 7, "Mega Minion": 3, "Mighty Miner": 3, "Miner": 3,
+    "Minion Horde": 5, "Mirror": 1, "Monk": 5, "Mortar": 4, "Mother Witch": 4, "Night Witch": 4,
+    "P.E.K.K.A": 7, "Party Hut": 5, "Party Rocket": 6, "Phoenix": 4, "Poison": 4, "Prince": 5,
+    "Princess": 3, "Rage": 2, "Raging Prince": 6, "Ram Rider": 5, "Rascals": 5, "Rocket": 6,
+    "Royal Delivery": 3, "Royal Ghost": 3, "Royal Giant": 6, "Royal Hogs": 5, "Royal Recruits": 7,
+    "Santa Hog Rider": 5, "Skeleton Army": 3, "Skeleton Barrel": 2, "Skeleton Dragons": 4,
+    "Skeleton King": 4, "Skeletons": 1, "Sparky": 6, "Super Archers": 3, "Super Ice Golem": 2,
+    "Super Lava Hound": 3, "Super Magic Archer": 4, "Super Mini P.E.K.K.A": 4, "Super Witch": 5,
+    "Tesla": 4, "The Log": 2, "Three Musketeers": 9, "Tombstone": 3, "Tornado": 3,
+    "Terry": 3,  # asset exists; cost not verified against a card panel, 3 is a placeholder (never 0)
+    "Wall Breakers": 2, "Witch": 5, "Wizard": 5, "X-Bow": 6, "Zap": 2, "Zappies": 4,
+})
 # A missing cost here does NOT fail loudly - load_deck() falls back to a hardcoded 8-card list where every cost
 # is 3, and the bot then plays with wrong costs and wrong names. Measured consequence: an entire session ran on
 # the fallback deck ("Goblins" instead of "Spear Goblins", every card cost 3), which produced 21 failed deploys

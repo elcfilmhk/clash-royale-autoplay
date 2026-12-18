@@ -140,7 +140,8 @@ def _low_confidence_cycle(state, s, playable):
     if not playable:
         return None
     _spells = ("Arrows", "Fireball", "Rocket", "Zap", "Lightning", "Poison", "Freeze", "Mirror", "Tornado",
-               "Earthquake", "Snowball", "Giant Snowball", "Barbarian Barrel", "The Log", "Royal Delivery")
+               "Earthquake", "Snowball", "Giant Snowball", "Barbarian Barrel", "The Log", "Royal Delivery",
+               "Rage", "Clone", "Graveyard", "Party Rocket", "Heal Spirit", "Skeleton Barrel")
     playable = [h for h in playable if h.get("name") not in _spells]
     if not playable:
         return None
@@ -348,7 +349,16 @@ def _decide(state, s) -> Optional[dict]:
                     "target": (clear_of_towers(_fx), max(getattr(s, "river_y", 520) - 40, min(700, _fy + 90))),
                     "reason": f"COMBO {_sup['name']} over minor threat (danger {_danger})"}
 
-    if threats and getattr(s, "defence_enabled", True):
+    # Campaign (gold): a stray unit still walking up the lane is not yet a tower threat - keep cycling instead.
+    # With the gate off (ladder default) nothing about this block changes.
+    _skip_defence = False
+    if getattr(s, "defend_only_when_tower_threatened", False) and threats:
+        _near = [u for u in threats if float(u.get("y", 0)) >= float(getattr(s, "defend_threat_y", 760))]
+        if _near:
+            threats = _near
+        else:
+            _skip_defence = True
+    if threats and not _skip_defence and getattr(s, "defence_enabled", True):
         # Pick the DANGEROUS lane, not the first unit in the list. With seven units massing on one
         # side and one poke on the other, threats[0] could be the single poke, so the bot answered
         # the wrong lane while the real push walked in - observed in a recorded match (8 enemy units,
@@ -401,10 +411,30 @@ def _decide(state, s) -> Optional[dict]:
         # Never answer a push with the win condition or a spell. A Giant spent defending is the
         # win condition thrown away: measured 24 of 661 DEFEND decisions (3.6%) used the Giant and
         # 32 (4.8%) used a spell, on a deck whose whole plan is Giant + support.
-        _SPELLS = ("Arrows", "Fireball", "Rocket", "Zap", "Lightning", "Poison")
+        # Random-deck campaign: the candidates above are LADDER card names (Mini, Valkyrie, Knight, Firecracker,
+        # Minions). A dealt deck usually contains none of them, so `candidates` is EMPTY and the pick falls through
+        # to whatever a later fallback grabs. Measured in run 22's trace: DEFEND -> Rage (2) five times and
+        # DEFEND -> Miner (3) six times against single pushes. These role sets let the same branch answer with a
+        # card that can actually fight instead of a spell.
+        _SPELLS = ("Arrows", "Fireball", "Rocket", "Zap", "Lightning", "Poison", "Rage", "Clone", "Freeze",
+                   "Earthquake", "Giant Snowball", "The Log", "Barbarian Barrel", "Tornado", "Graveyard", "Mirror",
+                   "Royal Delivery", "Party Rocket", "Heal Spirit", "Skeleton Barrel")
         _maxc = getattr(s, "defence_max_cost", 4)
         candidates = [c for c in candidates
                       if c and c.get("name") not in _SPELLS and c.get("cost", 99) <= _maxc]
+        if not any(candidates):
+            # Campaign fallback: a defensive building first (it holds a lane and pulls), else the cheapest troop
+            # that is not a spell. Spells stay out of a single-target defence entirely.
+            # Only a DEFENSIVE building is a defender. Run 25 defended with Mortar @(300,724) and a spawner hut is
+            # just as bad: their value is attacking a tower, not killing a push. Order: defensive building, then a
+            # troop, then any other building, then cheapest.
+            _DEF_BUILDINGS = ("Cannon", "Tesla", "Inferno Tower", "Bomb Tower", "Furnace")
+            _OTHER_BUILDINGS = ("X-Bow", "Mortar", "Goblin Hut", "Barbarian Hut", "Party Hut", "Tombstone",
+                                "Elixir Collector", "Goblin Cage")
+            _pool = [c for c in hand if c and c.get("cost", 99) <= e and c.get("name") not in _SPELLS]
+            _pool.sort(key=lambda c: (0 if c.get("name") in _DEF_BUILDINGS else
+                                      2 if c.get("name") in _OTHER_BUILDINGS else 1, c.get("cost", 99)))
+            candidates = _pool[:1]
         # layered defence: a high-HP threat gets two answers, not one
         if getattr(s, "layered_defence", False) and t["w"] >= 40 and e >= s.layer_min_elixir:
             pick = next((c for c in [_pick(hand, "Mini", e), _pick(hand, "Valkyrie", e)] if c), None)
@@ -539,7 +569,7 @@ def _decide(state, s) -> Optional[dict]:
     _sup_cost = min((c.get("cost") or 99) for c in _sup_hand) if _sup_hand else 0
     _support_ready = ((not getattr(s, "push_needs_support_elixir", False)) or (not _sup_hand)
                       or e >= 5.0 + _sup_cost - 0.5)      # Giant + the cheapest card that can follow it
-    if (giant and push_ok and e >= _giant_min and _support_ready
+    if (getattr(s, "push_enabled", True) and giant and push_ok and e >= _giant_min and _support_ready
             and len(gate_units) <= s.giant_max_enemy_units):
         # Apply the corpus depth unconditionally. It used to sit inside the lane_targeting branch, which only
         # runs when both enemy towers are visible AND unequal, so in practice every push used the dataclass
@@ -629,7 +659,7 @@ def _decide(state, s) -> Optional[dict]:
             _HOLD["last"] = _elapsed
             if _HOLD["start"] is None:
                 _HOLD["start"] = _elapsed
-            _hold_ok = (_elapsed - _HOLD["start"]) < 4.0
+            _hold_ok = (_elapsed - _HOLD["start"]) < float(getattr(s, "wincon_hold_budget", 4.0))
             if (_hold_ok and _wc_in_hand and e >= (_wc_need - 2.5) and e < _wc_need
                     and e < (9.4 if _m2 < 2 else 9.9)):
                 return None

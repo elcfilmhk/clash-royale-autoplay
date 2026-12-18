@@ -12,3 +12,7 @@ runs/*.jpg
 runs/*.png
 runs/rewards-cron.log
 data/hand_crops/
+
+# Derived video-analysis caches (multi-hundred-MB .npy per clip) regenerate from the mp4s; they were
+# committed once by accident and made every push upload ~1.9 GB.
+scratch_review/cache/
