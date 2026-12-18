@@ -47,6 +47,11 @@ class Strategy:
                                     # never found its card and the bot only cycled and defended.
     hold_for_wincon: bool = True    # do not cycle away elixir that the win condition needs
     wincon_min_elixir: float = 9.0  # elixir the win condition needs before it may be played
+    # How long the bot may bank elixir for the win condition before it spends the bar anyway.
+    # Measured 2026-12-18: the old hard-coded 4.0 s was shorter than the 7.0 s it takes to climb
+    # 7.0 -> 9.0 at 1x regen, so the hold ALWAYS expired before the push threshold and the win
+    # condition was unreachable. Kept as a strategy field so it can be measured as an arm.
+    wincon_hold_budget: float = 4.0
     cycle_target: tuple = (250, 900)     # where a cycle card goes
     cycle_min_gap: float = 0.0           # v7.24: min seconds between two CYCLE deploys
     same_card_gap: float = 0.0           # v7.25: min seconds before the same card may be deployed again
@@ -1682,6 +1687,43 @@ V1100.spawner_card = "Goblin Hut"
 V1100.spawner_interval = 18.0
 V1100.spawner_target = (330, 760)
 REGISTRY["11.0"] = V1100
+
+
+# --- v13.0: make the win condition reachable at 1x elixir -----------------------------------------
+# MEASURED DEFECT (2026-12-18), reproduced offline in tools/push_starvation.py against the shipping
+# `decide()`: v9.12 sets cycle_at=5.0 (spend the bar on a cheap card) and giant_min_elixir=9.0 (the win
+# condition may only be played at 9.0). The bar therefore never rises above ~5.4 at 1x, so a 9-elixir
+# Giant push is UNREACHABLE for almost the whole match.
+#
+# The live signature matches exactly:
+#   * the Giant was played 30 times out of 2,014 deploys (1.5%) across 76 ladder matches;
+#   * 46 of those 76 matches made NO win-condition push at all;
+#   * of the pushes that did happen, 95% landed in the first 5 seconds - the only window where the
+#     bar reads full - so the deck's only win condition is spent in the opening and is then
+#     unaffordable for the remaining ~90 s.
+# This is the same signature docs/BLOCK-60-VERDICT.md records as "every loss scored zero crowns".
+#
+# The fix has to bank elixir instead of spending it, and it must not idle: the repo has measured
+# idling as fatal (block 37: 407 s idle across six games, games of 5 and 12 deploys). So:
+#   * cycle_min_elixir rises to 7.0 - the bot keeps a card in hand for the push but still plays;
+#   * wincon_min_elixir drops to 7.0 - the push threshold now sits inside the band the bar can hold;
+#   * the hold budget becomes a strategy field (wincon_hold_budget) instead of the hard-coded 4.0 s,
+#     so the bank is long enough to climb to the threshold at 1x (7.0 -> 9.0 needs 7.0 s at 1x regen
+#     and the old 4.0 s budget always expired first) but is still bounded.
+# The conversion gate is untouched: a push still needs the Giant plus an affordable support card,
+# because a Giant that walks in alone is the documented v7.22 failure.
+V1300 = Strategy(**{k: v for k, v in vars(REGISTRY["9.12"]).items() if not k.startswith("_")})
+V1300.version = "13.0.0"
+V1300.name = "banked-wincon"
+V1300.notes = ("v9.12 with the win condition made reachable: bank elixir (cycle_min_elixir 7.0) instead "
+               "of spending it at 5.0, and a push threshold of 7.0 that the bar can actually hold at 1x, "
+               "with a bounded 7 s hold budget. Fixes the measured defect where the Giant was played in "
+               "1.5% of deploys and 46/76 matches made no win-condition push at all.")
+V1300.cycle_min_elixir = 7.0
+V1300.wincon_min_elixir = 7.0
+V1300.giant_min_elixir = 7.0
+V1300.wincon_hold_budget = 7.0
+REGISTRY["13.0"] = V1300
 
 
 # --- campaign: gold objective, not crowns ------------------------------------------------------

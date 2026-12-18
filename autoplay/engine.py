@@ -659,7 +659,7 @@ def _decide(state, s) -> Optional[dict]:
             _HOLD["last"] = _elapsed
             if _HOLD["start"] is None:
                 _HOLD["start"] = _elapsed
-            _hold_ok = (_elapsed - _HOLD["start"]) < 4.0
+            _hold_ok = (_elapsed - _HOLD["start"]) < float(getattr(s, "wincon_hold_budget", 4.0))
             if (_hold_ok and _wc_in_hand and e >= (_wc_need - 2.5) and e < _wc_need
                     and e < (9.4 if _m2 < 2 else 9.9)):
                 return None
