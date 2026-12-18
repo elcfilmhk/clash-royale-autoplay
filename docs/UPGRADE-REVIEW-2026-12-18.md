@@ -102,6 +102,77 @@ levels there in a way it cannot for `spear-giant`.
 upgrades is worth trying, but it is not a guaranteed win-rate fix, and it must be measured like any other
 arm.
 
+## 3b. The defect this review actually found (and fixed as v13.0)
+
+While reviewing, the arm-by-arm numbers turned up a contradiction inside v9.12 itself:
+
+    cycle_at = 5.0            spend elixir on a cheap card once the bar passes 5.0
+    giant_min_elixir = 9.0    the Giant may only be played at 9.0 elixir
+
+Clash Royale regenerates 1 elixir per 2.8 s at 1x, so if the bot spends the bar at 5.0 the bar
+never reaches 9.0 and **a 9-elixir Giant push is unreachable for almost the whole match**. The
+`hold_for_wincon` machinery in `autoplay/engine.py` exists to prevent exactly this, but its hold
+window was hard-coded at 4.0 s - shorter than the 7.0 s needed to climb 7.0 -> 9.0 - so the hold
+always expired before the push threshold.
+
+Reproduced offline against the shipping `decide()` (`tools/push_starvation.py`): at 1x elixir the
+Giant was pushed **0 times** in a 3-minute match; at 2x it was pushed, because 2x regen fits inside
+the 4 s window. The live logs agreed exactly:
+
+| measurement (76 ladder matches, 2026-12-18) | value |
+|---|---|
+| Giant deploys | **30 of 2,014 (1.5%)** |
+| matches with **no** win-condition push | **46 of 76** |
+| pushes that landed in the first 5 s | **95%** |
+
+So the deck's only win condition was spent in the opening (the one window where the bar reads
+full) and was then unaffordable for the remaining ~90 s. That is the same signature
+`docs/BLOCK-60-VERDICT.md` records from the other side: *"every loss scored zero crowns"*.
+
+**v13.0 `banked-wincon`** banks elixir instead of spending it (`cycle_min_elixir` 7.0), puts the
+push threshold inside the band the bar can hold at 1x (7.0), and makes the hold budget a strategy
+field (`wincon_hold_budget`) instead of a hard-coded 4.0 s. Offline replay, 3-minute match at 1x:
+**pushes 0 -> 4**, deploys 26 -> 23, idle 154 -> 157 s.
+
+Live, the first v13.0 block moved the pushes out of the opening and into the mid-game
+(t = 111, 122, 128, 133, 135, 137, 143, 155, 161 s), and each push was followed by a support
+card (Musketeer / Archers / Minions) rather than a lone Giant.
+
+**The conversion signal moved too** (crowns from `gold ours/theirs`, ~4,800 per crown):
+
+| | v9.12 block | v13.0 block |
+|---|---|---|
+| our crowns, losses | 0.58 | **1.32** |
+| zero-crown losses | 2/5 | **1/6** |
+
+Win rate is 4W-6L vs 5W-5L - **n=10 is noise and no claim is made either way.** The mechanism
+moved, which is the thing this review can defend; the win rate needs the repo's pre-registered
+rule (>=55%, CI lower bound >48%, two consecutive 30-match blocks) before anyone says the arm won.
+
+## 3c. The arithmetic of the 1300 target, at today's trophy level
+
+The trophy economics changed with the trophy level, and this is the number that decides how many
+matches 1300 costs. `docs/BLOCK-60-VERDICT.md` measured a win at ~+30 and a **loss at -13 to -21**
+at 666-1001 trophies. Today's logged deltas (31 wins, 83 losses) are:
+
+    win  +29.6 mean   (set: 29, 30, 31, 32, 33)
+    loss -28.4 mean   (set: -6, -15, -16, -25, -27, -28, -29, -30, -32, -33)
+
+**A loss now costs almost exactly what a win pays.** So the "trophies are net-positive at 50%"
+finding does not hold at 1000+ trophies:
+
+| win rate | trophies per 10 matches | matches to go from 1000 to 1300 |
+|---|---|---|
+| 50% | +6 | ~500 (never really climbs) |
+| **55%** | **+35** | **~86** |
+| 60% | +64 | ~47 |
+| 65% | +93 | ~32 |
+
+**1300 needs a sustained ~55% win rate, not a lucky block.** At 55% it is roughly 8-9 blocks of 10
+matches, which is achievable; at 50% the account oscillates around 1000-1100, which is exactly what
+the last three days show. This is why the win-condition defect mattered: it was capping the
+*crowns scored in losses*, and crowns are what decide a close match.
+
 ## 4. Plan for the next blocks
 
 1. **Turn the enemy detector on.** `CRA_ONNX_UNITS=1` on the next ladder block, same deck, same strategy.
