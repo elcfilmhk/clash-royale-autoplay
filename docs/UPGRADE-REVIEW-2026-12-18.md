@@ -239,6 +239,27 @@ Card levels on the new deck (live): Goblins 9, Archers 9, Minions 7, Spear Gobli
 Valkyrie 6, Cannon 7, Musketeer 6. Battle Ram showed **64/20 copies** and Cannon **7級** in the collection
 detail - the Ram's 升級 button costs 2,000 gold and is available. No gold was spent during the switch.
 
+## 3g. v14.0 refuted, gold spent on two levels (2026-12-18, later)
+
+**v14.0 was a refutation.** Run 34 (battle-ram-live, v14.0) went **2W-8L** with 22 `PUSH Battle Ram`
+events logged - the elixir banking the v13.0 fix calls for does not work on this deck. Trophies 1037 ->
+1060 only because the losses were small. The arm is **reverted to v10.0** (10W-10L over two blocks
+before it), which stays the standing strategy for `battle-ram-live`.
+
+**Gold spent (no gems, 560 unchanged):**
+
+| card | level | cost | copies |
+|---|---|---|---|
+| Battle Ram | 7 -> **8** | 2,000 gold | 162/50 -> 0/100 |
+| Valkyrie | 6 -> **7** | 1,000 gold | 64/20 -> 0/50 |
+
+Gold 149,697 -> 146,697. (Battle Ram's first upgrade attempt was rolled back by a `失去連線`
+disconnect after the tablet's CLP captive portal expired; the portal was re-authed via Wi-Fi settings
+-> Internet@CLP -> Agree, the game reloaded, and the upgrade redone and confirmed on the card page.)
+
+Deck levels now: Goblins 9, Archers 9, Minions 7, Spear Goblins 8, Battle Ram 8, Valkyrie 7, Cannon 7,
+Musketeer 6.
+
 ## 4. Plan for the next blocks
 
 1. **Turn the enemy detector on.** `CRA_ONNX_UNITS=1` on the next ladder block, same deck, same strategy.
