@@ -1726,6 +1726,24 @@ V1300.wincon_hold_budget = 7.0
 REGISTRY["13.0"] = V1300
 
 
+# --- v14.0: the v13.0 elixir fix, applied to the Battle Ram deck -----------------------------------
+# Same measured defect as v13.0, now on the B deck: v10.0 sets wincon_min_elixir 9.0 with cycle_at 5.0,
+# so the bar never rises above ~5.4 at 1x and a Battle Ram push is unreachable (run 32, first block:
+# 1 Battle Ram mention, 0 pushes). v14.0 is v10.0 with v13.0's reachable-elixir settings, for the
+# battle-ram-live deck order we equipped on 2026-12-18.
+V1400 = Strategy(**{k: v for k, v in vars(REGISTRY["10.0"]).items() if not k.startswith("_")})
+V1400.version = "14.0.0"
+V1400.name = "battle-ram-banked"
+V1400.notes = ("v10.0 (Battle Ram win condition) with v13.0's reachable-elixir settings: bank elixir "
+               "(cycle_min_elixir 7.0), push threshold 7.0, hold budget 7.0. Deck: battle-ram-live "
+               "(Goblins/Archers/Minions/Spear Goblins/Battle Ram/Valkyrie/Cannon/Musketeer).")
+V1400.cycle_min_elixir = 7.0
+V1400.wincon_min_elixir = 7.0
+V1400.giant_min_elixir = 7.0
+V1400.wincon_hold_budget = 7.0
+REGISTRY["14.0"] = V1400
+
+
 # --- campaign: gold objective, not crowns ------------------------------------------------------
 # 混沌試煉 / 每日額外獎勵 scores GOLD (ours vs theirs), with no towers to race and no trophies. The ladder profile
 # builds elixir into a win-condition push, which is why the campaign losses read 32-37 deploys and 1,708 vs 1,963 /

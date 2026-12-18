@@ -209,6 +209,36 @@ blocks) is **not met**, and nothing here says it was. One more v13.0 block compl
 sample; if that lands at ~50% the arm is a refutation, not a success, and the deck switch (the
 `battle-ram-bridge` deck, where Cannon and Battle Ram are copy-ready) becomes the next thing to try.
 
+## 3f. The deck switch, done (2026-12-18)
+
+The ladder deck was switched to the B deck by reading every step off the screen instead of blind-tapping
+(the 2026-12-05 attempt left the deck at seven cards because the picker is art-only and its tiles are cut
+off at the sheet's edge). This time:
+
+1. the library sheet was dragged up so the tiles were fully on screen, then each tile was named by ORB
+   against official card art (`tools/match_cards.py`); two tiles the matcher could not name (Cannon,
+   low margin) were confirmed by comparing the crop side-by-side with the official asset;
+2. each swap was done as *tap slot -> 移除 -> find the replacement in the library -> tap -> 使用 -> 確定*,
+   with the deck read back (`tools/capture_deck.py`) after every step - the deck never dropped below 7 cards
+   and always came back to 8;
+3. three swaps: Fireball -> Battle Ram, Giant -> Valkyrie, Mini P.E.K.K.A -> Cannon. The live order is
+
+   Goblins, Archers, Minions, Spear Goblins, Battle Ram, Valkyrie, Cannon, Musketeer  (avg 3.1)
+
+   which is the `battle-ram-bridge` card list in a different slot order. `data/decks.json` gained
+   `battle-ram-live` with that exact order (the hand templates crop by slot position, so order matters),
+   and `autoplay/deck1.png` was re-captured from the deck screen with `capture_deck.py --write`.
+
+**The same defect was waiting on the B deck.** v10.0 sets `wincon_card=Battle Ram`, `giant_min_elixir=7.0`
+but `wincon_min_elixir=9.0` with `cycle_at=5.0` - the identical unreachable threshold. Run 32 (first block on
+the new deck, v10.0) showed it: the Ram is deployed as a *cycle* card at 5.2 elixir, never as a PUSH.
+**v14.0** `battle-ram-banked` is v10.0 with v13.0's elixir settings (`cycle_min_elixir`, `wincon_min_elixir`,
+`giant_min_elixir`, `wincon_hold_budget` all 7.0) and is the arm for the next block.
+
+Card levels on the new deck (live): Goblins 9, Archers 9, Minions 7, Spear Goblins 8, Battle Ram 7,
+Valkyrie 6, Cannon 7, Musketeer 6. Battle Ram showed **64/20 copies** and Cannon **7級** in the collection
+detail - the Ram's 升級 button costs 2,000 gold and is available. No gold was spent during the switch.
+
 ## 4. Plan for the next blocks
 
 1. **Turn the enemy detector on.** `CRA_ONNX_UNITS=1` on the next ladder block, same deck, same strategy.
