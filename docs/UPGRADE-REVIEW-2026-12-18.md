@@ -173,6 +173,42 @@ matches, which is achievable; at 50% the account oscillates around 1000-1100, wh
 the last three days show. This is why the win-condition defect mattered: it was capping the
 *crowns scored in losses*, and crowns are what decide a close match.
 
+## 3d. The ONNX arm: turned on, measured, and REJECTED on the first block
+
+`CRA_ONNX_UNITS=1` did what the offline measurement predicted - and the block was **worse**.
+
+| | run29 (no ONNX) | run30 (+ ONNX) |
+|---|---|---|
+| record | 6W-4L | **2W-9L** |
+| mean enemy units / sense line | 0.64 | **1.07** |
+| mean threats / sense line | 0.05 | **0.22** |
+| zero-enemy sense lines | 26 / 39 | **17 / 45** |
+| defends in a losing match | 8-14 | **26-36** |
+
+The perception did improve in exactly the direction the detector was meant to move it (zero-enemy
+lines 67% -> 38%, threats 4x). The *behaviour* that followed is the problem: defends roughly doubled
+and the win rate collapsed. With `threats` woken up, the DEFEND gate at `autoplay/engine.py:361` fires
+far more often, so the bot spends the bar on defence and never banks the 7.0 elixir the win condition
+now needs. That is the win-condition starvation this review started from, arriving from the other side.
+
+So the ONNX detector is **not** a free win and must not be left on by default. If it is revisited it
+should be paired with a defence budget, not switched on alone. For now: **v13.0 stays, ONNX off**.
+
+## 3e. Where the arm stands after three blocks
+
+| block | strategy | record | lobby |
+|---|---|---|---|
+| run28 | v13.0 | 4W-6L | 1000 |
+| run29 | v13.0 | 6W-4L | 1120 |
+| run30 | v13.0 + ONNX | 2W-9L | 1000 |
+| run31 | v13.0 | running | - |
+
+v13.0 alone: **10W-10L over 20 matches** - still exactly break-even, as §3c predicts a 50% arm must
+be. The pre-registered acceptance bar (>=55%, CI lower bound >48%, over two consecutive 30-match
+blocks) is **not met**, and nothing here says it was. One more v13.0 block completes a 30-match
+sample; if that lands at ~50% the arm is a refutation, not a success, and the deck switch (the
+`battle-ram-bridge` deck, where Cannon and Battle Ram are copy-ready) becomes the next thing to try.
+
 ## 4. Plan for the next blocks
 
 1. **Turn the enemy detector on.** `CRA_ONNX_UNITS=1` on the next ladder block, same deck, same strategy.
