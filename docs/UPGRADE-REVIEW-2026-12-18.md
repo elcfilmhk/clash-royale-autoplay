@@ -278,6 +278,31 @@ Valkyrie 7.
 The remaining ceiling per `docs/BLOCK-60-VERDICT.md` is the hand reader (identity flips on 15-75% of
 frames) - a bigger job than another threshold sweep.
 
+## 3i. The opening 30 s is NOT different in wins and losses (measured 2026-12-19)
+
+Following the 2026-12-18 recording review's recommendation to look at the first 30 s of the losses, the
+v9.12 ladder logs (124W-120L) were split by outcome and the decisions in t <= 30 s compared:
+
+| first 30 s | wins | losses |
+|---|---|---|
+| deploys | 6.0 | 6.1 |
+| defends | 1.1 | 1.1 |
+| PUSH events | 0.40 | 0.41 |
+| first deploy | 2.0 s | 2.0 s |
+| card mix | Goblins/Spear Goblins/Minions/Archers dominate, same order | identical |
+
+So the bot plays the same opening in wins and losses, including the 48 losses that concede a tower inside
+30 s (deploys 6.1, defends 1.1, same cards). **There is no distinct opening deploy pattern to fix.**
+
+Where the deploy gap sits by window: 0-30 s 6.0 vs 6.1; 30-60 s 4.7 vs 4.5; 60-120 s 9.5 vs 8.5; 120 s+
+12.3 vs 6.6. But losses are shorter: mean duration 136 s vs 166 s (median 138 vs 173), and 32/104 losses
+end before 120 s. Per minute of match the rate is 10.4 (wins) vs 9.6 (losses) deploys/min - an 8% gap, not
+the 23.6-vs-29.3 raw difference the summary quoted. "It dies without acting" is mostly a duration artefact.
+
+What this means: the early-tower collapse is not caused by a different opening policy. The next probe has
+to look at the exchange itself (who they played, where our defence went, tower HP at 20-30 s), not at the
+opening deploy list.
+
 ## 4. Plan for the next blocks
 
 1. **Turn the enemy detector on.** `CRA_ONNX_UNITS=1` on the next ladder block, same deck, same strategy.
