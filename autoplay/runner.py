@@ -1179,8 +1179,15 @@ class Runner:
             # replaces the HUD - and the timeline turned that into "LOST a tower" on every trial change.
             _transition = (_ours == 0 and _theirs == 0)
             if self._tw is None and not _transition:
-                self._tw = TowerTimeline(_ours, _theirs)
-                print(f"    [towers] start ours={_ours} theirs={_theirs}")
+                # A ladder match always starts with two towers a side. The HP-bar detector sometimes reads
+                # a stray third bar in the first frames (3 of 36 matches on 12-19, 14 of 140 on 12-18) or
+                # misses one (2/1, 2/0), and a baseline of 3 then turns the REAL 3->2 drop into a phantom
+                # "TOOK a tower" (logged in every start-2/3 match). Baseline the ladder timeline at 2/2.
+                _o, _t = _ours, _theirs
+                if self.mode == "ladder" and (_o, _t) != (2, 2):
+                    _o, _t = 2, 2
+                self._tw = TowerTimeline(_o, _t)
+                print(f"    [towers] start ours={_o} theirs={_t}")
             elif self._tw is not None and not _transition:
                 _before = (self._tw.ours, self._tw.theirs)
                 for _kind, _t in self._tw.update(_ours, _theirs, time.time() - t0):
