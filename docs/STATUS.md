@@ -1,5 +1,18 @@
 # STATUS
 
+## Weekly ladder review — 2026-12-20 (75 blocks, 710 matches, 12-14 → 12-20)
+
+- **Trophies 1,036 → 1,336** (last stable read 18:34; peak 1,364). Trace: 12-14 unread · 12-15 no ladder · 12-16 1,090→1,179 · 12-17 1,060→1,070 · 12-18 1,022→1,064 · 12-19 1,064→1,162 · 12-20 1,162→1,336. Meter still wanders (day ranges 938–1,364) and Σdeltas (−2,275 over 199 of 456 rows) does not reconcile with the +300 move.
+- **Blocks per day:** 12-14 2W–13L = 13.3% [3.7, 37.9] · 12-16 24–21 = 53.3% [39.1, 67.1] · 12-17 75–75 = 50.0% [42.1, 57.9] · 12-18 64–80 = 44.4% [36.6, 52.6] · 12-19 94–100 = 48.5% [41.5, 55.4] · 12-20 76–86 = 46.9% [39.4, 54.6] (block 16 was still running at 19:00).
+- **Pooled 335W–375L = 47.2% [43.5, 50.9].** Trend **flat, drifting down:** first half of the blocks 47.9% [42.2, 53.7] vs second half 46.7% [42.0, 51.5]; first 15 blocks 46.7% vs last 15 47.6%.
+- **Upgrades: 3 levels, 7,000 gold.** Battle Ram 7→8 (2,000) and Valkyrie 6→7 (1,000) on 12-18, Battle Ram 8→9 (4,000) on 12-19; gold 119,858 → 150,922. Played deck (spear-giant) average level **6.9 → 6.9**, unchanged; the levelled B deck moved 7.0 → 7.4 and was then dropped.
+- **Held across two blocks:** the revert to spear-giant + v9.12 — 48.7% [44.7, 52.8] over 595 matches spanning 12-19 and 12-20. Also the 1,000+ trophy economics: wins +31.3, losses −27.4 (199 known deltas) — a 50% arm no longer gains.
+- **Refuted:** v13.0 banked-wincon — 15W–23L (39.5%) over 4 blocks, and its "2× crowns in losses" (0.58→1.32 on block 1) fell back to 0.88 vs v9.12's 0.80 at n=22; ONNX units on — 2W–9L vs 6W–4L (threats 0.05→0.22, but defends doubled); battle-ram deck — 30W–47L (39.0%), including v14.0 2W–8L and v15.0 3W–6L.
+- **Not working — arm tuning:** 63 v9.12 blocks, 710 matches, every variant inside 20–71%, none at ≥55% with a CI lower bound >48% over two consecutive 30-match blocks. Would change only on a pre-registered arm meeting that bar.
+- **Not working — sensing:** 81.1% of 2,677 `[sense]` lines read threats=0 (mean 0.26). Would change with an ONNX arm paired with a defence budget, ≥55% over 60 matches.
+- **Not working — the trophy meter:** −2,275 known Σdeltas against +300 on the meter. Would change when three consecutive days reconcile start + Σdeltas = end within ±30.
+- **Next week:** (1) one pre-registered 60-match arm — ONNX units + a defence budget on spear-giant v9.12 — prove ≥55% pooled (lower bound >48%) and defends ≤1.5× the 8.9 baseline; (2) fix the trophy capture, then one clean 60-match baseline — prove start + Σdeltas = end within ±30 on three consecutive days; (3) stop 10-match blocks and per-block deck switching: either play the 7.4 B deck for a full 60-match block or close it in writing — prove a ≥55% block or a documented verdict.
+
 ## Weekly ladder review — 2026-12-13 (blocks from 12-09 to 12-13)
 
 - **Trophies 698 → 1,036 (+338)**, peak **1,129** (Sat 23:41), −93 since. Block-start reads: 698 Wed · 630 Thu · 767→834 Fri · 781→1,129 Sat · 1,090→1,036 Sun.
