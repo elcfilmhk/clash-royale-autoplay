@@ -1656,6 +1656,21 @@ V912.defend_y_min = 640
 REGISTRY["9.12"] = V912
 
 
+# --- v9.13: open the cycle gate earlier (amendment, 2026-12-21) -----------------------------------
+# Last-50 on v9.12 fell to 14W-36L (28%, below the 30% rule). The split says the bot is passive in its losses:
+# wins median deploys 31 / defends 21.5, losses 14.5 / 9.5. So the cycle gate moves earlier on this one knob
+# only - cycle_at 5.0 -> 4.0 and cycle_min_elixir 5.0 -> 4.0 - so a quiet hand starts cycling one elixir sooner
+# instead of standing idle at 5. (Pre-registered: accept only at >=55% with CI LB >48% over two blocks.)
+V913 = Strategy(**{k: v for k, v in vars(REGISTRY["9.12"]).items() if not k.startswith("_")})
+V913.version = "9.13.0"
+V913.name = "early-cycle"
+V913.notes = ("v9.12 + cycle_at 5.0 -> 4.0 and cycle_min_elixir 5.0 -> 4.0: losses deploy 14.5 vs 31 in wins; "
+              "start cycling one elixir earlier instead of idling at 5.")
+V913.cycle_at = 4.0
+V913.cycle_min_elixir = 4.0
+REGISTRY["9.13"] = V913
+
+
 # --- v10.0: Battle Ram as the win condition ------------------------------------------------------
 # The first deck we can actually level: battle-ram-bridge is 6,6,6,6,6,9,6,7 and every one of those cards can be
 # upgraded with gold we hold (Cannon 114/100, Battle Ram 26/20, Arrows 16/4, Goblin Hut 65/2), while spear-giant is
