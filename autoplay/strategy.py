@@ -1671,6 +1671,21 @@ V913.cycle_min_elixir = 4.0
 REGISTRY["9.13"] = V913
 
 
+# --- v9.14: defend-first (revision, 2026-12-22) --------------------------------------------------
+# Data: across 2026-12-21/22 ladder logs (580 parsed matches) a tower is lost inside 60 s in 409 of 567
+# matches that logged a LOST tower, and the win rate after an early tower loss is 24% vs ~35% overall.
+# Losses defend 9.5 times (median) against 21.5 in wins (measured earlier). One knob on the best-tested
+# base (v9.12, 130W-208L today): defensive_posture - once a princess tower is below 75% HP, suppress the
+# attack modes and answer pushes first, so the tower stops bleeding while we chase the win condition.
+V914 = Strategy(**{k: v for k, v in vars(REGISTRY["9.12"]).items() if not k.startswith("_")})
+V914.version = "9.14.0"
+V914.name = "defend-first"
+V914.notes = ("v9.12 + defensive_posture=True: a tower below 75% HP suppresses attack modes and defends "
+              "first. Evidence: 409/567 matches lose a tower inside 60 s; win rate after that 24%.")
+V914.defensive_posture = True
+REGISTRY["9.14"] = V914
+
+
 # --- v10.0: Battle Ram as the win condition ------------------------------------------------------
 # The first deck we can actually level: battle-ram-bridge is 6,6,6,6,6,9,6,7 and every one of those cards can be
 # upgraded with gold we hold (Cannon 114/100, Battle Ram 26/20, Arrows 16/4, Goblin Hut 65/2), while spear-giant is
