@@ -1686,6 +1686,24 @@ V914.defensive_posture = True
 REGISTRY["9.14"] = V914
 
 
+# --- v7.27: defend-in-front (Arm A, 2026-12-23) ---------------------------------------------------
+# Data: v7.23 at 1300-1400 = 151W-214L (41.4%, n=365). Every DEFEND deploy lands behind the threat:
+# 8,526 deploys, y median 944, 0% below y=700 (v7.23 defend_y_min 780 / intercept_dy +50 / front_offset +20
+# -> target = threat.y + 50 floored at 780). Losses lose their first tower at median 39 s vs 48 s in wins.
+# Arm A isolates the defence geometry on v7.23: target = threat.y - 50 clamped at 640, i.e. the defender
+# lands IN FRONT of the threat and engages before the tower is hit. Nothing else changes (v9.12 bundled 12
+# fields; this is 3 geometry fields on the best-measured base).
+V727 = Strategy(**{k: v for k, v in vars(REGISTRY["7.23"]).items() if not k.startswith("_")})
+V727.version = "7.27.0"
+V727.name = "defend-in-front"
+V727.notes = ("v7.23 + defence geometry: defend_y_min 780->640, defend_intercept_dy 50->-50, "
+              "defend_front_offset 20->-50. Defenders land in front of the threat (y median was 944, 0% <700).")
+V727.defend_y_min = 640
+V727.defend_intercept_dy = -50
+V727.defend_front_offset = -50
+REGISTRY["7.27"] = V727
+
+
 # --- v10.0: Battle Ram as the win condition ------------------------------------------------------
 # The first deck we can actually level: battle-ram-bridge is 6,6,6,6,6,9,6,7 and every one of those cards can be
 # upgraded with gold we hold (Cannon 114/100, Battle Ram 26/20, Arrows 16/4, Goblin Hut 65/2), while spear-giant is
