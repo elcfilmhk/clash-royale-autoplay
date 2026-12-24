@@ -1704,6 +1704,20 @@ V727.defend_front_offset = -50
 REGISTRY["7.27"] = V727
 
 
+# --- v7.28: defence-reserve (Arm B, 2026-12-24) -------------------------------------------------
+# Arm A (v7.27 defend-in-front) reached n=206: 88W-118L (42.7%) vs v7.23 base 41.4% - a null read,
+# promoted/stopped never triggered. Arm B is the second proposal: keep one field, cycle_min_elixir
+# 0.0 -> 4.0, so the bot stops spending its bar on cheap cycles (cycle_at 3.0) while a push is inbound
+# and has elixir left for the next DEFEND.
+V728 = Strategy(**{k: v for k, v in vars(REGISTRY["7.23"]).items() if not k.startswith("_")})
+V728.version = "7.28.0"
+V728.name = "defence-reserve"
+V728.notes = ("v7.23 + cycle_min_elixir 0.0->4.0: do not cycle below 4 elixir so a DEFEND is affordable. "
+              "Arm B after Arm A (v7.27) scored 42.7% at n=206 vs base 41.4%.")
+V728.cycle_min_elixir = 4.0
+REGISTRY["7.28"] = V728
+
+
 # --- v10.0: Battle Ram as the win condition ------------------------------------------------------
 # The first deck we can actually level: battle-ram-bridge is 6,6,6,6,6,9,6,7 and every one of those cards can be
 # upgraded with gold we hold (Cannon 114/100, Battle Ram 26/20, Arrows 16/4, Goblin Hut 65/2), while spear-giant is
