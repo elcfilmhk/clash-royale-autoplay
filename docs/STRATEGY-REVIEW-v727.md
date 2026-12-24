@@ -83,6 +83,15 @@ The direct frame observations in the request cannot be rechecked from this snaps
 lane, the exact `(762,1053)` static bars, and the concrete `(175,732,w=18,h=3)` missed bar are
 clip-level observations, not derivable from decision logs.
 
+Recordings follow-up (read-only external files, 2026-12-24): the clips were subsequently audited
+at full resolution in
+[STRATEGY-REVIEW-v727-recordings.md](STRATEGY-REVIEW-v727-recordings.md). That audit corrects the
+`064853` phantom timestamp and does not reproduce the claimed t=6 `h=3` left-lane bar. It confirms
+the right-lane DEFEND choices and left tower collapse, resolves the first fallen tower in 116 of
+118 loss clips, and finds 45/94 modal lane agreement before the logged loss (36/97, 37.1%, when
+anchored to the pixel-confirmed disappearance). The king-tower-area bars recur but are outside
+the unit y-band and cannot enter `threats`.
+
 The defect mechanisms are visible in code, however:
 
 - `autoplay/senses.py:201-205` sends every `h <= 3` bar to `towers`.
@@ -276,7 +285,8 @@ Each arm below changes one rule or one field relative to the named baseline. Do 
   permanently while stationary. This directly targets the measured case that DEFEND chose the
   wrong lane while the real push was omitted.
 - Risk: narrow trim or static scenery becomes a phantom unit if the separate artifact rejection
-  above is not ready. The one observed h=3 real bar proves the defect but not its prevalence.
+  above is not ready. The code defect is present, but the recordings follow-up did not reproduce
+  the claimed h=3 real bar in its named clip, so prevalence remains unproven.
 - Sample: because this arm is uncertain and can add noise, pre-register +3 pp and budget about
   4,316 matches per arm. Validate on raw labelled frames before a ladder run.
 
@@ -363,3 +373,8 @@ No data or unrelated code was changed to hide these failures.
    retention as separate sensing arms before loosening `giant_max_enemy_units`.
 4. Test bridge placement as its own one-field arm after v7.29. Do not promote based on a
    single 30-match block.
+
+## Recordings Amendment
+
+The independent full-resolution clip audit and corrected wrong-lane rates are in
+[STRATEGY-REVIEW-v727-recordings.md](STRATEGY-REVIEW-v727-recordings.md).
