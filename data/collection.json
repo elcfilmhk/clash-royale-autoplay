@@ -1,16 +1,16 @@
 {
-  "observed": "2026-12-12 15:20 tablet 牌組 screen (Knight 7, Archers 9, Minions 7, Spear Goblins 8)",
-  "method": "Full owned-card census read from two contiguous 收藏 screenshots sorted by level, with card identity resolved from full-tile ORB matches and the eight deck cards cross-checked against the 牌組 grid. Copy counters are the displayed progression toward the next level.",
-  "owned_count": "19/124 (已收集：19/124)",
+  "observed": "2026-12-19 08:00 tablet 出戰牌組 grid (all 8 deck slots tapped to confirm names; copies read off the grid)",
+  "method": "Live 出戰牌組 screen: levels and copy counters OCR'd off the 4x2 grid, card identity confirmed by tapping each slot (expanded tile prints the name), Battle Ram upgraded 8->9 on the same screen. Other cards not in the deck retain the 2026-12-12 census values.",
+  "owned_count": "26/124 (已收集：26/124)",
   "cards": {
     "Goblins": {
       "level": 6,
-      "copies": "14/100",
+      "copies": "75/100",
       "zh": "哥布林"
     },
     "Cannon": {
-      "level": 6,
-      "copies": "114/100",
+      "level": 7,
+      "copies": "88/200",
       "zh": "加農炮"
     },
     "Barbarians": {
@@ -39,14 +39,14 @@
       "zh": "哥布林牢籠"
     },
     "Valkyrie": {
-      "level": 6,
-      "copies": "18/20",
-      "zh": "女武神"
+      "level": 7,
+      "copies": "44/50",
+      "zh": "瓦基麗武神"
     },
     "Battle Ram": {
-      "level": 6,
-      "copies": "26/20",
-      "zh": "野蠻人攻城鎚"
+      "level": 9,
+      "copies": "12/200",
+      "zh": "野蠻人攻城槌"
     },
     "Goblin Hut": {
       "level": 3,
@@ -65,7 +65,7 @@
     },
     "Musketeer": {
       "level": 6,
-      "copies": "3/20",
+      "copies": "16/20",
       "zh": "火槍手"
     },
     "Giant": {
@@ -85,39 +85,36 @@
     },
     "Minions": {
       "level": 7,
-      "copies": "69/100",
+      "copies": "4/200",
       "zh": "亡靈"
     },
     "Spear Goblins": {
       "level": 8,
-      "copies": "178/200",
+      "copies": "63/400",
       "zh": "哥布林投矛手"
     },
     "Archers": {
       "level": 9,
-      "copies": "88/800",
+      "copies": "179/800",
       "zh": "弓箭手"
     }
   },
   "coverage": {
-    "enumerated": "all 19 owned cards across two contiguous Collection screens",
-    "identity": "full-tile ORB matching; deck cards cross-checked against the battle-deck screen",
-    "copies": "every visible copy counter recorded"
+    "enumerated": "all 8 live deck slots on the 出戰牌組 screen; owned count from the collection header",
+    "identity": "each deck slot tapped to print its card name (Goblins, Archers, Minions, Spear Goblins, Battle Ram, Valkyrie, Cannon, Musketeer)",
+    "copies": "every visible copy counter recorded; non-deck cards still carry the 2026-12-12 census"
   },
-  "gold": 120882,
-  "gems": 520,
-  "card_collection_level": 71,
+  "gold": 144697,
+  "gems": 560,
+  "card_collection_level": 128,
   "previous_snapshot": {
-    "observed": "2026-12-04",
-    "owned_count": "10/123",
-    "note": "Superseded. Its levels (Knight 2, Archers 1, Giant 3, Musketeer 3, Fireball 3, Mini P.E.K.K.A 3) were correct then and are stale after the upgrade passes."
+    "observed": "2026-12-12 15:20",
+    "note": "Superseded deck readings: the live deck on 2026-12-19 is Goblins, Archers, Minions, Spear Goblins, Battle Ram, Valkyrie, Cannon, Musketeer. Non-deck card values were not re-read today."
   },
   "notes": [
-    "The live deck measured by tapping all eight deck slots is Knight, Archers, Minions, Spear Goblins, Valkyrie, Giant, Mini P.E.K.K.A and Musketeer.",
-    "Battle Ram is owned at level 6 with 26/20 copies, but it is not in the live deck.",
-    "The planned B deck is Battle Ram, Valkyrie, Goblins, Cannon, Musketeer, Archers, Minions and Spear Goblins. It is not equipped.",
-    "Tapped card panels on 2026-12-08 confirmed Goblins 6 (14/100), Cannon 6 (114/100), Valkyrie 6 (18/20), Battle Ram 6 (26/20) and Archers 7 (684/100).",
-    "Firecracker is not owned; old simulator defaults that mention it are historical and must not be treated as the live deck.",
-    "Rare wildcards are 0/20: Fireball, Mini P.E.K.K.A and Musketeer cannot be upgraded without chest copies."
+    "Live deck measured 2026-12-19 by tapping all eight 出戰牌組 slots: Goblins 6 (75/100), Archers 9 (179/800), Minions 7 (4/200), Spear Goblins 8 (63/400), Battle Ram 9 (12/200 after 8->9 upgrade), Valkyrie 7 (44/50), Cannon 7 (88/200), Musketeer 6 (16/20).",
+    "Battle Ram upgraded 8級 -> 9級 at 4,000 gold on 2026-12-19 (reveal read 傷害 237 +21, 生命值 801 +72, 野蠻人等級); gold 148,697 -> 144,697, gems 560 unchanged.",
+    "Closest deck cards to next level after the upgrade: Musketeer 16/20 (4 to go), Valkyrie 44/50 (6), Goblins 75/100 (25).",
+    "Fireball, Giant, Mini P.E.K.K.A and Knight are not in the live deck; their 2026-12-12 values are retained and were not re-read."
   ]
 }

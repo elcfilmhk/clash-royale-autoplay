@@ -58,5 +58,56 @@ Claims: pass tier chest 金幣 ×125; daily 資源卡 金幣 +899; event 百發�
 
 Closest: Goblins (33, 67%), Musketeer (17), Giant (18), Fireball (20). No gold spent — bench cards not touched.
 
+## 2026-12-19 (08:00 cycle — claim + upgrade, no block: ladder paused by user)
+
+Lobby gold 148,697 / gems 560 / collection level 127 at start (after dismissing the trophy-milestone modal
+1060/1025/1075/1125/1175 that was sitting over the lobby — the claim script failed twice on it, claiming
+"nothing new"). `claim_rewards.py` reported `claimed: nothing new` on both runs; a manual pass confirmed it:
+pass banner badge 1 -> the only live claim was the 幸運循環 Lucky Loop 領取 (567,882, 20/20 crowns). Claiming it
+opened the mystery-chest reveal (點擊打開 → reward) and the pass then read `你已收集所有額外獎勵`. Pass badge
+gone; track sweeps showed only paid 選擇獎勵 choosers and 升級！, no green 領取. Collection level 127 -> 128.
+Gold 148,697 -> 148,697 (+0), gems 560 -> 560 (+0): the Lucky Loop grant was not currency.
+
+**Upgrade:** live deck is Goblins, Archers, Minions, Spear Goblins, Battle Ram, Valkyrie, Cannon, Musketeer
+(each slot tapped to confirm). Battle Ram 野蠻人攻城槌 8級 112/100, panel price 4,000 gold -> 升級 -> 確認.
+Reveal read 9級, 傷害 237 (+21), 生命值 801 (+72). Gold 148,697 -> 144,697 (−4,000), gems 560 unchanged.
+Spent 4,000 of a 128,697 budget (20,000 reserve kept).
+
+Remaining seven deck cards are copy-blocked: Musketeer 6級 16/20 (4 to go), Valkyrie 7級 44/50 (6),
+Goblins 6級 75/100 (25), Cannon 7級 88/200 (112), Minions 7級 4/200 (196), Spear Goblins 8級 63/400 (337),
+Archers 9級 179/800 (621). No bench card touched.
+
+**No block — ladder paused until 2026-12-13 per user (87 matches on 2026-12-11 at 48.3%, −191 trophies).**
 
 
+
+
+## 2026-12-20 (08:00 cycle — claim + upgrade, no block: ladder paused by user)
+
+Lobby gold 150,322 / gems 560 / collection level 128 at start; the arena-unlock preview modal
+(`5階競技場` / `解鎖卡牌：` / `確定` 400,1290) was up — dismissed it, then `claim_rewards.py` ran
+(`claimed: nothing new`, shop `免費！` looped "without a grant" as usual). Manual pass found the real claims:
+pass badge 1 = 幸運循環 Lucky Loop `領取` (568,880, 20/20 crowns) → chest sequence (點擊打開 → 閃電法術
+Lightning Spell ×900 普通卡 已解鎖！) → pass then read `你已收集所有額外獎勵`. Pass badge gone; events tab
+had no 領取. Shop `免費！` 一小袋金幣 two-step claim: 免費！ (170,980) → dialog 免費！ (400,840) → +600 gold,
+tile flips to 已收集！.
+Gold 150,322 → 150,922 (+600), gems 560 → 560 (+0). Collection level 128 → 129 (Lightning Spell unlock).
+
+**No upgrades: all 8 live ladder-deck cards are copy-blocked** (each slot's 資訊 popup read: name, level, copies, price).
+`upgrade_plan.py` is stale (gold 144,697) and lists Arrows / Goblin Hut as deck-ready — neither is in the live
+deck; ignored. No bench card touched, no wildcard conversion attempted.
+
+| slot | card | zh | level | copies | to next | price |
+|---|---|---|---|---|---|---|
+| 1 | Goblins | 哥布林 | 6 | 75/100 | 25 | 1000 |
+| 2 | Archers | 弓箭手 | 9 | 179/800 | 621 | 8000 |
+| 3 | Minions | 亡靈 | 7 | 4/200 | 196 | 2000 |
+| 4 | Spear Goblins | 哥布林投矛手 | 8 | 63/400 | 337 | 4000 |
+| 5 | Fireball | 火球 | 6 | 0/20 | 20 | 1000 |
+| 6 | Giant | 巨人 | 6 | 5/20 | 15 | 1000 |
+| 7 | Mini P.E.K.K.A | 迷你皮卡 | 7 | 0/50 | 50 | 2000 |
+| 8 | Musketeer | 火槍手 | 6 | 16/20 | 4 | 1000 |
+
+Closest: Musketeer (4 to go), Giant (15), Fireball (20), Goblins (25).
+
+**No block — ladder paused per user (87 matches on 2026-12-11 at 48.3%, −191 trophies).**

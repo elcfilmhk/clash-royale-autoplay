@@ -1,0 +1,17 @@
+{
+ "frames": 200,
+ "ms_per_frame": 29.0377938747406,
+ "bar": {
+  "enemy": 167,
+  "threats": 123,
+  "mean_enemy": 2.33,
+  "mean_threat": 1.23
+ },
+ "onnx": {
+  "enemy": 191,
+  "threats": 145,
+  "mean_enemy": 3.65,
+  "mean_threat": 1.565
+ },
+ "newly_detected": 24
+}
