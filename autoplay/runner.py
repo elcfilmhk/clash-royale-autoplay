@@ -1,6 +1,7 @@
 """Match runner: lobby -> battle -> play -> result -> repeat, with win/loss detection."""
 import io
 import json
+import re
 import os
 import statistics
 import subprocess
@@ -33,7 +34,7 @@ def _pick_trophy_delta(lines):
     """
     for t in lines:
         tok = (t.get("text") or "").strip()
-        if tok[:1] in "+-" and tok[1:].isdigit() and abs(int(tok)) <= 100:
+        if tok[:1] in "+-" and re.fullmatch(r"[0-9]+", tok[1:]) and abs(int(tok)) <= 100:
             return tok
     return None
 
@@ -55,6 +56,7 @@ from PIL import Image
 import uiautomator2 as u2
 
 from . import engine, strategy as strat_mod
+from . import meta as meta_mod
 from .opponent import OpponentModel
 from .tower_timeline import TowerTimeline
 from .opp_tier import our_trophies_from_lines
@@ -78,7 +80,7 @@ def verbose_unknown(st):
 # without a device attached. "確定" and "繼續" are deliberately NOT markers: they appear mid-match on tip
 # bubbles, the trophy-milestone panel and chest popups, which is how matches were booked as finished at
 # 48-57 s with 6-8 deploys against wins that run the full 141-174 s.
-END_MARKERS = ("對戰結束", "再來一局", "再來一場", "平局")
+END_MARKERS = ("對戰結束", "再來一局", "再來一場", "平局", "對方已離開")
 WEAK_MARKERS = ("勝利", "失敗")
 BATTLE_HUD = "剩餘時間"
 
@@ -120,8 +122,13 @@ def sense_line(st, n):
 class Runner:
     DISMISS = ("確定", "繼續", "領取", "收集", "下一步", "關閉", "稍後", "OK")
 
-    def __init__(self, version="v3", serial=SERIAL):
-        self.strategy = strat_mod.get(version)
+    def __init__(self, version="v3", serial=SERIAL, mode=None):
+        # CRA_MODE=campaign selects the gold-objective strategy profile; ladder (default) is untouched.
+        self.mode = (mode or os.environ.get("CRA_MODE") or "ladder").strip().lower()
+        self.strategy = strat_mod.for_mode(version, self.mode)
+        self.stage = None
+        self._last_event_choice = None
+        self._ocr_cache = meta_mod.TokenCache()
         self.d = u2.connect(serial)
         self.ch = FastChannel(serial)
         self.ch.connect()
@@ -200,6 +207,26 @@ class Runner:
         except Exception:                      # queue full == we are already behind; drop, never block
             self._dump_dropped = getattr(self, "_dump_dropped", 0) + 1
 
+    def _log_deploy(self, kind, pending, drop):
+        """Machine-readable record of a CONFIRMED play: slot, card, cost, elixir delta, match-relative t.
+
+        The hand labeller spent a day guessing which tile changed, because success was never logged - only
+        `[deploy] ... no spend` failures were. With this line the played slot and its post-tap elixir drop are on
+        disk, so a dataset can be built from evidence instead of inference. Written next to the frames when
+        CRA_DUMP=1, otherwise under runs/deploys/ so it is still available after a normal block.
+        """
+        try:
+            import json as _json
+            rec = {"t": round(time.time() - getattr(self, "_t0", time.time()), 2),
+                   "slot": pending.get("slot"), "card": pending.get("name"), "cost": pending.get("cost"),
+                   "elixir_drop": None if drop is None else round(float(drop), 2), "confirmed_by": kind}
+            d = getattr(self, "_dump_dir", None) or os.path.join("runs", "deploys")
+            os.makedirs(d, exist_ok=True)
+            with open(os.path.join(d, "deploys.jsonl"), "a") as f:
+                f.write(_json.dumps(rec) + "\n")
+        except Exception:
+            pass
+
     def _dump_worker(self, q):
         from PIL import Image as _Im
         while True:
@@ -273,6 +300,24 @@ class Runner:
         lines = ocr(path)
         toks = [t["text"] for t in lines]
         joined = " ".join(toks)
+        if not is_result_screen(toks) and any(("乖寶寶" in x or "搗蛋鬼" in x) for x in toks):
+            # The trick-or-treat popup ("搗蛋鬼還是乖寶寶？") sits on top of the result screen and hides the
+            # winner banner: read_result returned None on every poll and the match result was lost (three
+            # discarded matches on 12-19/12-20 ended this way). Close it with 關閉 and re-read once.
+            for t in lines:
+                if t["text"].strip() == "關閉":
+                    _x = int((t["x0"] + t["x1"]) / 2); _y = int((t["y0"] + t["y1"]) / 2)
+                    try:
+                        self.ch.touch(0, _x, _y); time.sleep(0.05); self.ch.touch(1, _x, _y)
+                        time.sleep(2.0)
+                        img = self.snap()
+                        Image.fromarray(img).save(path)
+                        lines = ocr(path)
+                        toks = [t["text"] for t in lines]
+                        joined = " ".join(toks)
+                    except Exception as e:
+                        print(f"  [popup] close failed: {e}")
+                    break
         if not is_result_screen(toks):
             return None, img
 
@@ -291,6 +336,10 @@ class Runner:
         else:
             verdict = "win" if gold_bottom > gold_top else "loss"
             basis = "gold-fallback"
+            # The rules audit proved crowns() is a gold-pixel mask, not a score: the same static draft frame read
+            # 12128 then 27973 a second apart. In campaign mode a gold-fallback verdict is therefore not a verdict.
+            if getattr(self, "mode", "ladder") == "campaign":
+                verdict = "unknown"
 
         # Trophy delta: only an exact signed integer token (a bare "+3" elsewhere on screen — gold, gems —
         # was being read as a trophy change).
@@ -307,6 +356,18 @@ class Runner:
         """Tap whatever confirm/collect button the current screen has."""
         self.snap("/tmp/nav.png")
         lines = ocr("/tmp/nav.png")
+        from . import meta as _meta
+        # Campaign result screens need a choice BEFORE 確定: a reward box (chest vs gold 375) on a ~30 s clock, and
+        # 「離開這個回合？」 which must be answered 留下 (離開 forfeits the gift token for both sides).
+        _stay = _meta.leave_dialog_target(lines)
+        if _stay:
+            self.d.click(_stay[0], _stay[1]); time.sleep(1.6)
+            self.snap("/tmp/nav.png"); lines = ocr("/tmp/nav.png")
+        _box = _meta.reward_pick_target(lines)
+        if _box:
+            print(f"  [campaign] result reward box at {_box} - picking it before 確定")
+            self.d.click(_box[0], _box[1]); time.sleep(1.2)
+            self.snap("/tmp/nav.png"); lines = ocr("/tmp/nav.png")
         best = None
         for t in lines:
             txt = t["text"].replace(" ", "")
@@ -441,6 +502,7 @@ class Runner:
             drop = self._pre_elixir - e_now
             if drop >= 0.7 * cost:
                 self.played_by["elixir"] += 1
+                self._log_deploy("elixir", p, drop)
                 if os.environ.get("CRA_PROBE") == "1":
                     print(f"    [deploy] {p['name']} slot {p['slot']}: played (elixir fell {drop:.1f} of {cost})")
                 self._pending = None
@@ -449,6 +511,7 @@ class Runner:
                 pass        # elixir says it did not play; fall through to the retry path below
         if advanced:
             self.played_by["hand"] += 1
+            self._log_deploy("hand", p, (self._pre_elixir - e_now) if (e_now is not None and self._pre_elixir is not None) else None)
             if os.environ.get("CRA_PROBE") == "1":
                 print(f"    [deploy] {p['name']} slot {p['slot']}: played (hand advanced, elixir inconclusive)")
             self._pending = None
@@ -1108,15 +1171,42 @@ class Runner:
             self._sense_n = _n
             if verbose and _n % 30 == 0:
                 print(sense_line(st, _n))
+            # Result-screen probe. The result screen still yields a readable elixir value, so the unreadable-frame
+            # guard never fires and the loop keeps 'playing' a screen that is over - measured in run 26: decisions
+            # stopped at t=172.5 s but the match ran to the 200 s cap, by which time the reward pick's 30 s clock had
+            # expired (tokens=0 on that row). OCR every 10th frame (~4 s) and stop as soon as the end markers show.
+            if _n % 10 == 0:
+                try:
+                    _p = "/tmp/cra_probe.png"
+                    Image.fromarray(frame).save(_p)
+                    _toks = [t["text"] for t in ocr(_p)]
+                    _j = " ".join(_toks)
+                    if is_result_screen(_toks) and BATTLE_HUD not in _j:
+                        if verbose:
+                            print(f"  [campaign] result screen at t={time.time()-t0:.0f}s - ending the match now")
+                        break
+                except Exception:
+                    pass
             # Tower timeline, DEBOUNCED, and owned by ONE match (see autoplay/tower_timeline.py). The dict this
             # used to be lived on the Runner, which survives a whole block, so match 1's closing counts became
             # every later match's baseline: block 58 logged tower events in 1 of 48 matches.
             _ours = len(st.get("our_towers") or [])
             _theirs = len(st.get("enemy_towers") or [])
-            if self._tw is None:
-                self._tw = TowerTimeline(_ours, _theirs)
-                print(f"    [towers] start ours={_ours} theirs={_theirs}")
-            else:
+            # A frame with NO towers on either side is not a battle frame. Run 27's first two matches both read
+            # ours 2->0 AND theirs 3->0 at t=41-42 s - exactly the 44 s trial boundary, where the intermission screen
+            # replaces the HUD - and the timeline turned that into "LOST a tower" on every trial change.
+            _transition = (_ours == 0 and _theirs == 0)
+            if self._tw is None and not _transition:
+                # A ladder match always starts with two towers a side. The HP-bar detector sometimes reads
+                # a stray third bar in the first frames (3 of 36 matches on 12-19, 14 of 140 on 12-18) or
+                # misses one (2/1, 2/0), and a baseline of 3 then turns the REAL 3->2 drop into a phantom
+                # "TOOK a tower" (logged in every start-2/3 match). Baseline the ladder timeline at 2/2.
+                _o, _t = _ours, _theirs
+                if self.mode == "ladder" and (_o, _t) != (2, 2):
+                    _o, _t = 2, 2
+                self._tw = TowerTimeline(_o, _t)
+                print(f"    [towers] start ours={_o} theirs={_t}")
+            elif self._tw is not None and not _transition:
                 _before = (self._tw.ours, self._tw.theirs)
                 for _kind, _t in self._tw.update(_ours, _theirs, time.time() - t0):
                     if _kind == "LOST":
@@ -1165,6 +1255,8 @@ class Runner:
             if st.get("elixir") is not None and self._battle_t0 is None:
                 self._battle_t0 = time.time()
             self._verify_pending(st)
+            if getattr(self, "mode", "ladder") == "campaign":
+                self._campaign_probe_deck(frame)   # every frame now, ~3 ms
             # Elixir rate changes with match time: 1x for the first 3 minutes, 2x in overtime, 3x in sudden
             # death. The bot has to know which clock it is on, otherwise it cycles at a 1x cadence while the
             # opponent is generating double, which is how a 4,700-conceded loss still shows 0 damage dealt.
@@ -1226,6 +1318,26 @@ class Runner:
                 print(f"    [clock] t={elapsed:.0f}s elixir_rate={mult:.0f}x elixir={st.get('elixir')} "
                       f"conf={st.get('elixir_conf')} hand: {hd}")
             if st["elixir"] is None:
+                # In the campaign (混沌試煉) a 選擇隨機事件 draft pops INSIDE the match - every 44 s a trial ends and
+                # the draft appears. Without this the bot counted four unreadable frames, declared "match over
+                # after 12s" and handed back a screen that was actually a draft offering 哥布林巨人.
+                if miss >= 1 and getattr(self, "mode", "ladder") == "campaign":
+                    try:
+                        _toks, _ = self._ocr_screen("runs/midmatch_event.png")
+                        _texts = [t["text"] for t in _toks]
+                        _joined = " ".join(_texts)
+                        if meta_mod.screen_state(_texts) in ("event", "card_choice"):
+                            if self._handle_event_screen(toks=_toks):
+                                miss = 0
+                                continue
+                        # Trial intermission: 離混沌試煉N開始還有 with the 0:44 clock. Nothing to tap, the match simply
+                        # is not on screen - treating it as 'over' ended matches at 40 s and 109 s.
+                        if "開始還有" in _joined or meta_mod.is_countdown(_texts):
+                            miss = 0
+                            time.sleep(0.5)
+                            continue
+                    except Exception:
+                        pass
                 # A single unreadable frame is not the end of a match: a deploy animation, a troop covering
                 # the bar or a transient overlay all hide the elixir row. Declaring the match over on the
                 # first miss ended three v6.5 matches after 14-20 s with 4-5 deploys.
@@ -1387,7 +1499,378 @@ class Runner:
             print(f"  recorded: {', '.join(out)}")
         return out
 
+    def _ocr_screen(self, path="runs/campaign_screen.png"):
+        """Snapshot + OCR through the frame-signature cache.
+
+        The draft pick timer is then not on the OCR critical path: an unchanged screen reuses the previous tokens
+        and choose_event runs in pure Python (~microseconds), so the tap goes out on the first poll.
+        """
+        img = self.snap(path)
+        toks = self._ocr_cache.tokens(img, lambda: ocr(path))
+        return toks, img
+
+    def _handle_event_screen(self, tries=3, toks=None):
+        """Campaign mode inserts a '選擇隨機事件' draft between battles - pick by deck, skip when nothing fits.
+
+        Decision lives in autoplay.meta.choose_event_detail (tested): an option that buffs a card in the current
+        deck beats a skip token; nothing matching, or both matching, means skip. Purchase tokens on screen abort
+        immediately - this screen sits right next to the pass/shop UI. Tokens are cached by frame signature so a
+        re-polled draft screen does not pay OCR again.
+        """
+        try:
+            from .cards import DECK
+            deck = getattr(self, "campaign_deck", None) or [n for n, _, _, _ in DECK]
+            for i in range(tries):
+                cur = toks if (i == 0 and toks is not None) else None
+                if cur is None:
+                    cur, _ = self._ocr_screen("runs/event_probe.png")
+                # Pre-battle card draft (「選擇您的卡牌」): two cards offered, ~21 s clock, nothing selected until one is
+                # tapped - the game then prints 「請先選擇卡牌」 if the clock runs out and the stage starts with no pick.
+                if meta_mod.screen_state([t["text"] for t in cur]) == "card_choice":
+                    pt = meta_mod.card_choice_target(cur) or (350, 550)
+                    print(f"  [campaign] pre-battle card draft - tapping option at {pt}")
+                    self._campaign_tap(pt)
+                    return True
+                # Round 1 of a match is the pick that becomes the legendary event at round 4 -> never skip it.
+                _first = getattr(self, "_event_drafts", 0) == 0
+                detail = meta_mod.choose_event_detail(cur, deck, force_choose=_first)
+                kind = detail.get("kind")
+                if kind is None:
+                    return False
+                x, y = detail["x"], detail["y"]
+                self._last_event_choice = detail.get("option")
+                if kind == "skip":
+                    print(f"  [campaign] event - neither option fits the deck, tapping 跳過選擇 at ({x},{y})")
+                else:
+                    print(f"  [campaign] event - taking {detail.get('option')} at ({x},{y})")
+                self.ch.touch(0, x, y); time.sleep(0.05); self.ch.touch(1, x, y)
+                self._event_drafts = getattr(self, "_event_drafts", 0) + 1
+                self._ocr_cache.invalidate()
+                time.sleep(0.5)
+                return True
+        except Exception as e:
+            print(f"  [campaign] event-screen check skipped: {e}")
+        return False
+
+    def _campaign_probe_deck(self, frame, every=25):
+        """Re-run deck discovery mid-match so the set grows past the first 3-4 cards.
+
+        At battle start only ~4 distinct cards have been seen (the hand + preview); the rest appear as cards cycle.
+        Each probe unions confident names into self.campaign_deck and rebuilds templates when the set grows, so the
+        reader is not left identifying 8 cards with 4 templates.
+        """
+        try:
+            from .deck_discovery import discover_deck
+            from .cards_hist import build_art_from
+            # Vote accumulation, measured (docs/CAMPAIGN-READER.md): one frame only ever holds 4 cards, so a single
+            # probe can only ever name those. Accumulating per frame over the whole match reaches 8 distinct by ~40 s,
+            # and a margin gate of 0.05 is 1.00 precise on the relabelled fixture (0.02-0.05 is 0.98, <0.02 is 0.58).
+            # discover_deck costs ~3 ms per frame, so this runs every frame instead of every 25th (~16 s apart, which
+            # is why run 21 had only 7 of 8 by t=165 s).
+            votes = getattr(self, "_deck_votes", None)
+            if votes is None:
+                votes = self._deck_votes = {}
+            res = discover_deck([frame], min_margin=0.05)
+            for c in res.get("cards") or []:
+                votes[c["name"]] = votes.get(c["name"], 0) + int(c.get("votes") or 1)
+            # Sticky opening names. Run 23 showed the re-rank DELETING cards: read "Executioner · Tombstone ·
+            # Rocket · Princess" then "grew to 8: Executioner · The Log · Mega Minion · Earthquake · Arrows ·
+            # Ice Spirit · Heal Spirit · Electro Wizard" - three of the four opening names gone. A card seen at
+            # battle start is in the deck; only APPEND the names the votes bring in.
+            pinned = [n for n in (getattr(self, "_deck_pinned", None) or []) if isinstance(n, str)]
+            ranked = [n for n, _ in sorted(votes.items(), key=lambda kv: -kv[1]) if n not in pinned]
+            top = (pinned + ranked)[:8]
+            cur = list(getattr(self, "campaign_deck", []) or [])
+            if len(cur) >= 8:
+                return                      # a deck is 8 cards: once full, stop churning the templates
+            if top and (len(top) > len(cur) or not set(cur) <= set(top)):
+                self.campaign_deck = top
+                self.sen.tpl = build_art_from(self.campaign_deck)
+                print(f"  [campaign] deck grew to {len(self.campaign_deck)}: {' · '.join(self.campaign_deck)}")
+        except Exception as e:
+            print(f"  [campaign] mid-match deck probe skipped: {e}")
+
+    def _learn_campaign_deck(self, n=6, wait=0.5):
+        """Read the deck from the hand itself, since the campaign deals a different one every match.
+
+        There is no deck screen and the cards carry no text, so this uses the open-vocabulary matcher over all 120
+        assets (autoplay.deck_discovery): each hand slot's top-1 with its margin, accumulated over a few frames. Only
+        confident sightings are kept; the event chooser then judges options against THIS deck instead of the ladder one.
+        """
+        try:
+            from .deck_discovery import discover_deck
+            frames = []
+            for i in range(n):
+                frames.append(self.snap(f"runs/camp_deck_{i}.png"))
+                time.sleep(wait)
+            res = discover_deck(frames)
+            cards = res["cards"]
+            names = [c["name"] for c in cards if c.get("confidence", 0) >= 0.3][:8]
+            if len(names) < 4:                      # too strict: keep the top hits instead of reading nothing
+                names = [c["name"] for c in cards[:4]]
+            if not names:
+                return
+            self.campaign_deck = names
+            self._deck_pinned = list(names)     # the opening read is kept: the vote re-rank must not delete it
+            self._deck_votes = {}               # fresh match, fresh votes
+            # Point the HAND READER at these cards. Without this the event chooser knew the dealt deck but
+            # senses.Senses still scored the hand against the ladder deck, so every decision stayed LOW-CONF.
+            try:
+                from .cards_hist import build_art_from
+                self.sen.tpl = build_art_from(names)
+            except Exception as e:
+                print(f"  [campaign] template rebuild failed: {e}")
+            print(f"  [campaign] deck read from the hand ({len(names)}): {' · '.join(names)}")
+        except Exception as e:
+            print(f"  [campaign] deck read skipped: {e}")
+
+    def _campaign_tap(self, pos, wait=1.2):
+        x, y = pos
+        self.ch.touch(0, x, y); time.sleep(0.05); self.ch.touch(1, x, y)
+        self._ocr_cache.invalidate()
+        time.sleep(wait)
+
+    def _campaign_enter(self, tries=7):
+        """From the lobby: mode icon -> 選卡混沌試煉 -> back to lobby -> 對戰.
+
+        Three screens, each needing its own tap, and the trial entry is no longer named on the lobby (每日額外獎勵 is
+        gone). Earlier versions tapped once and assumed the rest would happen, giving 'could not reach a battle' while
+        the tablet sat on the mode list. Each iteration re-reads the screen and performs the single action that applies.
+        """
+        picked = getattr(self, "_campaign_mode_picked", False)
+        for _ in range(tries):
+            self._campaign_mode_picked = picked
+            toks, _ = self._ocr_screen("runs/campaign_lobby.png")
+            texts = [t["text"] for t in toks]
+            if meta_mod.screen_state(texts) == "event":
+                self._handle_event_screen(toks=toks)
+                return True
+            # Once 選卡混沌試煉 has been chosen the lobby looks exactly as before (icon + timer), so re-detecting the
+            # entry would loop icon -> list -> icon forever. After the pick, the next action is 對戰.
+            if picked:
+                if self.tap_label("對戰", "戰鬥"):
+                    time.sleep(2.0)
+                    continue
+                time.sleep(0.8)
+                continue
+            pos = meta_mod.campaign_entry_target(toks)
+            if pos:
+                print(f"  [campaign] entry tap at {pos}")
+                self._campaign_tap(pos, wait=2.0)
+                if pos[1] > 850 and pos[0] < 400:
+                    picked = True          # tapped the 選卡混沌試煉 row in the mode list
+                continue
+            if self.tap_label("對戰", "戰鬥"):
+                time.sleep(2.0)
+                continue
+            time.sleep(0.8)
+        self._campaign_mode_picked = True
+        return False
+
+    def _campaign_pick_reward(self, tries=3):
+        """Answer the result-screen pick BEFORE 確定.
+
+        The result screen carries a ~30 s reward pick (獎勵: chest vs 375 gold) and sometimes the
+        「離開這個回合？」 dialog. Both must be answered before 確定 or the pick is lost
+        (時間到，沒有禮物代幣). Measured 2026-12-15: reward_pick_target never ran in production because
+        _campaign_dismiss_result called safe_claim_target first, which matches 確定 and returns.
+        """
+        for _ in range(tries):
+            toks, _ = self._ocr_screen("runs/campaign_pick.png")
+            stay = meta_mod.leave_dialog_target(toks)
+            if stay:
+                print(f"  [campaign] leave dialog - tapping 留下 at {stay}")
+                self._campaign_tap(stay, wait=1.2)
+                continue
+            box = meta_mod.reward_pick_target(toks)
+            if box:
+                print(f"  [campaign] reward pick at {box}")
+                self._campaign_tap(box, wait=1.0)
+                continue
+            break
+        return False
+
+    def _campaign_dismiss_result(self, toks=None):
+        """Dismiss a campaign result screen through the purchase-safe target, never a blind tap."""
+        if toks is None:
+            toks, _ = self._ocr_screen("runs/campaign_result.png")
+        # The pick goes first: safe_claim_target matches 確定 and would otherwise dismiss the screen with the
+        # choice unlocked, which is exactly how every earlier match expired its pick.
+        self._campaign_pick_reward()
+        toks, _ = self._ocr_screen("runs/campaign_result2.png")
+        target = meta_mod.safe_claim_target(toks)
+        if target:
+            self._campaign_tap(target, wait=1.6)
+            return True
+        self.dismiss()
+        return False
+
+    def _campaign_wait_battle(self, tries=70, max_s=150):
+        """Advance stage header / countdown / draft / result screens until a real battle frame is visible."""
+        t0 = time.time()
+        n = 0
+        self._purchase_backs = 0
+        while n < tries and (time.time() - t0) < max_s:
+            img = self.snap("runs/campaign_screen.png")
+            st = self.sen.read(img)
+            if self._in_battle(st):
+                self._learn_campaign_deck()
+                return True
+            toks = self._ocr_cache.tokens(img, lambda: ocr("runs/campaign_screen.png"))
+            texts = [t["text"] for t in toks]
+            stage = meta_mod.campaign_stage(texts)
+            if stage is not None and stage != self.stage:
+                self.stage = stage
+                print(f"  [campaign] stage {stage}")
+            state = meta_mod.screen_state(texts)
+            if state == "purchase":
+                # The lobby itself carries purchase words now (a 特惠/解鎖 promo banner), so 'purchase' here is often
+                # the lobby with an advert on it. Only a screen with no 對戰 button is a real shop/offer panel.
+                if "對戰" in " ".join(texts):
+                    state = "lobby"
+                else:
+                    # An offer panel after a match ends the run early ('purchase screen in the way', run 24). Press
+                    # the BACK key instead of tapping: back can never buy anything, and the loop re-reads the
+                    # screen next iteration (bounded, so a stuck panel still gives up eventually).
+                    _backs = getattr(self, "_purchase_backs", 0) + 1
+                    self._purchase_backs = _backs
+                    if _backs > 3:
+                        print("  [campaign] purchase screen in the way - refusing to tap")
+                        return False
+                    print("  [campaign] offer panel in the way - pressing BACK (never tapping a purchase button)")
+                    subprocess.run(["adb", "-s", SERIAL, "shell", "input", "keyevent", "4"], capture_output=True)
+                    time.sleep(1.0)
+                    n += 1
+                    continue
+            if state == "card_choice":
+                # 選擇您卡牌 - two cards offered on a ~20 s clock. It was not handled here (only inside
+                # _handle_event_screen), so the draft expired and the match started on a fallback deck.
+                pt = meta_mod.card_choice_target(toks)
+                if pt:
+                    print(f"  [campaign] pre-battle card draft - tapping {pt}")
+                    self._campaign_tap(pt, wait=1.5)
+                n += 1
+                continue
+            if state == "event":
+                self._handle_event_screen(toks=toks)
+                n += 1
+                continue
+            if state == "result":
+                self._campaign_dismiss_result(toks)
+                n += 1
+                continue
+            if state == "lobby" or meta_mod.is_campaign_lobby(texts):
+                self._campaign_enter(tries=5)      # one iteration can only do one tap; the entry needs three
+                n += 1
+                continue
+            if stage is not None or meta_mod.is_countdown(texts):
+                time.sleep(0.35)          # stage header / countdown: wait for the battle to load
+                n += 1
+                continue
+            # Unknown screen with almost no readable text: the campaign opens a chest / reward reveal animation
+            # (OCR returns nothing at all). It only advances when tapped, so a passive wait here ends in
+            # 'could not reach a battle' - which is exactly what stopped the run after the first win.
+            if "點擊打開" in " ".join(texts):
+                print("  [campaign] chest/reward reveal - tapping 點擊打開")
+                self._campaign_tap((400, 700), wait=1.5)
+                n += 1
+                continue
+            # Card reveal (a chest reward): 「弓箭手 / 普通卡 / x20 / 9級 / 148/800」 - five tokens, no button, and
+            # the x<number> rule below only fires at <=3 tokens. Run 34 hit exactly this and stopped with
+            # "could not reach a battle". Any rarity word means a revealed card: tap the centre to advance.
+            if any(k in " ".join(texts) for k in ("普通卡", "稀有卡", "史詩卡", "傳奇卡", "英雄卡")):
+                print("  [campaign] card reveal - tapping the centre to advance")
+                self._campaign_tap((400, 700), wait=1.5)
+                n += 1
+                continue
+            # Reward card mid-reveal (金幣 X500): OCR yields one or two tokens only and nothing to press.
+            if len(texts) <= 3 and re.search(r"[Xx×]\s?\d", " ".join(texts)):
+                print("  [campaign] reward card - tapping the centre to advance")
+                self._campaign_tap((400, 700), wait=1.5)
+                n += 1
+                continue
+            if not texts:
+                print("  [campaign] unreadable screen (reward reveal?) - tapping the centre to advance")
+                self._campaign_tap((400, 700), wait=1.5)
+                n += 1
+                continue
+            time.sleep(0.5)
+            n += 1
+        return self._in_battle(self.sen.read(self.snap()))
+
+    def run_campaign(self, max_matches=10, max_s=200, verbose=True):
+        """Campaign loop: lobby entry -> draft (fast) -> stage header/countdown -> battle -> result -> next stage."""
+        results = []
+        self._campaign_mode_picked = False       # each run re-selects the mode from scratch
+        self._campaign_enter()
+        for _ in range(max_matches):
+            self._event_drafts = 0
+            if not self._campaign_wait_battle():
+                print("  [campaign] could not reach a battle")
+                break
+            tag = time.strftime("%H%M%S")
+            recording = os.environ.get("CRA_RECORD") == "1"
+            if recording:
+                self._record_start(tag)
+            _t0 = time.time()
+            self.play_match(max_s, verbose)
+            dur = time.time() - _t0
+            if recording:
+                self._record_stop(tag)
+            res = None
+            # Answer the pick immediately: the 30 s clock starts when the result screen appears, and every second
+            # spent polling for the banner before touching the box is a second closer to 時間到.
+            self._campaign_pick_reward(tries=1)
+            for _ in range(12):
+                time.sleep(2.0)
+                r, img = self.read_result()
+                if r:
+                    res = r
+                    break
+            if not res:
+                print("  [campaign] no result detected; retrying")
+                continue
+            res["strategy"] = self.strategy.version
+            res["deploys"] = self.deploys
+            res["defends"] = self.defends
+            res["duration_s"] = round(dur, 1)
+            row = build_campaign_row(res, self.stage, self._last_event_choice)
+            _append_jsonl(RESULT_LOG, row)
+            print(campaign_log_line(row))
+            results.append(row)
+            self._campaign_dismiss_result()
+            self._last_event_choice = None
+            self.deploys = self.defends = 0
+            self.deploy_attempts = 0
+            self.deploy_rejections = {"card_rest": 0, "slot_rest": 0, "learned_floor": 0,
+                                      "slot_floor": 0, "affordability_margin": 0,
+                                      "selection_failed": 0}
+            self.low_conf_decisions = 0
+            self._slot_need.clear()
+            self._slot_rest.clear()
+            self.elix_gen = self.elix_spent = self.elix_leak = 0.0
+            self._elix_last = None
+            self._elix_t = None
+            self._pending = None
+            self._pre_elixir = None
+            self._slot_used = {}
+            self._slot_failed = {}
+            self._card_rest = {}
+            self._fails = {}
+            # The ladder loop resets this per match; run_campaign did not, so 'deploys' in the campaign summary was
+            # cumulative across matches (run 20: 21, 57, 94, 111, 148, 171 - monotonic, which is how I spotted it).
+            self.played_by = {"hand": 0, "elixir": 0, "retried": 0, "gaveup": 0, "unknown": 0, "unaffordable": 0}
+        # The run's LAST result screen is still up when the loop exits, and its reward pick has a ~30 s clock: run 25
+        # ended with '時間到，沒有禮物代幣' on the tablet for exactly this reason. Answer it (and dismiss) once more.
+        try:
+            self._campaign_pick_reward(tries=2)
+            self._campaign_dismiss_result()
+        except Exception as e:
+            print(f"  [campaign] final result cleanup skipped: {e}")
+        return results
+
     def run_once(self, max_s=200, verbose=True):
+        self._handle_event_screen()
         if self.ensure_lobby() != "battle":
             print("  could not start a battle")
             return None
@@ -1410,7 +1893,12 @@ class Runner:
         # or the banner said. (A true fast 3-crown is NOT detectable from duration alone - the crowns field is a
         # pixel count, not a crown count. That case needs the opponent tag to change between matches.)
         _frames = int(getattr(self, "_last_frames", 999) or 999)
-        if ((getattr(self, "_last_match_s", 99) < 45 and self.deploys <= 10) or _frames < 25):
+        # ... unless the match logged a confirmed tower event: a stale result screen can never do that, and
+        # the discarded 29-42 s matches on 12-19/12-20 (5-7 deploys, 20-33 frames) all had TOOK/LOST lines -
+        # they were real fast losses (trophies moved), not stale reads. Keep the guard for screen-only reads.
+        _tw = getattr(self, "_tw", None)
+        _tw_events = bool(_tw and (getattr(_tw, "lost_at", None) or getattr(_tw, "taken_at", None)))
+        if ((getattr(self, "_last_match_s", 99) < 45 and self.deploys <= 10) or _frames < 25) and not _tw_events:
             print(f"  [stale] {getattr(self, '_last_match_s', 0):.0f}s, {_frames} frames, "
                   f"{self.deploys} deploys - not a credible match; discarding (not a loss)")
             self._clear_result_screen()
@@ -1545,3 +2033,43 @@ def _append_jsonl(path, obj):
     os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
     with open(path, "a") as f:
         f.write(json.dumps(obj, ensure_ascii=False) + "\n")
+
+
+# --- campaign (Chaos Trials) match logging -----------------------------------------------------
+# The campaign scores gold, pays gift tokens and inserts a draft between battles. A campaign row therefore
+# carries fields the ladder row has no place for: the stage number, gold ours/theirs, tokens paid and the
+# event option taken. The same row is appended to runs/results.jsonl and printed as one `CAMPAIGN:` line so the
+# daily .out log picks it up as well.
+
+def build_campaign_row(res, stage, event_choice, build=None, ts=None):
+    """Pure row builder for one campaign match (tested without a device)."""
+    toks = res.get("tokens")
+    texts = [t.get("text") if isinstance(t, dict) else t for t in toks] if isinstance(toks, list) else []
+    paid = res.get("tokens_paid")
+    if paid is None:
+        paid = meta_mod.tokens_from_result(texts)
+    gold_ours = res.get("gold_ours", res.get("gold_bottom"))
+    gold_theirs = res.get("gold_theirs", res.get("gold_top"))
+    return {
+        "mode": "campaign",
+        "stage": stage,
+        "verdict": res.get("verdict"),
+        "basis": res.get("basis"),
+        "gold_ours": gold_ours,
+        "gold_theirs": gold_theirs,
+        "tokens": paid,
+        "event_choice": event_choice if event_choice is not None else "none",
+        "deploys": res.get("deploys"),
+        "defends": res.get("defends"),
+        "duration_s": res.get("duration_s"),
+        "strategy": res.get("strategy"),
+        "build": build if build is not None else BUILD,
+        "ts": ts or time.strftime("%Y-%m-%dT%H:%M:%S"),
+    }
+
+
+def campaign_log_line(row):
+    """One parseable line per campaign match for the day log."""
+    return (f"  CAMPAIGN: stage={row.get('stage')} gold ours={row.get('gold_ours')} "
+            f"theirs={row.get('gold_theirs')} tokens={row.get('tokens')} "
+            f"event={row.get('event_choice')} verdict={row.get('verdict')}")

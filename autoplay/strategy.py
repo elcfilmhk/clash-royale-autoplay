@@ -47,6 +47,11 @@ class Strategy:
                                     # never found its card and the bot only cycled and defended.
     hold_for_wincon: bool = True    # do not cycle away elixir that the win condition needs
     wincon_min_elixir: float = 9.0  # elixir the win condition needs before it may be played
+    # How long the bot may bank elixir for the win condition before it spends the bar anyway.
+    # Measured 2026-12-18: the old hard-coded 4.0 s was shorter than the 7.0 s it takes to climb
+    # 7.0 -> 9.0 at 1x regen, so the hold ALWAYS expired before the push threshold and the win
+    # condition was unreachable. Kept as a strategy field so it can be measured as an arm.
+    wincon_hold_budget: float = 4.0
     cycle_target: tuple = (250, 900)     # where a cycle card goes
     cycle_min_gap: float = 0.0           # v7.24: min seconds between two CYCLE deploys
     same_card_gap: float = 0.0           # v7.25: min seconds before the same card may be deployed again
@@ -68,6 +73,9 @@ class Strategy:
     counterpush: bool = False
     support_gap: int = 90               # how far behind an advancing unit the support is placed
     defensive_posture: bool = False      # opt-in: suppress attack modes when a tower is below 75%
+    defend_only_when_tower_threatened: bool = False  # campaign: ignore threats that are still far from a tower
+    defend_threat_y: int = 760           # with the gate above: threat y >= this counts as threatening a tower
+    push_enabled: bool = True            # campaign: off -> every play is a cycle/defence, no win-condition ladder push
     defence_max_cost: int = 4            # never spend a 5+ elixir card (the win condition) on defence
     rush_enabled: bool = False            # attack hard when the opponent is provably out of elixir
     rush_when_their_elixir_below: float = 3.0
@@ -1648,6 +1656,68 @@ V912.defend_y_min = 640
 REGISTRY["9.12"] = V912
 
 
+# --- v9.13: open the cycle gate earlier (amendment, 2026-12-21) -----------------------------------
+# Last-50 on v9.12 fell to 14W-36L (28%, below the 30% rule). The split says the bot is passive in its losses:
+# wins median deploys 31 / defends 21.5, losses 14.5 / 9.5. So the cycle gate moves earlier on this one knob
+# only - cycle_at 5.0 -> 4.0 and cycle_min_elixir 5.0 -> 4.0 - so a quiet hand starts cycling one elixir sooner
+# instead of standing idle at 5. (Pre-registered: accept only at >=55% with CI LB >48% over two blocks.)
+V913 = Strategy(**{k: v for k, v in vars(REGISTRY["9.12"]).items() if not k.startswith("_")})
+V913.version = "9.13.0"
+V913.name = "early-cycle"
+V913.notes = ("v9.12 + cycle_at 5.0 -> 4.0 and cycle_min_elixir 5.0 -> 4.0: losses deploy 14.5 vs 31 in wins; "
+              "start cycling one elixir earlier instead of idling at 5.")
+V913.cycle_at = 4.0
+V913.cycle_min_elixir = 4.0
+REGISTRY["9.13"] = V913
+
+
+# --- v9.14: defend-first (revision, 2026-12-22) --------------------------------------------------
+# Data: across 2026-12-21/22 ladder logs (580 parsed matches) a tower is lost inside 60 s in 409 of 567
+# matches that logged a LOST tower, and the win rate after an early tower loss is 24% vs ~35% overall.
+# Losses defend 9.5 times (median) against 21.5 in wins (measured earlier). One knob on the best-tested
+# base (v9.12, 130W-208L today): defensive_posture - once a princess tower is below 75% HP, suppress the
+# attack modes and answer pushes first, so the tower stops bleeding while we chase the win condition.
+V914 = Strategy(**{k: v for k, v in vars(REGISTRY["9.12"]).items() if not k.startswith("_")})
+V914.version = "9.14.0"
+V914.name = "defend-first"
+V914.notes = ("v9.12 + defensive_posture=True: a tower below 75% HP suppresses attack modes and defends "
+              "first. Evidence: 409/567 matches lose a tower inside 60 s; win rate after that 24%.")
+V914.defensive_posture = True
+REGISTRY["9.14"] = V914
+
+
+# --- v7.27: defend-in-front (Arm A, 2026-12-23) ---------------------------------------------------
+# Data: v7.23 at 1300-1400 = 151W-214L (41.4%, n=365). Every DEFEND deploy lands behind the threat:
+# 8,526 deploys, y median 944, 0% below y=700 (v7.23 defend_y_min 780 / intercept_dy +50 / front_offset +20
+# -> target = threat.y + 50 floored at 780). Losses lose their first tower at median 39 s vs 48 s in wins.
+# Arm A isolates the defence geometry on v7.23: target = threat.y - 50 clamped at 640, i.e. the defender
+# lands IN FRONT of the threat and engages before the tower is hit. Nothing else changes (v9.12 bundled 12
+# fields; this is 3 geometry fields on the best-measured base).
+V727 = Strategy(**{k: v for k, v in vars(REGISTRY["7.23"]).items() if not k.startswith("_")})
+V727.version = "7.27.0"
+V727.name = "defend-in-front"
+V727.notes = ("v7.23 + defence geometry: defend_y_min 780->640, defend_intercept_dy 50->-50, "
+              "defend_front_offset 20->-50. Defenders land in front of the threat (y median was 944, 0% <700).")
+V727.defend_y_min = 640
+V727.defend_intercept_dy = -50
+V727.defend_front_offset = -50
+REGISTRY["7.27"] = V727
+
+
+# --- v7.28: defence-reserve (Arm B, 2026-12-24) -------------------------------------------------
+# Arm A (v7.27 defend-in-front) reached n=206: 88W-118L (42.7%) vs v7.23 base 41.4% - a null read,
+# promoted/stopped never triggered. Arm B is the second proposal: keep one field, cycle_min_elixir
+# 0.0 -> 4.0, so the bot stops spending its bar on cheap cycles (cycle_at 3.0) while a push is inbound
+# and has elixir left for the next DEFEND.
+V728 = Strategy(**{k: v for k, v in vars(REGISTRY["7.23"]).items() if not k.startswith("_")})
+V728.version = "7.28.0"
+V728.name = "defence-reserve"
+V728.notes = ("v7.23 + cycle_min_elixir 0.0->4.0: do not cycle below 4 elixir so a DEFEND is affordable. "
+              "Arm B after Arm A (v7.27) scored 42.7% at n=206 vs base 41.4%.")
+V728.cycle_min_elixir = 4.0
+REGISTRY["7.28"] = V728
+
+
 # --- v10.0: Battle Ram as the win condition ------------------------------------------------------
 # The first deck we can actually level: battle-ram-bridge is 6,6,6,6,6,9,6,7 and every one of those cards can be
 # upgraded with gold we hold (Cannon 114/100, Battle Ram 26/20, Arrows 16/4, Goblin Hut 65/2), while spear-giant is
@@ -1679,3 +1749,140 @@ V1100.spawner_card = "Goblin Hut"
 V1100.spawner_interval = 18.0
 V1100.spawner_target = (330, 760)
 REGISTRY["11.0"] = V1100
+
+
+# --- v13.0: make the win condition reachable at 1x elixir -----------------------------------------
+# MEASURED DEFECT (2026-12-18), reproduced offline in tools/push_starvation.py against the shipping
+# `decide()`: v9.12 sets cycle_at=5.0 (spend the bar on a cheap card) and giant_min_elixir=9.0 (the win
+# condition may only be played at 9.0). The bar therefore never rises above ~5.4 at 1x, so a 9-elixir
+# Giant push is UNREACHABLE for almost the whole match.
+#
+# The live signature matches exactly:
+#   * the Giant was played 30 times out of 2,014 deploys (1.5%) across 76 ladder matches;
+#   * 46 of those 76 matches made NO win-condition push at all;
+#   * of the pushes that did happen, 95% landed in the first 5 seconds - the only window where the
+#     bar reads full - so the deck's only win condition is spent in the opening and is then
+#     unaffordable for the remaining ~90 s.
+# This is the same signature docs/BLOCK-60-VERDICT.md records as "every loss scored zero crowns".
+#
+# The fix has to bank elixir instead of spending it, and it must not idle: the repo has measured
+# idling as fatal (block 37: 407 s idle across six games, games of 5 and 12 deploys). So:
+#   * cycle_min_elixir rises to 7.0 - the bot keeps a card in hand for the push but still plays;
+#   * wincon_min_elixir drops to 7.0 - the push threshold now sits inside the band the bar can hold;
+#   * the hold budget becomes a strategy field (wincon_hold_budget) instead of the hard-coded 4.0 s,
+#     so the bank is long enough to climb to the threshold at 1x (7.0 -> 9.0 needs 7.0 s at 1x regen
+#     and the old 4.0 s budget always expired first) but is still bounded.
+# The conversion gate is untouched: a push still needs the Giant plus an affordable support card,
+# because a Giant that walks in alone is the documented v7.22 failure.
+V1300 = Strategy(**{k: v for k, v in vars(REGISTRY["9.12"]).items() if not k.startswith("_")})
+V1300.version = "13.0.0"
+V1300.name = "banked-wincon"
+V1300.notes = ("v9.12 with the win condition made reachable: bank elixir (cycle_min_elixir 7.0) instead "
+               "of spending it at 5.0, and a push threshold of 7.0 that the bar can actually hold at 1x, "
+               "with a bounded 7 s hold budget. Fixes the measured defect where the Giant was played in "
+               "1.5% of deploys and 46/76 matches made no win-condition push at all.")
+V1300.cycle_min_elixir = 7.0
+V1300.wincon_min_elixir = 7.0
+V1300.giant_min_elixir = 7.0
+V1300.wincon_hold_budget = 7.0
+REGISTRY["13.0"] = V1300
+
+
+# --- v14.0: the v13.0 elixir fix, applied to the Battle Ram deck -----------------------------------
+# Same measured defect as v13.0, now on the B deck: v10.0 sets wincon_min_elixir 9.0 with cycle_at 5.0,
+# so the bar never rises above ~5.4 at 1x and a Battle Ram push is unreachable (run 32, first block:
+# 1 Battle Ram mention, 0 pushes). v14.0 is v10.0 with v13.0's reachable-elixir settings, for the
+# battle-ram-live deck order we equipped on 2026-12-18.
+V1400 = Strategy(**{k: v for k, v in vars(REGISTRY["10.0"]).items() if not k.startswith("_")})
+V1400.version = "14.0.0"
+V1400.name = "battle-ram-banked"
+V1400.notes = ("v10.0 (Battle Ram win condition) with v13.0's reachable-elixir settings: bank elixir "
+               "(cycle_min_elixir 7.0), push threshold 7.0, hold budget 7.0. Deck: battle-ram-live "
+               "(Goblins/Archers/Minions/Spear Goblins/Battle Ram/Valkyrie/Cannon/Musketeer).")
+V1400.cycle_min_elixir = 7.0
+V1400.wincon_min_elixir = 7.0
+V1400.giant_min_elixir = 7.0
+V1400.wincon_hold_budget = 7.0
+REGISTRY["14.0"] = V1400
+
+
+# --- v15.0: the Battle Ram deck with a 6.5 cycle floor -------------------------------------------
+# Offline sweep (tools/push_sweep_bram.py, all 70 four-card hands) of the v10.0 base on the
+# battle-ram-live deck: v10.0 as shipped pushes 0 times in a 3-minute 1x match (the support gate
+# needs 5 + support - 0.5 and the bar cycles at 5.0), v14.0 (7.0 everywhere) pushes 3 times and lost
+# 2W-8L live. Raising only the cycle floor to 6.5 makes the bar reach the support gate: 7 pushes,
+# all supported, 19 deploys, 161 s idle. This is that candidate (v10.0 + cycle_at/cycle_min_elixir 6.5).
+V1500 = Strategy(**{k: v for k, v in vars(REGISTRY["10.0"]).items() if not k.startswith("_")})
+V1500.version = "15.0.0"
+V1500.name = "battle-ram-ramp"
+V1500.notes = ("v10.0 (Battle Ram win condition) with cycle_at and cycle_min_elixir raised 5.0 -> 6.5, "
+               "the offline-sweep candidate that yields 7 supported pushes at 1x (v10.0 as shipped: 0; "
+               "v14.0: 3). Deck: battle-ram-live.")
+V1500.cycle_at = 6.5
+V1500.cycle_min_elixir = 6.5
+REGISTRY["15.0"] = V1500
+
+
+# --- campaign: gold objective, not crowns ------------------------------------------------------
+# 混沌試煉 / 每日額外獎勵 scores GOLD (ours vs theirs), with no towers to race and no trophies. The ladder profile
+# builds elixir into a win-condition push, which is why the campaign losses read 32-37 deploys and 1,708 vs 1,963 /
+# 4,639 vs 14,711 gold. The campaign profile instead keeps a cheap cycle going (low cycle_at, no hold-for-wincon),
+# turns the ladder win-condition push and spawner clock OFF, and answers only threats already close enough to a
+# princess tower to cost us gold. It is a COPY of whichever ladder version is loaded, so CRA_MODE=ladder never
+# changes and the ladder registry entries above stay untouched.
+CAMPAIGN_OVERRIDES = {
+    "win_condition": "cycle",
+    "hold_for_wincon": False,
+    "push_enabled": False,
+    "counterpush": False,
+    "spawner_card": "",
+    "spawner_interval": 0.0,
+    "attack_floor_enabled": False,
+    "bridge_push_at": 0.0,
+    "one_crown_hold": False,
+    # WAS cycle_at 4.0 + opening 30 s, on the premise that the campaign pays out in gold, so the bot should dump a
+    # cheap card at the bridge as often as possible. That premise was retracted (docs/CAMPAIGN-LEARNINGS.md
+    # section 3: the result screen shows crowns, not gold; the logged "gold" was a gold-pixel mask). Run 24's
+    # trace is the consequence: CYCLE at 4.45 elixir -> Firecracker @(250, 600) over and over, single cards thrown
+    # onto the enemy half all match with nothing behind them, and elixir accounting reading "spent 170% of generated".
+    # Hold the bar like the ladder profile does and spend on defence/pushes instead; no opening dump.
+    # cycle_at 4.0 (the old "gold" profile) -> 0W/7L; 9.0 -> 3W/13L; 10.0 (cap only) -> the bot idles when the dealt
+    # hand reads poorly (run 28 match 1: 2 deploys in 136 s on a 2-card deck read). 9.0 is the measured middle.
+    "cycle_at": 9.0,
+    "cycle_min_gap": 1.0,
+    "cycle_min_elixir": 0.0,
+    "cycle_max_y": 600,
+    "opening_seconds": 0.0,
+    # The dealt deck is read from the hand, so per-slot margins are lower than in the ladder's fixed-deck matcher:
+    # with the ladder bar (0.12) almost every campaign decision fell through to the LOW-CONF path, which picks the
+    # cheapest card by slot - that is why run 23 defended with Miner six times in a row. The relabelled fixture
+    # (docs/CAMPAIGN-READER.md) puts margin >=0.05 at 1.00 precision (0.02-0.05: 0.98), so use 0.05 here.
+    "amb_margin": 0.05,
+    "hand_gap_floor": 0.05,
+    "defend_only_when_tower_threatened": True,
+    # Evidence (2026-12-15, 14 banner-decided campaign matches): wins defended a median 13 times, losses 6; losses
+    # also ended a median 166 s vs 201 s, i.e. towers fell early. 760 waited until the threat was at the tower.
+    # 640 defends once a push crosses mid-arena, while 520 or higher in its own half is still cycled past.
+    "defend_threat_y": 640,
+}
+
+
+def campaign_profile(version="9.12"):
+    """Return a campaign (gold-objective) copy of a ladder strategy. Never mutates the ladder instance."""
+    base = get(version)
+    s = Strategy(**{k: v for k, v in vars(base).items() if not k.startswith("_")})
+    s.version = f"{base.version}-campaign"
+    s.name = "campaign-" + base.name
+    s.notes = ("campaign (gold objective) copy of " + base.name +
+               ": cheap elixir cycle, no ladder win-condition push, defence only for threats near a tower.")
+    for k, v in CAMPAIGN_OVERRIDES.items():
+        setattr(s, k, v)
+    return s
+
+
+def for_mode(version="9.12", mode="ladder"):
+    """Strategy for a mode. ladder (default) returns the ladder registry entry untouched; campaign a gold copy."""
+    m = (mode or "ladder").strip().lower()
+    if m == "campaign":
+        return campaign_profile(version)
+    return get(version)

@@ -1,0 +1,60 @@
+path,card,cost,slot,t,diff,clip
+data/hand_labels/Mini_PEKKA/00000.jpg,Mini P.E.K.K.A,4,3,6.8,0.19,092906
+data/hand_labels/Mini_PEKKA/00001.jpg,Mini P.E.K.K.A,4,3,7.0,0.19,092906
+data/hand_labels/Mini_PEKKA/00002.jpg,Mini P.E.K.K.A,4,3,7.2,0.19,092906
+data/hand_labels/Mini_PEKKA/00003.jpg,Mini P.E.K.K.A,4,3,7.3,0.19,092906
+data/hand_labels/Spear_Goblins/00004.jpg,Spear Goblins,2,0,162.6,0.182,092307
+data/hand_labels/Spear_Goblins/00005.jpg,Spear Goblins,2,0,163.7,0.182,092307
+data/hand_labels/Spear_Goblins/00006.jpg,Spear Goblins,2,0,163.8,0.182,092307
+data/hand_labels/Spear_Goblins/00007.jpg,Spear Goblins,2,0,164.7,0.182,092307
+data/hand_labels/Spear_Goblins/00008.jpg,Spear Goblins,2,0,165.1,0.182,092307
+data/hand_labels/Spear_Goblins/00009.jpg,Spear Goblins,2,0,165.7,0.182,092307
+data/hand_labels/Spear_Goblins/00010.jpg,Spear Goblins,2,0,166.4,0.182,092307
+data/hand_labels/Spear_Goblins/00011.jpg,Spear Goblins,2,0,167.4,0.182,092307
+data/hand_labels/Spear_Goblins/00012.jpg,Spear Goblins,2,0,168.6,0.182,092307
+data/hand_labels/Spear_Goblins/00013.jpg,Spear Goblins,2,0,169.5,0.182,092307
+data/hand_labels/Spear_Goblins/00014.jpg,Spear Goblins,2,0,169.7,0.182,092307
+data/hand_labels/Spear_Goblins/00015.jpg,Spear Goblins,2,0,170.7,0.182,092307
+data/hand_labels/Spear_Goblins/00016.jpg,Spear Goblins,2,0,171.5,0.182,092307
+data/hand_labels/Spear_Goblins/00017.jpg,Spear Goblins,2,0,172.7,0.182,092307
+data/hand_labels/Spear_Goblins/00018.jpg,Spear Goblins,2,0,173.8,0.182,092307
+data/hand_labels/Spear_Goblins/00019.jpg,Spear Goblins,2,0,174.9,0.182,092307
+data/hand_labels/Minions/00020.jpg,Minions,3,3,34.8,0.262,092101
+data/hand_labels/Minions/00021.jpg,Minions,3,3,34.9,0.262,092101
+data/hand_labels/Minions/00022.jpg,Minions,3,3,35.3,0.262,092101
+data/hand_labels/Minions/00023.jpg,Minions,3,3,35.4,0.262,092101
+data/hand_labels/Minions/00024.jpg,Minions,3,3,35.5,0.262,092101
+data/hand_labels/Minions/00025.jpg,Minions,3,3,35.9,0.262,092101
+data/hand_labels/Minions/00026.jpg,Minions,3,3,36.4,0.262,092101
+data/hand_labels/Minions/00027.jpg,Minions,3,3,36.4,0.262,092101
+data/hand_labels/Minions/00028.jpg,Minions,3,3,36.6,0.262,092101
+data/hand_labels/Minions/00029.jpg,Minions,3,3,36.7,0.262,092101
+data/hand_labels/Minions/00030.jpg,Minions,3,3,37.0,0.262,092101
+data/hand_labels/Minions/00031.jpg,Minions,3,3,37.5,0.262,092101
+data/hand_labels/Minions/00032.jpg,Minions,3,3,37.5,0.262,092101
+data/hand_labels/Minions/00033.jpg,Minions,3,3,37.6,0.262,092101
+data/hand_labels/Minions/00034.jpg,Minions,3,3,37.8,0.262,092101
+data/hand_labels/Minions/00035.jpg,Minions,3,3,38.1,0.262,092101
+data/hand_labels/Minions/00036.jpg,Minions,3,3,38.5,0.262,092101
+data/hand_labels/Minions/00037.jpg,Minions,3,3,38.7,0.262,092101
+data/hand_labels/Minions/00038.jpg,Minions,3,3,38.8,0.262,092101
+data/hand_labels/Minions/00039.jpg,Minions,3,3,38.9,0.262,092101
+data/hand_labels/Minions/00040.jpg,Minions,3,3,39.2,0.262,092101
+data/hand_labels/Minions/00041.jpg,Minions,3,3,39.4,0.262,092101
+data/hand_labels/Minions/00042.jpg,Minions,3,3,40.0,0.262,092101
+data/hand_labels/Minions/00043.jpg,Minions,3,3,40.0,0.262,092101
+data/hand_labels/Minions/00044.jpg,Minions,3,3,40.0,0.262,092101
+data/hand_labels/Minions/00045.jpg,Minions,3,3,40.2,0.262,092101
+data/hand_labels/Minions/00046.jpg,Minions,3,3,40.4,0.262,092101
+data/hand_labels/Minions/00047.jpg,Minions,3,3,41.0,0.262,092101
+data/hand_labels/Minions/00048.jpg,Minions,3,3,41.0,0.262,092101
+data/hand_labels/Minions/00049.jpg,Minions,3,3,41.3,0.262,092101
+data/hand_labels/Minions/00050.jpg,Minions,3,3,41.4,0.262,092101
+data/hand_labels/Minions/00051.jpg,Minions,3,3,42.0,0.262,092101
+data/hand_labels/Minions/00052.jpg,Minions,3,3,42.1,0.262,092101
+data/hand_labels/Minions/00053.jpg,Minions,3,3,42.5,0.262,092101
+data/hand_labels/Minions/00054.jpg,Minions,3,3,42.5,0.262,092101
+data/hand_labels/Minions/00055.jpg,Minions,3,3,42.9,0.262,092101
+data/hand_labels/Minions/00056.jpg,Minions,3,3,43.1,0.262,092101
+data/hand_labels/Minions/00057.jpg,Minions,3,3,43.2,0.262,092101
+data/hand_labels/Minions/00058.jpg,Minions,3,3,43.5,0.262,092101
