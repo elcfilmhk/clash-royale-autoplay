@@ -1718,6 +1718,28 @@ V728.cycle_min_elixir = 4.0
 REGISTRY["7.28"] = V728
 
 
+# --- v7.29: cycle-at-eight (offence after the opening) ------------------------------------------
+# v7.27's 69 PUSH decisions across 206 result-bearing matches all occur at t=1.7-2.3 s; 137 matches
+# have no PUSH at all. The engine trace explains it: at 1x elixir the CYCLE threshold is 3.0-5.5,
+# while the win-condition hold does not open until wincon_min_elixir - 2.5 = 6.5. The bar is therefore
+# spent before the hold is eligible. Even a hold started at 6.5 cannot reach 9.0 in its 4.0 s budget
+# (1x regen earns only ~1.4 elixir in 4.0 s). At cycle_at 8.0 the hold starts at 8.0 and reaches 9.0 in
+# 2.8 s, allowing the Giant to be played after the opening when no defence takes priority. The opening
+# is deliberately unchanged: its lower threshold overrides cycle_at.
+#
+# This is one field on the live base and an experiment, not a claimed win-rate improvement. Risks:
+# fewer non-defence cycles outside the opening, and cycle_at scales with the elixir multiplier, so
+# overtime still needs a separate arm. Keep sensing, defence geometry and placements frozen.
+V729 = Strategy(**{k: v for k, v in vars(REGISTRY["7.27"]).items() if not k.startswith("_")})
+V729.version = "7.29.0"
+V729.name = "cycle-at-eight"
+V729.notes = ("v7.27 + cycle_at 3.0->8.0: the 1x bar now enters the existing 4 s win-condition hold at "
+              "8 elixir and reaches the 9-elixir Giant gate, instead of cycling at 3-5.5 and starving "
+              "PUSH after the opening. Opening and defence geometry are unchanged.")
+V729.cycle_at = 8.0
+REGISTRY["7.29"] = V729
+
+
 # --- v10.0: Battle Ram as the win condition ------------------------------------------------------
 # The first deck we can actually level: battle-ram-bridge is 6,6,6,6,6,9,6,7 and every one of those cards can be
 # upgraded with gold we hold (Cannon 114/100, Battle Ram 26/20, Arrows 16/4, Goblin Hut 65/2), while spear-giant is
