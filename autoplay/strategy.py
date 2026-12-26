@@ -73,6 +73,7 @@ class Strategy:
     counterpush: bool = False
     support_gap: int = 90               # how far behind an advancing unit the support is placed
     defensive_posture: bool = False      # opt-in: suppress attack modes when a tower is below 75%
+    defer_defence_for_push: bool = False  # v7.30: bank for a supported Giant instead of answering one minor threat
     defend_only_when_tower_threatened: bool = False  # campaign: ignore threats that are still far from a tower
     defend_threat_y: int = 760           # with the gate above: threat y >= this counts as threatening a tower
     push_enabled: bool = True            # campaign: off -> every play is a cycle/defence, no win-condition ladder push
@@ -1738,6 +1739,27 @@ V729.notes = ("v7.27 + cycle_at 3.0->8.0: the 1x bar now enters the existing 4 s
               "PUSH after the opening. Opening and defence geometry are unchanged.")
 V729.cycle_at = 8.0
 REGISTRY["7.29"] = V729
+
+
+# --- v7.30: defer minor defence for a supported push ---------------------------------------------
+# v7.29 kept the 9-elixir push gate and raised cycle_at to 8.0. Across 210 ladder matches it scored
+# 85W-125L (40.5%), produced only one PUSH after the opening (at 125.4 s), and spent the rest of
+# its defence elixir under DEFEND-first priority. v7.28 remains the best measured base.
+#
+# v7.30 isolates the priority/elixir conflict on v7.28: when Giant is affordable and in hand, one
+# minor threat (total bar width below minor_threat_width) is allowed to wait while the bot banks to
+# its normal push gates. At 9 elixir plus a support card, PUSH fires before DEFEND. A major threat,
+# two threats, missing Giant, low health posture, or no win condition still goes through the
+# ordinary DEFEND branch. This is one boolean field and deliberately does not change cycle_at,
+# giant_min_elixir, wincon_min_elixir, defence geometry, or sight.
+V730 = Strategy(**{k: v for k, v in vars(REGISTRY["7.28"]).items() if not k.startswith("_")})
+V730.version = "7.30.0"
+V730.name = "defer-minor-defence"
+V730.notes = ("v7.28 + defer_defence_for_push=True: with Giant in hand, hold elixir through one "
+              "minor threat and fire the normal supported 9-elixir PUSH before DEFEND. Major or "
+              "multi-unit threats are still defended.")
+V730.defer_defence_for_push = True
+REGISTRY["7.30"] = V730
 
 
 # --- v10.0: Battle Ram as the win condition ------------------------------------------------------

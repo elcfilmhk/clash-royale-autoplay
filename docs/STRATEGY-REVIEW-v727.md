@@ -22,6 +22,11 @@ evidence that it improved ladder performance. The more important ladder defects 
 One controlled offence arm, v7.29, was added. It changes only `cycle_at` on the live v7.27 base.
 It is an experiment, not a promoted replacement.
 
+Result update (2026-12-26): v7.29 scored 85W-125L (40.5%, n=210) and produced only one
+post-opening PUSH. `cycle_at=8.0` alone did not work; the ladder rolled back to v7.28. See
+[RESULT-v729.md](RESULT-v729.md). The next arm is v7.30, which directly defers one minor-threat
+DEFEND while banking for the existing supported Giant push.
+
 ## A. Evidence Verification
 
 ### Result counts and significance
@@ -247,6 +252,13 @@ Each arm below changes one rule or one field relative to the named baseline. Do 
 
 ### 1. Isolate cycle_at=8.0 to restore post-opening offence (implemented as v7.29)
 
+**Outcome:** v7.29 completed seven 30-match blocks at 85W-125L (40.5%, Wilson 34.1-47.2%).
+CYCLE fell from 8.1 to 1.6 per match and DEFEND rose to 18.4, but 65/66 PUSHes were opening
+PUSHes and only one occurred after 25 seconds (at 125.4 s under 2x elixir). Neither the supplied
+Fisher p-values nor the archived comparators show a significant difference, but the requested
+mechanism failed and the point estimate was below v7.28. The live ladder rolled back to v7.28;
+see [RESULT-v729.md](RESULT-v729.md) for the verified audit and the v7.30 follow-up arm.
+
 - Exact change: `autoplay/strategy.py:1733-1740`; clone live v7.27 and change
   `cycle_at` from 3.0 to 8.0. It is one strategy field.
 - Mechanism: at 1x, CYCLE now waits until 8.0. The existing 4.0-second hold starts immediately
@@ -365,8 +377,9 @@ No data or unrelated code was changed to hide these failures.
 
 ## E. Next Experiment Order
 
-1. Run v7.29 as its own arm on the unchanged v7.27 sensing and defence code. Freeze all other
-   variables. Track post-25-second PUSH, deploys/min, idle time, TOOK, and win rate.
+1. **Completed:** v7.29 did not produce 1x post-opening PUSH and was rolled back. The next arm is
+   v7.30 on v7.28: defer one minor-threat DEFEND only when Giant is in hand, bank to the normal
+   supported gate, then PUSH before DEFEND. See [RESULT-v729.md](RESULT-v729.md).
 2. In parallel offline, label raw frames for the two sensing defects. The clips are not in this
    snapshot, so no frame-based fix was guessed or implemented here.
 3. If v7.29's mechanism works but threats still suppress it, test static rejection and thin-bar

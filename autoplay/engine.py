@@ -179,6 +179,22 @@ def _low_confidence_cycle(state, s, playable):
     }
 
 
+def _push_target(state, s):
+    """Resolve the configured PUSH placement, including weaker-tower lane targeting."""
+    gy = getattr(s, "giant_target_y", None)
+    target = (s.giant_target[0], gy) if gy else s.giant_target
+    if getattr(s, "lane_targeting", False):
+        tw = state.get("enemy_towers") or []
+        left = [b for b in tw if b["x"] < 400]
+        right = [b for b in tw if b["x"] >= 400]
+        lw = left[0]["w"] if left else 0
+        rw = right[0]["w"] if right else 0
+        if lw and rw and lw != rw:
+            gy = getattr(s, "giant_target_y", 754)
+            target = (330, gy) if lw < rw else (470, gy)
+    return target
+
+
 def _decide(state, s) -> Optional[dict]:
     """Return {card, target, reason} or None."""
     e = state["elixir"]
@@ -348,6 +364,41 @@ def _decide(state, s) -> Optional[dict]:
             return {"card": _sup,
                     "target": (clear_of_towers(_fx), max(getattr(s, "river_y", 520) - 40, min(700, _fy + 90))),
                     "reason": f"COMBO {_sup['name']} over minor threat (danger {_danger})"}
+
+    # v7.30: test whether DEFEND-first priority is what prevents a win-condition push. This opt-in
+    # branch is intentionally narrow: one minor threat may be ignored only while Giant is already
+    # affordable and in hand. It returns None while banking, and reuses the ordinary supported
+    # push gate once ready. Major threats, multiple detections, and missing Giant still defend.
+    if (getattr(s, "defer_defence_for_push", False)
+            and threats
+            and _danger < getattr(s, "minor_threat_width", 45)
+            and not _hurt
+            and not getattr(s, "giant_only_when_ahead", False)
+            and getattr(s, "push_enabled", True)):
+        _defer_gate = (
+            threats if getattr(s, "push_clears", "field") == "our_half"
+            else state.get("enemy_units") or []
+        )
+        _defer_wc = str(getattr(s, "wincon_card", "Giant") or "Giant")
+        _defer_giant = _pick(hand, _defer_wc, e)
+        if _defer_giant and len(_defer_gate) <= getattr(s, "giant_max_enemy_units", 0):
+            _defer_m = state.get("elixir_mult", 1.0) or 1.0
+            _defer_min = max(6.0, float(getattr(s, "giant_min_elixir", 9.0)) - (_defer_m - 1.0))
+            _defer_sup = [c for c in (
+                _pick(hand, "Musketeer", e), _pick(hand, "Archers", e),
+                _pick(hand, "Mini", e), _pick(hand, "Minions", e),
+            ) if c]
+            _defer_sup_cost = min((c.get("cost") or 99) for c in _defer_sup) if _defer_sup else 0
+            _defer_ready = (
+                (not getattr(s, "push_needs_support_elixir", False))
+                or (not _defer_sup)
+                or e >= 5.0 + _defer_sup_cost - 0.5
+            )
+            if e >= _defer_min and _defer_ready:
+                return {"card": _defer_giant, "target": _push_target(state, s),
+                        "reason": (f"PUSH {_defer_wc} after deferring minor defence "
+                                   f"(elixir {e}, their units {len(threats)})")}
+            return None
 
     # Campaign (gold): a stray unit still walking up the lane is not yet a tower threat - keep cycling instead.
     # With the gate off (ladder default) nothing about this block changes.
@@ -574,17 +625,7 @@ def _decide(state, s) -> Optional[dict]:
         # Apply the corpus depth unconditionally. It used to sit inside the lane_targeting branch, which only
         # runs when both enemy towers are visible AND unequal, so in practice every push used the dataclass
         # default (400, 940) - our own back wall, three tiles behind the princess tower.
-        _gy = getattr(s, "giant_target_y", None)
-        target = (s.giant_target[0], _gy) if _gy else s.giant_target
-        if getattr(s, "lane_targeting", False):
-            tw = state.get("enemy_towers") or []
-            left = [b for b in tw if b["x"] < 400]
-            right = [b for b in tw if b["x"] >= 400]
-            lw = left[0]["w"] if left else 0
-            rw = right[0]["w"] if right else 0
-            if lw and rw and lw != rw:
-                gy = getattr(s, "giant_target_y", 754)           # corpus: a Giant belongs at the river
-                target = (330, gy) if lw < rw else (470, gy)     # push the weaker tower
+        target = _push_target(state, s)
         return {"card": giant, "target": target,
                 "reason": f"PUSH {_wc} (elixir {e}, their units {len(gate_units)})"}
 
