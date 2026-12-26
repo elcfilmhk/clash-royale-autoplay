@@ -207,6 +207,7 @@ def _decide(state, s) -> Optional[dict]:
     playable = [h for h in hand if h.get("ready", True) and h["cost"] <= e]
     if not playable:
         return None
+    available_hand = playable
     if getattr(s, "low_confidence_cycle", False):
         # Two formulas share one threshold, and only one of them measures identity.
         #   "sum"  (pre-2026-12-08): total sum of the four per-slot margins. Measured on 12 frames it separates
@@ -380,7 +381,10 @@ def _decide(state, s) -> Optional[dict]:
             else state.get("enemy_units") or []
         )
         _defer_wc = str(getattr(s, "wincon_card", "Giant") or "Giant")
-        _defer_giant = _pick(hand, _defer_wc, e)
+        _defer_hand = (
+            available_hand if getattr(s, "defer_accepts_ambiguous_wincon", False) else hand
+        )
+        _defer_giant = _pick(_defer_hand, _defer_wc, e)
         if _defer_giant and len(_defer_gate) <= getattr(s, "giant_max_enemy_units", 0):
             _defer_m = state.get("elixir_mult", 1.0) or 1.0
             _defer_min = max(6.0, float(getattr(s, "giant_min_elixir", 9.0)) - (_defer_m - 1.0))

@@ -254,6 +254,10 @@ The arm deliberately uses the existing supported 9-elixir PUSH rules, not an uns
 opening threshold. It asks a clean causal question: if one minor threat is allowed to wait while
 the bot banks, can DEFEND-first drain be bypassed without breaking major-threat defence?
 
+Follow-up result: v7.30's first 30-match block was 15W-15L, but its deferral fired only in the
+opening and never in 29 eligible e>=5 mid-game DEFEND states. See
+[RESULT-v730.md](RESULT-v730.md) for the diagnosis and v7.31.
+
 ## D. Tests and Pre-Registration
 
 ### Unit tests

@@ -74,6 +74,7 @@ class Strategy:
     support_gap: int = 90               # how far behind an advancing unit the support is placed
     defensive_posture: bool = False      # opt-in: suppress attack modes when a tower is below 75%
     defer_defence_for_push: bool = False  # v7.30: bank for a supported Giant instead of answering one minor threat
+    defer_accepts_ambiguous_wincon: bool = False  # v7.31: defer lookup sees a playable ambiguous Giant
     defend_only_when_tower_threatened: bool = False  # campaign: ignore threats that are still far from a tower
     defend_threat_y: int = 760           # with the gate above: threat y >= this counts as threatening a tower
     push_enabled: bool = True            # campaign: off -> every play is a cycle/defence, no win-condition ladder push
@@ -1760,6 +1761,24 @@ V730.notes = ("v7.28 + defer_defence_for_push=True: with Giant in hand, hold eli
               "multi-unit threats are still defended.")
 V730.defer_defence_for_push = True
 REGISTRY["7.30"] = V730
+
+
+# --- v7.31: let an ambiguous playable Giant trigger the v7.30 deferral ----------------------------
+# Live v7.30 produced four deferring PUSHes, all in the opening at 9.87-9.93 elixir, and none in
+# 41 mid-game DEFEND states with one minor threat and elixir >=5. The defer branch runs before
+# DEFEND and sees the same threats; affordability is therefore not the blocker at e>=5. The hand
+# certainty filter at engine.py:227-230 replaces playable with non-ambiguous cards, so a low-margin
+# Giant is absent from `hand` whenever another card is confident. v7.31 changes only that lookup:
+# the defer branch may use the original ready/affordable hand, while all other branches and the
+# major-threat/multi-threat safety gates remain identical.
+V731 = Strategy(**{k: v for k, v in vars(REGISTRY["7.30"]).items() if not k.startswith("_")})
+V731.version = "7.31.0"
+V731.name = "defer-ambiguous-giant"
+V731.notes = ("v7.30 + defer_accepts_ambiguous_wincon=True: a playable but low-margin Giant can "
+              "activate the one-minor-threat deferral instead of being removed by the sure-hand "
+              "filter. Major and multi-unit threats still defend.")
+V731.defer_accepts_ambiguous_wincon = True
+REGISTRY["7.31"] = V731
 
 
 # --- v10.0: Battle Ram as the win condition ------------------------------------------------------

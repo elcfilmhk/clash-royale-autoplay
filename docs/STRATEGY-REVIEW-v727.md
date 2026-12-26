@@ -24,8 +24,8 @@ It is an experiment, not a promoted replacement.
 
 Result update (2026-12-26): v7.29 scored 85W-125L (40.5%, n=210) and produced only one
 post-opening PUSH. `cycle_at=8.0` alone did not work; the ladder rolled back to v7.28. See
-[RESULT-v729.md](RESULT-v729.md). The next arm is v7.30, which directly defers one minor-threat
-DEFEND while banking for the existing supported Giant push.
+[RESULT-v729.md](RESULT-v729.md). v7.30 then went 15W-15L while deferring only in the opening;
+the hand certainty filter masked mid-game Giant. See [RESULT-v730.md](RESULT-v730.md) and v7.31.
 
 ## A. Evidence Verification
 
@@ -377,9 +377,10 @@ No data or unrelated code was changed to hide these failures.
 
 ## E. Next Experiment Order
 
-1. **Completed:** v7.29 did not produce 1x post-opening PUSH and was rolled back. The next arm is
-   v7.30 on v7.28: defer one minor-threat DEFEND only when Giant is in hand, bank to the normal
-   supported gate, then PUSH before DEFEND. See [RESULT-v729.md](RESULT-v729.md).
+1. **Completed:** v7.29 did not produce 1x post-opening PUSH and was rolled back. v7.30 fixed that
+   ordering in the opening but the ambiguity filter hid Giant from the mid-game defer lookup.
+   v7.31 changes only that lookup. See [RESULT-v729.md](RESULT-v729.md) and
+   [RESULT-v730.md](RESULT-v730.md).
 2. In parallel offline, label raw frames for the two sensing defects. The clips are not in this
    snapshot, so no frame-based fix was guessed or implemented here.
 3. If v7.29's mechanism works but threats still suppress it, test static rejection and thin-bar
