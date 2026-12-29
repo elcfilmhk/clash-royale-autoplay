@@ -451,3 +451,14 @@ P(5 straight wins) at 55% = 5.0% per 5 games, so the streak requirement is a lot
   Runner killed 16:27, watcher polling for the lobby to return.
 - Also verified: a stray lobby tap can open a `選卡對戰` draft match (recover with `am force-stop` ×2 + ~100 s
   + relaunch); the trophy-road entry is the lobby bubble, not 遊戲模式 → 榮耀之路.
+
+### 2026-12-29 evening — v7.33 killed, v7.28 resumed, another 榮耀之路 sweep
+
+- After maintenance (lobby back 18:07): run7b (v7.33, 10 results) 6W–4L, block 8 (v7.33, 30) **10W–20L
+  (33.3 %)**, trophies 2386 → 2300. Pooled v7.33 **25W–33L (43.1 %, n=58)** → **arm killed**, reverted to
+  v7.28.
+- **Block 9 (v7.28, 30 matches): 18W–12L (60.0 %)** — trophies **2300 → 2517 (+217)**.
+- Post-block claim sweep: 榮耀之路 2400 `選擇` → 冰雪精靈 ×300; 2450 `收集` → 資源卡 金幣 +4,160 (plus a
+  chest: 騎士 ×169, 野豬騎士 ×35, 巨型雪球 ×1, 骷髏軍團 ×2); 2500 `收集` → 金幣 ×4,000 + 寶石 ×150;
+  collection 220 claim → 寶石 ×50. **CL 219 → 221; gold 249,306; gems 1,115; trophies 2517.**
+- **Block 10 launched (v7.28, 30 matches)** — runner 33751, log `2026-12-29-ladder-run10.out`.
