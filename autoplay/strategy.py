@@ -76,6 +76,8 @@ class Strategy:
     defer_defence_for_push: bool = False  # v7.30: bank for a supported Giant instead of answering one minor threat
     defer_accepts_ambiguous_wincon: bool = False  # v7.31: defer lookup sees a playable ambiguous Giant
     defer_hold_budget: float = 0.0       # v7.32: seconds to latch that bank until the supported push
+    defend_lane_mode: str = "width"      # v7.33: "width" = danger lane (max total bar width per lane),
+                                         #        "nearest" = lane of the threat closest to our tower (max y)
     defend_only_when_tower_threatened: bool = False  # campaign: ignore threats that are still far from a tower
     defend_threat_y: int = 760           # with the gate above: threat y >= this counts as threatening a tower
     push_enabled: bool = True            # campaign: off -> every play is a cycle/defence, no win-condition ladder push
@@ -1719,6 +1721,23 @@ V728.notes = ("v7.23 + cycle_min_elixir 0.0->4.0: do not cycle below 4 elixir so
               "Arm B after Arm A (v7.27) scored 42.7% at n=206 vs base 41.4%.")
 V728.cycle_min_elixir = 4.0
 REGISTRY["7.28"] = V728
+
+
+# --- v7.33: defend-nearest-first (lane key) -----------------------------------------------------
+# v7.28 is the best measured ladder base. The only lane choice in DEFEND is a per-lane total bar-width
+# max (engine.py:448), so a wide cluster on one side outvotes a single unit already at a tower on the
+# other. Team-3000 review measured 19.2% of 2,283 DEFEND decisions seeing >=2 threats and 67.9% of them
+# targeting x<400 (wrong-lane modal agreement 37.1%, 36/97; 74/201). This arm changes ONE field:
+# defend_lane_mode "width" -> "nearest": the lane whose closest threat is nearest our tower (max y).
+V733 = Strategy(**{k: v for k, v in vars(REGISTRY["7.28"]).items() if not k.startswith("_")})
+V733.version = "7.33.0"
+V733.name = "defend-nearest-first"
+V733.notes = ("v7.28 + defend_lane_mode='nearest': DEFEND picks the lane of the threat nearest our "
+              "tower (max y) instead of the lane with the most total bar width. Targets the 37.1% "
+              "wrong-lane modal rate; kill gate = 60 matches, modal-lane agreement must beat 37.1% by "
+              ">=10 pp.")
+V733.defend_lane_mode = "nearest"
+REGISTRY["7.33"] = V733
 
 
 # --- v7.29: cycle-at-eight (offence after the opening) ------------------------------------------

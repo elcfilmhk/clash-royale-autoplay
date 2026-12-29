@@ -445,7 +445,11 @@ def _decide(state, s) -> Optional[dict]:
         for u in threats:
             _k = 0 if u["x"] < 400 else 1
             _lanes.setdefault(_k, []).append(u)
-        _lane_key = max(_lanes, key=lambda k: sum(u.get("w", 0) for u in _lanes[k]))
+        if getattr(s, "defend_lane_mode", "width") == "nearest":
+            # v7.33: answer the lane whose closest threat is nearest our tower, not the widest lane.
+            _lane_key = max(_lanes, key=lambda k: max(u.get("y", 0) for u in _lanes[k]))
+        else:
+            _lane_key = max(_lanes, key=lambda k: sum(u.get("w", 0) for u in _lanes[k]))
         _lane = sorted(_lanes[_lane_key], key=lambda u: -u["y"])       # nearest our tower first
         t = _lane[0]
         state["_defend_lane"] = _lane_key
