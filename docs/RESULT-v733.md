@@ -63,3 +63,18 @@ by the loop — it appeared at 18:10 after the break):
 
 **Block 8** launched 18:5x HKT from the lobby (runner 13825, `--version 7.33 --deck spear-giant
 --max-matches 30`, log `2026-12-29-ladder-run8.out`) to push the v7.33 sample toward 60.
+
+## Verdict — v7.33 KILLED (block 8: 10W–20L, 33.3 %)
+
+Block 8 finished 20:30: **10W–20L (33.3 %)** over 30 matches; trophies **2386 → 2300 (−86)**. Many
+`[!] defence-starved` warnings.
+
+- Pooled v7.33: run7 9W–9L (18) + run7b 6W–4L (10) + run8 10W–20L (30) = **25W–33L (43.1 %, n=58)**
+  vs v7.28 today **89W–88L (50.3 %, n=177)**. The arm fails the gate (it must beat 37.1 % lane agreement
+  by ≥10 pp and lift win % to ≥55 %); it did neither and the sign is negative.
+- Action: **revert to v7.28** (`defend_lane_mode` default `"width"`), block 9 launched 20:3x with
+  `--version 7.28` (runner 26339, log `2026-12-29-ladder-run9.out`).
+- Next levers per TEAM-3000: nothing in policy has moved the rate; the deck is level-capped (six 9級,
+  Archers 206/1000, rare 95/200, common 347/800) — free-copy levers (join a clan for rare requests) and
+  collection/trophy-road claims are the remaining actions; any further policy arm should be one
+  variable on v7.28 and pre-registered.
