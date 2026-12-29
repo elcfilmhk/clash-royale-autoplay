@@ -47,3 +47,19 @@ v7.33**. Resume with a fresh 30-match block once the lobby returns.
   85→95, common 327→347; trophies 2286→2317 (partly the stray draft, +31).
 - Deck: no card copy-ready (Archers 206/1000 closest); gold 241,146 and both wildcard pools held.
 - Meta: `docs/TEAM-3000-*.md` (team review of 2026-12-29).
+
+## After maintenance (18:07 lobby back): block run7b + block 8
+
+Maintenance ended 18:07 (lobby back). A 12-match v7.33 block was already running when the lobby
+returned (runner 8644, log `2026-12-29-ladder-run7b.out`, `--matches 12 --max-matches 12`; not launched
+by the loop — it appeared at 18:10 after the break):
+
+- **10 results, 6W–4L (60 %)** — runs: L W W W W L W L L W, longest streak 4. Trophies 2392 → 2386.
+- Two `no result detected` retries (match 2 was attempted 3×; one was a 28 s / 18-frame stale read
+  discarded) — so 12 attempts produced 10 results.
+- Match 10 win log: 38 deploys, 7 defends, 201 s, 11.4 deploys/min; `[!] defence-starved` warning.
+- Pooled v7.33 so far: run7 9W–9L (18) + run7b 6W–4L (10) = **15W–13L (53.6 %, n=28)** — still below
+  the 60-match gate and not distinguishable from v7.28's 50.3 %.
+
+**Block 8** launched 18:5x HKT from the lobby (runner 13825, `--version 7.33 --deck spear-giant
+--max-matches 30`, log `2026-12-29-ladder-run8.out`) to push the v7.33 sample toward 60.
