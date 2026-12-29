@@ -430,3 +430,24 @@ defence and cycling), while every win contained at least one push or a heavy def
 only 14 deploys and game 9 collapsed at 4 deploys - a stall, not a strategy loss.
 
 P(5 straight wins) at 55% = 5.0% per 5 games, so the streak requirement is a lottery until the win rate moves.
+
+### 2026-12-29 — 榮耀之路 claim sweep, v7.33 arm and a maintenance pause (STATUS highlight)
+
+- **Claims:** the lobby `領取獎勵` bubble turned out to open the **榮耀之路 (Reward Road)** milestone list
+  (green `收集`/`選擇`/`領取` buttons unlock one after another as you claim). 12 rewards claimed in one pass —
+  gold ×4,000 ×3, 迫擊炮 ×300, 野豬騎士 ×50, 三個火槍手 ×60, 皮卡超人 ×3 + ×3, 骷髏軍團 ×3, 骷髏守衛 ×5,
+  皇家衛隊 ×300, rare wildcards (+10 → 95/200), an emoji — then the collection track (CL 200/210) paid
+  巨人 進化解鎖 (進化碎片 6/6), 皇家衛隊 ×750 and 普通魔法外卡 ×20 (common 327 → 347/800); overflow turned into
+  弓箭手 ×200. **CL 184 → 219**, gold 202,791 → 241,146, gems 915, trophies 2286 → 2317.
+- **Deck re-read (no upgrade possible):** Goblins 9級 0/800 · Archers 10級 206/1000 · Minions 9級 0/800 ·
+  Spear Goblins 10級 0/1000 · Fireball 9級 0/200 · Giant 9級 0/200 · Mini P.E.K.K.A 9級 0/200 ·
+  Musketeer 9級 0/200. Every card is still copy-blocked; gold held, wildcards held.
+- **Ladder (v7.28.0):** 6 blocks, **89W–88L (50.3 %, n=177, CI 43.0–57.6)** — same as v7.27 (42.7 %, p=0.15).
+  Team-3000 review says the binding constraint is card levels / early losses, not a policy constant.
+- **New arm v7.33 `defend-nearest-first`:** one field `defend_lane_mode="nearest"` — DEFEND answers the lane
+  whose closest threat is nearest our tower (max y) instead of the widest lane (see `docs/RESULT-v733.md`).
+  Started 15:03; **9W–9L in 18 results** before the game dropped at 16:22 for a live-server maintenance break
+  (in-game banner `Maintenance break … Soon!`, later `Estimated time 15m`); matches 19–27 got no result.
+  Runner killed 16:27, watcher polling for the lobby to return.
+- Also verified: a stray lobby tap can open a `選卡對戰` draft match (recover with `am force-stop` ×2 + ~100 s
+  + relaunch); the trophy-road entry is the lobby bubble, not 遊戲模式 → 榮耀之路.
