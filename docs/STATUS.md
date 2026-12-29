@@ -466,3 +466,9 @@ P(5 straight wins) at 55% = 5.0% per 5 games, so the streak requirement is a lot
   (v7.28, 60 matches) = 30W–30L (50.0 %).
 - **Block 11 launched 00:02 (12-30, v7.28, 30 matches)** — runner 40172, log `2026-12-30-ladder-run1.out`.
   Lobby at hand-off: 2347 trophies, gold 249,306, gems 1,115, CL 221.
+- **Block 11 finished 01:40 (12-30): 9W–20L (31.0 %)** — trophies **2347 → 2301**. Blocks 10+11 (60 matches,
+  v7.28) = **21W–38L (35.6 %), net −216 trophies** → the TEAM-3000 stop/go rule (abandon if net ≤ −30 over
+  the last 60) is **breached; block 12 NOT launched** — campaign paused pending a new lever (clan join /
+  card levels / claims).
+  Overall 2026-12-29→30 ladder on v7.28: blocks 1–6 89W–88L, block 9 18W–12L, block 10 12W–18L, block 11
+  9W–20L.
