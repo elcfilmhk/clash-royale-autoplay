@@ -462,3 +462,7 @@ P(5 straight wins) at 55% = 5.0% per 5 games, so the streak requirement is a lot
   chest: 騎士 ×169, 野豬騎士 ×35, 巨型雪球 ×1, 骷髏軍團 ×2); 2500 `收集` → 金幣 ×4,000 + 寶石 ×150;
   collection 220 claim → 寶石 ×50. **CL 219 → 221; gold 249,306; gems 1,115; trophies 2517.**
 - **Block 10 launched (v7.28, 30 matches)** — runner 33751, log `2026-12-29-ladder-run10.out`.
+- **Block 10 finished 00:00 (12-30): 12W–18L (40.0 %)** — trophies **2517 → 2347 (−170)**. Blocks 9+10
+  (v7.28, 60 matches) = 30W–30L (50.0 %).
+- **Block 11 launched 00:02 (12-30, v7.28, 30 matches)** — runner 40172, log `2026-12-30-ladder-run1.out`.
+  Lobby at hand-off: 2347 trophies, gold 249,306, gems 1,115, CL 221.
