@@ -7,6 +7,7 @@ from typing import Optional
 TOWER_X = (215, 610)      # our princess towers: never deploy inside these footprints
 SAFE = (250, 900)
 _HOLD = {"start": None, "last": 0.0}   # when the win-condition hold began, so it cannot run for 40 s
+_DEFER_BANK = {"start": None, "last": -1e9}  # v7.32: bounded latch for a minor-threat push bank
 
 
 def clear_of_towers(x: int) -> int:
@@ -370,12 +371,13 @@ def _decide(state, s) -> Optional[dict]:
     # branch is intentionally narrow: one minor threat may be ignored only while Giant is already
     # affordable and in hand. It returns None while banking, and reuses the ordinary supported
     # push gate once ready. Major threats, multiple detections, and missing Giant still defend.
-    if (getattr(s, "defer_defence_for_push", False)
-            and threats
-            and _danger < getattr(s, "minor_threat_width", 45)
-            and not _hurt
-            and not getattr(s, "giant_only_when_ahead", False)
-            and getattr(s, "push_enabled", True)):
+    # v7.32 adds a bounded latch so a transient minor threat cannot turn the bank into CYCLE.
+    if getattr(s, "defer_defence_for_push", False):
+        _defer_t = float(state.get("elapsed") or 0.0)
+        _defer_budget = float(getattr(s, "defer_hold_budget", 0.0) or 0.0)
+        if _defer_t < _DEFER_BANK["last"] - 5.0:
+            _DEFER_BANK["start"] = None
+        _DEFER_BANK["last"] = _defer_t
         _defer_gate = (
             threats if getattr(s, "push_clears", "field") == "our_half"
             else state.get("enemy_units") or []
@@ -385,23 +387,44 @@ def _decide(state, s) -> Optional[dict]:
             available_hand if getattr(s, "defer_accepts_ambiguous_wincon", False) else hand
         )
         _defer_giant = _pick(_defer_hand, _defer_wc, e)
-        if _defer_giant and len(_defer_gate) <= getattr(s, "giant_max_enemy_units", 0):
-            _defer_m = state.get("elixir_mult", 1.0) or 1.0
-            _defer_min = max(6.0, float(getattr(s, "giant_min_elixir", 9.0)) - (_defer_m - 1.0))
-            _defer_sup = [c for c in (
-                _pick(hand, "Musketeer", e), _pick(hand, "Archers", e),
-                _pick(hand, "Mini", e), _pick(hand, "Minions", e),
-            ) if c]
-            _defer_sup_cost = min((c.get("cost") or 99) for c in _defer_sup) if _defer_sup else 0
-            _defer_ready = (
-                (not getattr(s, "push_needs_support_elixir", False))
-                or (not _defer_sup)
-                or e >= 5.0 + _defer_sup_cost - 0.5
-            )
+        _defer_m = state.get("elixir_mult", 1.0) or 1.0
+        _defer_min = max(6.0, float(getattr(s, "giant_min_elixir", 9.0)) - (_defer_m - 1.0))
+        _defer_sup = [c for c in (
+            _pick(hand, "Musketeer", e), _pick(hand, "Archers", e),
+            _pick(hand, "Mini", e), _pick(hand, "Minions", e),
+        ) if c]
+        _defer_sup_cost = min((c.get("cost") or 99) for c in _defer_sup) if _defer_sup else 0
+        _defer_ready = (
+            (not getattr(s, "push_needs_support_elixir", False))
+            or (not _defer_sup)
+            or e >= 5.0 + _defer_sup_cost - 0.5
+        )
+        _defer_safe = (
+            _danger < getattr(s, "minor_threat_width", 45)
+            and len(_defer_gate) <= getattr(s, "giant_max_enemy_units", 0)
+            and not _hurt
+            and not getattr(s, "giant_only_when_ahead", False)
+            and getattr(s, "push_enabled", True)
+        )
+        if _DEFER_BANK["start"] is not None:
+            if (not _defer_safe or not _defer_giant
+                    or _defer_budget <= 0
+                    or (_defer_t - _DEFER_BANK["start"]) >= _defer_budget):
+                _DEFER_BANK["start"] = None
+            elif e >= _defer_min and _defer_ready:
+                _DEFER_BANK["start"] = None
+                return {"card": _defer_giant, "target": _push_target(state, s),
+                        "reason": (f"PUSH {_defer_wc} after deferring minor defence "
+                                   f"(elixir {e}, their units {len(_defer_gate)})")}
+            else:
+                return None
+        if threats and _defer_safe and _defer_giant:
             if e >= _defer_min and _defer_ready:
                 return {"card": _defer_giant, "target": _push_target(state, s),
                         "reason": (f"PUSH {_defer_wc} after deferring minor defence "
-                                   f"(elixir {e}, their units {len(threats)})")}
+                                   f"(elixir {e}, their units {len(_defer_gate)})")}
+            if _defer_budget > 0:
+                _DEFER_BANK["start"] = _defer_t
             return None
 
     # Campaign (gold): a stray unit still walking up the lane is not yet a tower threat - keep cycling instead.
@@ -811,6 +834,7 @@ def decide(state, s) -> Optional[dict]:
         _LASTDEPLOY["name"], _LASTDEPLOY["t"] = None, -1e9
         _RATE["log"].clear()
         _HOLD["start"] = None
+        _DEFER_BANK["start"] = None
         _LOWCONF["slot"], _LOWCONF["t"] = None, -1e9
     _MEMT["last"] = t
 

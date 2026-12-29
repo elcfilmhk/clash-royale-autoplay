@@ -27,6 +27,10 @@ post-opening PUSH. `cycle_at=8.0` alone did not work; the ladder rolled back to 
 [RESULT-v729.md](RESULT-v729.md). v7.30 then went 15W-15L while deferring only in the opening;
 the hand certainty filter masked mid-game Giant. See [RESULT-v730.md](RESULT-v730.md) and v7.31.
 
+Update (2026-12-29): v7.30 finished 26W-31L with zero mid-game deferrals and closes the pure
+elixir-gate family. v7.31 removes the ambiguity blocker but lacks persistence. The next arm,
+v7.32, latches the bank until the supported push. See [RESULT-v732.md](RESULT-v732.md).
+
 ## A. Evidence Verification
 
 ### Result counts and significance

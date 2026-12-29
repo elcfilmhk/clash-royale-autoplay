@@ -75,6 +75,7 @@ class Strategy:
     defensive_posture: bool = False      # opt-in: suppress attack modes when a tower is below 75%
     defer_defence_for_push: bool = False  # v7.30: bank for a supported Giant instead of answering one minor threat
     defer_accepts_ambiguous_wincon: bool = False  # v7.31: defer lookup sees a playable ambiguous Giant
+    defer_hold_budget: float = 0.0       # v7.32: seconds to latch that bank until the supported push
     defend_only_when_tower_threatened: bool = False  # campaign: ignore threats that are still far from a tower
     defend_threat_y: int = 760           # with the gate above: threat y >= this counts as threatening a tower
     push_enabled: bool = True            # campaign: off -> every play is a cycle/defence, no win-condition ladder push
@@ -1779,6 +1780,23 @@ V731.notes = ("v7.30 + defer_accepts_ambiguous_wincon=True: a playable but low-m
               "filter. Major and multi-unit threats still defend.")
 V731.defer_accepts_ambiguous_wincon = True
 REGISTRY["7.31"] = V731
+
+
+# --- v7.32: hold the minor-defence deferral until the banked push -------------------------------
+# v7.31 passes every gate in a mid-game state (e.g. e=5.2, one w=23 threat, playable ambiguous
+# Giant): it returns None once. But live opportunity states are sparse (41 across 57 matches). If
+# the minor threat disappears before elixir reaches 9, the branch is no longer entered and CYCLE
+# immediately spends the 4+ elixir bar. v7.32 adds a bounded per-match latch; it preserves the
+# minor-threat bank across those gaps, while major threats, multiple detections and loss of Giant
+# cancel it at once.
+V732 = Strategy(**{k: v for k, v in vars(REGISTRY["7.31"]).items() if not k.startswith("_")})
+V732.version = "7.32.0"
+V732.name = "defer-until-push"
+V732.notes = ("v7.31 + defer_hold_budget=14.0: once one minor threat starts the deferral, keep "
+              "banking until the normal supported 9-elixir PUSH even if that threat is transient. "
+              "Major threats, multiple threats, missing Giant, or timeout cancel the hold.")
+V732.defer_hold_budget = 14.0
+REGISTRY["7.32"] = V732
 
 
 # --- v10.0: Battle Ram as the win condition ------------------------------------------------------
