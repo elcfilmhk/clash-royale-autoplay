@@ -472,3 +472,18 @@ P(5 straight wins) at 55% = 5.0% per 5 games, so the streak requirement is a lot
   card levels / claims).
   Overall 2026-12-29→30 ladder on v7.28: blocks 1–6 89W–88L, block 9 18W–12L, block 10 12W–18L, block 11
   9W–20L.
+
+### 2026-12-30 02:xx — the account IS in a clan; Giant card request submitted
+
+- The TEAM-3000 deck report said the account is `無部落` (no clan) → request lever blocked. Live read of
+  the lobby header and 社交 → 聊天 disproves that: the clan line reads **POWER AUTISM** (clan chat active,
+  members online). `部落戰` training day also running.
+- 社交 → 聊天 → `請求卡牌` opens the `選擇您想要卡牌` grid (捐贈 / 換卡 tabs). Budget line: "8階競技場可請求
+  捐贈卡牌數：30張普通卡或3張稀有卡". Selecting a tile shows `資訊` and `請求`; card names appear in the
+  selection strip (OCR: 迫擊炮 / 瓦基麗武神 / 火球 / 飛行器 / 迷你皮卡 / 骷髏飛龍 / 加農砲 / 萬箭齊發 /
+  法師 / 哥布林小屋 / 哥布林牢籠 / 巨人).
+- **Giant (巨人, rare, 9級 0/200) located and requested** — chat now reads `正在請求捐贈！ 您有：0/200
+  … 6小時59分鐘` (7 h cooldown started, 3 rare copies per request).
+- Also claimed the refilled **Lucky Loop 20/20** on the pass → 迫擊炮 Mortar copies (501/2 可以升級).
+- State: 2301 trophies, gold 253,531, gems 1,115, CL 221; no runner; ladder blocks still paused at the
+  stop/go breach.
