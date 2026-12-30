@@ -487,3 +487,11 @@ P(5 straight wins) at 55% = 5.0% per 5 games, so the streak requirement is a lot
 - Also claimed the refilled **Lucky Loop 20/20** on the pass → 迫擊炮 Mortar copies (501/2 可以升級).
 - State: 2301 trophies, gold 253,531, gems 1,115, CL 221; no runner; ladder blocks still paused at the
   stop/go breach.
+
+### 2026-12-30 morning — blocks resume (user decision), Giant donation arrived
+
+- 07:19 block 12 (v7.28, 30 matches) launched after the user asked why the loop was stopped; **11W–19L
+  (36.7 %)**, trophies 2301 → 2300.
+- Clan chat: **Giant donation received — `您有：1/200`, `收到卡牌：1/3`** (1 of the 3 requested rare
+  copies arrived within ~7 h). Request cooldown expires ~09:05.
+- 09:0x block 13 launched (v7.28, 30 matches) — runner 58620, log `2026-12-30-ladder-run3.out`.
