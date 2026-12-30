@@ -495,3 +495,12 @@ P(5 straight wins) at 55% = 5.0% per 5 games, so the streak requirement is a lot
 - Clan chat: **Giant donation received — `您有：1/200`, `收到卡牌：1/3`** (1 of the 3 requested rare
   copies arrived within ~7 h). Request cooldown expires ~09:05.
 - 09:0x block 13 launched (v7.28, 30 matches) — runner 58620, log `2026-12-30-ladder-run3.out`.
+
+### 2026-12-30 late morning — block 13 16W–13L (55 %), Giant requested again, block 14
+
+- **Block 13 finished 10:40: 16W–13L (55.2 %, 29 results)** — trophies **2300 → 2391 (+91)**. First positive
+  block since block 9.
+- Pass: Lucky Loop already drained (resets 6h15m) — no claim.
+- **Giant requested again** (~10:50, cooldown now 6h59m); clan chat had delivered 1 of the previous 3
+  (`您有：1/200`, `收到卡牌：1/3`).
+- **Block 14 launched 10:5x** (v7.28, 30 matches) — runner 65739, log `2026-12-30-ladder-run4.out`.
