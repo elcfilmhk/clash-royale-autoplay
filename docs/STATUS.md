@@ -504,3 +504,6 @@ P(5 straight wins) at 55% = 5.0% per 5 games, so the streak requirement is a lot
 - **Giant requested again** (~10:50, cooldown now 6h59m); clan chat had delivered 1 of the previous 3
   (`您有：1/200`, `收到卡牌：1/3`).
 - **Block 14 launched 10:5x** (v7.28, 30 matches) — runner 65739, log `2026-12-30-ladder-run4.out`.
+- **Block 14 finished 12:30: 13W–17L (43.3 %)** — trophies **2391 → 2327 (−64)**. Blocks 13+14 = 29W–30L
+  (49.2 %, n=59).
+- **Block 15 launched 12:30** (v7.28, 30 matches) — runner 72895, log `2026-12-30-ladder-run5.out`.
