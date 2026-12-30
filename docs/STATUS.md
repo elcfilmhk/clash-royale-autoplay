@@ -507,3 +507,6 @@ P(5 straight wins) at 55% = 5.0% per 5 games, so the streak requirement is a lot
 - **Block 14 finished 12:30: 13W–17L (43.3 %)** — trophies **2391 → 2327 (−64)**. Blocks 13+14 = 29W–30L
   (49.2 %, n=59).
 - **Block 15 launched 12:30** (v7.28, 30 matches) — runner 72895, log `2026-12-30-ladder-run5.out`.
+- **Block 15 finished 14:10: 15W–15L (50.0 %)** — trophies **2327 → 2381 (+54)**. Blocks 13–15 = 44W–45L
+  (49.4 %, n=89).
+- **Block 16 launched 14:12** (v7.28, 30 matches) — runner 79314, log `2026-12-30-ladder-run6.out`.
