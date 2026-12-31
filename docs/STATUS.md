@@ -563,3 +563,13 @@ P(5 straight wins) at 55% = 5.0% per 5 games, so the streak requirement is a lot
 - **Block 23 finished 04:54: 13W–17L (43.3 %)** — trophies **2708 → 2632 (−76)**; lobby gold 281,531, CL 230.
   Blocks 21–23 = 44W–46L (48.9 %, n=90) — the post-update bump faded; rate is back at the plateau.
 - **Block 24 launched 05:00** (v7.28, 30 matches) — runner 91968, log `2027-01-01-ladder-run3.out`.
+- **Block 24 finished 06:38: 13W–17L (43.3 %)** — trophies **2632 → 2624 (−8)** (lobby later read 2630).
+  Blocks 21–24 = 57W–63L (47.5 %, n=120).
+- **Clan request attempt (06:50–07:05) — NOT submitted.** 社交 → 聊天 → 請求卡牌 → `選擇您想要卡牌` grid
+  (`9階競技場: 30 普通或 3 稀有`), sub-tabs 捐贈 / 換卡; the tile-selection strip OCR'd ~20 rare names
+  (法師, 瓦基麗武神, 迫擊炮, 骷髏飛龍, 地獄之塔, 火箭, 三個火槍手, 加農炮, 炸彈塔, 骷髏墓碑, 哥布林小屋 …)
+  after ~85 taps but never 巨人 or any `巨`/`臣` token. Chat also shows a clanmate request
+  (`您有 459/20`, 收到卡牌 0/20). Aborted without tapping 請求 — the giant tile needs a different finder
+  (art match or tapping while reading the strip with fuzzy OCR) before the next request.
+- **Block 25 launched 07:05** (v7.28, 30 matches) — runner 7559, log `2027-01-01-ladder-run4.out`,
+  start trophies 2630.
