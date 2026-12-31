@@ -551,3 +551,8 @@ P(5 straight wins) at 55% = 5.0% per 5 games, so the streak requirement is a lot
   `adb connect 192.168.1.76:5555` (works, `shell echo ok`) but the daemon restart loses the TCP entry.
 - **Block 21 launched 23:45** with `PATH=$HOME/bin/platform-tools-35:$PATH` (v7.28, 30 matches) — runner
   50478, log `2026-12-31-ladder-run7.out`; lobby was 2601 trophies, CL 227, pass 20/20 crowns.
+- **Block 21 finished 01:28 (Jan 1): 18W–12L (60.0 %, n=30)** — first full block with no adb crash (the
+  35.0.2 server ran 1h47m straight). Trophies **2601 → 2816 (+215)**; lobby gold 281,531, gems 1,115, CL 230.
+- Claimed the 卡牌收藏等級 milestone (`領取` → 普通魔法外卡 ×20; stash 547 → **567/800**); CL badge 230.
+- **Block 22 launched 01:29** (v7.28, 30 matches; runner 64579, log `2027-01-01-ladder-run1.out`, start
+  trophies 2816).
