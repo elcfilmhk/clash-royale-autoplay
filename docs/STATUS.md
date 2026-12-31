@@ -556,3 +556,7 @@ P(5 straight wins) at 55% = 5.0% per 5 games, so the streak requirement is a lot
 - Claimed the 卡牌收藏等級 milestone (`領取` → 普通魔法外卡 ×20; stash 547 → **567/800**); CL badge 230.
 - **Block 22 launched 01:29** (v7.28, 30 matches; runner 64579, log `2027-01-01-ladder-run1.out`, start
   trophies 2816).
+- **Block 22 finished 03:10: 13W–17L (43.3 %)** — trophies **2816 → 2708 (−108)**; lobby gold 281,531, CL 230.
+  Blocks 21+22 = 31W–29L (51.7 %, n=60) — the +215/-108 swing is variance on a ~50 % base, not a trend.
+- **Block 23 launched 03:12** (v7.28, 30 matches) — runner 77912, log `2027-01-01-ladder-run2.out`.
+  adb 35.0.2 server still up (3h50m across blocks 21–22, zero crashes).
