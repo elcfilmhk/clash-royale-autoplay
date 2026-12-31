@@ -510,3 +510,16 @@ P(5 straight wins) at 55% = 5.0% per 5 games, so the streak requirement is a lot
 - **Block 15 finished 14:10: 15W–15L (50.0 %)** — trophies **2327 → 2381 (+54)**. Blocks 13–15 = 44W–45L
   (49.4 %, n=89).
 - **Block 16 launched 14:12** (v7.28, 30 matches) — runner 79314, log `2026-12-30-ladder-run6.out`.
+- **Block 16 finished 15:41 (12-30): 11W–19L (36.7 %)** — no blocks Dec 30 evening / Dec 31 until 20:00.
+
+### 2026-12-31 20:0x — game required an update; updated via Play Store; smoke test; block 17
+
+- Tablet sat on Google Play: `有可用的更新 / 如要使用此應用程式，請下載最新版本` → tapped **更新** (48→75 MB
+  download, install ~20:02). Game launched to the lobby afterwards.
+- New-version lobby: **2397 trophies**, gold **259,706**, gems 1,115, CL 221, clan POWER AUTISM, pass
+  `17/20` crowns; lobby layout shifted slightly (`對戰` big button now at y≈1023, was 1045; new tiles
+  `活動`, `每日額外獎勵`; `皇室通行券` unchanged 579,223; result `確定` still 517,1216).
+- **2-match smoke test** on the updated client (`2026-12-31-ladder-run1.out`): **1W–1L**, both matches
+  started and were recorded → bot still works after the patch (also opened the post-win chest chain:
+  金幣 ×5,200 + 拼圖 普通 驚喜登場 已解鎖; gold → 259,706).
+- **Block 17 launched 20:1x** (v7.28, 30 matches) — runner 8860, log `2026-12-31-ladder-run2.out`.
