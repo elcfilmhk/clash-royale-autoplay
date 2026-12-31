@@ -523,3 +523,9 @@ P(5 straight wins) at 55% = 5.0% per 5 games, so the streak requirement is a lot
   started and were recorded → bot still works after the patch (also opened the post-win chest chain:
   金幣 ×5,200 + 拼圖 普通 驚喜登場 已解鎖; gold → 259,706).
 - **Block 17 launched 20:1x** (v7.28, 30 matches) — runner 8860, log `2026-12-31-ladder-run2.out`.
+- **Block 17 finished 21:55: 15W–15L (50.0 %)** — trophies **2397 → 2605 (+208)**; the updated client credits
+  more than +30 on some wins (streaks/extra-reward) — lobby read 2605 (and CL 221 → 227 from the chest).
+- New-version claims at the boundary: `驚喜登場` puzzle event (`領取` green button) → **普通魔法外卡 ×200**
+  (stash 347 → **547/800**); post-win chest 金幣 ×5,200 + 拼圖 普通; gold 263,931, gems 1,115, CL 227.
+- `領取獎勵` lobby bubble on the patched client = the 9階競技場 (2600) arena preview, not a claim.
+- **Block 18 launched 21:5x** (v7.28, 30 matches) — runner 37675, log `2026-12-31-ladder-run3.out`.
