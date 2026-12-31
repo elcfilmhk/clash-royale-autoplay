@@ -541,3 +541,13 @@ P(5 straight wins) at 55% = 5.0% per 5 games, so the streak requirement is a lot
 - Dismissed the leftover `獲勝者 -29` result → lobby **2603 trophies** (2632 → 2603), CL 227.
 - **Block 20 relaunched 23:27** after an adb restart (v7.28, 30 matches) — runner 48083, log
   `2026-12-31-ladder-run6.out`; alive and playing at 23:29.
+- **Block 20 died 23:37 after 2 results (1W–1L)** — adb daemon crash #4 tonight; result screens left
+  at 2603 → 2601 trophies.
+- **Root cause + fix (adb 37.0.1 on macOS 27.2.1)**: the Homebrew adb (37.0.1-15733141, the only adb on
+  the box) crash-loops (`libunwind: stepWithCompactEncoding`) about once a minute, which killed a runner
+  every time. Downloaded **platform-tools 35.0.2** from dl.google.com →
+  `~/bin/platform-tools-35/adb`; killed the 37.0.1 daemon, started the 35.0.2 server; it held steady for
+  1.5+ min under a shell-echo loop and then through block 21's start. Also tried `adb tcpip 5555` +
+  `adb connect 192.168.1.76:5555` (works, `shell echo ok`) but the daemon restart loses the TCP entry.
+- **Block 21 launched 23:45** with `PATH=$HOME/bin/platform-tools-35:$PATH` (v7.28, 30 matches) — runner
+  50478, log `2026-12-31-ladder-run7.out`; lobby was 2601 trophies, CL 227, pass 20/20 crowns.
