@@ -529,7 +529,7 @@ P(5 straight wins) at 55% = 5.0% per 5 games, so the streak requirement is a lot
   (stash 347 → **547/800**); post-win chest 金幣 ×5,200 + 拼圖 普通; gold 263,931, gems 1,115, CL 227.
 - `領取獎勵` lobby bubble on the patched client = the 9階競技場 (2600) arena preview, not a claim.
 - **Block 18 launched 21:5x** (v7.28, 30 matches) — runner 37675, log `2026-12-31-ladder-run3.out`.
-- **Block 18 cut at 23:22 by an adb daemon death** (`adb: cannot connect to daemon` / libunwind): 17 results,
+- **Block 18 cut at 22:57 by an adb daemon death** (`adb: cannot connect to daemon` / libunwind): 17 results,
   **8W–9L**; dismiss → lobby **2632 trophies** (2605 → 2632), gold 263,931, gems 1,115, CL 227.
 - Fix: `pkill -9 -x adb` → `adb start-server` (first retry failed `AdbConnectionError: Connection refused`,
   logged `2026-12-31-ladder-run4.out`); **block 19 launched 23:2x** (v7.28, 30 matches) — runner 47597,
