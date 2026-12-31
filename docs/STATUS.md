@@ -560,3 +560,6 @@ P(5 straight wins) at 55% = 5.0% per 5 games, so the streak requirement is a lot
   Blocks 21+22 = 31W–29L (51.7 %, n=60) — the +215/-108 swing is variance on a ~50 % base, not a trend.
 - **Block 23 launched 03:12** (v7.28, 30 matches) — runner 77912, log `2027-01-01-ladder-run2.out`.
   adb 35.0.2 server still up (3h50m across blocks 21–22, zero crashes).
+- **Block 23 finished 04:59: 13W–17L (43.3 %)** — trophies **2708 → 2632 (−76)**; lobby gold 281,531, CL 230.
+  Blocks 21–23 = 44W–46L (48.9 %, n=90) — the post-update bump faded; rate is back at the plateau.
+- **Block 24 launched 05:00** (v7.28, 30 matches) — runner 91968, log `2027-01-01-ladder-run3.out`.
