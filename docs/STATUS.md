@@ -534,3 +534,10 @@ P(5 straight wins) at 55% = 5.0% per 5 games, so the streak requirement is a lot
 - Fix: `pkill -9 -x adb` → `adb start-server` (first retry failed `AdbConnectionError: Connection refused`,
   logged `2026-12-31-ladder-run4.out`); **block 19 launched 23:2x** (v7.28, 30 matches) — runner 47597,
   log `2026-12-31-ladder-run5.out`.
+- **Block 19 died at 23:25** (3 min in, 0 results): adb server crashed again right after USB attach
+  (`libunwind: stepWithCompactEncoding - invalid compact unwind encoding`, `adb: cannot connect to daemon`);
+  adb 37.0.1 at /opt/homebrew/bin/adb, the only adb on the box. A restart (`adb start-server`) held for
+  ~3 min then died again — a recurring instability tonight.
+- Dismissed the leftover `獲勝者 -29` result → lobby **2603 trophies** (2632 → 2603), CL 227.
+- **Block 20 relaunched 23:27** after an adb restart (v7.28, 30 matches) — runner 48083, log
+  `2026-12-31-ladder-run6.out`; alive and playing at 23:29.
