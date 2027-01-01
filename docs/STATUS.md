@@ -777,3 +777,15 @@ P(5 straight wins) at 55% = 5.0% per 5 games, so the streak requirement is a lot
 - Further CL needs new copies/levels → the 07:20 clan-request window is the next source.
 - State: 3000 trophies · gold 159,321 · gems 1,445 · CL 398 · common wc 687/800 · rare wc 105/200 ·
   no runner · request cooldown ~07:20.
+
+### 2027-01-02 04:30–04:40 — Giant tile-finder: offline art matching fails; a possible paging arrow exists
+
+- Tested art-template matching on the saved request-grid screenshot (`/tmp/grid.png`, 22:37): the tile we KNOW
+  is 弓箭手 (row3 col4, 406/1000) scores highest against `giant.png` (0.48) — i.e. the matcher is wrong,
+  not usable. (Simple normalized-correlation on resized crops is defeated by tile frames/backgrounds.)
+- Vision on the grid's bottom strip reports a small left-pointing triangle arrow at about (545, 1285) in
+  the grid's bottom bar → **possible grid paging/arrow control** (untested; the grid needs an open
+  request, cooldown ends ~07:20).
+- Saved timer `proc_f69f6879f115` will ping at 07:20; at that boundary: open the grid, look for paging
+  arrows/dots, and retry finding 巨人 (strip OCR after selecting a tile — the strip DOES print the name:
+  it printed 弓箭手 when we tapped that tile).
