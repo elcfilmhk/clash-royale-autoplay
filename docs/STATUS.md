@@ -758,3 +758,13 @@ P(5 straight wins) at 55% = 5.0% per 5 games, so the streak requirement is a lot
 - Next milestones: 380 / 390 (80) / 400 / 410 (20). Locked cards in 收藏 read 解鎖於 15階競技場.
 - State: 3000 trophies · gold 197,891 · gems 1,365 · CL 375 · common wc 667/800 · rare wc 105/200 ·
   no runner · request cooldown ~07:20.
+
+### 2027-01-02 03:50–04:05 — CL 375 → 393; CL 380 (wc ×20) + CL 390 (gems ×80)
+
+- CL push: **CL 375 → 393**, gold **197,891 → 170,721** (−27,170), gems 1,365 → **1,445**.
+- Claims: **CL 380 → 普通魔法外卡 ×20 (667 → 687/800)**; **CL 390 → 寶石 ×80**.
+- The upgrade-ready pool is depleting: several passes returned 0 tiles until the grid was scrolled back to
+  the top (one pass found 7, another 6, another 5).
+- Next milestones: 400 / 410 (20).
+- State: 3000 trophies · gold 170,721 · gems 1,445 · CL 393 · common wc 687/800 · rare wc 105/200 ·
+  no runner · request cooldown ~07:20.
