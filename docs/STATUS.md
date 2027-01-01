@@ -578,7 +578,7 @@ P(5 straight wins) at 55% = 5.0% per 5 games, so the streak requirement is a lot
   Blocks 21–25 = 74W–75L (49.7 %, n=149) — still a coin flip over five blocks.
 - **Block 26 launched 08:37** (v7.28, 30 matches) — runner 21749, log `2027-01-01-ladder-run5.out`.
 - **Block 26 finished 10:12: 15W–15L (50.0 %)** — trophies 2751 → 2704 (−47).
-- **Upgrade attempt (10:15–10:55), user-requested ("take point 2: upgrade cards") — 0 upgrades, nothing spent.**
+- **Upgrade attempt (10:15–10:20), user-requested ("take point 2: upgrade cards") — 0 upgrades, nothing spent.**
   - 牌組 grid (2×4): row1 **Goblins 9級 0/800 · Archers 10級 1406/1000 · Minions 9級 0/800 · Spear
     Goblins 10級 0/1000**; row2 (rares) **9級 0/200 · 9級 4/200 · 9級 0/200 · 9級 0/200**.
   - `tools/upgrade_deck.py` dry run and live read match: only Archers flagged UPGRADEABLE (1406/1000).
@@ -589,4 +589,7 @@ P(5 straight wins) at 55% = 5.0% per 5 games, so the streak requirement is a lot
     card can be completed with wildcards either. Gold 281,531, gems 1,115 unchanged (verified after).
   - Levers that actually move it: CL milestones 240/250/260 (+普通魔法外卡 ×20 each), Lucky Loop, 拼圖
     events, clan requests (3 rare / 7 h — tile-finder still needed), shop offers.
-- **Block 27 launched 10:55** (v7.28, 30 matches) — runner 35888, log `2027-01-01-ladder-run6.out`.
+- **Block 27 launched 10:20** (v7.28, 30 matches) — runner 35888, log `2027-01-01-ladder-run6.out`.
+- **Block 27 finished 12:05: 16W–14L (53.3 %)** — trophies **2704 → 2649 (−55)**; lobby gold 281,531, CL 230,
+  no claimable greens. Blocks 21–27 = 105W–104L (50.2 %, n=209).
+- **Block 28 launched 12:07** (v7.28, 30 matches) — runner 50956, log `2027-01-01-ladder-run7.out`.
