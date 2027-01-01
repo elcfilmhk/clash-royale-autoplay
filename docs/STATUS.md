@@ -768,3 +768,12 @@ P(5 straight wins) at 55% = 5.0% per 5 games, so the streak requirement is a lot
 - Next milestones: 400 / 410 (20).
 - State: 3000 trophies · gold 170,721 · gems 1,445 · CL 393 · common wc 687/800 · rare wc 105/200 ·
   no runner · request cooldown ~07:20.
+
+### 2027-01-02 04:05–04:25 — CL 393 → 398; upgrade-ready pool exhausted
+
+- CL push: **CL 393 → 398** (+5), gold **170,721 → 159,321** (−11,400), gems 1,445 unchanged.
+- The upgrade-ready tile pool is now exhausted: five top-scrolled passes found 1, 2, 1, 1, then **0** tiles
+  with an 升級 button. CL 398 = 2 short of the 400 milestone.
+- Further CL needs new copies/levels → the 07:20 clan-request window is the next source.
+- State: 3000 trophies · gold 159,321 · gems 1,445 · CL 398 · common wc 687/800 · rare wc 105/200 ·
+  no runner · request cooldown ~07:20.
