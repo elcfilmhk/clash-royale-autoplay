@@ -810,3 +810,10 @@ P(5 straight wins) at 55% = 5.0% per 5 games, so the streak requirement is a lot
 - Lobby: gold **159,321 → 160,421 (+1,100)** — the clan gift banner's 領取 (1100 gold) did land after the
   promo-panel detour. gems 1,426, CL 398, trophies 3000. No greens on the lobby.
 - Still waiting: request cooldown ~11:35 (骷髏兵 ×40 pending); Lucky Loop reset ~17:00; ladder paused (31.3 %).
+
+### 2027-01-02 04:40–04:50 — idle check: CL panel rule text confirmed; collection 48/124; deck unchanged
+
+- CL panel (`卡牌收藏等級 398`, milestones 400/410 `已領取`): rule text `提升你的收藏等級！ 卡牌升級：+1
+  解鎖勇者和進化卡牌：+5`.
+- 收藏 header: `收藏 48/124`, chips `已提升 2 / 5`. 出戰牌組 unchanged (9級/10級 mix, counters as before).
+- Nothing claimable; request cooldown ~11:35 (timer pid 73889 armed); ladder paused (31.3 %).
