@@ -677,3 +677,15 @@ P(5 straight wins) at 55% = 5.0% per 5 games, so the streak requirement is a lot
   tapping the 社交 **icon** (715,1265), then 聊天 (612,304) → 請求卡牌 (144,1137).
 - Deck intact (牌組 → 出戰牌組 still the 8 spear-giant cards, 9級/10級, counters unchanged: 1406/1000 etc.).
 - State: 3030 trophies · gold 292,831 · gems 1,235 · CL 267; no runner.
+
+### 2027-01-02 00:50–01:00 — CL 267 → 291 via card level-ups; CL rewards to wildcards/gems; King-Tower lever found
+
+- 24 more card level-ups through 收藏 (炸彈兵… commons, ~5–200 gold each): **gold 292,831 → 287,931** (~−4,900).
+- **CL 267 → 291.** Claims: **CL 270 → 普通魔法外卡 ×20 (567 → 587/800)**, **CL 280 → 寶石 ×60
+  (1,235 → 1,295)**, **CL 290 → 普通魔法外卡 ×20 (587 → 607/800)**. Next milestone 300 (+9 CL) — 60 reward.
+- **King Tower screen (國王塔, from 卡牌 tab): 國王塔 10級 · `10級卡牌 3/10` · text `將卡牌升至10級或更高等級，
+  以提升你的國王塔等級`.** → confirms the `已提升` mechanic = cards are boosted to the King-Tower level; to get
+  the deck boosted to **11級** the account needs **10 cards at ≥10級 base** (currently 3/10). This is the
+  progression lever beyond single-card copies.
+- State: 3030 trophies · gold 287,931 · gems 1,295 · CL 291 · common wildcards 607/800 · rare 95/200 ·
+  pass 20/20 · no runner. Request cooldown still ~07:20 (pending common ×40).
