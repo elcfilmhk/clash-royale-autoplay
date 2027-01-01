@@ -719,3 +719,14 @@ P(5 straight wins) at 55% = 5.0% per 5 games, so the streak requirement is a lot
 - Our own pending request now reads `收到卡牌 5/20` (partially filled from 0).
 - State: 3030 trophies · gold 258,031 · gems 1,295 · CL 308 · pass 20/20 · no runner · request cooldown
   ~07:20.
+
+### 2027-01-02 01:20–01:35 — CL 308 → 324 (16 level-ups); CL 310/320 wildcard claims; ladder resumed (block 33)
+
+- CL push: 16 more level-ups → **CL 308 → 324**, **gold 258,031 → 241,216** (−16,815).
+- **CL 310 → 普通魔法外卡 ×20 (607 → 627/800)**; **CL 320 → 稀有魔法外卡 ×10 (95 → 105/200)**.
+  Next milestones 330 / 340 / 350 / 360.
+- **Ladder resumed** — because the 10階競技場 floor protects 3000, blocks are risk-free (losses only
+  return to the floor; wins push up). **Block 33 launched 01:34** (v7.28, 30 matches,
+  `2027-01-02-ladder-run1.out`, runner 45587). Waiter proc_6ecd3452314e.
+- State: 3030 trophies · gold 241,216 · gems 1,295 · CL 324 · common wc 627/800 · rare wc 105/200 ·
+  request cooldown ~07:20.

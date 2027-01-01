@@ -1133,3 +1133,6 @@
 {"t": 124.04, "slot": 2, "card": "Mini P.E.K.K.A", "cost": 4, "elixir_drop": 1.54, "confirmed_by": "hand"}
 {"t": 129.12, "slot": 2, "card": "Minions", "cost": 3, "elixir_drop": 1.54, "confirmed_by": "hand"}
 {"t": 133.41, "slot": 1, "card": "Archers", "cost": 3, "elixir_drop": 1.55, "confirmed_by": "hand"}
+{"t": 3.39, "slot": 1, "card": "Musketeer", "cost": 4, "elixir_drop": 3.1, "confirmed_by": "elixir"}
+{"t": 5.16, "slot": 4, "card": "Mini P.E.K.K.A", "cost": 4, "elixir_drop": 3.14, "confirmed_by": "elixir"}
+{"t": 9.06, "slot": 4, "card": "Spear Goblins", "cost": 2, "elixir_drop": 1.54, "confirmed_by": "elixir"}
