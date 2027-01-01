@@ -749,3 +749,12 @@ P(5 straight wins) at 55% = 5.0% per 5 games, so the streak requirement is a lot
 - Next milestone CL 360 (2 CL away).
 - State: 3000 trophies · gold 207,396 · gems 1,365 · CL 358 · common wc 647/800 · rare wc 105/200 ·
   no runner · request cooldown ~07:20.
+
+### 2027-01-02 03:40–03:50 — CL 358 → 375; CL 360 (wc ×20) + CL 370 (飛龍寶寶 進化解鎖)
+
+- CL push: 收藏 level-ups → **CL 358 → 375**, gold **207,396 → 197,891** (−9,505).
+- Claims: **CL 360 → 普通魔法外卡 ×20 (647 → 667/800)**; **CL 370 → 進化解鎖：飛龍寶寶 (Baby Dragon)
+  進化 (進化碎片 6/6)** — an evolution unlocked via the CL track.
+- Next milestones: 380 / 390 (80) / 400 / 410 (20). Locked cards in 收藏 read 解鎖於 15階競技場.
+- State: 3000 trophies · gold 197,891 · gems 1,365 · CL 375 · common wc 667/800 · rare wc 105/200 ·
+  no runner · request cooldown ~07:20.
