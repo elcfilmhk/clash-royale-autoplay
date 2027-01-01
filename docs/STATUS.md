@@ -615,3 +615,22 @@ P(5 straight wins) at 55% = 5.0% per 5 games, so the streak requirement is a lot
     n=299)**, 2601 → 3000 with the client's post-update reward inflation (trophy swings −108 … +215).
   - Infra: adb platform-tools 35.0.2 server, zero crashes across ~11 h; `tools/upgrade_deck.py` and the
     shop scans documented above.
+
+### 2027-01-01 17:40–19:40 — claim sweep + card upgrades at 3000 (user: "claim rewards and upgrade cards")
+
+- **皇室通行券 Lucky Loop claimed** (tier 90 幸運循環): chest → 萬箭齊發 ×? (1420/4, "可以升級了!"), gold
+  281,531 → **281,931**; pass 15/20 crowns; Lucky Loop now drained.
+- **卡牌收藏等級 (CL) trajectory**: 230 → **261** by upgrading cards (each card level = +1 CL; panel says
+  `卡牌升級：+1`). Claimed **CL 250 → 寶石 ×60** (gems 1,115 → 1,175), **CL 260 → 寶石 ×60** (→ **1,235**)
+  **+ 哥布林大隊 普通卡 ×900 已解鎖 → 416/2 可以升級**.
+- **Card upgrades done**: ~31 level-ups through 收藏 → tile → 升級 (tile button y≈409 per row) → panel
+  升級 → 確認; costs are the classic low-level steps (5 / 20 / 50 / 100 / 200 gold). Gold spent **5,420**
+  (281,931 → **276,111**). Cards upgraded include 炸彈兵 (→3級), 野蠻人, 野豬騎士, 哥布林大隊, and ~25 more
+  commons (3級-7級). Deck cards (Goblins/Archers/Minions/Spear Goblins/Fireball/Giant/Mini P.E.K.K.A/
+  Musketeer) were **NOT** upgradeable — their copies counters (406/1000, 0/800, 0/1000, 0/200, 4/200) are
+  short, and the 升級 tap raises `您需要1000張卡牌才能升級！` (no gold-buy-missing-copies option appeared).
+- **No gold card shop** re-confirmed (商店 = HK$ bundles only); the gold spend went to 升級, not card purchase.
+- **Daily puzzle** (活動 → 每日謎題, 超困難, 待解決 7): `挑戰次數：0` → cannot start.
+- 3000 trophies milestone: lobby bubble opens **10階競技場 野豬山** preview (unlocks at 3000) — no claim.
+- Final lobby state after sweep: **3000 trophies · gold 276,111 · gems 1,235 · CL 261 · pass 15/20 ·
+  clan POWER AUTISM**. No runner running (loop stopped at target).
