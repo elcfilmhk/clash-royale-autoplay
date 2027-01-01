@@ -689,3 +689,13 @@ P(5 straight wins) at 55% = 5.0% per 5 games, so the streak requirement is a lot
   progression lever beyond single-card copies.
 - State: 3030 trophies · gold 287,931 · gems 1,295 · CL 291 · common wildcards 607/800 · rare 95/200 ·
   pass 20/20 · no runner. Request cooldown still ~07:20 (pending common ×40).
+
+### 2027-01-02 01:00–01:05 — can wildcards fill the deck card's missing copies? Test says NO via 升級
+
+- 收藏 → 弓箭手 tile (406/1000) → selection gives only `資訊` / `使用` (no `升級` button — the tile only
+  offers 升級 when copies alone cover the need).
+- `資訊` panel → `升級` (15,000 gold) tap → toast **`您需要1000張卡牌才能升級！`** — the **607 common
+  wildcards are not auto-applied**. `使用` (638,1158) just re-opens the card tile.
+- So with this client, 魔法外卡 (`庫存 607/800`) cannot top up a deck card's missing copies from the
+  upgrade button; the wildcard-spend flow (if any) is elsewhere. Not found this iteration.
+- State unchanged: 3030 trophies · gold 287,931 · gems 1,295 · CL 291 · no runner · request cooldown ~07:20.
