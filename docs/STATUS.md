@@ -590,6 +590,6 @@ P(5 straight wins) at 55% = 5.0% per 5 games, so the streak requirement is a lot
   - Levers that actually move it: CL milestones 240/250/260 (+普通魔法外卡 ×20 each), Lucky Loop, 拼圖
     events, clan requests (3 rare / 7 h — tile-finder still needed), shop offers.
 - **Block 27 launched 10:20** (v7.28, 30 matches) — runner 35888, log `2027-01-01-ladder-run6.out`.
-- **Block 27 finished 12:05: 16W–14L (53.3 %)** — trophies **2704 → 2649 (−55)**; lobby gold 281,531, CL 230,
+- **Block 27 finished 12:04: 16W–14L (53.3 %)** — trophies **2704 → 2649 (−55)**; lobby gold 281,531, CL 230,
   no claimable greens. Blocks 21–27 = 105W–104L (50.2 %, n=209).
 - **Block 28 launched 12:07** (v7.28, 30 matches) — runner 50956, log `2027-01-01-ladder-run7.out`.
