@@ -789,3 +789,18 @@ P(5 straight wins) at 55% = 5.0% per 5 games, so the streak requirement is a lot
 - Saved timer `proc_f69f6879f115` will ping at 07:20; at that boundary: open the grid, look for paging
   arrows/dots, and retry finding 巨人 (strip OCR after selecting a tile — the strip DOES print the name:
   it printed 弓箭手 when we tapped that tile).
+
+### 2027-01-02 04:45–05:05 — paid 19 gems to re-request early; accidental submit again (骷髏兵 ×40, cooldown ~11:35)
+
+- Chat gift banner (`來自部落成員免費禮物！ 獲得皇室通行券！ 領取 1100`) — tapping 領取 opens the
+  皇室通行券 promo (`已購買！`), not a claimable gold gift.
+- 請求卡牌 with 6h52m cooldown left → dialog offered the instant re-request for **19 gems** (price shrinks
+  with remaining cooldown). Paid it → grid opened.
+- The tile-scan (tile → detail panel with 資訊; 2nd tap closes back to chat) **accidentally submitted a
+  request**: chat now shows `收到卡牌 0/40`, cooldown `6小時58分鐘`, 您有 94/400 → the requested card is the
+  common tile 骷髏兵 (8級, 94/400). **Not Giant.**
+- Lesson for the finder: tapping a tile opens its detail panel (`資訊`); scanning further taps drift into
+  promo banners/chat. The scan needs: tap tile → read the panel's name → BACK to grid → verify
+  `選擇您想要卡牌` before the next tap.
+- State: 3000 trophies · gold 159,321 · gems **1,426** (1,445 − 19) · CL 398 · common wc 687/800 ·
+  request cooldown ~11:35.
