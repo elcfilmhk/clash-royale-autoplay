@@ -708,3 +708,14 @@ P(5 straight wins) at 55% = 5.0% per 5 games, so the streak requirement is a lot
   (Panel lists 310 as top visible milestone, all `已領取`.)
 - Wildcard spend UI still not found (card panel only `資訊` / `使用`; no wildcard button).
 - State: 3030 trophies · gold 258,026 · gems 1,295 · CL 308 · no runner · request cooldown ~07:20.
+
+### 2027-01-02 01:15–01:20 — claims exhausted; shop re-checked; clan chat: pending request partially filled (5/20), donation given
+
+- CL panel: CL 308, all milestones to 310 `已領取` (nothing left to claim).
+- 商店 opened via the gold `+` icon → creator-code info panel (`支持內容創作者 / 輸入代碼`); no gold-card offers
+  anywhere (confirmed again).
+- Clan chat (社交 → 部落戰/聊天): a clanmate (AM) had an open request with `捐贈` (您有 389/100); tapped 捐贈 →
+  **gold +5** (258,026 → 258,031) — donation went through (game pays gold for donating).
+- Our own pending request now reads `收到卡牌 5/20` (partially filled from 0).
+- State: 3030 trophies · gold 258,031 · gems 1,295 · CL 308 · pass 20/20 · no runner · request cooldown
+  ~07:20.
