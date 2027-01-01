@@ -804,3 +804,9 @@ P(5 straight wins) at 55% = 5.0% per 5 games, so the streak requirement is a lot
   `選擇您想要卡牌` before the next tap.
 - State: 3000 trophies · gold 159,321 · gems **1,426** (1,445 − 19) · CL 398 · common wc 687/800 ·
   request cooldown ~11:35.
+
+### 2027-01-02 05:10 — check: gift actually paid out (+1,100 gold), nothing else claimable
+
+- Lobby: gold **159,321 → 160,421 (+1,100)** — the clan gift banner's 領取 (1100 gold) did land after the
+  promo-panel detour. gems 1,426, CL 398, trophies 3000. No greens on the lobby.
+- Still waiting: request cooldown ~11:35 (骷髏兵 ×40 pending); Lucky Loop reset ~17:00; ladder paused (31.3 %).
