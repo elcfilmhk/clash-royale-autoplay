@@ -603,3 +603,6 @@ P(5 straight wins) at 55% = 5.0% per 5 games, so the streak requirement is a lot
   shop pages. Lobby left tiles: 迷你通行券 (免費 gold track + HK$15 升級版), 遞增特惠, 打造你特惠.
   → gold (281,531) cannot be converted into cards here; it only pays the 升級 once copies suffice.
 - **Block 29 launched 14:01** (v7.28, 30 matches) — runner 65715, log `2027-01-01-ladder-run8.out`.
+- **Block 29 finished 15:40: 17W–13L (56.7 %)** — trophies **2660 → 2720 (+60)**; lobby gold 281,531, gems
+  1,115, CL 230, pass 20/20 crowns, no claimable greens. Blocks 21–29 = 136W–133L (50.5 %, n=269).
+- **Block 30 launched 15:44** (v7.28, 30 matches) — runner 79071, log `2027-01-01-ladder-run9.out`.
