@@ -577,3 +577,16 @@ P(5 straight wins) at 55% = 5.0% per 5 games, so the streak requirement is a lot
   281,531, gems 1,115, CL 230 (the 08:00 `cra-daily-upgrade` cron ran ok; no visible change).
   Blocks 21–25 = 74W–75L (49.7 %, n=149) — still a coin flip over five blocks.
 - **Block 26 launched 08:37** (v7.28, 30 matches) — runner 21749, log `2027-01-01-ladder-run5.out`.
+- **Block 26 finished 10:12: 15W–15L (50.0 %)** — trophies 2751 → 2704 (−47).
+- **Upgrade attempt (10:15–10:55), user-requested ("take point 2: upgrade cards") — 0 upgrades, nothing spent.**
+  - 牌組 grid (2×4): row1 **Goblins 9級 0/800 · Archers 10級 1406/1000 · Minions 9級 0/800 · Spear
+    Goblins 10級 0/1000**; row2 (rares) **9級 0/200 · 9級 4/200 · 9級 0/200 · 9級 0/200**.
+  - `tools/upgrade_deck.py` dry run and live read match: only Archers flagged UPGRADEABLE (1406/1000).
+  - 資訊 panel for Archers: **已進化** (進化所需次數 2), 星光等級2 (10000), **升級 button 15,000 gold — grey**;
+    tapping it raised toast **`您需要1000張卡牌才能升級！`** → the 1406/1000 counter is NOT spendable copies
+    (it is the 已提升/star progress), so **no deck card is copy-ready**.
+  - Wildcards: 普通 **567/800**, 稀有 **95/200** → 567 < 800 (common 9→10) and 95 < 196 (rare) — no deck
+    card can be completed with wildcards either. Gold 281,531, gems 1,115 unchanged (verified after).
+  - Levers that actually move it: CL milestones 240/250/260 (+普通魔法外卡 ×20 each), Lucky Loop, 拼圖
+    events, clan requests (3 rare / 7 h — tile-finder still needed), shop offers.
+- **Block 27 launched 10:55** (v7.28, 30 matches) — runner 35888, log `2027-01-01-ladder-run6.out`.
