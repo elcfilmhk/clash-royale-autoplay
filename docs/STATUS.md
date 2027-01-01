@@ -593,7 +593,7 @@ P(5 straight wins) at 55% = 5.0% per 5 games, so the streak requirement is a lot
 - **Block 27 finished 12:04: 16W–14L (53.3 %)** — trophies **2704 → 2649 (−55)**; lobby gold 281,531, CL 230,
   no claimable greens. Blocks 21–27 = 105W–104L (50.2 %, n=209).
 - **Block 28 launched 12:07** (v7.28, 30 matches) — runner 50956, log `2027-01-01-ladder-run7.out`.
-- **Block 28 finished 13:48: 14W–16L (46.7 %)** — trophies **2649 → 2660 (+11)**; blocks 21–28 = 119W–120L
+- **Block 28 finished 13:49: 14W–16L (46.7 %)** — trophies **2649 → 2660 (+11)**; blocks 21–28 = 119W–120L
   (49.8 %, n=239).
 - **Shop-with-gold errand (13:50–14:00, user asked "use gold to buy cards") — no gold card offers exist in
   this build.** 商店 (bottom-left from lobby) shows only **HK$** bundles, no 每日卡片 tab and no tabs or
