@@ -730,3 +730,11 @@ P(5 straight wins) at 55% = 5.0% per 5 games, so the streak requirement is a lot
   `2027-01-02-ladder-run1.out`, runner 45587). Waiter proc_6ecd3452314e.
 - State: 3030 trophies · gold 241,216 · gems 1,295 · CL 324 · common wc 627/800 · rare wc 105/200 ·
   request cooldown ~07:20.
+
+### 2027-01-02 03:10 — block 33: 7W–22L (24.1 %) at 3000; bracket rate 31.3 % over 67 → ladder paused again
+
+- **Block 33 (v7.28, 01:34→03:10): 7W–22L (24.1 %, 29 results)** — ladder 3030 → **3000** (floor held).
+- **3000-bracket measured rate now: blocks 31–33 = 21W–46L (31.3 %, n=67)** — the floor protects the milestone
+  but the climb is impossible at this win rate → **ladder paused** again (no block 34).
+- State: 3000 trophies · gold 242,816 · gems 1,295 · CL 324 · common wc 627/800 · rare wc 105/200 ·
+  request cooldown ~07:20 · no runner.
