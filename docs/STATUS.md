@@ -654,7 +654,7 @@ P(5 straight wins) at 55% = 5.0% per 5 games, so the streak requirement is a lot
 
 ### 2027-01-02 00:30 — block 32 done; event + Lucky Loop claims; ladder paused at the 3000 gate
 
-- **Block 32 (v7.28 at 3000, 22:37→00:28): 12W–17L (41.4 %, 29 results)** — trophies 3000 → **3030 (+30)**.
+- **Block 32 (v7.28 at 3000, 22:37→00:24): 12W–17L (41.4 %, 29 results)** — trophies 3000 → **3030 (+30)**.
   Blocks 31+32 at 3000: **14W–24L (36.8 %, n=38)** → below the 45 % gate → **ladder paused** (no block 33).
 - Claims: **節日大作戰 → 神秘聖誕老人 scene 1/4** → 4 gold claims (+1809, +3080, +3387, +3244) →
   gold 281,311 → **292,831 (+11,520)**; 超級大獎 29/36 (`已領取`).
