@@ -573,3 +573,7 @@ P(5 straight wins) at 55% = 5.0% per 5 games, so the streak requirement is a lot
   (art match or tapping while reading the strip with fuzzy OCR) before the next request.
 - **Block 25 launched 06:47** (v7.28, 30 matches) — runner 7559, log `2027-01-01-ladder-run4.out`,
   start trophies 2630.
+- **Block 25 finished 08:35: 17W–12L (58.6 %, 29 results)** — trophies **2630 → 2751 (+121)**; lobby gold
+  281,531, gems 1,115, CL 230 (the 08:00 `cra-daily-upgrade` cron ran ok; no visible change).
+  Blocks 21–25 = 74W–75L (49.7 %, n=149) — still a coin flip over five blocks.
+- **Block 26 launched 08:37** (v7.28, 30 matches) — runner 21749, log `2027-01-01-ladder-run5.out`.
