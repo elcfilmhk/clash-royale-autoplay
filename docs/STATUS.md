@@ -699,3 +699,12 @@ P(5 straight wins) at 55% = 5.0% per 5 games, so the streak requirement is a lot
 - So with this client, 魔法外卡 (`庫存 607/800`) cannot top up a deck card's missing copies from the
   upgrade button; the wildcard-spend flow (if any) is elsewhere. Not found this iteration.
 - State unchanged: 3030 trophies · gold 287,931 · gems 1,295 · CL 291 · no runner · request cooldown ~07:20.
+
+### 2027-01-02 01:10–01:15 — CL 291 → 308 (17 level-ups, gold −29,905); CL 300/310 claimed (骷髏氣球 ×1200)
+
+- More 收藏 upgrades (including one 10級 tile — ~15,000 gold): **CL 291 → 308**, **gold 287,931 → 258,026**
+  (−29,905), gems 1,295.
+- **CL milestone claims**: CL 300/310 → **骷髏氣球 普通卡 ×1200 已解鎖** (1級, 555/2 → upgradeable).
+  (Panel lists 310 as top visible milestone, all `已領取`.)
+- Wildcard spend UI still not found (card panel only `資訊` / `使用`; no wildcard button).
+- State: 3030 trophies · gold 258,026 · gems 1,295 · CL 308 · no runner · request cooldown ~07:20.
