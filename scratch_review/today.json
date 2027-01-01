@@ -1,0 +1,605 @@
+{
+  "day": "2026-12-22",
+  "logs": 20,
+  "runs": [
+    {
+      "file": "2026-12-22-ladder-run1.out",
+      "strategy": "v8.0.0",
+      "name": "corpus-placement-one-crown",
+      "trophies_hdr": "1336",
+      "matches": 10
+    },
+    {
+      "file": "2026-12-22-ladder-run2.out",
+      "strategy": "v9.0.0",
+      "name": "card-cycle-memory",
+      "trophies_hdr": "1330",
+      "matches": 10
+    },
+    {
+      "file": "2026-12-22-ladder-run3.out",
+      "strategy": "v7.26.0",
+      "name": "rate-budget",
+      "trophies_hdr": "1330",
+      "matches": 10
+    },
+    {
+      "file": "2026-12-22-ladder-run4.out",
+      "strategy": "v7.23.0",
+      "name": "play-from-three",
+      "trophies_hdr": "1363",
+      "matches": 10
+    },
+    {
+      "file": "2026-12-22-ladder-run5.out",
+      "strategy": "v7.23.0",
+      "name": "play-from-three",
+      "trophies_hdr": "1311",
+      "matches": 10
+    },
+    {
+      "file": "2026-12-22-ladder-run6.out",
+      "strategy": "v7.23.0",
+      "name": "play-from-three",
+      "trophies_hdr": "1393",
+      "matches": 10
+    },
+    {
+      "file": "2026-12-22-ladder-run7.out",
+      "strategy": "v7.23.0",
+      "name": "play-from-three",
+      "trophies_hdr": "1394",
+      "matches": 10
+    },
+    {
+      "file": "2026-12-22-ladder-run8.out",
+      "strategy": "v7.23.0",
+      "name": "play-from-three",
+      "trophies_hdr": "1395",
+      "matches": 10
+    },
+    {
+      "file": "2026-12-22-ladder-run9.out",
+      "strategy": "v7.23.0",
+      "name": "play-from-three",
+      "trophies_hdr": "1397",
+      "matches": 10
+    },
+    {
+      "file": "2026-12-22-ladder-run10.out",
+      "strategy": "v7.23.0",
+      "name": "play-from-three",
+      "trophies_hdr": "1457",
+      "matches": 10
+    },
+    {
+      "file": "2026-12-22-ladder-run11.out",
+      "strategy": "v7.23.0",
+      "name": "play-from-three",
+      "trophies_hdr": "1336",
+      "matches": 10
+    },
+    {
+      "file": "2026-12-22-ladder-run12.out",
+      "strategy": "v7.23.0",
+      "name": "play-from-three",
+      "trophies_hdr": "1300",
+      "matches": 10
+    },
+    {
+      "file": "2026-12-22-ladder-run13.out",
+      "strategy": "v7.23.0",
+      "name": "play-from-three",
+      "trophies_hdr": "1360",
+      "matches": 10
+    },
+    {
+      "file": "2026-12-22-ladder-run14.out",
+      "strategy": "v7.23.0",
+      "name": "play-from-three",
+      "trophies_hdr": "1300",
+      "matches": 10
+    },
+    {
+      "file": "2026-12-22-ladder-run15.out",
+      "strategy": "v7.23.0",
+      "name": "play-from-three",
+      "trophies_hdr": "1300",
+      "matches": 10
+    },
+    {
+      "file": "2026-12-22-ladder-run16.out",
+      "strategy": "v7.23.0",
+      "name": "play-from-three",
+      "trophies_hdr": "1300",
+      "matches": 10
+    },
+    {
+      "file": "2026-12-22-ladder-run17.out",
+      "strategy": "v7.22.0",
+      "name": "push-with-support",
+      "trophies_hdr": "1300",
+      "matches": 10
+    },
+    {
+      "file": "2026-12-22-ladder-run18.out",
+      "strategy": "v9.14.0",
+      "name": "defend-first",
+      "trophies_hdr": "1300",
+      "matches": 10
+    },
+    {
+      "file": "2026-12-22-ladder-run19.out",
+      "strategy": "v9.14.0",
+      "name": "defend-first",
+      "trophies_hdr": "1330",
+      "matches": 10
+    },
+    {
+      "file": "2026-12-22-ladder-run20.out",
+      "strategy": "v7.23.0",
+      "name": "play-from-three",
+      "trophies_hdr": "1300",
+      "matches": 8
+    }
+  ],
+  "matches": 195,
+  "wins": 68,
+  "losses": 127,
+  "win_rate": 34.9,
+  "ci95": [
+    28.5,
+    41.8
+  ],
+  "longest_streak": 3,
+  "seq": "LLLLLLLLLWLLLLLLWLLWLLLLLLWLWWLLWWWLWLLLWLLLLWWWLWLLWWLWLWLWWLLWWWLLWLWWLLLWWWLLLWWWLLWWLWWWLWLLLLLLWLLWWLLWLLWWLWLLLLWWLLLLLWWLLLLWWLLLLWLLLLLLLLLWLLWLLLWLLLLWLWLLLWLLLLWLWLLWLLWLLLLLWWLLLWLWLLW",
+  "deploys_mean": 24.8,
+  "deploys_median": 28,
+  "deploys_per_min_mean": 10.04,
+  "deploys_per_min_median": 9.9,
+  "dpm_below_5": 0,
+  "dpm_n": 195,
+  "defends_mean": 18.1,
+  "starved(<15)": 42,
+  "dumped(>40)": 2,
+  "dur_mean": 136.9,
+  "dur_median": 155,
+  "towers_lost_events": 189,
+  "towers_lost_n": 195,
+  "median_first_lost": 40.5,
+  "took_events": 77,
+  "trophies_hdr_first": "1336",
+  "trophies_hdr_last": "1300",
+  "trophy_delta_known": 338,
+  "trophy_unread": 112,
+  "per_strategy": {
+    "v7.22.0": {
+      "n": 10,
+      "w": 3,
+      "wr": 30.0,
+      "deploys_mean": 22.7,
+      "median_first_lost": 52.0,
+      "lost_n": 10
+    },
+    "v7.23.0": {
+      "n": 135,
+      "w": 53,
+      "wr": 39.3,
+      "deploys_mean": 26.7,
+      "median_first_lost": 41.9,
+      "lost_n": 130
+    },
+    "v7.26.0": {
+      "n": 10,
+      "w": 3,
+      "wr": 30.0,
+      "deploys_mean": 24,
+      "median_first_lost": 60.0,
+      "lost_n": 9
+    },
+    "v8.0.0": {
+      "n": 10,
+      "w": 1,
+      "wr": 10.0,
+      "deploys_mean": 18.7,
+      "median_first_lost": 26.1,
+      "lost_n": 10
+    },
+    "v9.0.0": {
+      "n": 10,
+      "w": 2,
+      "wr": 20.0,
+      "deploys_mean": 17.2,
+      "median_first_lost": 23.1,
+      "lost_n": 10
+    },
+    "v9.14.0": {
+      "n": 20,
+      "w": 6,
+      "wr": 30.0,
+      "deploys_mean": 19.8,
+      "median_first_lost": 40.8,
+      "lost_n": 20
+    }
+  },
+  "clips": [
+    {
+      "video": "runs/videos/001732_1.mp4",
+      "deploys": 15,
+      "dur": 114,
+      "verdict": "loss",
+      "why": " dur<120s"
+    },
+    {
+      "video": "runs/videos/001959_1.mp4",
+      "deploys": 8,
+      "dur": 60,
+      "verdict": "loss",
+      "why": " dur<120s"
+    },
+    {
+      "video": "runs/videos/002529_1.mp4",
+      "deploys": 11,
+      "dur": 84,
+      "verdict": "loss",
+      "why": " dur<120s"
+    },
+    {
+      "video": "runs/videos/002726_1.mp4",
+      "deploys": 14,
+      "dur": 98,
+      "verdict": "loss",
+      "why": " dur<120s"
+    },
+    {
+      "video": "runs/videos/003356_1.mp4",
+      "deploys": 10,
+      "dur": 67,
+      "verdict": "loss",
+      "why": " dur<120s"
+    },
+    {
+      "video": "runs/videos/003536_1.mp4",
+      "deploys": 13,
+      "dur": 88,
+      "verdict": "loss",
+      "why": " dur<120s"
+    },
+    {
+      "video": "runs/videos/004556_1.mp4",
+      "deploys": 7,
+      "dur": 35,
+      "verdict": "loss",
+      "why": " dur<120s"
+    },
+    {
+      "video": "runs/videos/005037_1.mp4",
+      "deploys": 12,
+      "dur": 94,
+      "verdict": "loss",
+      "why": " dur<120s"
+    },
+    {
+      "video": "runs/videos/010600_1.mp4",
+      "deploys": 10,
+      "dur": 66,
+      "verdict": "loss",
+      "why": " dur<120s"
+    },
+    {
+      "video": "runs/videos/010738_1.mp4",
+      "deploys": 6,
+      "dur": 36,
+      "verdict": "loss",
+      "why": " dur<120s"
+    },
+    {
+      "video": "runs/videos/010846_1.mp4",
+      "deploys": 9,
+      "dur": 61,
+      "verdict": "win",
+      "why": " dur<120s"
+    },
+    {
+      "video": "runs/videos/011947_1.mp4",
+      "deploys": 14,
+      "dur": 92,
+      "verdict": "loss",
+      "why": " dur<120s"
+    },
+    {
+      "video": "runs/videos/012151_1.mp4",
+      "deploys": 16,
+      "dur": 114,
+      "verdict": "loss",
+      "why": " dur<120s"
+    },
+    {
+      "video": "runs/videos/012418_1.mp4",
+      "deploys": 11,
+      "dur": 83,
+      "verdict": "loss",
+      "why": " dur<120s"
+    },
+    {
+      "video": "runs/videos/014543_1.mp4",
+      "deploys": 10,
+      "dur": 61,
+      "verdict": "loss",
+      "why": " dur<120s"
+    },
+    {
+      "video": "runs/videos/020144_1.mp4",
+      "deploys": 10,
+      "dur": 67,
+      "verdict": "loss",
+      "why": " dur<120s"
+    },
+    {
+      "video": "runs/videos/022649_1.mp4",
+      "deploys": 17,
+      "dur": 115,
+      "verdict": "loss",
+      "why": " dur<120s"
+    },
+    {
+      "video": "runs/videos/023245_1.mp4",
+      "deploys": 7,
+      "dur": 43,
+      "verdict": "loss",
+      "why": " dur<120s"
+    },
+    {
+      "video": "runs/videos/024721_1.mp4",
+      "deploys": 12,
+      "dur": 82,
+      "verdict": "win",
+      "why": " dur<120s"
+    },
+    {
+      "video": "runs/videos/025707_1.mp4",
+      "deploys": 11,
+      "dur": 78,
+      "verdict": "loss",
+      "why": " dur<120s"
+    },
+    {
+      "video": "runs/videos/031205_1.mp4",
+      "deploys": 15,
+      "dur": 107,
+      "verdict": "loss",
+      "why": " dur<120s"
+    },
+    {
+      "video": "runs/videos/031742_1.mp4",
+      "deploys": 11,
+      "dur": 72,
+      "verdict": "loss",
+      "why": " dur<120s"
+    },
+    {
+      "video": "runs/videos/040039_1.mp4",
+      "deploys": 11,
+      "dur": 70,
+      "verdict": "loss",
+      "why": " dur<120s"
+    },
+    {
+      "video": "runs/videos/041755_1.mp4",
+      "deploys": 15,
+      "dur": 103,
+      "verdict": "loss",
+      "why": " dur<120s"
+    },
+    {
+      "video": "runs/videos/042014_1.mp4",
+      "deploys": 12,
+      "dur": 75,
+      "verdict": "loss",
+      "why": " dur<120s"
+    },
+    {
+      "video": "runs/videos/042858_1.mp4",
+      "deploys": 11,
+      "dur": 81,
+      "verdict": "win",
+      "why": " dur<120s"
+    },
+    {
+      "video": "runs/videos/050243_1.mp4",
+      "deploys": 9,
+      "dur": 59,
+      "verdict": "win",
+      "why": " dur<120s"
+    },
+    {
+      "video": "runs/videos/050746_1.mp4",
+      "deploys": 11,
+      "dur": 71,
+      "verdict": "loss",
+      "why": " dur<120s"
+    },
+    {
+      "video": "runs/videos/060626_1.mp4",
+      "deploys": 17,
+      "dur": 114,
+      "verdict": "win",
+      "why": " dur<120s"
+    },
+    {
+      "video": "runs/videos/061915_1.mp4",
+      "deploys": 16,
+      "dur": 112,
+      "verdict": "win",
+      "why": " dur<120s"
+    },
+    {
+      "video": "runs/videos/071549_1.mp4",
+      "deploys": 7,
+      "dur": 35,
+      "verdict": "loss",
+      "why": " dur<120s"
+    },
+    {
+      "video": "runs/videos/074319_1.mp4",
+      "deploys": 6,
+      "dur": 28,
+      "verdict": "loss",
+      "why": " dur<120s"
+    },
+    {
+      "video": "runs/videos/075936_1.mp4",
+      "deploys": 16,
+      "dur": 109,
+      "verdict": "loss",
+      "why": " dur<120s"
+    },
+    {
+      "video": "runs/videos/080653_1.mp4",
+      "deploys": 45,
+      "dur": 82,
+      "verdict": "loss",
+      "why": "deploys>=40 dur<120s"
+    },
+    {
+      "video": "runs/videos/081215_1.mp4",
+      "deploys": 7,
+      "dur": 41,
+      "verdict": "loss",
+      "why": " dur<120s"
+    },
+    {
+      "video": "runs/videos/082744_1.mp4",
+      "deploys": 9,
+      "dur": 56,
+      "verdict": "loss",
+      "why": " dur<120s"
+    },
+    {
+      "video": "runs/videos/082913_1.mp4",
+      "deploys": 12,
+      "dur": 93,
+      "verdict": "loss",
+      "why": " dur<120s"
+    },
+    {
+      "video": "runs/videos/083923_1.mp4",
+      "deploys": 9,
+      "dur": 55,
+      "verdict": "loss",
+      "why": " dur<120s"
+    },
+    {
+      "video": "runs/videos/084459_1.mp4",
+      "deploys": 7,
+      "dur": 41,
+      "verdict": "loss",
+      "why": " dur<120s"
+    },
+    {
+      "video": "runs/videos/091149_1.mp4",
+      "deploys": 15,
+      "dur": 112,
+      "verdict": "loss",
+      "why": " dur<120s"
+    },
+    {
+      "video": "runs/videos/092845_1.mp4",
+      "deploys": 6,
+      "dur": 36,
+      "verdict": "loss",
+      "why": " dur<120s"
+    },
+    {
+      "video": "runs/videos/093321_1.mp4",
+      "deploys": 12,
+      "dur": 82,
+      "verdict": "loss",
+      "why": " dur<120s"
+    },
+    {
+      "video": "runs/videos/094521_1.mp4",
+      "deploys": 13,
+      "dur": 91,
+      "verdict": "loss",
+      "why": " dur<120s"
+    },
+    {
+      "video": "runs/videos/095545_1.mp4",
+      "deploys": 12,
+      "dur": 81,
+      "verdict": "loss",
+      "why": " dur<120s"
+    },
+    {
+      "video": "runs/videos/100143_1.mp4",
+      "deploys": 16,
+      "dur": 114,
+      "verdict": "loss",
+      "why": " dur<120s"
+    },
+    {
+      "video": "runs/videos/101115_1.mp4",
+      "deploys": 16,
+      "dur": 109,
+      "verdict": "loss",
+      "why": " dur<120s"
+    },
+    {
+      "video": "runs/videos/101802_1.mp4",
+      "deploys": 7,
+      "dur": 38,
+      "verdict": "loss",
+      "why": " dur<120s"
+    },
+    {
+      "video": "runs/videos/101916_1.mp4",
+      "deploys": 14,
+      "dur": 97,
+      "verdict": "win",
+      "why": " dur<120s"
+    },
+    {
+      "video": "runs/videos/102811_1.mp4",
+      "deploys": 13,
+      "dur": 90,
+      "verdict": "loss",
+      "why": " dur<120s"
+    },
+    {
+      "video": "runs/videos/104825_1.mp4",
+      "deploys": 11,
+      "dur": 72,
+      "verdict": "loss",
+      "why": " dur<120s"
+    },
+    {
+      "video": "runs/videos/105013_1.mp4",
+      "deploys": 14,
+      "dur": 97,
+      "verdict": "loss",
+      "why": " dur<120s"
+    },
+    {
+      "video": "runs/videos/105843_1.mp4",
+      "deploys": 13,
+      "dur": 87,
+      "verdict": "loss",
+      "why": " dur<120s"
+    },
+    {
+      "video": "runs/videos/110510_1.mp4",
+      "deploys": 63,
+      "dur": 177,
+      "verdict": "win",
+      "why": "deploys>=40"
+    },
+    {
+      "video": "runs/videos/111210_1.mp4",
+      "deploys": 12,
+      "dur": 81,
+      "verdict": "loss",
+      "why": " dur<120s"
+    }
+  ]
+}

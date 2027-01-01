@@ -300,6 +300,24 @@ class Runner:
         lines = ocr(path)
         toks = [t["text"] for t in lines]
         joined = " ".join(toks)
+        if not is_result_screen(toks) and any(("乖寶寶" in x or "搗蛋鬼" in x) for x in toks):
+            # The trick-or-treat popup ("搗蛋鬼還是乖寶寶？") sits on top of the result screen and hides the
+            # winner banner: read_result returned None on every poll and the match result was lost (three
+            # discarded matches on 12-19/12-20 ended this way). Close it with 關閉 and re-read once.
+            for t in lines:
+                if t["text"].strip() == "關閉":
+                    _x = int((t["x0"] + t["x1"]) / 2); _y = int((t["y0"] + t["y1"]) / 2)
+                    try:
+                        self.ch.touch(0, _x, _y); time.sleep(0.05); self.ch.touch(1, _x, _y)
+                        time.sleep(2.0)
+                        img = self.snap()
+                        Image.fromarray(img).save(path)
+                        lines = ocr(path)
+                        toks = [t["text"] for t in lines]
+                        joined = " ".join(toks)
+                    except Exception as e:
+                        print(f"  [popup] close failed: {e}")
+                    break
         if not is_result_screen(toks):
             return None, img
 
@@ -1179,8 +1197,15 @@ class Runner:
             # replaces the HUD - and the timeline turned that into "LOST a tower" on every trial change.
             _transition = (_ours == 0 and _theirs == 0)
             if self._tw is None and not _transition:
-                self._tw = TowerTimeline(_ours, _theirs)
-                print(f"    [towers] start ours={_ours} theirs={_theirs}")
+                # A ladder match always starts with two towers a side. The HP-bar detector sometimes reads
+                # a stray third bar in the first frames (3 of 36 matches on 12-19, 14 of 140 on 12-18) or
+                # misses one (2/1, 2/0), and a baseline of 3 then turns the REAL 3->2 drop into a phantom
+                # "TOOK a tower" (logged in every start-2/3 match). Baseline the ladder timeline at 2/2.
+                _o, _t = _ours, _theirs
+                if self.mode == "ladder" and (_o, _t) != (2, 2):
+                    _o, _t = 2, 2
+                self._tw = TowerTimeline(_o, _t)
+                print(f"    [towers] start ours={_o} theirs={_t}")
             elif self._tw is not None and not _transition:
                 _before = (self._tw.ours, self._tw.theirs)
                 for _kind, _t in self._tw.update(_ours, _theirs, time.time() - t0):
@@ -1868,7 +1893,12 @@ class Runner:
         # or the banner said. (A true fast 3-crown is NOT detectable from duration alone - the crowns field is a
         # pixel count, not a crown count. That case needs the opponent tag to change between matches.)
         _frames = int(getattr(self, "_last_frames", 999) or 999)
-        if ((getattr(self, "_last_match_s", 99) < 45 and self.deploys <= 10) or _frames < 25):
+        # ... unless the match logged a confirmed tower event: a stale result screen can never do that, and
+        # the discarded 29-42 s matches on 12-19/12-20 (5-7 deploys, 20-33 frames) all had TOOK/LOST lines -
+        # they were real fast losses (trophies moved), not stale reads. Keep the guard for screen-only reads.
+        _tw = getattr(self, "_tw", None)
+        _tw_events = bool(_tw and (getattr(_tw, "lost_at", None) or getattr(_tw, "taken_at", None)))
+        if ((getattr(self, "_last_match_s", 99) < 45 and self.deploys <= 10) or _frames < 25) and not _tw_events:
             print(f"  [stale] {getattr(self, '_last_match_s', 0):.0f}s, {_frames} frames, "
                   f"{self.deploys} deploys - not a credible match; discarding (not a loss)")
             self._clear_result_screen()

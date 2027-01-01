@@ -19,8 +19,15 @@ def snap(path="/tmp/nav.png"):
     return np.array(Image.open(io.BytesIO(png)).convert("RGB"))
 
 
-def ocr(path="/tmp/nav.png"):
-    out = subprocess.run([OCR, path], capture_output=True, text=True).stdout
+def ocr(path="/tmp/nav.png", timeout=120):
+    """OCR the frame. A hung vision_ocr child (the macOS Vision framework occasionally deadlocks) used to block
+    the runner forever - subprocess.run had no timeout, so the bot froze in poll at 0 % CPU with a live result
+    screen on the device (runs 49, 50, 51 and 52 on 2026-12-21, ~4 wedges in an hour)."""
+    try:
+        out = subprocess.run([OCR, path], capture_output=True, text=True, timeout=timeout).stdout
+    except subprocess.TimeoutExpired:
+        print("  [ocr] vision_ocr timed out - treated as no text")
+        return []
     try:
         return json.loads(out)["lines"]
     except Exception:

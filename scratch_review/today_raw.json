@@ -1,0 +1,145 @@
+{
+  "day": "2026-12-23",
+  "logs": 6,
+  "runs": [
+    {
+      "file": "2026-12-23-ladder-run1.out",
+      "strategy": "v7.23.0",
+      "name": "play-from-three",
+      "trophies_hdr": null,
+      "matches": 10
+    },
+    {
+      "file": "2026-12-23-ladder-run2.out",
+      "strategy": "v7.23.0",
+      "name": "play-from-three",
+      "trophies_hdr": "1393",
+      "matches": 10
+    },
+    {
+      "file": "2026-12-23-ladder-run3.out",
+      "strategy": "v7.23.0",
+      "name": "play-from-three",
+      "trophies_hdr": "1394",
+      "matches": 10
+    },
+    {
+      "file": "2026-12-23-ladder-run4.out",
+      "strategy": "v7.23.0",
+      "name": "play-from-three",
+      "trophies_hdr": "1334",
+      "matches": 10
+    },
+    {
+      "file": "2026-12-23-ladder-run5.out",
+      "strategy": "v7.23.0",
+      "name": "play-from-three",
+      "trophies_hdr": "1333",
+      "matches": 10
+    },
+    {
+      "file": "2026-12-23-ladder-run6.out",
+      "strategy": "v7.23.0",
+      "name": "play-from-three",
+      "trophies_hdr": "1360",
+      "matches": 4
+    }
+  ],
+  "matches": 52,
+  "wins": 25,
+  "losses": 27,
+  "win_rate": 48.1,
+  "ci95": [
+    35.1,
+    61.3
+  ],
+  "longest_streak": 3,
+  "seq": "WLWWLLWLLWLLWLWLWWLWLWLWLWLLWLLLWWLWLLWLWWLWLLLWWWLW",
+  "deploys_mean": 27.2,
+  "deploys_median": 30.0,
+  "deploys_per_min_mean": 10.43,
+  "deploys_per_min_median": 10.3,
+  "dpm_below_5": 0,
+  "dpm_n": 52,
+  "defends_mean": 18.6,
+  "starved(<15)": 8,
+  "dumped(>40)": 1,
+  "dur_mean": 142.7,
+  "dur_median": 160,
+  "towers_lost_events": 51,
+  "towers_lost_n": 52,
+  "median_first_lost": 37.5,
+  "took_events": 23,
+  "trophies_hdr_first": null,
+  "trophies_hdr_last": "1360",
+  "trophy_delta_known": 320,
+  "trophy_unread": 28,
+  "per_strategy": {
+    "v7.23.0": {
+      "n": 52,
+      "w": 25,
+      "wr": 48.1,
+      "deploys_mean": 27.2,
+      "median_first_lost": 37.5,
+      "lost_n": 51
+    }
+  },
+  "clips": [
+    {
+      "video": "runs/videos/080943_1.mp4",
+      "deploys": 6,
+      "dur": 30,
+      "verdict": "loss",
+      "why": " dur<120s"
+    },
+    {
+      "video": "runs/videos/081902_1.mp4",
+      "deploys": 12,
+      "dur": 80,
+      "verdict": "loss",
+      "why": " dur<120s"
+    },
+    {
+      "video": "runs/videos/082055_1.mp4",
+      "deploys": 13,
+      "dur": 109,
+      "verdict": "loss",
+      "why": " dur<120s"
+    },
+    {
+      "video": "runs/videos/082904_1.mp4",
+      "deploys": 15,
+      "dur": 106,
+      "verdict": "loss",
+      "why": " dur<120s"
+    },
+    {
+      "video": "runs/videos/095509_1.mp4",
+      "deploys": 6,
+      "dur": 42,
+      "verdict": "loss",
+      "why": " dur<120s"
+    },
+    {
+      "video": "runs/videos/100116_1.mp4",
+      "deploys": 56,
+      "dur": 120,
+      "verdict": "loss",
+      "why": "deploys>=40"
+    },
+    {
+      "video": "runs/videos/105141_1.mp4",
+      "deploys": 11,
+      "dur": 70,
+      "verdict": "loss",
+      "why": " dur<120s"
+    },
+    {
+      "video": "runs/videos/111312_1.mp4",
+      "deploys": 9,
+      "dur": 65,
+      "verdict": "loss",
+      "why": " dur<120s"
+    }
+  ]
+}

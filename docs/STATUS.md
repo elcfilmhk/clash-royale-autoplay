@@ -634,3 +634,20 @@ P(5 straight wins) at 55% = 5.0% per 5 games, so the streak requirement is a lot
 - 3000 trophies milestone: lobby bubble opens **10階競技場 野豬山** preview (unlocks at 3000) — no claim.
 - Final lobby state after sweep: **3000 trophies · gold 276,111 · gems 1,235 · CL 261 · pass 15/20 ·
   clan POWER AUTISM**. No runner running (loop stopped at target).
+
+### 2027-01-01 22:00–22:40 — new loop: 5000 target; bracket measured; deck-switch priced
+
+- **New /loop goal: 5000 trophies.** `docs/PLAN-5000.md` (rate math: +2000 needs ~45–67 net wins; the
+  2601–3000 rate was 51.5 % with ~+44/net-win; the only lever is card strength).
+- **Block 31 (v7.28 at 3000) — 2W–7L (22 %, 9 results) + 1 abandoned = the 3000 bracket is much harder.**
+  Killed the runner at 22:31, waited out the forfeited match, dismissed → lobby still **3000** →
+  **trophy floor at the 10階競技場 entry protects 3000** (cannot fall below once reached). Ladder at 3000
+  is risk-free from here on.
+- `docs/DECK-SWITCH-5000.md` (point 3): best meta overlaps — **2.6 Hog cycle 6/8** (missing **Log,
+  IceSpirit**; meta version needs 進化 Cannon/evolving Skeletons/英雄 Musketeer) and **Mortar bait 6/8**
+  (missing SkeletonBarrel, BarbarianBarrel); no meta deck in the 358 shares ≥7 cards.
+- Point 2 (in progress): clan request at **10階競技場 now grants 40 common / 4 rare per request** (was 30/3
+  at 9階). Request-grid Giant tile still unfound by OCR/vision (vision said row3-col3 = Archers when
+  tapped) — the finder needs pixel matching; noted that the grid's `7級 3263/200` tile is *not* Giant
+  (Giant is 0/200).
+- Block 32 launched 22:37 (v7.28, 30 matches, log `2027-01-01-ladder-run11.out`).
