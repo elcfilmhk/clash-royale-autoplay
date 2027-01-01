@@ -738,3 +738,14 @@ P(5 straight wins) at 55% = 5.0% per 5 games, so the streak requirement is a lot
   but the climb is impossible at this win rate → **ladder paused** again (no block 34).
 - State: 3000 trophies · gold 242,816 · gems 1,295 · CL 324 · common wc 627/800 · rare wc 105/200 ·
   request cooldown ~07:20 · no runner.
+
+### 2027-01-02 03:20–03:40 — CL 324 → 358 (34 level-ups); CL 330/340/350 claims
+
+- CL push: **CL 324 → 358** (+34 card level-ups), gold **242,816 → 207,396** (−35,420), gems 1,365.
+- Claims: **CL 330 → 普通魔法外卡 ×20 (627 → 647/800)**; **CL 340 → 寶石 ×70 (1,295 → 1,365)**;
+  **CL 350 → 皇家巨人 Royal Giant 普通卡 ×1500 已解鎖** (390/2 可以升級).
+- The pool of upgrade-ready tiles is thinning: one pass found only 1 tile; after resetting scroll to top
+  another 8 existed → keep re-scanning from the top each round.
+- Next milestone CL 360 (2 CL away).
+- State: 3000 trophies · gold 207,396 · gems 1,365 · CL 358 · common wc 647/800 · rare wc 105/200 ·
+  no runner · request cooldown ~07:20.
