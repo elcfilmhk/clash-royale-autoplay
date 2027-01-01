@@ -663,3 +663,17 @@ P(5 straight wins) at 55% = 5.0% per 5 games, so the streak requirement is a lot
 - Giant request scan re-run (3 sweeps, ~13 names seen, 0 hits): the grid did not scroll on swipe and no `巨`
   token ever appeared → request not submitted; the finder problem is unchanged.
 - State: **3030 trophies · gold 292,831 · gems 1,235 · CL 267 · pass 20/20 · clan POWER AUTISM**; no runner.
+
+### 2027-01-02 00:45–01:10 — request flow re-check: an accidental request is already pending (cooldown 6h51m)
+
+- Ladder stays paused (3000-bracket 36.8 % over 38).
+- 社交 → 聊天 shows: `正在請求捐贈！ · 您有 389/100 · 捐贈 · 收到卡牌 0/40 · 6小時51分鐘`
+  → **a request is already pending** — the scan sweeps at 00:30 accidentally submitted one (a **common ×40**
+  request; 10階 budget is 40 common). Cooldown ends ~07:20.
+- Tapping `請求卡牌` raises the re-request dialog: `再次請求需等待6小時52分鐘… 注意：當前已發布的捐贈請求將被移除！`
+  → costs **42 gems**; declined (closed with the red X at 698,446).
+- Navigation note: in the deck/social tab layout the bottom nav differs (社交 icon at ~715,1265 with a green
+  dot; tapping the already-selected 社交 label at 655,1319 re-opens the deck editor). Reach the clan page by
+  tapping the 社交 **icon** (715,1265), then 聊天 (612,304) → 請求卡牌 (144,1137).
+- Deck intact (牌組 → 出戰牌組 still the 8 spear-giant cards, 9級/10級, counters unchanged: 1406/1000 etc.).
+- State: 3030 trophies · gold 292,831 · gems 1,235 · CL 267; no runner.
