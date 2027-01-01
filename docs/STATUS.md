@@ -606,3 +606,12 @@ P(5 straight wins) at 55% = 5.0% per 5 games, so the streak requirement is a lot
 - **Block 29 finished 15:40: 17W–13L (56.7 %)** — trophies **2660 → 2720 (+60)**; lobby gold 281,531, gems
   1,115, CL 230, pass 20/20 crowns, no claimable greens. Blocks 21–29 = 136W–133L (50.5 %, n=269).
 - **Block 30 launched 15:44** (v7.28, 30 matches) — runner 79071, log `2027-01-01-ladder-run9.out`.
+- **Block 30 finished 17:27: 18W–12L (60.0 %)** — trophies **2720 → 3000 (crop-verified `3000`, conf 1.0)**.
+  **GOAL REACHED — 3000 trophies on 2027-01-01 17:28.** Loop stopped at the target; no further block
+  launched (to avoid risking a drop below 3000).
+  - Final state: 3000 trophies · gold 281,531 · gems 1,115 · CL 230 · pass 15/20 crowns · clan POWER
+    AUTISM · deck spear-giant (v7.28).
+  - Session tally (blocks 21–30 after the adb 35.0.2 fix + Dec 31 client update): **154W–145L (51.5 %,
+    n=299)**, 2601 → 3000 with the client's post-update reward inflation (trophy swings −108 … +215).
+  - Infra: adb platform-tools 35.0.2 server, zero crashes across ~11 h; `tools/upgrade_deck.py` and the
+    shop scans documented above.
