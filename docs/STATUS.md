@@ -593,3 +593,13 @@ P(5 straight wins) at 55% = 5.0% per 5 games, so the streak requirement is a lot
 - **Block 27 finished 12:04: 16W–14L (53.3 %)** — trophies **2704 → 2649 (−55)**; lobby gold 281,531, CL 230,
   no claimable greens. Blocks 21–27 = 105W–104L (50.2 %, n=209).
 - **Block 28 launched 12:07** (v7.28, 30 matches) — runner 50956, log `2027-01-01-ladder-run7.out`.
+- **Block 28 finished 13:48: 14W–16L (46.7 %)** — trophies **2649 → 2660 (+11)**; blocks 21–28 = 119W–120L
+  (49.8 %, n=239).
+- **Shop-with-gold errand (13:50–14:00, user asked "use gold to buy cards") — no gold card offers exist in
+  this build.** 商店 (bottom-left from lobby) shows only **HK$** bundles, no 每日卡片 tab and no tabs or
+  chevrons on the screen: 皇室特惠 HK$58 (Cannon ×3700 + 500 gold + 25 gems), 升級特惠 HK$15 (25,000 gold /
+  1,000 gems / 1,000 blue / 250 orange wilds) and HK$38 (250,000 gold), 遞增特惠 HK$8 / 15 / 28,
+  打造你特惠 HK$48. Scrolling = more HK$ bundles; horizontal swipe switches the bottom tab (牌組), not
+  shop pages. Lobby left tiles: 迷你通行券 (免費 gold track + HK$15 升級版), 遞增特惠, 打造你特惠.
+  → gold (281,531) cannot be converted into cards here; it only pays the 升級 once copies suffice.
+- **Block 29 launched 14:01** (v7.28, 30 matches) — runner 65715, log `2027-01-01-ladder-run8.out`.
