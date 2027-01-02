@@ -817,3 +817,14 @@ P(5 straight wins) at 55% = 5.0% per 5 games, so the streak requirement is a lot
   解鎖勇者和進化卡牌：+5`.
 - 收藏 header: `收藏 48/124`, chips `已提升 2 / 5`. 出戰牌組 unchanged (9級/10級 mix, counters as before).
 - Nothing claimable; request cooldown ~11:35 (timer pid 73889 armed); ladder paused (31.3 %).
+
+### 2027-01-02 07:25–09:10 — block 34 (user asked "play now"): 9W–19L (32.1 %); lobby 3011; daily claim check clean
+
+- **Block 34 (v7.28, 07:25→09:02): 9W–19L (32.1 %, 28 results)** — lobby read **3011** after the block.
+- **3000-bracket pooled (blocks 31–34): 30W–65L (31.6 %, n=95)** — still the same wall; floor holds.
+- 08:01 `cra-daily-upgrade` cron skipped correctly ("tablet busy, device untouched").
+- After the block: result dismissed → 節日大作戰 超級大獎 30/36 still `已領取！`; `tools/claim_rewards.py`
+  → **"claimed: nothing new"** (events panel did not open ×3 → skipped).
+- **No gold-for-card shop** (商店 = creator-code panel); gold spent only on 升級: 292,831 → 160,421.
+- State: 3011 trophies · gold 160,421 · gems 1,426 · CL 398 · common wc 687/800 · rare 105/200 ·
+  request cooldown ~11:52 · no runner.
